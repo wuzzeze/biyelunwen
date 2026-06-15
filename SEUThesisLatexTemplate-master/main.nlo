@@ -1,0 +1,26 @@
+\nomenclatureentry{aIoT@[{IoT}]\begingroup Internet of Things\nomeqref {1.0}|nompageref}{1}
+\nomenclatureentry{aRNN@[{RNN}]\begingroup Recurrent Neural Network\nomeqref {1.0}|nompageref}{1}
+\nomenclatureentry{aSSM@[{SSM}]\begingroup State Space Model\nomeqref {1.0}|nompageref}{1}
+\nomenclatureentry{aLSTM@[{LSTM}]\begingroup Long Short-Term Memory\nomeqref {1.0}|nompageref}{2}
+\nomenclatureentry{aGRU@[{GRU}]\begingroup Gated Recurrent Unit\nomeqref {1.0}|nompageref}{2}
+\nomenclatureentry{aCNN@[{CNN}]\begingroup Convolutional Neural Network\nomeqref {1.0}|nompageref}{2}
+\nomenclatureentry{aTCN@[{TCN}]\begingroup Temporal Convolutional Network\nomeqref {1.0}|nompageref}{2}
+\nomenclatureentry{aLLM@[{LLM}]\begingroup Large Language Model\nomeqref {1.0}|nompageref}{3}
+\nomenclatureentry{aVAE@[{VAE}]\begingroup Variational Auto-Encoder\nomeqref {1.0}|nompageref}{5}
+\nomenclatureentry{aGAT@[{GAT}]\begingroup Graph Attention Network\nomeqref {1.0}|nompageref}{5}
+\nomenclatureentry{aGAN@[{GAN}]\begingroup Generative Adversarial Network\nomeqref {1.0}|nompageref}{5}
+\nomenclatureentry{aLTI@[{LTI}]\begingroup Linear Time-Invariant\nomeqref {2.0}|nompageref}{9}
+\nomenclatureentry{aZOH@[{ZOH}]\begingroup Zero-Order Hold\nomeqref {2.2}|nompageref}{10}
+\nomenclatureentry{aDFT@[{DFT}]\begingroup Discrete Fourier Transform\nomeqref {2.14}|nompageref}{14}
+\nomenclatureentry{aFFT@[{FFT}]\begingroup Fast Fourier Transform\nomeqref {2.17}|nompageref}{15}
+\nomenclatureentry{aKAN@[{KAN}]\begingroup Kolmogorov-Arnold Network\nomeqref {2.17}|nompageref}{16}
+\nomenclatureentry{aMSE@[{MSE}]\begingroup Mean Squared Error\nomeqref {2.22}|nompageref}{18}
+\nomenclatureentry{aMAE@[{MAE}]\begingroup Mean Absolute Error\nomeqref {2.23}|nompageref}{18}
+\nomenclatureentry{aTSSM@[{TSSM}]\begingroup Temporal-Spectral State Space Model\nomeqref {3.0}|nompageref}{22}
+\nomenclatureentry{aTDE@[{TDE}]\begingroup Temporal Decomposition Encoder\nomeqref {3.0}|nompageref}{22}
+\nomenclatureentry{aSSE@[{SSE}]\begingroup Spectral Similarity Encoder\nomeqref {3.0}|nompageref}{22}
+\nomenclatureentry{aRevIN@[{RevIN}]\begingroup Reversible Instance Normalization\nomeqref {3.0}|nompageref}{23}
+\nomenclatureentry{aFFT@[{FFT}]\begingroup Fast Fourier Transform\nomeqref {3.12}|nompageref}{27}
+\nomenclatureentry{aFSSM-AD@[{FSSM-AD}]\begingroup Frequency-aware State Space Model for Anomaly Detection\nomeqref {4.0}|nompageref}{44}
+\nomenclatureentry{aCFM@[{CFM}]\begingroup Channel Fusion Module\nomeqref {4.1}|nompageref}{45}
+\nomenclatureentry{aGST@[{GST}]\begingroup Gated Sharpening Temperature\nomeqref {4.1}|nompageref}{46}

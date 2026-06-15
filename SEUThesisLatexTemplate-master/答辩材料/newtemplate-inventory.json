@@ -1,0 +1,7010 @@
+{
+  "slide-0": {
+    "shape-0": {
+      "left": 4.65,
+      "top": 1.52,
+      "width": 7.68,
+      "height": 2.39,
+      "paragraphs": [
+        {
+          "text": "东南大学止于至善",
+          "alignment": "RIGHT",
+          "font_size": 48.0,
+          "bold": true,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 48.0
+        },
+        {
+          "text": "学术风 PPT 模板",
+          "alignment": "RIGHT",
+          "font_size": 48.0,
+          "bold": true,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 48.0
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 8.8,
+      "top": 5.44,
+      "width": 3.28,
+      "height": 0.65,
+      "paragraphs": [
+        {
+          "text": "2021/11/13",
+          "alignment": "RIGHT",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 13.79,
+      "top": 8.47,
+      "width": 1.66,
+      "height": 0.65,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.12,
+          "overflow_bottom": 1.62
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.03
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "答辩人",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 15.39,
+      "top": 8.51,
+      "width": 0.59,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.65,
+          "overflow_bottom": 1.58
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-2": 0.03,
+          "shape-4": 0.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "：",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 15.76,
+      "top": 8.47,
+      "width": 1.42,
+      "height": 0.65,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.84,
+          "overflow_bottom": 1.62
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "王东南",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 13.79,
+      "top": 9.7,
+      "width": 1.66,
+      "height": 0.65,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.12,
+          "overflow_bottom": 2.86
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-6": 0.03
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "指导老师",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 15.39,
+      "top": 9.74,
+      "width": 0.59,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.65,
+          "overflow_bottom": 2.82
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-5": 0.03,
+          "shape-7": 0.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "：",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 15.76,
+      "top": 9.7,
+      "width": 1.42,
+      "height": 0.65,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.84,
+          "overflow_bottom": 2.86
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-6": 0.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "湖牌桥",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    }
+  },
+  "slide-1": {
+    "shape-0": {
+      "left": 4.48,
+      "top": 6.34,
+      "width": 0.66,
+      "height": 0.66,
+      "paragraphs": [
+        {
+          "text": "01",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 5.34,
+      "top": 6.27,
+      "width": 3.29,
+      "height": 0.73,
+      "paragraphs": [
+        {
+          "text": "短标题格式",
+          "font_size": 32.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 10.24,
+      "top": 6.34,
+      "width": 0.66,
+      "height": 0.66,
+      "paragraphs": [
+        {
+          "text": "02",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 11.1,
+      "top": 6.27,
+      "width": 3.29,
+      "height": 0.73,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.06
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "短标题格式",
+          "font_size": 32.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 4.48,
+      "top": 7.74,
+      "width": 0.66,
+      "height": 0.66,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 0.9
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "03",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 5.34,
+      "top": 7.67,
+      "width": 3.29,
+      "height": 0.73,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 0.9
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "短标题格式",
+          "font_size": 32.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 10.24,
+      "top": 7.74,
+      "width": 0.66,
+      "height": 0.66,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 0.9
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "04",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 11.1,
+      "top": 7.67,
+      "width": 3.29,
+      "height": 0.73,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.06,
+          "overflow_bottom": 0.9
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "短标题格式",
+          "font_size": 32.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 4.48,
+      "top": 9.13,
+      "width": 0.66,
+      "height": 0.66,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 2.29
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "05",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-9": {
+      "left": 5.34,
+      "top": 9.06,
+      "width": 3.29,
+      "height": 0.73,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 2.29
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "短标题格式",
+          "font_size": 32.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-10": {
+      "left": 10.24,
+      "top": 9.13,
+      "width": 0.66,
+      "height": 0.66,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 2.29
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "06",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-11": {
+      "left": 11.1,
+      "top": 9.06,
+      "width": 3.29,
+      "height": 0.73,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.06,
+          "overflow_bottom": 2.29
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "短标题格式",
+          "font_size": 32.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 41.6
+        }
+      ]
+    }
+  },
+  "slide-2": {
+    "shape-0": {
+      "left": 2.25,
+      "top": 5.56,
+      "width": 1.42,
+      "height": 1.42,
+      "paragraphs": [
+        {
+          "text": "01",
+          "alignment": "CENTER",
+          "font_name": "Helvetica",
+          "font_size": 44.0,
+          "bold": true,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 3.91,
+      "top": 5.56,
+      "width": 2.93,
+      "height": 0.75,
+      "paragraphs": [
+        {
+          "text": "短标题格式",
+          "font_name": "Helvetica",
+          "font_size": 32.0,
+          "bold": true,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 3.91,
+      "top": 6.37,
+      "width": 1.44,
+      "height": 0.47,
+      "paragraphs": [
+        {
+          "text": "章节摘要",
+          "font_name": "Helvetica Regular",
+          "font_size": 22.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 15.91,
+      "top": 6.37,
+      "width": 3.08,
+      "height": 0.75,
+      "overflow": {
+        "slide": {
+          "overflow_right": 5.66
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "短标题格式",
+          "font_name": "Helvetica",
+          "font_size": 32.0,
+          "bold": true,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 19.23,
+      "top": 6.37,
+      "width": 1.42,
+      "height": 1.42,
+      "overflow": {
+        "slide": {
+          "overflow_right": 7.32,
+          "overflow_bottom": 0.29
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "02",
+          "alignment": "CENTER",
+          "font_name": "Helvetica",
+          "font_size": 44.0,
+          "bold": true,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 15.91,
+      "top": 7.18,
+      "width": 1.44,
+      "height": 0.47,
+      "overflow": {
+        "slide": {
+          "overflow_right": 4.01,
+          "overflow_bottom": 0.15
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "章节摘要",
+          "font_name": "Helvetica Regular",
+          "font_size": 22.0
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 2.25,
+      "top": 7.94,
+      "width": 1.42,
+      "height": 1.42,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 1.87
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "03",
+          "alignment": "CENTER",
+          "font_name": "Helvetica",
+          "font_size": 44.0,
+          "bold": true,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 3.91,
+      "top": 7.94,
+      "width": 3.82,
+      "height": 0.75,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 1.19
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "短标题格式",
+          "font_name": "Helvetica",
+          "font_size": 32.0,
+          "bold": true,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 3.91,
+      "top": 8.75,
+      "width": 1.44,
+      "height": 0.47,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 1.72
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "章节摘要",
+          "font_name": "Helvetica Regular",
+          "font_size": 22.0
+        }
+      ]
+    },
+    "shape-9": {
+      "left": 15.91,
+      "top": 8.75,
+      "width": 2.93,
+      "height": 0.75,
+      "overflow": {
+        "slide": {
+          "overflow_right": 5.51,
+          "overflow_bottom": 2.0
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "短标题格式",
+          "font_name": "Helvetica",
+          "font_size": 32.0,
+          "bold": true,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-10": {
+      "left": 19.23,
+      "top": 8.75,
+      "width": 1.42,
+      "height": 1.42,
+      "overflow": {
+        "slide": {
+          "overflow_right": 7.32,
+          "overflow_bottom": 2.68
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "04",
+          "alignment": "CENTER",
+          "font_name": "Helvetica",
+          "font_size": 44.0,
+          "bold": true,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-11": {
+      "left": 15.91,
+      "top": 9.56,
+      "width": 1.44,
+      "height": 0.47,
+      "overflow": {
+        "slide": {
+          "overflow_right": 4.01,
+          "overflow_bottom": 2.53
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "章节摘要",
+          "font_name": "Helvetica Regular",
+          "font_size": 22.0
+        }
+      ]
+    }
+  },
+  "slide-3": {
+    "shape-0": {
+      "left": 4.48,
+      "top": 4.32,
+      "width": 4.37,
+      "height": 1.0,
+      "placeholder_type": "BODY",
+      "default_font_size": 28.0,
+      "paragraphs": [
+        {
+          "text": "第一章节标题"
+        }
+      ]
+    }
+  },
+  "slide-4": {
+    "shape-0": {
+      "left": 4.48,
+      "top": 4.33,
+      "width": 4.37,
+      "height": 1.0,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "第二章节标题"
+        }
+      ]
+    }
+  },
+  "slide-5": {
+    "shape-0": {
+      "left": 4.48,
+      "top": 4.32,
+      "width": 4.37,
+      "height": 1.0,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "第三章节标题"
+        }
+      ]
+    }
+  },
+  "slide-6": {
+    "shape-0": {
+      "left": 4.48,
+      "top": 4.32,
+      "width": 4.37,
+      "height": 1.0,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "第四章节标题"
+        }
+      ]
+    }
+  },
+  "slide-7": {
+    "shape-0": {
+      "left": 4.48,
+      "top": 4.32,
+      "width": 4.37,
+      "height": 1.0,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "第五章节标题"
+        }
+      ]
+    }
+  },
+  "slide-8": {
+    "shape-0": {
+      "left": 4.48,
+      "top": 4.34,
+      "width": 4.37,
+      "height": 1.0,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "第六章节标题"
+        }
+      ]
+    }
+  },
+  "slide-9": {
+    "shape-0": {
+      "left": 7.6,
+      "top": 2.35,
+      "width": 8.36,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.63
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "01 长标题格式目录页",
+          "font_size": 28.0,
+          "line_spacing": 28.0
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 7.6,
+      "top": 3.28,
+      "width": 8.36,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.63
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "02 长标题格式目录页",
+          "font_size": 28.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 7.6,
+      "top": 4.2,
+      "width": 8.36,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.63
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "03 长标题格式目录页",
+          "font_size": 28.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 7.6,
+      "top": 5.12,
+      "width": 8.36,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.63
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "04 长标题格式目录页",
+          "font_size": 28.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 7.6,
+      "top": 6.05,
+      "width": 8.36,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.63
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "05 长标题格式目录页",
+          "font_size": 28.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 7.6,
+      "top": 6.97,
+      "width": 8.36,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.63,
+          "overflow_bottom": 0.04
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "06 长标题格式目录页",
+          "font_size": 28.0
+        }
+      ]
+    }
+  },
+  "slide-10": {
+    "shape-0": {
+      "left": 7.6,
+      "top": 2.35,
+      "width": 8.36,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.63
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "01 长标题格式目录页",
+          "font_size": 28.0,
+          "bold": true,
+          "theme_color": "ACCENT_4",
+          "line_spacing": 28.0
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 7.6,
+      "top": 3.28,
+      "width": 8.36,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.63
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "02 长标题格式目录页",
+          "font_size": 28.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 7.6,
+      "top": 4.2,
+      "width": 8.36,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.63
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "03 长标题格式目录页",
+          "font_size": 28.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 7.6,
+      "top": 5.12,
+      "width": 8.36,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.63
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "04 长标题格式目录页",
+          "font_size": 28.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 7.6,
+      "top": 6.05,
+      "width": 8.36,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.63
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "05 长标题格式目录页",
+          "font_size": 28.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 7.6,
+      "top": 6.97,
+      "width": 8.36,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.63,
+          "overflow_bottom": 0.04
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "06 长标题格式目录页",
+          "font_size": 28.0
+        }
+      ]
+    }
+  },
+  "slide-11": {
+    "shape-0": {
+      "left": 11.68,
+      "top": 2.89,
+      "width": 2.93,
+      "height": 2.89,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.28
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-1": 0.13,
+          "shape-2": 1.39
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "01",
+          "font_size": 166.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.46,
+      "top": 4.35,
+      "width": 10.41,
+      "height": 0.7,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 0.13,
+          "shape-2": 0.08
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "与研究内容相结合的标题一般比较长",
+          "alignment": "CENTER",
+          "font_size": 40.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 11.68,
+      "top": 4.26,
+      "width": 2.79,
+      "height": 0.5,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.14
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 1.39,
+          "shape-1": 0.08
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "PART ONE",
+          "font_name": "Arial",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-12": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "这页可以展示1段纯文字",
+          "font_name": "+mn-lt"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 0.91,
+      "top": 1.45,
+      "width": 0.96,
+      "height": 1.01,
+      "paragraphs": [
+        {
+          "text": "」",
+          "font_size": 54.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 11.03,
+      "top": 0.98,
+      "width": 0.96,
+      "height": 1.01,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.03
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "「",
+          "font_size": 54.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 2.0,
+      "top": 1.89,
+      "width": 9.33,
+      "height": 4.08,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-2": 0.03,
+          "shape-4": 0.04
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "学校简介",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "TEXT_1",
+          "line_spacing": 31.2
+        },
+        {
+          "text": "东南大学（Southeast University），简称“东大”，是中华人民共和国教育部直属的全国重点大学，是国家首批世界一流大学建设高校（A类）、“985工程”和“211工程”重点建设高校，入选“2011计划”、“111计划”、卓越工程师教育培养计划、卓越医生教育培养计划、国家大学生创新性实验计划、国家级大学生创新创业训练计划、国家建设高水平大学公派研究生项目、全国深化创新创业教育改革示范高校、学位授权自主审核单位，由教育部与江苏省共建。",
+          "font_size": 20.0,
+          "theme_color": "TEXT_1",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 1.37,
+      "top": 5.85,
+      "width": 0.96,
+      "height": 1.01,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.04
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "」",
+          "font_size": 54.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 11.48,
+      "top": 5.4,
+      "width": 0.96,
+      "height": 1.01,
+      "paragraphs": [
+        {
+          "text": "「",
+          "font_size": 54.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-13": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "这页可以展示1段纯文字",
+          "font_name": "+mn-lt"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.65,
+      "top": 2.21,
+      "width": 10.03,
+      "height": 3.55,
+      "paragraphs": [
+        {
+          "text": "历史沿革",
+          "alignment": "CENTER",
+          "space_after": 6.0,
+          "font_size": 24.0,
+          "bold": true,
+          "line_spacing": 31.2
+        },
+        {
+          "text": "1902年，三江师范学堂创办。1921年，以南京高等师范学校为基础建立国立东南大学，下设工科，其后工科又经历国立第四中山大学工学院、国立中央大学工学院、国立南京大学工学院等历史时期；1952年，以原南京大学工学院为主体，并入复旦大学、交通大学、浙江大学、金陵大学等学校的有关系科，在中央大学本部原址建立南京工学院；1988年5月，学校复更名为东南大学；2000年4月，原东南大学、南京铁道医学院、南京交通高等专科学校合并，南京地质学校并入，组建新的东南大学。",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-14": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "图文搭配页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.01,
+      "top": 1.79,
+      "width": 4.35,
+      "height": 0.79,
+      "paragraphs": [
+        {
+          "text": "标题",
+          "font_size": 28.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 1.01,
+      "top": 2.61,
+      "width": 6.63,
+      "height": 3.25,
+      "paragraphs": [
+        {
+          "text": "这里是一段启发性的文字：",
+          "font_name": "Helvetica",
+          "font_size": 22.0,
+          "line_spacing": 26.4
+        },
+        {
+          "text": "一般讨论点一",
+          "bullet": true,
+          "level": 0,
+          "font_name": "Helvetica",
+          "font_size": 22.0,
+          "line_spacing": 26.4
+        },
+        {
+          "text": "重要讨论点二",
+          "bullet": true,
+          "level": 0,
+          "font_name": "Helvetica",
+          "font_size": 22.0,
+          "bold": true,
+          "color": "C00000",
+          "line_spacing": 26.4
+        },
+        {
+          "text": "注意讨论点三",
+          "bullet": true,
+          "level": 0,
+          "font_name": "Helvetica",
+          "font_size": 22.0,
+          "bold": true,
+          "theme_color": "ACCENT_3",
+          "line_spacing": 26.4
+        }
+      ]
+    }
+  },
+  "slide-15": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "这页可以展示2个并列项"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.07,
+      "top": 1.28,
+      "width": 11.19,
+      "height": 0.61,
+      "paragraphs": [
+        {
+          "text": "这里可以输入一句概括性的话语，这里可以输入一句概括性的话语",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 1.38,
+      "top": 3.23,
+      "width": 4.47,
+      "height": 0.99,
+      "paragraphs": [
+        {
+          "text": "1.标题",
+          "font_size": 20.0,
+          "bold": true,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "请在此输入你的内容输入你的内容",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 7.5,
+      "top": 3.23,
+      "width": 4.47,
+      "height": 0.99,
+      "paragraphs": [
+        {
+          "text": "1.标题",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": true,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "请在此输入你的内容输入你的内容",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 1.38,
+      "top": 4.22,
+      "width": 4.47,
+      "height": 0.99,
+      "paragraphs": [
+        {
+          "text": "2.标题",
+          "font_size": 20.0,
+          "bold": true,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "请在此输入你的内容输入你的内容",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 7.5,
+      "top": 4.22,
+      "width": 4.47,
+      "height": 0.99,
+      "paragraphs": [
+        {
+          "text": "2.标题",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": true,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "请在此输入你的内容输入你的内容",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 1.38,
+      "top": 5.21,
+      "width": 4.47,
+      "height": 0.99,
+      "paragraphs": [
+        {
+          "text": "3.标题",
+          "font_size": 20.0,
+          "bold": true,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "请在此输入你的内容输入你的内容",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 7.5,
+      "top": 5.21,
+      "width": 4.47,
+      "height": 0.99,
+      "paragraphs": [
+        {
+          "text": "3.标题",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": true,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "请在此输入你的内容输入你的内容",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-16": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "这页可以展示2个对比项"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.32,
+      "top": 1.57,
+      "width": 3.13,
+      "height": 0.7,
+      "paragraphs": [
+        {
+          "text": "小标题1",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 31.2
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 8.93,
+      "top": 1.57,
+      "width": 3.04,
+      "height": 0.7,
+      "paragraphs": [
+        {
+          "text": "小标题2",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "EAB908",
+          "line_spacing": 31.2
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 1.27,
+      "top": 2.55,
+      "width": 3.23,
+      "height": 3.69,
+      "paragraphs": [
+        {
+          "text": "请输入你的内容请输入你的内容请输入内容",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        },
+        {
+          "text": "请输入你的内容请输入你的内容请输入内容",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "color": "000000",
+          "line_spacing": 26.0
+        },
+        {
+          "text": "请输入你的内容请输入你的内容请输入内容",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "color": "000000",
+          "line_spacing": 26.0
+        },
+        {
+          "text": "请输入你的内容请输入你的内容请输入内容",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 8.84,
+      "top": 2.59,
+      "width": 3.23,
+      "height": 3.68,
+      "paragraphs": [
+        {
+          "text": "请输入你的内容请输入你的内容请输入内容",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 28.0
+        },
+        {
+          "text": "请输入你的内容请输入你的内容请输入内容",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "color": "000000",
+          "line_spacing": 28.0
+        },
+        {
+          "text": "请输入你的内容请输入你的内容请输入内容",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "color": "000000",
+          "line_spacing": 28.0
+        },
+        {
+          "text": "请输入你的内容请输入你的内容请输入内容",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "color": "000000",
+          "line_spacing": 28.0
+        }
+      ]
+    }
+  },
+  "slide-17": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "这页可展示3个并列项",
+          "font_name": "+mn-lt"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.46,
+      "top": 2.88,
+      "width": 2.5,
+      "height": 0.61,
+      "paragraphs": [
+        {
+          "text": "小标题",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "line_spacing": 31.2
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 5.42,
+      "top": 2.83,
+      "width": 2.5,
+      "height": 0.61,
+      "paragraphs": [
+        {
+          "text": "小标题",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "line_spacing": 31.2
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 9.36,
+      "top": 2.83,
+      "width": 2.5,
+      "height": 0.61,
+      "paragraphs": [
+        {
+          "text": "小标题",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "line_spacing": 31.2
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 1.16,
+      "top": 3.55,
+      "width": 3.09,
+      "height": 2.41,
+      "paragraphs": [
+        {
+          "text": "阐述小标题观点阐述小标题观点阐述小标题观点阐述小标题观点阐述小标题观点阐述你的小标题观点",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 5.12,
+      "top": 3.5,
+      "width": 3.09,
+      "height": 2.47,
+      "paragraphs": [
+        {
+          "text": "阐述小标题观点阐述小标题观点阐述小标题观点阐述小标题观点阐述小标题观点阐述你的小标题观点",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 9.06,
+      "top": 3.5,
+      "width": 3.09,
+      "height": 2.47,
+      "paragraphs": [
+        {
+          "text": "阐述小标题观点阐述小标题观点阐述小标题观点阐述小标题观点阐述小标题观点阐述你的小标题观点",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-18": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "这页可以展示3个递进/流程项",
+          "font_name": "+mn-lt"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 7.4,
+      "top": 1.73,
+      "width": 4.07,
+      "height": 1.36,
+      "paragraphs": [
+        {
+          "text": "请输入你的观点请输入你的观点",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "请输入你的观点请输入你的观点",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 2.81,
+      "top": 2.4,
+      "width": 2.36,
+      "height": 0.44,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.06
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "3",
+          "alignment": "CENTER",
+          "bold": true
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 2.49,
+      "top": 3.72,
+      "width": 3.0,
+      "height": 0.48,
+      "paragraphs": [
+        {
+          "text": "2",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "bold": true
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 7.4,
+      "top": 3.24,
+      "width": 4.1,
+      "height": 1.36,
+      "paragraphs": [
+        {
+          "text": "请输入你的观点请输入你的观点",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "请输入你的观点请输入你的观点",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 7.4,
+      "top": 4.83,
+      "width": 4.1,
+      "height": 1.36,
+      "paragraphs": [
+        {
+          "text": "请输入你的观点请输入你的观点",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "请输入你的观点请输入你的观点",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 2.19,
+      "top": 5.34,
+      "width": 3.6,
+      "height": 0.43,
+      "paragraphs": [
+        {
+          "text": "1",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true
+        }
+      ]
+    }
+  },
+  "slide-19": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "这页可以展示4个并列/流程项"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.84,
+      "top": 3.48,
+      "width": 3.43,
+      "height": 0.52,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-2": 0.49
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题1",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 30.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 1.97,
+      "top": 3.85,
+      "width": 3.31,
+      "height": 1.14,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-1": 0.49
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请精简信息，默认字体20号字体较多时会自动缩排",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 9.21,
+      "top": 3.84,
+      "width": 1.97,
+      "height": 1.98,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-4": 0.21,
+          "shape-5": 1.48
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "1",
+          "alignment": "RIGHT",
+          "font_size": 32.0,
+          "bold": true,
+          "theme_color": "BACKGROUND_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 9.88,
+      "top": 3.48,
+      "width": 3.43,
+      "height": 0.52,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.21,
+          "shape-5": 0.5,
+          "shape-6": 0.31
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题2",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 30.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 9.88,
+      "top": 3.85,
+      "width": 3.35,
+      "height": 1.14,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 1.48,
+          "shape-4": 0.5,
+          "shape-6": 2.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请精简信息，默认字体20号字体较多时会自动缩排",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 11.36,
+      "top": 3.84,
+      "width": 1.97,
+      "height": 1.98,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-4": 0.31,
+          "shape-5": 2.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "2",
+          "font_size": 32.0,
+          "bold": true,
+          "theme_color": "BACKGROUND_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 1.84,
+      "top": 6.24,
+      "width": 3.43,
+      "height": 0.52,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-11": 0.49
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题4",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 30.0
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 9.21,
+      "top": 5.99,
+      "width": 1.97,
+      "height": 1.98,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 0.47
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-9": 0.68,
+          "shape-12": 1.48
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "4",
+          "alignment": "RIGHT",
+          "font_size": 32.0,
+          "bold": true,
+          "theme_color": "BACKGROUND_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-9": {
+      "left": 9.88,
+      "top": 6.24,
+      "width": 3.43,
+      "height": 0.52,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-8": 0.68,
+          "shape-10": 1.01,
+          "shape-12": 0.5
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题3",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 30.0
+        }
+      ]
+    },
+    "shape-10": {
+      "left": 11.36,
+      "top": 5.99,
+      "width": 1.97,
+      "height": 1.98,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 0.47
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-9": 1.01,
+          "shape-12": 2.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "3",
+          "font_size": 32.0,
+          "bold": true,
+          "theme_color": "BACKGROUND_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-11": {
+      "left": 1.97,
+      "top": 6.61,
+      "width": 3.31,
+      "height": 1.14,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 0.25
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-7": 0.49
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请精简信息，默认字体20号字体较多时会自动缩排",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-12": {
+      "left": 9.88,
+      "top": 6.61,
+      "width": 3.35,
+      "height": 1.14,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 0.25
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-8": 1.48,
+          "shape-9": 0.5,
+          "shape-10": 2.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请精简信息，默认字体20号字体较多时会自动缩排",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-20": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "这页可以展示4个并列/流程项"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.38,
+      "top": 1.34,
+      "width": 10.57,
+      "height": 1.7,
+      "paragraphs": [
+        {
+          "text": "该页为纯文本描述，可以是4个并列的观点，可以是4个依次进行的步骤，也可以用作时间轴。该页为纯文本描述，可以是4个并列的观点，可以是4个依次进行的步骤，也可以用作时间轴",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 9.89,
+      "top": 5.25,
+      "width": 2.35,
+      "height": 0.48,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.12
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 36.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 10.0,
+      "top": 5.72,
+      "width": 2.12,
+      "height": 1.25,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-6": 0.62,
+          "shape-7": 0.59
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请输入你的内容请输入你的内容",
+          "alignment": "CENTER",
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 15.6
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 1.82,
+      "top": 5.96,
+      "width": 3.61,
+      "height": 0.48,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.12
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 36.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 2.01,
+      "top": 6.43,
+      "width": 3.25,
+      "height": 1.25,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 0.18
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请输入你的内容请输入你的内容",
+          "alignment": "CENTER",
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 15.6
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 7.68,
+      "top": 5.96,
+      "width": 3.61,
+      "height": 0.48,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.12
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.62
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 36.0
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 7.85,
+      "top": 6.43,
+      "width": 3.25,
+      "height": 1.25,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 0.18
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.59
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请输入你的内容请输入你的内容",
+          "alignment": "CENTER",
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 15.6
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 7.85,
+      "top": 10.35,
+      "width": 2.35,
+      "height": 0.48,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.12
+        },
+        "slide": {
+          "overflow_bottom": 3.34
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 36.0
+        }
+      ]
+    },
+    "shape-9": {
+      "left": 7.93,
+      "top": 10.82,
+      "width": 2.12,
+      "height": 1.25,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 4.57
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请输入你的内容请输入你的内容",
+          "alignment": "CENTER",
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 15.6
+        }
+      ]
+    }
+  },
+  "slide-21": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "这页可以展示5个并列项"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.29,
+      "top": 2.05,
+      "width": 2.97,
+      "height": 3.94,
+      "paragraphs": [
+        {
+          "text": "请输入提炼观点标题",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "bold": true,
+          "theme_color": "BACKGROUND_1",
+          "line_spacing": 26.0
+        },
+        {
+          "text": "请在此处输入你的观点正文。右侧5个子标题观点为支撑论据，默认20号字，文字较多时文本框会自动缩排，但字体较小不适宜大屏幕展示",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "theme_color": "BACKGROUND_1",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 6.44,
+      "top": 2.06,
+      "width": 5.83,
+      "height": 0.76,
+      "paragraphs": [
+        {
+          "text": "你的观点你的观点你的观点你的观点你的观点",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 6.44,
+      "top": 2.82,
+      "width": 5.83,
+      "height": 0.76,
+      "paragraphs": [
+        {
+          "text": "你的观点你的观点你的观点你的观点你的观点",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 6.44,
+      "top": 3.59,
+      "width": 5.83,
+      "height": 0.8,
+      "paragraphs": [
+        {
+          "text": "你的观点你的观点你的观点你的观点你的观点",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 6.44,
+      "top": 4.39,
+      "width": 5.83,
+      "height": 0.76,
+      "paragraphs": [
+        {
+          "text": "你的观点你的观点你的观点你的观点你的观点",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 6.44,
+      "top": 5.15,
+      "width": 5.83,
+      "height": 0.86,
+      "paragraphs": [
+        {
+          "text": "你的观点你的观点你的观点你的观点你的观点",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-22": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "这页可以展示5个并列/流程项"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.42,
+      "top": 2.16,
+      "width": 3.55,
+      "height": 3.96,
+      "paragraphs": [
+        {
+          "text": "请输入提炼观点标题",
+          "alignment": "CENTER",
+          "space_after": 6.0,
+          "font_size": 20.0,
+          "bold": true,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "请在此处输入你的内容（右侧5个子标题观点为图示化展示，默认字体20号，请提炼精简你的内容，文字较多时文本框会自动缩排，但字体较小不适宜大屏幕展示）",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 7.17,
+      "top": 1.94,
+      "width": 1.6,
+      "height": 0.93,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-4": 0.04
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "你的小标题",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 9.76,
+      "top": 1.94,
+      "width": 1.6,
+      "height": 0.93,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-4": 0.04
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "你的小标题",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 8.29,
+      "top": 2.78,
+      "width": 1.94,
+      "height": 1.94,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-2": 0.04,
+          "shape-3": 0.04,
+          "shape-5": 0.08
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "中心主题",
+          "alignment": "CENTER",
+          "font_size": 32.0,
+          "bold": true
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 6.79,
+      "top": 3.96,
+      "width": 1.6,
+      "height": 0.93,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-4": 0.08
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "你的小标题",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 10.23,
+      "top": 3.96,
+      "width": 1.6,
+      "height": 0.93,
+      "paragraphs": [
+        {
+          "text": "小标题",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "你的小标题",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 8.45,
+      "top": 4.93,
+      "width": 1.6,
+      "height": 0.93,
+      "paragraphs": [
+        {
+          "text": "小标题",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "你的小标题",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-23": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "这页可以展示6个并列项"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 17.98,
+      "top": 3.82,
+      "width": 3.31,
+      "height": 0.36,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.11
+        },
+        "slide": {
+          "overflow_right": 7.95
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-2": 0.26
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题4",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 17.99,
+      "top": 4.1,
+      "width": 3.31,
+      "height": 0.86,
+      "overflow": {
+        "slide": {
+          "overflow_right": 7.97
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-1": 0.26
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请输入你的内容请输入你的内容请输入你的内容",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 2.04,
+      "top": 5.23,
+      "width": 3.31,
+      "height": 0.36,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.11
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-4": 0.23
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题1",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 2.05,
+      "top": 5.52,
+      "width": 3.31,
+      "height": 0.86,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.23
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请输入你的内容请输入你的内容请输入你的内容",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 2.04,
+      "top": 6.76,
+      "width": 3.31,
+      "height": 0.36,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.11
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-6": 0.23
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题2",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 2.04,
+      "top": 7.05,
+      "width": 3.31,
+      "height": 0.86,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 0.41
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-5": 0.23
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请输入你的内容请输入你的内容请输入你的内容",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 17.99,
+      "top": 6.76,
+      "width": 3.31,
+      "height": 0.36,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.11
+        },
+        "slide": {
+          "overflow_right": 7.96
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-8": 0.23
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题5",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 18.0,
+      "top": 7.05,
+      "width": 3.31,
+      "height": 0.86,
+      "overflow": {
+        "slide": {
+          "overflow_right": 7.97,
+          "overflow_bottom": 0.41
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-7": 0.23
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请输入你的内容请输入你的内容请输入你的内容",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-9": {
+      "left": 2.04,
+      "top": 9.74,
+      "width": 3.31,
+      "height": 0.36,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.11
+        },
+        "slide": {
+          "overflow_bottom": 2.6
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-10": 0.3
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题3",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-10": {
+      "left": 2.04,
+      "top": 10.01,
+      "width": 3.31,
+      "height": 0.86,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 3.37
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-9": 0.3
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请输入你的内容请输入你的内容请输入你的内容",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-11": {
+      "left": 18.0,
+      "top": 9.74,
+      "width": 3.31,
+      "height": 0.36,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.11
+        },
+        "slide": {
+          "overflow_right": 7.98,
+          "overflow_bottom": 2.6
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-12": 0.3
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题6",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-12": {
+      "left": 18.0,
+      "top": 10.01,
+      "width": 3.31,
+      "height": 0.86,
+      "overflow": {
+        "slide": {
+          "overflow_right": 7.98,
+          "overflow_bottom": 3.37
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-11": 0.3
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请输入你的内容请输入你的内容请输入你的内容",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-24": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "这页可以展示6个并列/流程项"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 5.96,
+      "top": 3.37,
+      "width": 1.43,
+      "height": 0.91,
+      "paragraphs": [
+        {
+          "text": "中心标题",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "bold": true,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 1.46,
+      "top": 4.88,
+      "width": 3.72,
+      "height": 0.48,
+      "paragraphs": [
+        {
+          "text": "小标题1",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 30.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 1.46,
+      "top": 5.31,
+      "width": 3.74,
+      "height": 0.91,
+      "paragraphs": [
+        {
+          "text": "请输入你的内容请输入你的内容请输入你的内容",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 9.61,
+      "top": 4.88,
+      "width": 3.72,
+      "height": 0.48,
+      "paragraphs": [
+        {
+          "text": "小标题4",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 30.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 9.61,
+      "top": 5.31,
+      "width": 3.74,
+      "height": 0.91,
+      "paragraphs": [
+        {
+          "text": "请输入你的内容请输入你的内容请输入你的内容",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 1.46,
+      "top": 6.82,
+      "width": 3.72,
+      "height": 0.48,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-7": 0.19
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题2",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 30.0
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 1.46,
+      "top": 7.25,
+      "width": 3.74,
+      "height": 0.91,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 0.66
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-6": 0.19
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请输入你的内容请输入你的内容请输入你的内容",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 9.61,
+      "top": 6.82,
+      "width": 3.72,
+      "height": 0.48,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-9": 0.19
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题5",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 30.0
+        }
+      ]
+    },
+    "shape-9": {
+      "left": 9.61,
+      "top": 7.25,
+      "width": 3.74,
+      "height": 0.91,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 0.66
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-8": 0.19
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请输入你的内容请输入你的内容请输入你的内容",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-10": {
+      "left": 1.46,
+      "top": 8.67,
+      "width": 3.72,
+      "height": 0.48,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 1.65
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-11": 0.19
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题3",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 30.0
+        }
+      ]
+    },
+    "shape-11": {
+      "left": 1.46,
+      "top": 9.1,
+      "width": 3.74,
+      "height": 0.91,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 2.51
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-10": 0.19
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请输入你的内容请输入你的内容请输入你的内容",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-12": {
+      "left": 9.61,
+      "top": 8.67,
+      "width": 3.72,
+      "height": 0.48,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 1.65
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-13": 0.19
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题6",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 30.0
+        }
+      ]
+    },
+    "shape-13": {
+      "left": 9.61,
+      "top": 9.1,
+      "width": 3.74,
+      "height": 0.91,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 2.51
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-12": 0.19
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请输入你的内容请输入你的内容请输入你的内容",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-25": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "这页可展示若干流程"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.04,
+      "top": 1.85,
+      "width": 0.67,
+      "height": 0.67,
+      "paragraphs": [
+        {
+          "text": "始",
+          "alignment": "CENTER",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 22.75,
+      "top": 11.1,
+      "width": 0.67,
+      "height": 0.67,
+      "overflow": {
+        "slide": {
+          "overflow_right": 10.09,
+          "overflow_bottom": 4.27
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "终",
+          "alignment": "CENTER",
+          "font_size": 20.0
+        }
+      ]
+    }
+  },
+  "slide-26": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "1图表展示页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.04,
+      "top": 1.35,
+      "width": 11.26,
+      "height": 1.06,
+      "paragraphs": [
+        {
+          "text": "请输入表格的相关内容，可以是概括性介绍，也可以是表格中内容分析。表格中需突出的行或列，可右击填充单元格颜色，修改字体格式。单元格中一行文字建议选择文本居中",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-27": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "1图表展示页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.13,
+      "top": 1.63,
+      "width": 4.49,
+      "height": 1.23,
+      "paragraphs": [
+        {
+          "text": "表格中需突出内容，可右击填充单元格颜色或修改字体格式",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 1.13,
+      "top": 3.6,
+      "width": 4.49,
+      "height": 1.32,
+      "paragraphs": [
+        {
+          "text": "单元格中一行文字建议文本居中，多行文字建议两端对齐",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 1.63,
+      "top": 5.23,
+      "width": 10.08,
+      "height": 1.36,
+      "paragraphs": [
+        {
+          "text": "请输入相关内容，可以是以上分析的结论页可以是承上启下的过度介绍。请输入相关内容，可以是以上分析的结论页可以是承上启下的过度介绍",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-28": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "1图表展示页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 8.44,
+      "top": 1.68,
+      "width": 3.57,
+      "height": 0.5,
+      "paragraphs": [
+        {
+          "text": "折线图，数据分析结论标题",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "bold": true,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 8.59,
+      "top": 2.78,
+      "width": 3.49,
+      "height": 3.34,
+      "paragraphs": [
+        {
+          "text": "修改颜色：右击出现对话框，选择需要修改的对象修改填充颜色和边框色",
+          "alignment": "JUSTIFY",
+          "space_after": 6.0,
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "修改数据：通过数据筛选器或“编辑数据”进行修改",
+          "alignment": "JUSTIFY",
+          "space_after": 6.0,
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "修改元素：图表元素中勾选要展示的元素（每段文字注意与前面小圆的对齐）",
+          "alignment": "JUSTIFY",
+          "space_after": 6.0,
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-29": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "1图表展示页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 0.98,
+      "top": 1.41,
+      "width": 4.3,
+      "height": 4.92,
+      "paragraphs": [
+        {
+          "text": "柱形图，请输入你的标题",
+          "font_size": 24.0,
+          "bold": true,
+          "line_spacing": 31.2
+        },
+        {
+          "text": "若需要修改数据，直接修改文本框中数值，并选中彩色部分，拉伸至相应位置即可（彩色柱形为一端端点为圆形的线条，选中时显示两个圆圈）",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "color": "000000",
+          "line_spacing": 26.0
+        },
+        {
+          "text": "若需要修改数据，直接修改文本框中数值，并选中彩色部分，拉伸至相应位置即可",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 7.38,
+      "top": 1.74,
+      "width": 4.13,
+      "height": 0.44,
+      "paragraphs": [
+        {
+          "text": "请输入体现图表核心信息的标题",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 16.83,
+      "top": 5.3,
+      "width": 0.79,
+      "height": 0.44,
+      "overflow": {
+        "slide": {
+          "overflow_right": 4.29
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "88%",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 14.45,
+      "top": 6.61,
+      "width": 0.78,
+      "height": 0.44,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.9
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "45%",
+          "font_size": 20.0,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 15.64,
+      "top": 6.13,
+      "width": 0.78,
+      "height": 0.44,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.09
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "60%",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 18.07,
+      "top": 7.16,
+      "width": 0.78,
+      "height": 0.44,
+      "overflow": {
+        "slide": {
+          "overflow_right": 5.52,
+          "overflow_bottom": 0.1
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "28%",
+          "font_size": 20.0,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 14.36,
+      "top": 8.01,
+      "width": 0.93,
+      "height": 0.33,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.96,
+          "overflow_bottom": 0.85
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "类目1",
+          "alignment": "CENTER",
+          "bold": true,
+          "italic": false,
+          "line_spacing": 15.6
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 15.56,
+      "top": 8.01,
+      "width": 0.93,
+      "height": 0.33,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.16,
+          "overflow_bottom": 0.85
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "类目2",
+          "alignment": "CENTER",
+          "bold": true,
+          "italic": false,
+          "line_spacing": 15.6
+        }
+      ]
+    },
+    "shape-9": {
+      "left": 16.76,
+      "top": 8.01,
+      "width": 0.93,
+      "height": 0.33,
+      "overflow": {
+        "slide": {
+          "overflow_right": 4.36,
+          "overflow_bottom": 0.85
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "类目3",
+          "alignment": "CENTER",
+          "bold": true,
+          "italic": false,
+          "line_spacing": 15.6
+        }
+      ]
+    },
+    "shape-10": {
+      "left": 17.96,
+      "top": 8.01,
+      "width": 0.93,
+      "height": 0.33,
+      "overflow": {
+        "slide": {
+          "overflow_right": 5.56,
+          "overflow_bottom": 0.85
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "类目4",
+          "alignment": "CENTER",
+          "bold": true,
+          "italic": false,
+          "line_spacing": 15.6
+        }
+      ]
+    }
+  },
+  "slide-30": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "1图表展示页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.05,
+      "top": 5.14,
+      "width": 11.25,
+      "height": 1.58,
+      "paragraphs": [
+        {
+          "text": "数据分析显示：",
+          "alignment": "JUSTIFY",
+          "space_after": 6.0,
+          "font_size": 22.0,
+          "line_spacing": 28.6
+        },
+        {
+          "text": "若需修改形状使图表富有创意，可插入形状设置好颜色等参数后，选中该形状Ctrl+C，再选中需修改的柱形，首次点击选中该系列，再次点击即选中单个，Ctrl+V即可改变柱形的形状",
+          "alignment": "JUSTIFY",
+          "font_size": 22.0,
+          "line_spacing": 28.6
+        }
+      ]
+    }
+  },
+  "slide-31": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "1图表展示页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.47,
+      "top": 1.2,
+      "width": 10.5,
+      "height": 0.57,
+      "paragraphs": [
+        {
+          "text": "体现核心信息、明确结论的图表标题",
+          "alignment": "CENTER",
+          "font_size": 24.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 1.44,
+      "top": 1.99,
+      "width": 3.14,
+      "height": 2.17,
+      "paragraphs": [
+        {
+          "text": "蓝色类目",
+          "font_size": 20.0,
+          "bold": true,
+          "theme_color": "ACCENT_3",
+          "line_spacing": 26.0
+        },
+        {
+          "text": "修改数据：右击图表“编辑数据”或者同前在数据筛选器中修改数据",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 8.73,
+      "top": 1.91,
+      "width": 3.16,
+      "height": 4.4,
+      "paragraphs": [
+        {
+          "text": "绿色类目",
+          "font_size": 20.0,
+          "bold": true,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 26.0
+        },
+        {
+          "text": "最重要的数据请在这里展示，沿12点钟位置顺时针方向。请在这里输入你的相关介绍或分析请在这里输入你的相关介绍或分析请在这里输入你的相关介绍或分析",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 1.44,
+      "top": 4.39,
+      "width": 3.14,
+      "height": 2.17,
+      "paragraphs": [
+        {
+          "text": "黄色类目",
+          "font_size": 20.0,
+          "bold": true,
+          "color": "EAB908",
+          "line_spacing": 26.0
+        },
+        {
+          "text": "颜色修改，同前。设置其他参数，右击-“设置数据系列格式”，进行参数修改",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-32": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "2图表展示页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 6.83,
+      "top": 1.41,
+      "width": 5.45,
+      "height": 2.42,
+      "paragraphs": [
+        {
+          "text": "修改数据：右击图表-“编辑数据”，或者点击图表右侧出现3个图标时，点击漏斗形状图表筛选器在出现的对话框右下角“选择数据”，点击打开excel，在对应位置修改为自己的数据",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 1.1,
+      "top": 4.1,
+      "width": 5.45,
+      "height": 2.42,
+      "paragraphs": [
+        {
+          "text": "修改数据：右击图表-“编辑数据”，或者点击图表右侧出现3个图标时，点击漏斗形状图表筛选器在出现的对话框右下角“选择数据”，点击打开excel，在对应位置修改为自己的数据",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-33": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "2图表展示页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.05,
+      "top": 4.89,
+      "width": 5.02,
+      "height": 1.68,
+      "paragraphs": [
+        {
+          "text": "修改条形颜色",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "bold": true,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "修改某个系列颜色，对准某系列选中，条形角落出现4个端点说明已选中，右击可修改填充颜色，边框颜色",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 7.22,
+      "top": 4.89,
+      "width": 5.12,
+      "height": 1.68,
+      "paragraphs": [
+        {
+          "text": "修改条形颜色",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "bold": true,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "修改某个系列颜色，对准某系列选中，条形角落出现4个端点说明已选中，右击可修改填充颜色、边框颜色",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-34": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "3图表展示页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.73,
+      "top": 4.73,
+      "width": 2.58,
+      "height": 1.31,
+      "paragraphs": [
+        {
+          "text": "可在折线图中修改为你的数据，方法同条形图",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 5.25,
+      "top": 4.76,
+      "width": 2.82,
+      "height": 1.46,
+      "paragraphs": [
+        {
+          "text": "拷贝你的图表过来，若是excel中生成的图表，选择保留源格式",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 28.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 9.04,
+      "top": 4.73,
+      "width": 2.58,
+      "height": 1.31,
+      "paragraphs": [
+        {
+          "text": "右击图表，填充修改颜色对话框，选择图表区，设为“无填充”",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-35": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "3图表展示页",
+          "font_name": "+mn-lt"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.05,
+      "top": 1.54,
+      "width": 0.51,
+      "height": 0.57,
+      "paragraphs": [
+        {
+          "text": "1",
+          "alignment": "CENTER",
+          "bold": true
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 5.19,
+      "top": 1.54,
+      "width": 0.51,
+      "height": 0.57,
+      "paragraphs": [
+        {
+          "text": "2",
+          "alignment": "CENTER",
+          "bold": true
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 9.36,
+      "top": 1.54,
+      "width": 0.51,
+      "height": 0.57,
+      "paragraphs": [
+        {
+          "text": "3",
+          "alignment": "CENTER",
+          "bold": true
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 1.13,
+      "top": 4.52,
+      "width": 2.75,
+      "height": 1.85,
+      "paragraphs": [
+        {
+          "text": "可在折线图中修改为你的数据，方法同前条形图，可在折线图中修改为你的数据",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 5.29,
+      "top": 4.52,
+      "width": 2.75,
+      "height": 1.85,
+      "paragraphs": [
+        {
+          "text": "可在折线图中修改为你的数据，方法同前条形图，可在折线图中修改为你的数据",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 9.44,
+      "top": 4.52,
+      "width": 2.75,
+      "height": 1.85,
+      "paragraphs": [
+        {
+          "text": "可在折线图中修改为你的数据，方法同前条形图，可在折线图中修改为你的数据",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-36": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "4图表展示页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 0.93,
+      "top": 1.72,
+      "width": 2.35,
+      "height": 4.6,
+      "paragraphs": [
+        {
+          "text": "你的标题",
+          "alignment": "CENTER",
+          "font_size": 22.0,
+          "bold": true,
+          "theme_color": "BACKGROUND_1",
+          "line_spacing": 28.6
+        },
+        {
+          "text": "修改图表，“编辑数据”，或者点击漏斗形状图表筛选器，在出现的对话框右下角“选择数据”，点击，在excel对应位置修改数据。单个柱形颜色修改同前",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "theme_color": "BACKGROUND_1",
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-37": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "样机展示页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 7.55,
+      "top": 1.14,
+      "width": 5.04,
+      "height": 1.23,
+      "paragraphs": [
+        {
+          "text": "可以用来展示软件功能界面，或者实验运算结果、程序运行效率等",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 7.55,
+      "top": 2.46,
+      "width": 5.01,
+      "height": 1.32,
+      "paragraphs": [
+        {
+          "text": "可以用来展示软件功能界面，或者实验运算结果、程序运行效率等",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 7.4,
+      "top": 4.58,
+      "width": 5.2,
+      "height": 1.45,
+      "paragraphs": [
+        {
+          "text": "由分析可知，这页可以用来展示软件功能界面，或者介绍程序运行效率，或者展示实验运算结果等。",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-38": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "多端样机展示页"
+        }
+      ]
+    }
+  },
+  "slide-39": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "数据分析展示页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 4.51,
+      "top": 4.43,
+      "width": 1.89,
+      "height": 1.31,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.38
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "56次",
+          "font_size": 72.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 16.69,
+      "top": 4.47,
+      "width": 1.84,
+      "height": 1.31,
+      "overflow": {
+        "slide": {
+          "overflow_right": 5.19
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-4": 0.44
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "98%",
+          "font_size": 72.0,
+          "color": "EAB908"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 3.51,
+      "top": 5.54,
+      "width": 3.86,
+      "height": 2.5,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 0.53
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-1": 0.38
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 31.2
+        },
+        {
+          "text": "请输人数据分析，默认字体为20号，字体较多时会缩排",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "color": "000000",
+          "line_spacing": 26.0
+        },
+        {
+          "text": "请输入数据内容，默认字体为20号，字体较多时会缩排",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 15.65,
+      "top": 5.54,
+      "width": 3.86,
+      "height": 2.5,
+      "overflow": {
+        "slide": {
+          "overflow_right": 6.17,
+          "overflow_bottom": 0.53
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-2": 0.44
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "小标题",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "EAB908",
+          "line_spacing": 31.2
+        },
+        {
+          "text": "请输入数据分析，默认字体为20号，字体较多时会缩排",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 26.0
+        },
+        {
+          "text": "请输入数据内容，默认字体为20号，字体较多时会缩排",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "color": "000000",
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-40": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "单个公式格式展示页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 0.72,
+      "top": 1.31,
+      "width": 11.89,
+      "height": 1.95,
+      "paragraphs": [
+        {
+          "text": "请输入你的相关介绍请输入你的相关介绍请输入你的相关介绍请输入你的相关介绍请输入你的相关介绍请输入你的相关介绍请输入你的相关介绍请输入你的相关介绍",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "请输入你的相关介绍请输入你的相关介绍请输入你的相关介绍请输入你的相关介绍请输入你的相关介绍请输入你的相关介绍请输入你的相关介绍请输入你的相关介绍，公式如下",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 0.62,
+      "top": 3.56,
+      "width": 3.51,
+      "height": 0.44,
+      "paragraphs": [
+        {
+          "text": "请输入你的公式名称：",
+          "bullet": true,
+          "level": 0,
+          "font_size": 20.0
+        }
+      ]
+    }
+  },
+  "slide-41": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "多个公式格式展示页",
+          "font_name": "+mn-lt"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 0.72,
+      "top": 1.25,
+      "width": 11.89,
+      "height": 1.53,
+      "paragraphs": [
+        {
+          "text": "对于同一页面多个格式不统一的公式，可以分别给他们框框装起来，请输入你的相关介绍请输入你的相关介绍请输入你的相关介绍请输入你的相关介绍",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "对于同一页面多个格式不统一的公式，可以分别给他们框框装起来，请输入你的相关介绍",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 0.99,
+      "top": 3.45,
+      "width": 5.56,
+      "height": 0.44,
+      "paragraphs": [
+        {
+          "text": "请输入你的公式名称请输入你的公式名称：",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 7.23,
+      "top": 3.45,
+      "width": 3.01,
+      "height": 0.44,
+      "paragraphs": [
+        {
+          "text": "请输入你的公式名称：",
+          "font_size": 20.0
+        }
+      ]
+    }
+  },
+  "slide-42": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "多个公式格式展示页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.19,
+      "top": 1.83,
+      "width": 11.21,
+      "height": 1.1,
+      "paragraphs": [
+        {
+          "text": "对于同一页面多个格式不统一的公式，可以分别给他们框框装起来，请输入你的相关介绍。",
+          "alignment": "JUSTIFY",
+          "font_size": 24.0,
+          "line_spacing": 31.2
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 10.21,
+      "top": 2.93,
+      "width": 1.16,
+      "height": 0.5,
+      "paragraphs": [
+        {
+          "text": "公式 6",
+          "font_name": "Helvetica",
+          "font_size": 24.0,
+          "bold": true,
+          "color": "EAB905"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 1.19,
+      "top": 3.73,
+      "width": 4.58,
+      "height": 0.5,
+      "paragraphs": [
+        {
+          "text": "请输入你的相关介绍介绍介绍",
+          "font_size": 24.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 7.16,
+      "top": 3.73,
+      "width": 1.88,
+      "height": 0.5,
+      "paragraphs": [
+        {
+          "text": "被定义为：",
+          "font_name": "Helvetica",
+          "font_size": 24.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 10.21,
+      "top": 4.49,
+      "width": 1.16,
+      "height": 0.5,
+      "paragraphs": [
+        {
+          "text": "公式 7",
+          "font_name": "Helvetica",
+          "font_size": 24.0,
+          "bold": true,
+          "color": "EAB905"
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 1.89,
+      "top": 6.07,
+      "width": 3.23,
+      "height": 0.5,
+      "paragraphs": [
+        {
+          "text": "请输入你的相关介绍",
+          "font_size": 24.0
+        }
+      ]
+    }
+  },
+  "slide-43": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "名言、理论论著等引用页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 6.9,
+      "top": 1.65,
+      "width": 4.61,
+      "height": 3.73,
+      "paragraphs": [
+        {
+          "text": "请输入你的引用内容。左侧图片点击后删除，点击占位符添加你的图片，你可调整长宽比例也可裁剪图片，使形状长宽比例和需填充图片长宽比例一致（3：4）",
+          "alignment": "JUSTIFY",
+          "font_size": 24.0,
+          "line_spacing": 31.2
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 6.09,
+      "top": 5.83,
+      "width": 5.45,
+      "height": 0.53,
+      "paragraphs": [
+        {
+          "text": "——此处为引用出处",
+          "alignment": "RIGHT",
+          "font_size": 24.0,
+          "color": "333333"
+        }
+      ]
+    }
+  },
+  "slide-44": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "学术报告系列-自我介绍页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 13.15,
+      "top": 4.09,
+      "width": 4.97,
+      "height": 0.71,
+      "overflow": {
+        "slide": {
+          "overflow_right": 4.79
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-2": 0.89
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "姓名",
+          "font_size": 36.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 13.15,
+      "top": 4.62,
+      "width": 5.53,
+      "height": 2.62,
+      "overflow": {
+        "slide": {
+          "overflow_right": 5.35
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-1": 0.89
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "请输入你的职称/职务",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 26.0
+        },
+        {
+          "text": "请输入你的其他自我介绍请输入你的其他自我介绍请输入你的其他自我介绍",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 26.0
+        },
+        {
+          "text": "该版式自我介绍，可对照片进行裁剪（比例3：4）后使聚焦上半身",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-45": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "学术报告系列-人物介绍页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 3.78,
+      "top": 1.79,
+      "width": 8.36,
+      "height": 1.49,
+      "paragraphs": [
+        {
+          "text": "姓名",
+          "font_size": 28.0,
+          "bold": true,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 39.2
+        },
+        {
+          "text": "请输入简要的人物介绍请输入简要的人物介绍请输入简要的人物介绍",
+          "font_size": 20.0,
+          "line_spacing": 28.0
+        },
+        {
+          "text": "请输入简要的人物介绍请输入简要的人物介绍请输入简要的人物介绍",
+          "font_size": 20.0,
+          "line_spacing": 28.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 1.21,
+      "top": 4.55,
+      "width": 8.36,
+      "height": 1.49,
+      "paragraphs": [
+        {
+          "text": "姓名",
+          "alignment": "RIGHT",
+          "font_size": 28.0,
+          "bold": true,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 39.2
+        },
+        {
+          "text": "请输入简要的人物介绍请输入简要的人物介绍请输入简要的人物介绍",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "line_spacing": 28.0
+        },
+        {
+          "text": "请输入简要的人物介绍请输入简要的人物介绍请输入简要的人物介绍",
+          "alignment": "RIGHT",
+          "font_size": 20.0,
+          "line_spacing": 28.0
+        }
+      ]
+    }
+  },
+  "slide-46": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "学术报告系列-团队介绍页"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.33,
+      "top": 3.94,
+      "width": 1.87,
+      "height": 0.5,
+      "paragraphs": [
+        {
+          "text": "姓名",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 4.31,
+      "top": 3.94,
+      "width": 1.85,
+      "height": 0.5,
+      "paragraphs": [
+        {
+          "text": "姓名",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 7.24,
+      "top": 3.94,
+      "width": 1.89,
+      "height": 0.5,
+      "paragraphs": [
+        {
+          "text": "姓名",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 10.25,
+      "top": 3.94,
+      "width": 1.92,
+      "height": 0.5,
+      "paragraphs": [
+        {
+          "text": "姓名",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 1.29,
+      "top": 4.49,
+      "width": 1.92,
+      "height": 1.81,
+      "paragraphs": [
+        {
+          "text": "请在此输入简单的人物介绍请在此输入简单的人物介绍",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 4.24,
+      "top": 4.49,
+      "width": 1.92,
+      "height": 1.81,
+      "paragraphs": [
+        {
+          "text": "请在此输入简单的人物介绍请在此输入简单的人物介绍",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 7.24,
+      "top": 4.49,
+      "width": 1.92,
+      "height": 1.81,
+      "paragraphs": [
+        {
+          "text": "请在此输入简单的人物介绍请在此输入简单的人物介绍",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 10.25,
+      "top": 4.49,
+      "width": 1.92,
+      "height": 1.81,
+      "paragraphs": [
+        {
+          "text": "请在此输入简单的人物介绍请在此输入简单的人物介绍",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-47": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "学术报告系列-近5年主要学术成果"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 3.14,
+      "top": 2.97,
+      "width": 1.97,
+      "height": 0.95,
+      "paragraphs": [
+        {
+          "text": "你的论文标题",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "你的论文标题",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 12.49,
+      "top": 2.97,
+      "width": 1.97,
+      "height": 0.95,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.12
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "你的学术著作",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "你的学术著作",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 3.48,
+      "top": 4.21,
+      "width": 1.28,
+      "height": 0.4,
+      "paragraphs": [
+        {
+          "text": "2015.8",
+          "alignment": "CENTER",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 8.16,
+      "top": 4.07,
+      "width": 1.28,
+      "height": 0.4,
+      "paragraphs": [
+        {
+          "text": "2016.5",
+          "alignment": "CENTER",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 12.83,
+      "top": 4.21,
+      "width": 1.28,
+      "height": 0.4,
+      "overflow": {
+        "slide": {
+          "overflow_right": 0.78
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "2017.2",
+          "alignment": "CENTER",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 17.51,
+      "top": 4.07,
+      "width": 1.28,
+      "height": 0.4,
+      "overflow": {
+        "slide": {
+          "overflow_right": 5.45
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "2017.5",
+          "alignment": "CENTER",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 7.81,
+      "top": 4.7,
+      "width": 1.97,
+      "height": 0.95,
+      "paragraphs": [
+        {
+          "text": "你的论文标题",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "你的论文标题",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 17.16,
+      "top": 4.72,
+      "width": 1.97,
+      "height": 0.95,
+      "overflow": {
+        "slide": {
+          "overflow_right": 5.8
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "你的论文标题",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "你的论文标题",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-9": {
+      "left": 9.85,
+      "top": 8.3,
+      "width": 1.97,
+      "height": 0.95,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 1.75
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "你的学术著作",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "你的学术著作",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-10": {
+      "left": 19.59,
+      "top": 8.3,
+      "width": 1.97,
+      "height": 0.95,
+      "overflow": {
+        "slide": {
+          "overflow_right": 8.23,
+          "overflow_bottom": 1.75
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "你的论文标题",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "你的论文标题",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-11": {
+      "left": 5.31,
+      "top": 9.35,
+      "width": 1.28,
+      "height": 0.4,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 2.26
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "2019.2",
+          "alignment": "CENTER",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-12": {
+      "left": 10.19,
+      "top": 9.52,
+      "width": 1.28,
+      "height": 0.4,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.07
+        },
+        "slide": {
+          "overflow_bottom": 2.42
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "2018.10",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-13": {
+      "left": 15.06,
+      "top": 9.35,
+      "width": 1.28,
+      "height": 0.4,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.01,
+          "overflow_bottom": 2.26
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "2018.4",
+          "alignment": "CENTER",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-14": {
+      "left": 19.94,
+      "top": 9.52,
+      "width": 1.28,
+      "height": 0.4,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.07
+        },
+        "slide": {
+          "overflow_right": 7.89,
+          "overflow_bottom": 2.42
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "2018.1",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-15": {
+      "left": 4.97,
+      "top": 10.05,
+      "width": 1.97,
+      "height": 0.95,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 3.5
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "你的论文标题",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "你的论文标题",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-16": {
+      "left": 14.72,
+      "top": 10.05,
+      "width": 1.97,
+      "height": 0.95,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.36,
+          "overflow_bottom": 3.5
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "你的论文标题",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "你的论文标题",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-48": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "学术报告系列-论文发表及引用"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.19,
+      "top": 1.75,
+      "width": 0.99,
+      "height": 1.04,
+      "paragraphs": [
+        {
+          "text": "论文",
+          "font_size": 28.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        },
+        {
+          "text": "发表",
+          "font_size": 28.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 2.69,
+      "top": 1.68,
+      "width": 1.55,
+      "height": 1.11,
+      "paragraphs": [
+        {
+          "text": "34篇",
+          "font_size": 36.0,
+          "bold": true,
+          "color": "EAB908"
+        },
+        {
+          "text": "发表论文",
+          "font_size": 24.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 4.86,
+      "top": 1.88,
+      "width": 0.91,
+      "height": 0.91,
+      "paragraphs": [
+        {
+          "text": "10篇",
+          "font_size": 28.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        },
+        {
+          "text": "SCI",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 6.43,
+      "top": 1.88,
+      "width": 0.91,
+      "height": 0.91,
+      "paragraphs": [
+        {
+          "text": "12篇",
+          "font_size": 28.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        },
+        {
+          "text": "EI",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 1.21,
+      "top": 3.37,
+      "width": 0.99,
+      "height": 1.04,
+      "paragraphs": [
+        {
+          "text": "论文",
+          "font_size": 28.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        },
+        {
+          "text": "引用",
+          "font_size": 28.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 2.69,
+      "top": 3.34,
+      "width": 1.39,
+      "height": 1.11,
+      "paragraphs": [
+        {
+          "text": "926次",
+          "font_size": 36.0,
+          "bold": true,
+          "color": "EAB908"
+        },
+        {
+          "text": "引用数",
+          "font_size": 24.0
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 2.69,
+      "top": 4.59,
+      "width": 1.88,
+      "height": 0.91,
+      "paragraphs": [
+        {
+          "text": "812次",
+          "font_size": 28.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        },
+        {
+          "text": "其他期刊引用",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 5.23,
+      "top": 4.59,
+      "width": 1.3,
+      "height": 0.91,
+      "paragraphs": [
+        {
+          "text": "156次",
+          "font_size": 28.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        },
+        {
+          "text": "SCI引用",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-9": {
+      "left": 2.69,
+      "top": 5.64,
+      "width": 2.45,
+      "height": 0.91,
+      "paragraphs": [
+        {
+          "text": "243次",
+          "font_size": 28.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        },
+        {
+          "text": "单篇最高引用次数",
+          "font_size": 20.0
+        }
+      ]
+    }
+  },
+  "slide-49": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "学术报告系列-已出版论著"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.57,
+      "top": 1.32,
+      "width": 10.12,
+      "height": 1.42,
+      "paragraphs": [
+        {
+          "text": "图片可根据需要增减，重新排列。图片可根据需要增减，重新排列。图片可根据需要增减，重新排列。图片可根据需要增减，重新排列。图片可根据需要增减，重新排列。图片可根据需要增减，重新排列",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-50": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "学术报告系列-软件著作权、专利等"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 5.42,
+      "top": 1.92,
+      "width": 0.45,
+      "height": 0.4,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.1
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "："
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 5.42,
+      "top": 2.35,
+      "width": 0.45,
+      "height": 0.4,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.1
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "："
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 5.87,
+      "top": 1.87,
+      "width": 6.18,
+      "height": 1.81,
+      "paragraphs": [
+        {
+          "text": "你的软件著作名称你的软件著作名称你的软件著作",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "201812345678",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "2018年9月13日",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "70%",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 1.04,
+      "top": 2.52,
+      "width": 1.89,
+      "height": 0.5,
+      "paragraphs": [
+        {
+          "text": "软件著作权",
+          "font_size": 24.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 5.42,
+      "top": 2.77,
+      "width": 0.45,
+      "height": 0.4,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.1
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "："
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 5.42,
+      "top": 3.21,
+      "width": 0.45,
+      "height": 0.4,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.1
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "："
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 5.42,
+      "top": 4.1,
+      "width": 0.45,
+      "height": 0.4,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.1
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "："
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 5.88,
+      "top": 4.04,
+      "width": 6.18,
+      "height": 1.81,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-9": 0.59,
+          "shape-10": 0.86,
+          "shape-14": 0.84,
+          "shape-16": 0.84
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "你的专利名称你的专利名称你的专利名称你的专利",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "201812345678",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "第1",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "2018年9月13日",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-9": {
+      "left": 7.41,
+      "top": 3.91,
+      "width": 1.91,
+      "height": 0.44,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-8": 0.59
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "软件著作名称",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-10": {
+      "left": 7.41,
+      "top": 4.33,
+      "width": 1.91,
+      "height": 0.45,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-8": 0.86
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "登记号",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-11": {
+      "left": 1.01,
+      "top": 4.69,
+      "width": 1.89,
+      "height": 0.5,
+      "paragraphs": [
+        {
+          "text": "专利",
+          "font_size": 24.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-12": {
+      "left": 5.42,
+      "top": 4.52,
+      "width": 0.45,
+      "height": 0.4,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.1
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "："
+        }
+      ]
+    },
+    "shape-13": {
+      "left": 5.42,
+      "top": 4.94,
+      "width": 0.45,
+      "height": 0.4,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.1
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "："
+        }
+      ]
+    },
+    "shape-14": {
+      "left": 7.41,
+      "top": 4.77,
+      "width": 1.91,
+      "height": 0.44,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-8": 0.84
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "首次发表日期",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-15": {
+      "left": 5.42,
+      "top": 5.36,
+      "width": 0.45,
+      "height": 0.4,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.1
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "："
+        }
+      ]
+    },
+    "shape-16": {
+      "left": 7.41,
+      "top": 5.19,
+      "width": 1.91,
+      "height": 0.44,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-8": 0.84
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "本人贡献",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-17": {
+      "left": 7.5,
+      "top": 8.24,
+      "width": 1.91,
+      "height": 0.44,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 1.18
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "专利名称",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-18": {
+      "left": 7.5,
+      "top": 8.66,
+      "width": 1.91,
+      "height": 0.45,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 1.61
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "专利号",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-19": {
+      "left": 7.5,
+      "top": 9.1,
+      "width": 1.91,
+      "height": 0.44,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 2.04
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "本人排名",
+          "font_size": 20.0
+        }
+      ]
+    },
+    "shape-20": {
+      "left": 7.5,
+      "top": 9.52,
+      "width": 1.91,
+      "height": 0.44,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 2.46
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "授权公告日",
+          "font_size": 20.0
+        }
+      ]
+    }
+  },
+  "slide-51": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "学术报告系列-主持参研项目"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 0.93,
+      "top": 2.45,
+      "width": 2.84,
+      "height": 2.83,
+      "paragraphs": [
+        {
+          "text": "主持参研项目7项",
+          "font_size": 20.0,
+          "theme_color": "BACKGROUND_1",
+          "line_spacing": 26.0
+        },
+        {
+          "text": "国家自然科学基金1项",
+          "bullet": true,
+          "level": 0,
+          "theme_color": "BACKGROUND_1",
+          "line_spacing": 15.6
+        },
+        {
+          "text": "省部级项目6项",
+          "bullet": true,
+          "level": 0,
+          "theme_color": "BACKGROUND_1",
+          "line_spacing": 15.6
+        },
+        {
+          "text": "经费累计到款700万",
+          "font_size": 20.0,
+          "theme_color": "BACKGROUND_1",
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-52": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "学术报告系列-获奖展示（设置图片格式-效果-三维旋转-预设-角度-左右透视）"
+        }
+      ]
+    }
+  },
+  "slide-53": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "学术报告系列-平台/学科简介"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.68,
+      "top": 1.24,
+      "width": 9.98,
+      "height": 0.89,
+      "paragraphs": [
+        {
+          "text": "请输入你的简介：该版式为SmartArt图形，可以增删（同前面流程图简介），或者选中单个形状进行颜色修改：点击选中形状后，右击-“设置形状格式”-“形状选项”-“填充”",
+          "alignment": "JUSTIFY",
+          "line_spacing": 15.6
+        }
+      ]
+    }
+  },
+  "slide-54": {
+    "shape-0": {
+      "left": 8.05,
+      "top": 4.64,
+      "width": 2.01,
+      "height": 2.89,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 0.03
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "Q",
+          "font_name": "Arial",
+          "font_size": 166.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 11.33,
+      "top": 4.64,
+      "width": 1.88,
+      "height": 2.89,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 0.03
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "A",
+          "font_name": "Arial",
+          "font_size": 166.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 16.21,
+      "top": 7.91,
+      "width": 1.32,
+      "height": 0.77,
+      "overflow": {
+        "slide": {
+          "overflow_right": 4.2,
+          "overflow_bottom": 1.18
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.16
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "问答",
+          "font_size": 40.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 16.3,
+      "top": 8.52,
+      "width": 1.01,
+      "height": 1.45,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.98,
+          "overflow_bottom": 2.47
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-2": 0.16
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "&",
+          "font_name": "Arial",
+          "font_size": 80.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-55": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "毕业论文系列-发表论文及参加学术活动"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.03,
+      "top": 1.46,
+      "width": 4.65,
+      "height": 4.52,
+      "paragraphs": [
+        {
+          "text": "论  文",
+          "alignment": "CENTER",
+          "space_after": 6.0,
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 31.2
+        },
+        {
+          "text": "1.你的论文题目你的论文题目你的论文题目你的论文题目，第一作者",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "2.你的论文题目你的论文题目你的论文题目你的论文题目，第一作者",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "3.你的论文题目你的论文题目你的论文题目你的论文题目，第二作者",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "4.你的论文题目你的论文题目你的论文题目你的论文题目，第三作者",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 7.66,
+      "top": 1.46,
+      "width": 4.65,
+      "height": 4.52,
+      "paragraphs": [
+        {
+          "text": "学术活动",
+          "alignment": "CENTER",
+          "space_after": 6.0,
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 31.2
+        },
+        {
+          "text": "1.第10届人工智能会议，作《你的报告题目》的报告",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "2.第19届机器视觉会议，作《你的报告题目你的报告题目》的报告",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "3.第10届人工智能会议，作《你的报告题目》的报告",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "4.第19届机器视觉会议，作《你的报告题目你的报告题目》的报告",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-56": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "毕业论文系列-参加课题"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 0.85,
+      "top": 2.19,
+      "width": 1.55,
+      "height": 0.5,
+      "paragraphs": [
+        {
+          "text": "课题类别",
+          "alignment": "RIGHT",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 6.02,
+      "top": 2.19,
+      "width": 1.55,
+      "height": 0.5,
+      "paragraphs": [
+        {
+          "text": "课题名称",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 11.13,
+      "top": 2.19,
+      "width": 1.55,
+      "height": 0.5,
+      "paragraphs": [
+        {
+          "text": "本人贡献",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 0.68,
+      "top": 3.62,
+      "width": 1.88,
+      "height": 0.5,
+      "paragraphs": [
+        {
+          "text": "省部级项目",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 3.19,
+      "top": 3.19,
+      "width": 7.2,
+      "height": 1.37,
+      "paragraphs": [
+        {
+          "text": "1、你参与的项目名称你参与的项目名称你参与的项目名称",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "2、你参与的项目名称你参与的项目名称你参与的项目名称",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "3、你参与的项目名称你参与的项目名称你参与的项目名称",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 11.58,
+      "top": 3.19,
+      "width": 0.65,
+      "height": 1.37,
+      "paragraphs": [
+        {
+          "text": "30%",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "25%",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "20%",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 0.85,
+      "top": 5.09,
+      "width": 1.55,
+      "height": 0.5,
+      "paragraphs": [
+        {
+          "text": "横向项目",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 3.19,
+      "top": 5.06,
+      "width": 7.2,
+      "height": 0.58,
+      "paragraphs": [
+        {
+          "text": "1、你参与的项目名称你参与的项目名称你参与的项目名称",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-9": {
+      "left": 11.58,
+      "top": 5.06,
+      "width": 0.65,
+      "height": 0.58,
+      "paragraphs": [
+        {
+          "text": "40%",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-57": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "毕业论文系列-参考文献",
+          "font_name": "+mn-lt"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.29,
+      "top": 1.92,
+      "width": 10.75,
+      "height": 4.38,
+      "paragraphs": [
+        {
+          "text": "1.如果你想展示下参考文献，请拷贝你论文中的参考文献至此处,格式保持和论文中保持一致即可，字号默认选择为20号",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "2.如果你想展示下参考文献，请拷贝你论文中的参考文献至此处,格式保持和论文中保持一致即可，字号默认选择为20号",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "3.如果你想展示下参考文献，请拷贝你论文中的参考文献至此处,格式保持和论文中保持一致即可，字号默认选择为20号",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "4.如果你想展示下参考文献，请拷贝你论文中的参考文献至此处,格式保持和论文中保持一致即可，字号默认选择为20号",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "5.如果你想展示下参考文献，请拷贝你论文中的参考文献至此处,格式保持和论文中保持一致即可，字号默认选择为20号",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-58": {
+    "shape-0": {
+      "left": 3.92,
+      "top": 2.47,
+      "width": 5.5,
+      "height": 4.26,
+      "paragraphs": [
+        {
+          "text": "感谢我的导师感谢我的导师感谢我的导师",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 30.0
+        },
+        {
+          "text": "感谢实验室李老师、张老师",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 30.0
+        },
+        {
+          "text": "感谢师兄师姐师弟师妹",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 30.0
+        },
+        {
+          "text": "感谢我的家人感谢我的家人",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 30.0
+        },
+        {
+          "text": "感谢我的女朋友感谢我的男朋友",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 30.0
+        },
+        {
+          "text": "感谢王东南感谢王东南",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 30.0
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 11.11,
+      "top": 3.36,
+      "width": 1.37,
+      "height": 0.64,
+      "paragraphs": [
+        {
+          "text": "致  谢",
+          "font_size": 32.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-59": {
+    "shape-0": {
+      "left": 3.87,
+      "top": 2.85,
+      "width": 8.72,
+      "height": 1.0,
+      "placeholder_type": "BODY",
+      "default_font_size": 54.0,
+      "paragraphs": [
+        {
+          "text": "请专家评委批评指正"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 8.11,
+      "top": 5.74,
+      "width": 3.28,
+      "height": 0.65,
+      "paragraphs": [
+        {
+          "text": "2021/11/13",
+          "alignment": "RIGHT",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 13.11,
+      "top": 8.77,
+      "width": 1.66,
+      "height": 0.65,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.43,
+          "overflow_bottom": 1.92
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.04
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "答辩人",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 14.7,
+      "top": 8.81,
+      "width": 0.59,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.97,
+          "overflow_bottom": 1.88
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-2": 0.04,
+          "shape-4": 0.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "：",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 15.07,
+      "top": 8.77,
+      "width": 1.42,
+      "height": 0.65,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.16,
+          "overflow_bottom": 1.92
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "王东南",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 13.11,
+      "top": 10.0,
+      "width": 1.66,
+      "height": 0.65,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.43,
+          "overflow_bottom": 3.16
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-6": 0.04
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "指导老师",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 14.7,
+      "top": 10.04,
+      "width": 0.59,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.97,
+          "overflow_bottom": 3.12
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-5": 0.04,
+          "shape-7": 0.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "：",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 15.07,
+      "top": 10.0,
+      "width": 1.42,
+      "height": 0.65,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.16,
+          "overflow_bottom": 3.16
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-6": 0.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "湖牌桥",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    }
+  },
+  "slide-60": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "色彩"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 4.48,
+      "top": 1.98,
+      "width": 4.36,
+      "height": 0.66,
+      "paragraphs": [
+        {
+          "text": "东南大学视觉识别系统",
+          "alignment": "CENTER",
+          "font_size": 28.0,
+          "line_spacing": 36.4
+        }
+      ]
+    }
+  },
+  "slide-61": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "色彩"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 2.34,
+      "top": 2.36,
+      "width": 4.1,
+      "height": 0.66,
+      "paragraphs": [
+        {
+          "text": "东南大学视觉识别系统",
+          "alignment": "CENTER",
+          "font_name": "Helvetica Regular",
+          "font_size": 28.0,
+          "line_spacing": 36.4
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 8.41,
+      "top": 2.24,
+      "width": 3.83,
+      "height": 3.27,
+      "paragraphs": [
+        {
+          "text": "1. 标题",
+          "alignment": "CENTER",
+          "font_size": 32.0,
+          "bold": true,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 38.4
+        },
+        {
+          "text": "2. 正文",
+          "alignment": "CENTER",
+          "font_size": 32.0,
+          "line_spacing": 38.4
+        },
+        {
+          "text": "3. 普通强调",
+          "alignment": "CENTER",
+          "font_size": 32.0,
+          "theme_color": "ACCENT_3",
+          "line_spacing": 38.4
+        },
+        {
+          "text": "4. 着重强调",
+          "alignment": "CENTER",
+          "font_size": 32.0,
+          "theme_color": "ACCENT_4",
+          "line_spacing": 38.4
+        },
+        {
+          "text": "5. 提示辅助色",
+          "alignment": "CENTER",
+          "font_size": 32.0,
+          "color": "EAB905",
+          "line_spacing": 38.4
+        }
+      ]
+    }
+  },
+  "slide-62": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "字体规范"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 6.73,
+      "top": 3.7,
+      "width": 3.24,
+      "height": 0.57,
+      "paragraphs": [
+        {
+          "text": "一级标题/二级标题",
+          "font_name": "Helvetica Regular",
+          "font_size": 24.0,
+          "line_spacing": 31.2
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 11.42,
+      "top": 3.7,
+      "width": 0.88,
+      "height": 0.58,
+      "paragraphs": [
+        {
+          "text": "正文",
+          "font_name": "Helvetica Regular",
+          "font_size": 24.0,
+          "line_spacing": 31.2
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 5.4,
+      "top": 4.88,
+      "width": 0.88,
+      "height": 0.58,
+      "paragraphs": [
+        {
+          "text": "中文",
+          "font_name": "Helvetica Regular",
+          "font_size": 24.0,
+          "line_spacing": 31.2
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 6.95,
+      "top": 4.48,
+      "width": 2.74,
+      "height": 1.37,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-6": 0.6
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "字体 微软雅黑",
+          "font_name": "Helvetica Regular",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "字号 36/28",
+          "font_name": "Helvetica Regular",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "行距 1.2-1.5",
+          "font_name": "Helvetica Regular",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 10.38,
+      "top": 4.48,
+      "width": 2.95,
+      "height": 1.37,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-6": 0.03
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "字体 微软雅黑",
+          "font_name": "Helvetica Regular",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "字号 建议20-28",
+          "font_name": "Helvetica Regular",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "行距 1.2-1.5",
+          "font_name": "Helvetica Regular",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 2.82,
+      "top": 5.63,
+      "width": 7.71,
+      "height": 0.77,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-4": 0.6,
+          "shape-5": 0.03,
+          "shape-7": 0.97,
+          "shape-8": 0.05
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "注：微软雅黑为版权字体，仅限个人使用或学术交流，Helvetica仅限Mac用户，Windows环境下自动变更为Arial。",
+          "font_name": "Helvetica Regular",
+          "font_size": 16.0,
+          "line_spacing": 20.8
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 6.95,
+      "top": 6.08,
+      "width": 3.02,
+      "height": 1.37,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-6": 0.97
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "字体 Helvetica/Arial",
+          "font_name": "Helvetica Regular",
+          "font_size": 20.0,
+          "underline": false,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "字号 36/28",
+          "font_name": "Helvetica Regular",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "行距 保持默认即可",
+          "font_name": "Helvetica Regular",
+          "font_size": 20.0,
+          "underline": false,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 10.38,
+      "top": 6.08,
+      "width": 2.95,
+      "height": 1.37,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-6": 0.05
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "字体 Helvetica/Arial",
+          "font_name": "Helvetica Regular",
+          "font_size": 20.0,
+          "underline": false,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "字号 建议20-28",
+          "font_name": "Helvetica Regular",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "行距 保持默认即可",
+          "font_name": "Helvetica Regular",
+          "font_size": 20.0,
+          "underline": false,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-9": {
+      "left": 5.4,
+      "top": 6.47,
+      "width": 0.88,
+      "height": 0.58,
+      "paragraphs": [
+        {
+          "text": "英文",
+          "font_name": "Helvetica Regular",
+          "font_size": 24.0,
+          "line_spacing": 31.2
+        }
+      ]
+    }
+  },
+  "slide-63": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "模板使用教程-SmartArt"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.19,
+      "top": 1.48,
+      "width": 7.26,
+      "height": 1.14,
+      "paragraphs": [
+        {
+          "text": "SmartArt 是排版利器，在“插入-SmartArt”可以选择更多样式，选择合适的结构使内容不单调更清晰。",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-64": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "模板使用技巧-矢量图标下载"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.19,
+      "top": 1.48,
+      "width": 10.95,
+      "height": 1.14,
+      "paragraphs": [
+        {
+          "text": "本PPT中图标采用的是islide插件中的免费图标，若是需要下载更多图标，请至islide官网下载软件安装即可。",
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 2.57,
+      "top": 2.92,
+      "width": 2.93,
+      "height": 1.14,
+      "paragraphs": [
+        {
+          "text": "islide官网：",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "https://www.islide.cc/",
+          "alignment": "CENTER",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    }
+  },
+  "slide-65": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "模板使用技巧-插入新幻灯片"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.95,
+      "top": 5.65,
+      "width": 9.43,
+      "height": 0.4,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.1
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "选择“开始”-“新建幻灯片”，选择你需要的幻灯片，如封面、目录、仅标题等。",
+          "alignment": "CENTER"
+        }
+      ]
+    }
+  },
+  "slide-66": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "鸣谢与使用说明"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.05,
+      "top": 1.38,
+      "width": 11.24,
+      "height": 5.05,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-2": 1.09
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "本模板基于“中国科学院大学-路人丁-PPT模板”魔改而成，著作权归该作者所有。",
+          "bullet": true,
+          "level": 0,
+          "line_spacing": 18.0
+        },
+        {
+          "text": "本模板中使用的东南大学校徽、校标文字组合、校训文字等素材来自于微信公众号“金木屋”。",
+          "bullet": true,
+          "level": 0,
+          "line_spacing": 18.0
+        },
+        {
+          "text": "本模板的视觉设计参考了“东南大学视觉识别系统”。",
+          "bullet": true,
+          "level": 0,
+          "line_spacing": 18.0
+        },
+        {
+          "text": "人物介绍页头像素材来自 小肥柴。",
+          "bullet": true,
+          "level": 0,
+          "line_spacing": 18.0
+        },
+        {
+          "text": "本模板力求简洁，布局合理，主次分明。以学术风为设计理念，适用于学术报告与论文答辩等相关应用场景。模板未使用任何动画效果。",
+          "bullet": true,
+          "level": 0,
+          "line_spacing": 18.0
+        },
+        {
+          "text": "您仅可以以个人非商业用途使用本PPT模板，不可将信息内容的全部或部分用以出售，或以出租、出借、转让、分销、发布等其他任何方式供其他人使用。",
+          "bullet": true,
+          "level": 0,
+          "line_spacing": 18.0
+        },
+        {
+          "text": "欢迎 持续关注东南大学止于至善学术风 PPT 模板 后续的功能优化及多语言更新版本。",
+          "bullet": true,
+          "level": 0,
+          "line_spacing": 18.0
+        },
+        {
+          "text": "最后，祝汇报顺利，马到成功！",
+          "bullet": true,
+          "level": 0,
+          "line_spacing": 18.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 9.57,
+      "top": 6.02,
+      "width": 3.01,
+      "height": 0.4,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.1
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-1": 1.09
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "Version: (2021) v1.5-cn.",
+          "alignment": "RIGHT",
+          "font_name": "+mn-ea"
+        }
+      ]
+    }
+  }
+}

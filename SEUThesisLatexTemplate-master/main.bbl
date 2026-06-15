@@ -1,0 +1,831 @@
+\begin{thebibliography}{115}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{#1}
+\expandafter\ifx\csname urlstyle\endcsname\relax\relax\else
+  \urlstyle{same}\fi
+\providecommand{\href}[2]{\url{#2}}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{#1}}
+
+\bibitem[Sezer et~al.(2020)Sezer, Gudelek, and Ozbayoglu]{sezer2020financial}
+SEZER~O~B, GUDELEK~M~U, OZBAYOGLU~A~M.
+\newblock Financial time series forecasting with deep learning: A systematic
+  literature review: 2005--2019\allowbreak[J].
+\newblock Applied Soft Computing, 2020, 90:\penalty0 106181.
+
+\bibitem[Lam et~al.(2023)Lam, Sanchez-Gonzalez, Willson, Wirnsberger,
+  Fortunato, Alet, Ravuri, Ewalds, Eaton-Rosen, Hu, et~al.]{lam2023graphcast}
+LAM~R, SANCHEZ-GONZALEZ~A, WILLSON~M, et~al.
+\newblock {GraphCast}: Learning skillful medium-range global weather
+  forecasting\allowbreak[J].
+\newblock Science, 2023, 382\penalty0 (6677):\penalty0 1416-1421.
+
+\bibitem[Wu et~al.(2025)Wu, Qiu, Li, Wang, Hu, Guo, Xiong, and
+  Yang]{wu2024catch}
+WU~X, QIU~X, LI~Z, et~al.
+\newblock {CATCH}: Channel-aware multivariate time series anomaly detection via
+  frequency patching\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2025.
+
+\bibitem[Rajpurkar et~al.(2022)Rajpurkar, Chen, Banerjee, and
+  Topol]{rajpurkar2022ai}
+RAJPURKAR~P, CHEN~E, BANERJEE~O, et~al.
+\newblock {AI} in health and medicine\allowbreak[J].
+\newblock Nature Medicine, 2022, 28\penalty0 (1):\penalty0 31-38.
+
+\bibitem[Wen et~al.(2023)Wen, Zhou, Zhang, Chen, Ma, Yan, and
+  Sun]{wen2023transformers}
+WEN~Q, ZHOU~T, ZHANG~C, et~al.
+\newblock Transformers in time series: A survey\allowbreak[J].
+\newblock International Journal of Machine Learning and Cybernetics, 2023,
+  14:\penalty0 3135-3164.
+
+\bibitem[Wang et~al.(2024{\natexlab{a}})Wang, Wu, Dong, Liu, Long, and
+  Wang]{wang2024deep}
+WANG~Y, WU~H, DONG~J, et~al.
+\newblock Deep time series models: A comprehensive survey and
+  benchmark\allowbreak[J].
+\newblock arXiv preprint arXiv:2407.13278, 2024.
+
+\bibitem[毛远宏\ 等(2023)毛远宏, 孙琛琛, 徐鲁豫, 刘曦, 柴波,
+  and 贺鹏超]{mao2023deep_ts_survey}
+毛远宏, 孙琛琛, 徐鲁豫, 等.
+\newblock 基于深度学习的时间序列预测方法综述\allowbreak[J].
+\newblock 微电子学与计算机, 2023, 40\penalty0 (4):\penalty0 8-17.
+
+\bibitem[梁宏涛\ 等(2023)梁宏涛, 刘硕, 杜军威, 胡强, and
+  于旭]{liang2023deep_ts_forecast}
+梁宏涛, 刘硕, 杜军威, 等.
+\newblock 深度学习应用于时序预测研究综述\allowbreak[J].
+\newblock 计算机科学与探索, 2023, 17\penalty0 (6):\penalty0 1285-1300.
+
+\bibitem[Lim et~al.(2021)Lim and Zohren]{lim2021time}
+LIM~B, ZOHREN~S.
+\newblock Time-series forecasting with deep learning: A survey\allowbreak[J].
+\newblock Philosophical Transactions of the Royal Society A, 2021, 379\penalty0
+  (2194):\penalty0 20200209.
+
+\bibitem[Zhou et~al.(2021)Zhou, Zhang, Peng, Zhang, Li, Xiong, and
+  Zhang]{zhou2021informer}
+ZHOU~H, ZHANG~S, PENG~J, et~al.
+\newblock Informer: Beyond efficient {Transformer} for long sequence
+  time-series forecasting\allowbreak[C].
+\newblock AAAI Conference on Artificial Intelligence.
+\newblock 2021.
+
+\bibitem[Jiang et~al.(2023)Jiang, Han, Zhao, and Wang]{jiang2023pdformer}
+JIANG~J, HAN~C, ZHAO~W~X, et~al.
+\newblock {PDFormer}: Propagation delay-aware dynamic long-range transformer
+  for traffic flow prediction\allowbreak[C].
+\newblock AAAI Conference on Artificial Intelligence.
+\newblock 2023.
+
+\bibitem[Hochreiter et~al.(1997)Hochreiter and Schmidhuber]{hochreiter1997lstm}
+HOCHREITER~S, SCHMIDHUBER~J.
+\newblock Long short-term memory\allowbreak[J].
+\newblock Neural Computation, 1997, 9\penalty0 (8):\penalty0 1735-1780.
+
+\bibitem[Cho et~al.(2014)Cho, Van~Merri{\"e}nboer, Gulcehre, Bahdanau,
+  Bougares, Schwenk, and Bengio]{cho2014gru}
+CHO~K, VAN~MERRI{\"E}NBOER~B, GULCEHRE~C, et~al.
+\newblock Learning phrase representations using {RNN} encoder-decoder for
+  statistical machine translation\allowbreak[C].
+\newblock Conference on Empirical Methods in Natural Language Processing.
+\newblock 2014.
+
+\bibitem[Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez,
+  Kaiser, and Polosukhin]{vaswani2017attention}
+VASWANI~A, SHAZEER~N, PARMAR~N, et~al.
+\newblock Attention is all you need\allowbreak[C].
+\newblock Advances in Neural Information Processing Systems.
+\newblock 2017.
+
+\bibitem[Wu et~al.(2021)Wu, Xu, Wang, and Long]{wu2021autoformer}
+WU~H, XU~J, WANG~J, et~al.
+\newblock Autoformer: Decomposition transformers with auto-correlation for
+  long-term series forecasting\allowbreak[C].
+\newblock Advances in Neural Information Processing Systems.
+\newblock 2021.
+
+\bibitem[Nie et~al.(2023)Nie, Nguyen, Sinthong, and
+  Kalagnanam]{nie2023patchtst}
+NIE~Y, NGUYEN~N~H, SINTHONG~P, et~al.
+\newblock A time series is worth 64 words: Long-term forecasting with
+  transformers\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2023.
+
+\bibitem[Gu et~al.(2024)Gu and Dao]{gu2023mamba}
+GU~A, DAO~T.
+\newblock Mamba: Linear-time sequence modeling with selective state
+  spaces\allowbreak[C].
+\newblock First Conference on Language Modeling.
+\newblock 2024.
+
+\bibitem[Weng et~al.(2025)Weng, Han, Jiang, and Liu]{sde2025}
+WENG~Z, HAN~J, JIANG~W, et~al.
+\newblock Sde: Simplified and disentangled dependency encoding framework for
+  state space models in time series forecasting\allowbreak[C].
+\newblock ACM SIGKDD Conference on Knowledge Discovery and Data Mining.
+\newblock 2025.
+
+\bibitem[Darban et~al.(2024)Darban, Webb, Pan, Aggarwal, and
+  Salehi]{darban2022deep}
+DARBAN~Z~Z, WEBB~G~I, PAN~S, et~al.
+\newblock Deep learning for time series anomaly detection: A
+  survey\allowbreak[J].
+\newblock ACM Computing Surveys, 2024, 57\penalty0 (1):\penalty0 1-42.
+
+\bibitem[陈福荣\ 等(2025)陈福荣, 熊琛, 李婷, 钟超, 马朝阳,
+  李达, and 王晶]{chen2025ts_anomaly_survey}
+陈福荣, 熊琛, 李婷, 等.
+\newblock 时间序列异常检测综述\allowbreak[J].
+\newblock 北京交通大学学报, 2025, 49\penalty0 (3):\penalty0 1-13.
+
+\bibitem[Xu et~al.(2022)Xu, Wu, Wang, and Long]{xu2022anomaly}
+XU~J, WU~H, WANG~J, et~al.
+\newblock Anomaly transformer: Time series anomaly detection with association
+  discrepancy\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2022.
+
+\bibitem[Hundman et~al.(2018)Hundman, Constantinou, Laporte, Colwell, and
+  Soderstrom]{hundman2018detecting}
+HUNDMAN~K, CONSTANTINOU~V, LAPORTE~C, et~al.
+\newblock Detecting spacecraft anomalies using {LSTMs} and nonparametric
+  dynamic thresholding\allowbreak[C].
+\newblock ACM SIGKDD Conference on Knowledge Discovery and Data Mining.
+\newblock 2018. 387-395.
+
+\bibitem[Zhao et~al.(2020)Zhao, Wang, Duan, Huang, Cao, Tong, Xu, Bai, Tong,
+  and Zhang]{zhao2020mtadgat}
+ZHAO~H, WANG~Y, DUAN~J, et~al.
+\newblock Multivariate time-series anomaly detection via graph attention
+  network\allowbreak[C].
+\newblock IEEE International Conference on Data Mining.
+\newblock 2020. 841-850.
+
+\bibitem[潘志松\ 等(2025)潘志松, 韩笑, and
+  黎维]{pan2025deep_ts_forecast}
+潘志松, 韩笑, 黎维.
+\newblock 基于深度学习的时间序列预测方法综述\allowbreak[J].
+\newblock 南京航空航天大学学报, 2025, 57\penalty0 (5):\penalty0
+  799-821.
+
+\bibitem[刘博\ 等(2021)刘博, 王明烁, 李永, 陈洪丽, and
+  李建强]{liu2021spatiotemporal_survey}
+刘博, 王明烁, 李永, 等.
+\newblock 深度学习在时空序列预测中的应用综述\allowbreak[J].
+\newblock 北京工业大学学报, 2021, 47\penalty0 (8):\penalty0 925-941.
+
+\bibitem[Lai et~al.(2018)Lai, Chang, Yang, and Liu]{lai2018lstnet}
+LAI~G, CHANG~W~C, YANG~Y, et~al.
+\newblock Modeling long- and short-term temporal patterns with deep neural
+  networks\allowbreak[C].
+\newblock The 41st International ACM SIGIR Conference on Research \&
+  Development in Information Retrieval.
+\newblock 2018. 95-104.
+
+\bibitem[Salinas et~al.(2020)Salinas, Flunkert, Gasthaus, and
+  Januschowski]{salinas2020deepar}
+SALINAS~D, FLUNKERT~V, GASTHAUS~J, et~al.
+\newblock {DeepAR}: Probabilistic forecasting with autoregressive recurrent
+  networks\allowbreak[J].
+\newblock International Journal of Forecasting, 2020, 36\penalty0 (3):\penalty0
+  1181-1191.
+
+\bibitem[Bai et~al.(2018)Bai, Kolter, and Koltun]{bai2018tcn}
+BAI~S, KOLTER~J~Z, KOLTUN~V.
+\newblock An empirical evaluation of generic convolutional and recurrent
+  networks for sequence modeling\allowbreak[J].
+\newblock arXiv preprint arXiv:1803.01271, 2018.
+
+\bibitem[Li et~al.(2019{\natexlab{a}})Li, Jin, Xuan, Zhou, Chen, Wang, and
+  Yan]{li2019enhancing}
+LI~S, JIN~X, XUAN~Y, et~al.
+\newblock Enhancing the locality and breaking the memory bottleneck of
+  {Transformer} on time series forecasting\allowbreak[C].
+\newblock Advances in Neural Information Processing Systems.
+\newblock 2019{\natexlab{a}}.
+
+\bibitem[Zhou et~al.(2022)Zhou, Ma, Wen, Wang, Sun, and Jin]{zhou2022fedformer}
+ZHOU~T, MA~Z, WEN~Q, et~al.
+\newblock {FEDformer}: Frequency enhanced decomposed {Transformer} for
+  long-term series forecasting\allowbreak[C].
+\newblock International Conference on Machine Learning.
+\newblock 2022.
+
+\bibitem[Liu et~al.(2024{\natexlab{a}})Liu, Hu, Zhang, Wu, Wang, Ma, and
+  Long]{liu2024itransformer}
+LIU~Y, HU~T, ZHANG~H, et~al.
+\newblock itransformer: Inverted transformers are effective for time series
+  forecasting\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2024{\natexlab{a}}.
+
+\bibitem[Zeng et~al.(2023)Zeng, Chen, Zhang, and Xu]{zeng2023dlinear}
+ZENG~A, CHEN~M, ZHANG~L, et~al.
+\newblock Are transformers effective for time series
+  forecasting?\allowbreak[C].
+\newblock AAAI Conference on Artificial Intelligence.
+\newblock 2023.
+
+\bibitem[Gu et~al.(2022)Gu, Goel, and R{\'e}]{gu2022s4}
+GU~A, GOEL~K, R{\'E}~C.
+\newblock Efficiently modeling long sequences with structured state
+  spaces\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2022.
+
+\bibitem[Zhang et~al.(2023{\natexlab{a}})Zhang, Saab, Poli, Dao, Goel, and
+  R{\'e}]{zhang2023effectively}
+ZHANG~M, SAAB~K~K, POLI~M, et~al.
+\newblock Effectively modeling time series with simple discrete state
+  spaces\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2023{\natexlab{a}}.
+
+\bibitem[Ahamed et~al.(2024)Ahamed and Cheng]{ahamed2024timemachine}
+AHAMED~M~A, CHENG~Q.
+\newblock {TimeMachine}: A time series is worth 4 {Mambas} for long-term
+  forecasting\allowbreak[C].
+\newblock European Conference on Artificial Intelligence.
+\newblock 2024.
+
+\bibitem[Hu et~al.(2024)Hu, Lan, Zhou, Wen, and Liang]{hu2024timessm}
+HU~J, LAN~D, ZHOU~Z, et~al.
+\newblock {Time-SSM}: Simplifying and unifying state space models for time
+  series forecasting\allowbreak[J].
+\newblock arXiv preprint arXiv:2405.16312, 2024.
+
+\bibitem[Peng et~al.(2024)Peng, Xiong, Zhu, and Shen]{peng2024mou}
+PENG~S, XIONG~Y, ZHU~Y, et~al.
+\newblock Mamba or {Transformer} for time series forecasting? {Mixture of
+  Universals} ({MoU}) is all you need\allowbreak[J].
+\newblock arXiv preprint arXiv:2408.15997, 2024.
+
+\bibitem[Jin et~al.(2024)Jin, Wang, Ma, Chu, Zhang, Shi, Chen, Liang, Li, Pan,
+  and Wen]{jin2024timellm}
+JIN~M, WANG~S, MA~L, et~al.
+\newblock Time-llm: Time series forecasting by reprogramming large language
+  models\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2024.
+
+\bibitem[Cao et~al.(2024)Cao, Jia, Arik, Pfister, Zheng, Ye, and
+  Liu]{cao2024tempo}
+CAO~D, JIA~F, ARIK~S~O, et~al.
+\newblock Tempo: Prompt-based generative pre-trained transformer for time
+  series forecasting\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2024.
+
+\bibitem[Chang et~al.(2025)Chang, Peng, and Chen]{chang2024llmts}
+CHANG~C, PENG~W~C, CHEN~T~F.
+\newblock {LLM4TS}: Aligning pre-trained large language models as
+  data-efficient time-series forecasters\allowbreak[J].
+\newblock ACM Transactions on Intelligent Systems and Technology, 2025,
+  16\penalty0 (3):\penalty0 1-27.
+
+\bibitem[Ansari et~al.(2024)Ansari, Stella, Turkmen, Zhang, Mercado, Shen,
+  Shchur, Rangapuram, Arango, Kapoor, Zschiegner, Maddix, Wang, Mahoney,
+  Torber, Wilson, Bohlke-Schneider, and Wang]{ansari2024chronos}
+ANSARI~A~F, STELLA~L, TURKMEN~C, et~al.
+\newblock Chronos: Learning the language of time series\allowbreak[J].
+\newblock Transactions on Machine Learning Research, 2024.
+
+\bibitem[Liu et~al.(2024{\natexlab{b}})Liu, Guo, Dai, Li, Bao, Ren, Jiang, and
+  Xia]{liu2024taming}
+LIU~P, GUO~H, DAI~T, et~al.
+\newblock Taming pre-trained llms for generalised time series forecasting via
+  cross-modal knowledge distillation\allowbreak[J].
+\newblock arXiv preprint arXiv:2403.07300, 2024.
+
+\bibitem[Woo et~al.(2024)Woo, Liu, Kumar, Xiong, Savarese, and
+  Sahoo]{woo2024unified}
+WOO~G, LIU~C, KUMAR~A, et~al.
+\newblock Unified training of universal time series forecasting
+  transformers\allowbreak[C].
+\newblock International Conference on Machine Learning.
+\newblock 2024.
+
+\bibitem[Yi et~al.(2023{\natexlab{a}})Yi, Zhang, Cao, Wang, Long, Hu, He, Niu,
+  Fan, and Xiong]{yi2023survey}
+YI~K, ZHANG~Q, CAO~L, et~al.
+\newblock A survey on deep learning based time series analysis with frequency
+  transformation\allowbreak[J].
+\newblock arXiv preprint arXiv:2302.02173, 2023.
+
+\bibitem[陈启明\ 等(2024)陈启明, 文青松, 郎恂, 谢磊, and
+  苏宏业]{chen2024signal_decomposition}
+陈启明, 文青松, 郎恂, 等.
+\newblock 一元及多元信号分解发展历程与展望\allowbreak[J].
+\newblock 自动化学报, 2024, 50\penalty0 (1):\penalty0 1-20.
+
+\bibitem[Yi et~al.(2023{\natexlab{b}})Yi, Zhang, Fan, Wang, Wang, He, Lian, An,
+  Cao, and Niu]{yi2024frequency}
+YI~K, ZHANG~Q, FAN~W, et~al.
+\newblock Frequency-domain {MLPs} are more effective learners in time series
+  forecasting\allowbreak[C].
+\newblock Advances in Neural Information Processing Systems.
+\newblock 2023{\natexlab{b}}.
+
+\bibitem[Xu et~al.(2024)Xu, Zeng, and Xu]{xu2024fits}
+XU~Z, ZENG~A, XU~Q.
+\newblock Fits: Modeling time series with $10$k parameters\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2024.
+
+\bibitem[An et~al.(2025)An, You, Li, Tang, Li, Du, and Du]{an2025fredn}
+AN~Z, YOU~J, LI~J, et~al.
+\newblock {FreDN}: Spectral disentanglement for time series forecasting via
+  learnable frequency decomposition\allowbreak[J].
+\newblock arXiv preprint arXiv:2511.11817, 2025.
+
+\bibitem[Wang et~al.(2024{\natexlab{b}})Wang, Wu, Shi, Hu, Luo, Ma, Zhang, and
+  Zhou]{wang2024timemixer}
+WANG~S, WU~H, SHI~X, et~al.
+\newblock Timemixer: Decomposable multiscale mixing for time series
+  forecasting\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2024{\natexlab{b}}.
+
+\bibitem[Liu et~al.(2022)Liu, Wu, Wang, and Long]{liu2022nonstationary}
+LIU~Y, WU~H, WANG~J, et~al.
+\newblock Non-stationary transformers: Exploring the stationarity in time
+  series forecasting\allowbreak[C].
+\newblock Advances in Neural Information Processing Systems.
+\newblock 2022.
+
+\bibitem[Zhang et~al.(2023{\natexlab{b}})Zhang and Yan]{zhang2023crossformer}
+ZHANG~Y, YAN~J.
+\newblock Crossformer: Transformer utilizing cross-dimension dependency for
+  multivariate time series forecasting\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2023{\natexlab{b}}.
+
+\bibitem[Qiu et~al.(2025{\natexlab{a}})Qiu, Wu, Lin, Guo, Hu, and
+  Yang]{cheng2025duet}
+QIU~X, WU~X, LIN~Y, et~al.
+\newblock Duet: Dual clustering enhanced multivariate time series
+  forecasting\allowbreak[C].
+\newblock ACM SIGKDD Conference on Knowledge Discovery and Data Mining.
+\newblock 2025{\natexlab{a}}.
+
+\bibitem[Zhao et~al.(2024)Zhao and Shen]{zhao2024rethinking}
+ZHAO~L, SHEN~Y.
+\newblock Rethinking channel dependence for multivariate time series
+  forecasting: Learning from leading indicators\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2024.
+
+\bibitem[Han et~al.(2024)Han, Zhu, Chen, Ning, Luo, and Wan]{han2024mcformer}
+HAN~W, ZHU~T, CHEN~L, et~al.
+\newblock {MCformer}: Multivariate time series forecasting with mixed-channels
+  {Transformer}\allowbreak[J].
+\newblock IEEE Internet of Things Journal, 2024, 11\penalty0 (17):\penalty0
+  28320-28329.
+
+\bibitem[吴越\ 等(2024)吴越 and 曹国彦]{wu2024industrial_ts_anomaly}
+吴越, 曹国彦.
+\newblock
+  面向工业传感网络的时间序列异常检测综述\allowbreak[J].
+\newblock 网络与信息安全学报, 2024, 10\penalty0 (4):\penalty0 17-36.
+
+\bibitem[Sellam et~al.(2025)Sellam, Benaissa, Taleb-Ahmed, Patrono, and
+  Distante]{sellam2025maat}
+SELLAM~A~Z, BENAISSA~I, TALEB-AHMED~A, et~al.
+\newblock {MAAT}: Mamba adaptive anomaly transformer with association
+  discrepancy for time series\allowbreak[J].
+\newblock Engineering Applications of Artificial Intelligence, 2025,
+  160:\penalty0 110689.
+
+\bibitem[Su et~al.(2019)Su, Zhao, Niu, Liu, Sun, and Pei]{su2019omnianomaly}
+SU~Y, ZHAO~Y, NIU~C, et~al.
+\newblock Robust anomaly detection for multivariate time series through
+  stochastic recurrent neural network\allowbreak[C].
+\newblock ACM SIGKDD Conference on Knowledge Discovery and Data Mining.
+\newblock 2019. 2828-2837.
+
+\bibitem[Audibert et~al.(2020)Audibert, Michiardi, Guyard, Marti, and
+  Zuluaga]{audibert2020usad}
+AUDIBERT~J, MICHIARDI~P, GUYARD~F, et~al.
+\newblock {USAD}: {UnSupervised} anomaly detection on multivariate time
+  series\allowbreak[C].
+\newblock ACM SIGKDD Conference on Knowledge Discovery and Data Mining.
+\newblock 2020. 3395-3404.
+
+\bibitem[Tuli et~al.(2022)Tuli, Casale, and Jennings]{tuli2022tranad}
+TULI~S, CASALE~G, JENNINGS~N~R.
+\newblock {TranAD}: Deep transformer networks for anomaly detection in
+  multivariate time series data\allowbreak[J].
+\newblock Proceedings of the VLDB Endowment, 2022, 15\penalty0 (6):\penalty0
+  1201-1214.
+
+\bibitem[Li et~al.(2021)Li, Zhao, Han, Su, Jiao, Wen, and
+  Pei]{li2021interfusion}
+LI~Z, ZHAO~Y, HAN~J, et~al.
+\newblock Multivariate time series anomaly detection and interpretation using
+  hierarchical inter-metric and temporal embedding\allowbreak[C].
+\newblock ACM SIGKDD Conference on Knowledge Discovery and Data Mining.
+\newblock 2021. 3220-3230.
+
+\bibitem[Shen(2025)]{luo2025hybrid}
+SHEN~K~Y.
+\newblock Learn hybrid prototypes for multivariate time series anomaly
+  detection\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2025.
+
+\bibitem[Li et~al.(2019{\natexlab{b}})Li, Chen, Jin, Shi, Goh, and
+  Ng]{li2019madgan}
+LI~D, CHEN~D, JIN~B, et~al.
+\newblock {MAD-GAN}: Multivariate anomaly detection for time series data with
+  generative adversarial networks\allowbreak[C].
+\newblock International Conference on Artificial Neural Networks.
+\newblock 2019{\natexlab{b}}. 703-716.
+
+\bibitem[Deng et~al.(2021)Deng and Hooi]{deng2021gdn}
+DENG~A, HOOI~B.
+\newblock Graph neural network-based anomaly detection in multivariate time
+  series\allowbreak[C].
+\newblock AAAI Conference on Artificial Intelligence.
+\newblock 2021. 4027-4035.
+
+\bibitem[Yang et~al.(2023)Yang, Zhang, Zhou, Wen, and Sun]{yang2023dcdetector}
+YANG~Y, ZHANG~C, ZHOU~T, et~al.
+\newblock {DCdetector}: Dual attention contrastive representation learning for
+  time series anomaly detection\allowbreak[C].
+\newblock ACM SIGKDD Conference on Knowledge Discovery and Data Mining.
+\newblock 2023. 3033-3045.
+
+\bibitem[Zhang et~al.(2022)Zhang, Zhou, Wen, and Sun]{zhang2022tfad}
+ZHANG~C, ZHOU~T, WEN~Q, et~al.
+\newblock {TFAD}: A decomposition time series anomaly detection architecture
+  with time-frequency analysis\allowbreak[C].
+\newblock Proceedings of the 31st ACM International Conference on Information
+  \& Knowledge Management.
+\newblock 2022. 2497-2507.
+
+\bibitem[Wang et~al.(2025{\natexlab{a}})Wang, Wang, Wang, Zhang, and
+  Zhao]{wang2024fkm}
+WANG~X, WANG~L, WANG~R, et~al.
+\newblock Fourier-kan-mamba: A novel state-space equation approach for
+  time-series anomaly detection\allowbreak[J].
+\newblock arXiv preprint arXiv:2511.15083, 2025.
+
+\bibitem[Kalman(1960)]{kalman1960new}
+KALMAN~R~E.
+\newblock A new approach to linear filtering and prediction
+  problems\allowbreak[J].
+\newblock Journal of Basic Engineering, 1960, 82\penalty0 (1):\penalty0 35-45.
+
+\bibitem[Gu et~al.(2020)Gu, Dao, Ermon, Rudra, and R{\'e}]{gu2020hippo}
+GU~A, DAO~T, ERMON~S, et~al.
+\newblock Hippo: Recurrent memory with optimal polynomial
+  projections\allowbreak[C].
+\newblock Advances in Neural Information Processing Systems.
+\newblock 2020. 1474-1487.
+
+\bibitem[Gupta et~al.(2022)Gupta, Gu, and Berant]{gupta2022diagonal}
+GUPTA~A, GU~A, BERANT~J.
+\newblock Diagonal state spaces are as effective as structured state
+  spaces\allowbreak[C].
+\newblock Advances in Neural Information Processing Systems.
+\newblock 2022. 22982-22994.
+
+\bibitem[Smith et~al.(2023)Smith, Warrington, and Linderman]{smith2023s5}
+SMITH~J~T~H, WARRINGTON~A, LINDERMAN~S~W.
+\newblock Simplified state space layers for sequence modeling\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2023.
+
+\bibitem[Hasani et~al.(2023)Hasani, Lechner, Wang, Chahine, Amini, and
+  Rus]{hasani2023liquid}
+HASANI~R, LECHNER~M, WANG~T~H, et~al.
+\newblock Liquid structural state-space models\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2023.
+
+\bibitem[Fu et~al.(2023)Fu, Dao, Saab, Thomas, Rudra, and R{'e}]{fu2023hungry}
+FU~D~Y, DAO~T, SAAB~K~K, et~al.
+\newblock Hungry hungry hippos: Towards language modeling with state space
+  models\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2023.
+
+\bibitem[Dao et~al.(2024)Dao and Gu]{dao2024mamba2}
+DAO~T, GU~A.
+\newblock Transformers are ssms: Generalized models and efficient algorithms
+  through structured state space duality\allowbreak[C].
+\newblock International Conference on Machine Learning.
+\newblock 2024.
+
+\bibitem[Wang et~al.(2025{\natexlab{b}})Wang, Kong, Feng, Wang, Yang, Zhao,
+  Wang, and Zhang]{wang2024smamba}
+WANG~Z, KONG~F, FENG~S, et~al.
+\newblock Is mamba effective for time series forecasting?\allowbreak[J].
+\newblock Neurocomputing, 2025, 619:\penalty0 129178.
+
+\bibitem[Patro et~al.(2024)Patro and Agneeswaran]{patro2024simba}
+PATRO~B~N, AGNEESWARAN~V~S.
+\newblock Simba: Simplified mamba-based architecture for vision and
+  multivariate time series\allowbreak[J].
+\newblock arXiv preprint arXiv:2403.15360, 2024.
+
+\bibitem[Chen et~al.(2024)Chen, Zhang, Cheng, Shu, Wang, Wen, Yang, and
+  Guo]{chen2024pathformer}
+CHEN~P, ZHANG~Y, CHENG~Y, et~al.
+\newblock Pathformer: Multi-scale transformers with adaptive pathways for time
+  series forecasting\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2024.
+
+\bibitem[Wang et~al.(2024{\natexlab{c}})Wang, Zhou, Wen, Gao, Ding, and
+  Jin]{wang2024card}
+WANG~X, ZHOU~T, WEN~Q, et~al.
+\newblock Card: Channel aligned robust blend transformer for time series
+  forecasting\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2024{\natexlab{c}}.
+
+\bibitem[Ilbert et~al.(2024)Ilbert, Odonnat, Feofanov, Virmaux, Palpanas, and
+  Redko]{ilbert2024samformer}
+ILBERT~R, ODONNAT~A, FEOFANOV~V, et~al.
+\newblock Samformer: Unlocking the potential of transformers in time series
+  forecasting with sharpness-aware minimization and channel-wise
+  attention\allowbreak[C].
+\newblock International Conference on Machine Learning.
+\newblock 2024.
+
+\bibitem[Liu et~al.(2024{\natexlab{c}})Liu, Zhang, Li, Huang, Wang, and
+  Long]{liu2024timer}
+LIU~Y, ZHANG~H, LI~C, et~al.
+\newblock Timer: Generative pre-trained transformers are large time series
+  models\allowbreak[C].
+\newblock International Conference on Machine Learning.
+\newblock 2024{\natexlab{c}}.
+
+\bibitem[Goswami et~al.(2024)Goswami, Szafer, Choudhry, Cai, Li, and
+  Dubrawski]{goswami2024moment}
+GOSWAMI~M, SZAFER~K, CHOUDHRY~A, et~al.
+\newblock Moment: A family of open time-series foundation models\allowbreak[C].
+\newblock International Conference on Machine Learning.
+\newblock 2024.
+
+\bibitem[Gao et~al.(2024)Gao, Koker, Queen, Hartvigsen, Tsiligkaridis, and
+  Zitnik]{gao2024units}
+GAO~S, KOKER~T, QUEEN~O, et~al.
+\newblock {UniTS}: A unified multi-task time series model\allowbreak[C].
+\newblock Advances in Neural Information Processing Systems.
+\newblock 2024.
+
+\bibitem[Ekambaram et~al.(2024)Ekambaram, Jati, Nguyen, Dayama, Reddy, Gifford,
+  and Kalagnanam]{ekambaram2024ttms}
+EKAMBARAM~V, JATI~A, NGUYEN~N, et~al.
+\newblock Tiny time mixers ({TTMs}): Fast pre-trained models for enhanced
+  zero/few-shot forecasting of multivariate time series\allowbreak[C].
+\newblock Advances in Neural Information Processing Systems.
+\newblock 2024.
+
+\bibitem[Zhou et~al.(2023)Zhou, Niu, Wang, Sun, and Jin]{zhou2023onefitsall}
+ZHOU~T, NIU~P, WANG~X, et~al.
+\newblock One fits all: Power general time series analysis by pretrained
+  {LM}\allowbreak[C].
+\newblock Advances in Neural Information Processing Systems.
+\newblock 2023.
+
+\bibitem[Luo et~al.(2024)Luo and Wang]{liu2024moderntcn}
+LUO~D, WANG~X.
+\newblock {ModernTCN}: A modern pure convolution structure for general time
+  series analysis\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2024.
+
+\bibitem[Huang et~al.(2023)Huang, Shen, Zhang, Ding, Wang, Chen, and
+  Wang]{zhang2024crossgnn}
+HUANG~Q, SHEN~L, ZHANG~R, et~al.
+\newblock {CrossGNN}: Confronting noisy multivariate time series via cross
+  interaction refinement\allowbreak[C].
+\newblock Advances in Neural Information Processing Systems.
+\newblock 2023.
+
+\bibitem[Dong et~al.(2024)Dong, Wu, Wang, Qiu, Zhang, Wang, and
+  Long]{dong2024timesiam}
+DONG~J, WU~H, WANG~Y, et~al.
+\newblock Timesiam: A pre-training framework for siamese time-series
+  modeling\allowbreak[C].
+\newblock International Conference on Machine Learning.
+\newblock 2024.
+
+\bibitem[Qiu et~al.(2024)Qiu, Hu, Zhou, Wu, Du, Zhang, Guo, Zhou, Jensen,
+  Sheng, and Chen]{qiu2024tfb}
+QIU~X, HU~J, ZHOU~L, et~al.
+\newblock Tfb: Towards comprehensive and fair benchmarking of time series
+  forecasting methods\allowbreak[J].
+\newblock Proceedings of the VLDB Endowment, 2024, 17\penalty0 (9):\penalty0
+  2363-2377.
+
+\bibitem[Das et~al.(2024)Das, Kong, Sen, and Zhou]{das2024decoder}
+DAS~A, KONG~W, SEN~R, et~al.
+\newblock A decoder-only foundation model for time-series
+  forecasting\allowbreak[C].
+\newblock International Conference on Machine Learning.
+\newblock 2024.
+
+\bibitem[Cleveland et~al.(1990)Cleveland, Cleveland, McRae, and
+  Terpenning]{cleveland1990stl}
+CLEVELAND~R~B, CLEVELAND~W~S, MCRAE~J~E, et~al.
+\newblock Stl: A seasonal-trend decomposition procedure based on
+  loess\allowbreak[J].
+\newblock Journal of Official Statistics, 1990, 6\penalty0 (1):\penalty0 3-73.
+
+\bibitem[Huang et~al.(1998)Huang, Shen, Long, Wu, Shih, Zheng, Yen, Tung, and
+  Liu]{huang1998emd}
+HUANG~N~E, SHEN~Z, LONG~S~R, et~al.
+\newblock The empirical mode decomposition and the hilbert spectrum for
+  nonlinear and non-stationary time series analysis\allowbreak[J].
+\newblock Proceedings of the Royal Society of London A, 1998, 454\penalty0
+  (1971):\penalty0 903-995.
+
+\bibitem[Woo et~al.(2023)Woo, Liu, Sahoo, Kumar, and Hoi]{woo2022etsformer}
+WOO~G, LIU~C, SAHOO~D, et~al.
+\newblock Etsformer: Exponential smoothing transformers for time-series
+  forecasting\allowbreak[C].
+\newblock International Conference on Machine Learning.
+\newblock 2023.
+
+\bibitem[Oppenheim et~al.(1999)Oppenheim and Schafer]{oppenheim1999discrete}
+OPPENHEIM~A~V, SCHAFER~R~W.
+\newblock Discrete-time signal processing\allowbreak[M].
+\newblock 2nd ed.
+\newblock Prentice Hall, 1999.
+
+\bibitem[李辰浩\ 等(2025)李辰浩, 郑红, 张佳鑫, and
+  徐贤]{li2025fdtcn_ts_forecast}
+李辰浩, 郑红, 张佳鑫, 等.
+\newblock
+  融合时序卷积网络与傅里叶分解的时序预测模型\allowbreak[J].
+\newblock 华东理工大学学报（自然科学版）, 2025.
+
+\bibitem[Cooley et~al.(1965)Cooley and Tukey]{cooley1965fft}
+COOLEY~J~W, TUKEY~J~W.
+\newblock An algorithm for the machine calculation of complex fourier
+  series\allowbreak[J].
+\newblock Mathematics of Computation, 1965, 19\penalty0 (90):\penalty0 297-301.
+
+\bibitem[Piao et~al.(2024)Piao, Chen, Dong, Matsubara, and
+  Sakurai]{liu2024frednormer}
+PIAO~X, CHEN~Z, DONG~Y, et~al.
+\newblock Frednormer: Frequency domain normalization for non-stationary time
+  series forecasting\allowbreak[J].
+\newblock arXiv preprint arXiv:2410.01860, 2024.
+
+\bibitem[Nie et~al.(2024)Nie, Mei, Qin, Sun, and Ma]{nie2024channel}
+NIE~T, MEI~Y, QIN~G, et~al.
+\newblock Channel-aware low-rank adaptation in time series
+  forecasting\allowbreak[C].
+\newblock Proceedings of the 33rd ACM International Conference on Information
+  and Knowledge Management.
+\newblock 2024.
+
+\bibitem[Lee et~al.(2025)Lee, Park, and Lee]{liu2025channel}
+LEE~S, PARK~T, LEE~K.
+\newblock Channel normalization for time series channel
+  identification\allowbreak[C].
+\newblock International Conference on Machine Learning.
+\newblock 2025.
+
+\bibitem[Liu et~al.(2024{\natexlab{d}})Liu, Wang, Vaidya, Ruehle, Halverson,
+  Solja{\v{c}}i{\'c}, Hou, and Tegmark]{liu2024kan}
+LIU~Z, WANG~Y, VAIDYA~S, et~al.
+\newblock Kan: Kolmogorov-arnold networks\allowbreak[J].
+\newblock arXiv preprint arXiv:2404.19756, 2024.
+
+\bibitem[Kolmogorov(1957)]{kolmogorov1957representation}
+KOLMOGOROV~A~N.
+\newblock On the representation of continuous functions of many variables by
+  superposition of continuous functions of one variable and
+  addition\allowbreak[J].
+\newblock Doklady Akademii Nauk SSSR, 1957, 114:\penalty0 953-956.
+
+\bibitem[Xu et~al.(2025)Xu, Chen, Li, Yang, Gao, Zhao, Bian, Yang, Liu, and
+  Yin]{xu2024fourierkan}
+XU~J, CHEN~Z, LI~S, et~al.
+\newblock Enhancing graph collaborative filtering with {FourierKAN} feature
+  transformation\allowbreak[C].
+\newblock Proceedings of the 34th ACM International Conference on Information
+  and Knowledge Management.
+\newblock 2025.
+
+\bibitem[Jang et~al.(2017)Jang, Gu, and Poole]{jang2017categorical}
+JANG~E, GU~S, POOLE~B.
+\newblock Categorical reparameterization with gumbel-softmax\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2017.
+
+\bibitem[Maddison et~al.(2017)Maddison, Mnih, and Teh]{maddison2017concrete}
+MADDISON~C~J, MNIH~A, TEH~Y~W.
+\newblock The concrete distribution: A continuous relaxation of discrete random
+  variables\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2017.
+
+\bibitem[Kim et~al.(2022)Kim, Kim, Tae, Park, Choi, and
+  Choo]{kim2022reversible}
+KIM~T, KIM~J, TAE~Y, et~al.
+\newblock Reversible instance normalization for accurate time-series
+  forecasting against distribution shift\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2022.
+
+\bibitem[Ulyanov et~al.(2016)Ulyanov, Vedaldi, and
+  Lempitsky]{ulyanov2016instance}
+ULYANOV~D, VEDALDI~A, LEMPITSKY~V.
+\newblock Instance normalization: The missing ingredient for fast
+  stylization\allowbreak[J].
+\newblock arXiv preprint arXiv:1607.08022, 2016.
+
+\bibitem[Schmidl et~al.(2022)Schmidl, Wenig, and
+  Papenbrock]{schmidl2022anomaly}
+SCHMIDL~S, WENIG~P, PAPENBROCK~T.
+\newblock Anomaly detection in time series: A comprehensive
+  evaluation\allowbreak[J].
+\newblock Proceedings of the VLDB Endowment, 2022, 15\penalty0 (9):\penalty0
+  1779-1797.
+
+\bibitem[Wu et~al.(2023{\natexlab{a}})Wu and Keogh]{wu2021current}
+WU~R, KEOGH~E.
+\newblock Current time series anomaly detection benchmarks are flawed and are
+  creating the illusion of progress\allowbreak[J].
+\newblock IEEE Transactions on Knowledge and Data Engineering, 2023,
+  35\penalty0 (3):\penalty0 2421-2429.
+
+\bibitem[Huet et~al.(2022)Huet, Navarro, and Rossi]{huet2022affiliated}
+HUET~A, NAVARRO~J~M, ROSSI~D.
+\newblock Local evaluation of time series anomaly detection
+  algorithms\allowbreak[C].
+\newblock ACM SIGKDD Conference on Knowledge Discovery and Data Mining.
+\newblock 2022. 635-645.
+
+\bibitem[Paparrizos et~al.(2022)Paparrizos, Boniol, Palpanas, Tsay, Elmore, and
+  Franklin]{paparrizos2022vus}
+PAPARRIZOS~J, BONIOL~P, PALPANAS~T, et~al.
+\newblock Volume under the surface: A new accuracy evaluation measure for
+  time-series anomaly detection\allowbreak[J].
+\newblock Proceedings of the VLDB Endowment, 2022, 15\penalty0 (11):\penalty0
+  2774-2787.
+
+\bibitem[Qiu et~al.(2025{\natexlab{b}})Qiu, Li, Qiu, Hu, Zhou, Wu, Li, Guo,
+  Zhou, Sheng, and Yang]{hu2025tab}
+QIU~X, LI~Z, QIU~W, et~al.
+\newblock {TAB}: Unified benchmarking of time series anomaly detection
+  methods\allowbreak[J].
+\newblock Proceedings of the VLDB Endowment, 2025, 18\penalty0 (9):\penalty0
+  2775-2789.
+
+\bibitem[Kingma et~al.(2015)Kingma and Ba]{kingma2015adam}
+KINGMA~D~P, BA~J.
+\newblock Adam: A method for stochastic optimization\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2015.
+
+\bibitem[Yue et~al.(2025)Yue, Liu, Ying, Xing, Guo, and Shi]{freeformer2025}
+YUE~W, LIU~Y, YING~X, et~al.
+\newblock Freeformer: Frequency enhanced transformer for multivariate time
+  series forecasting\allowbreak[C].
+\newblock International Joint Conference on Artificial Intelligence.
+\newblock 2025.
+
+\bibitem[Wu et~al.(2023{\natexlab{b}})Wu, Hu, Liu, Zhou, Wang, and
+  Long]{wu2023timesnet}
+WU~H, HU~T, LIU~Y, et~al.
+\newblock Timesnet: Temporal 2d-variation modeling for general time series
+  analysis\allowbreak[C].
+\newblock International Conference on Learning Representations.
+\newblock 2023{\natexlab{b}}.
+
+\bibitem[Zhang et~al.(2025)Zhang, Ma, Valkanas, Oreshkin, and
+  Coates]{skolr2025}
+ZHANG~Y, MA~L, VALKANAS~A, et~al.
+\newblock {SKOLR}: Structured koopman operator linear {RNN} for time-series
+  forecasting\allowbreak[C].
+\newblock International Conference on Machine Learning.
+\newblock 2025.
+
+\bibitem[Kou et~al.(2025)Kou, Wang, Shi, Yao, Li, Zhu, Zhang, and Du]{cfpt2025}
+KOU~F, WANG~J, SHI~L, et~al.
+\newblock Cfpt: Empowering time series forecasting through cross-frequency
+  interaction and periodic-aware timestamp modeling\allowbreak[C].
+\newblock International Conference on Machine Learning.
+\newblock 2025.
+
+\bibitem[Zhou et~al.(2025)Zhou, Pei, Sun, Han, Gao, Zhang, Li, Xie, and
+  Pei]{kanad2025}
+ZHOU~Q, PEI~C, SUN~F, et~al.
+\newblock Kan-ad: Time series anomaly detection with kolmogorov-arnold
+  networks\allowbreak[C].
+\newblock International Conference on Machine Learning.
+\newblock 2025.
+
+\end{thebibliography}

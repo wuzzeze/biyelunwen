@@ -1,0 +1,88 @@
+{
+  "best_oa_location": {
+    "endpoint_id": null,
+    "evidence": "deprecated",
+    "host_type": "publisher",
+    "is_best": true,
+    "license": null,
+    "oa_date": "2020-12-16",
+    "pmh_id": null,
+    "repository_institution": null,
+    "updated": "deprecated",
+    "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jipb.13054",
+    "url_for_landing_page": "https://doi.org/10.1111/jipb.13054",
+    "url_for_pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jipb.13054",
+    "version": "publishedVersion"
+  },
+  "data_standard": 2,
+  "doi": "10.1111/jipb.13054",
+  "doi_url": "https://doi.org/10.1111/jipb.13054",
+  "first_oa_location": {
+    "endpoint_id": null,
+    "evidence": "deprecated",
+    "host_type": "publisher",
+    "is_best": true,
+    "license": null,
+    "oa_date": "2020-12-16",
+    "pmh_id": null,
+    "repository_institution": null,
+    "updated": "deprecated",
+    "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jipb.13054",
+    "url_for_landing_page": "https://doi.org/10.1111/jipb.13054",
+    "url_for_pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jipb.13054",
+    "version": "publishedVersion"
+  },
+  "genre": "journal-article",
+  "has_repository_copy": false,
+  "is_oa": true,
+  "is_paratext": false,
+  "journal_is_in_doaj": false,
+  "journal_is_oa": false,
+  "journal_issn_l": "1672-9072",
+  "journal_issns": "1672-9072,1744-7909",
+  "journal_name": "Journal of Integrative Plant Biology",
+  "oa_locations": [
+    {
+      "endpoint_id": null,
+      "evidence": "deprecated",
+      "host_type": "publisher",
+      "is_best": true,
+      "license": null,
+      "oa_date": "2020-12-16",
+      "pmh_id": null,
+      "repository_institution": null,
+      "updated": "deprecated",
+      "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jipb.13054",
+      "url_for_landing_page": "https://doi.org/10.1111/jipb.13054",
+      "url_for_pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jipb.13054",
+      "version": "publishedVersion"
+    }
+  ],
+  "oa_locations_embargoed": [],
+  "oa_status": "bronze",
+  "published_date": "2020-12-16",
+  "publisher": "Wiley",
+  "title": "Contribution of phenylpropanoid metabolism to plant development and plant–environment interactions",
+  "updated": "2025-06-20T04:27:11Z",
+  "year": 2020,
+  "z_authors": [
+    {
+      "author_position": "first",
+      "is_corresponding": true,
+      "raw_affiliation_strings": [
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics and Development, Shanghai Institute of Plant Physiology and Ecology the Chinese Academy of Sciences Shanghai 200032 China"
+      ],
+      "raw_author_name": "Nai‐Qian Dong"
+    },
+    {
+      "author_position": "last",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics and Development, Shanghai Institute of Plant Physiology and Ecology the Chinese Academy of Sciences Shanghai 200032 China",
+        "University of the Chinese Academy of Sciences Beijing 100049 China",
+        "School of Life Science and Technology ShanghaiTech University Shanghai 201210 China"
+      ],
+      "raw_author_name": "Hong‐Xuan Lin"
+    }
+  ]
+}

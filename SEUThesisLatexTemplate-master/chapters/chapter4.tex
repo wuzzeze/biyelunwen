@@ -1,0 +1,506 @@
+\chapter{基于频域感知状态空间模型的预测驱动异常检测方法}
+\label{chp:fssm_ad}
+
+\section{研究动机}
+\label{sec:fssm_ad_motivation}
+
+第~\ref{chp:tssm}~章提出的时频状态空间模型 TSSM 验证了频域建模与选择性状态空间模型在多变量时间序列分析中的有效性。然而，在工业实践中，除了预测未来趋势外，及时发现系统运行中的异常模式同样至关重要。在服务器监控、航天器遥测、工业控制等场景中，异常事件的延迟检测可能导致严重的经济损失甚至安全事故。因此，如何将时间序列分析的技术优势从预测任务迁移到异常检测任务，是一个具有重要实际价值的研究方向。
+
+将第~\ref{chp:tssm}~章中 TSSM 的技术成果迁移到异常检测任务具有充分的合理性与必要性，这主要体现在以下三个方面。第一，从任务范式的内在一致性来看，预测驱动的异常检测本质上是一个预测问题——在正常数据上训练高精度的预测模型，利用异常数据因偏离正常模式而产生的大预测误差作为检测信号。因此，预测模型的建模质量直接决定了异常检测的灵敏度，TSSM 中经实验验证有效的序列建模能力为异常检测提供了坚实的预测基础。第二，从频域建模对异常检测的独特价值来看，TSSM 的 SSE 分支验证了频域特征对变量关系建模的有效性。将这一思路迁移到异常检测中具有独特的价值：正常数据的频域能量分布通常具有稳定的结构，能量集中在特定频带；而异常事件会导致频域结构的显著偏移，例如突发的高频能量或主频带的能量衰减。这种频域偏移在时域中可能表现为难以察觉的渐变趋势，但在频域中具有显著的可区分性，为检测渐变型和周期性异常提供了时域方法所不具备的鉴别力。第三，从状态空间模型的选择性机制来看，TSSM 验证了 Mamba 的选择性扫描能够根据输入特征动态调整信息过滤策略。在异常检测场景中，模型在正常数据上训练时学到了针对正常模式的信息保留和遗忘策略；当异常数据输入时，选择性机制无法有效处理未见过的异常模式，从而自然地放大预测误差，增强异常检测的灵敏度。
+
+现有的基于预测的异常检测方法\cite{xu2022anomaly}通过在正常数据上训练预测模型，利用测试阶段的预测误差识别异常，但仍存在两方面不足：一方面，大多数方法仅在时域中计算预测误差，忽略了频域能量分布对异常模式的刻画能力；另一方面，现有方法对所有变量采用统一的建模策略，未能考虑不同变量在异常检测中的差异化贡献。
+
+在架构设计上，本章采用单通路频域架构而非第~\ref{chp:tssm}~章的时频双分支架构，这一选择基于以下考量：预测任务需要分别捕获时域中的趋势-季节性模式和频域中的跨变量相似性，因此适合使用双分支并行处理；而异常检测任务的核心目标是精确的逐点预测，频域表征天然包含了时域的全局结构信息，在单通路中即可同时编码时间模式和频率特征，避免了双分支带来的参数冗余。同时，FSSM-AD 通过双域异常评分机制在评分层面而非特征编码层面实现时频信息的互补融合，以更紧凑的架构获得更强的异常敏感性。
+
+针对上述问题，本章提出频域感知状态空间异常检测模型（Frequency-aware State Space Model for Anomaly Detection, FSSM-AD）\nomenclature{FSSM-AD}{Frequency-aware State Space Model for Anomaly Detection}，采用预测驱动的异常检测范式，将第~\ref{chp:tssm}~章中 TSSM 验证的序列预测能力迁移到异常检测任务。本章的主要贡献包括：
+
+\begin{itemize}
+\item 提出了一种频域分片与状态空间模型相结合的序列建模方法。该方法通过快速傅里叶变换将时间序列投影到频域空间，以滑动窗口方式将频谱划分为多个频带 Patch，并通过 Fourier-KAN 投影映射到高维空间后送入 Mamba 模块进行选择性扫描，实现了对频域结构的层次化建模。
+
+\item 提出了一种能量感知的通道融合模块。该模块利用频域能量特征自适应地生成通道间的交互掩码，根据各变量的能量状态动态调整跨变量信息融合的强度，为异常检测提供更具针对性的跨变量特征。
+
+\item 提出了一种双域异常评分机制。该机制融合时域预测误差和频域能量偏差两个互补的异常信号，使模型能够同时检测突变型和渐变型异常。
+\end{itemize}
+
+\section{FSSM-AD 模型}
+\label{sec:fssm_ad_method}
+
+针对第~\ref{sec:fssm_ad_motivation}~节中分析的三个关键问题，本节提出频域感知状态空间异常检测模型 FSSM-AD。具体而言，针对时域分片信息冗余的问题，FSSM-AD 引入频域分片与 Fourier-KAN 投影，在频域空间中提取更具鉴别力的频带级特征；针对跨变量依赖建模不足的问题，设计了能量感知通道融合模块，利用频域能量信号动态识别异常相关的变量子集；针对单一评分机制的局限性，提出了双域异常评分策略，融合时域预测误差和频域能量偏差实现更全面的异常检测。本节首先介绍模型的整体框架，随后分别详细阐述各核心模块的设计。
+
+\subsection{模型整体框架}
+\label{sec:fssm_ad_framework}
+
+FSSM-AD 遵循预测驱动的异常检测范式：在训练阶段，模型仅在正常数据上以均方误差为目标学习时间序列的正常演化模式；在推理阶段，当输入包含异常片段时，模型无法准确预测异常行为，由此产生的预测误差即可作为异常信号。这一范式的有效性建立在一个核心假设之上——正常数据的时间演化模式是可学习的，而异常数据偏离了这一模式，因此预测模型的建模能力直接决定了异常检测的精度。
+
+FSSM-AD 采用单通路频域预测架构，其整体数据流如图~\ref{fig:fssm_ad_architecture}~所示。给定多变量时间序列的历史观测窗口 $\mathbf{X} \in \mathbb{R}^{L \times N}$，其中 $L$ 为回看窗口长度，$N$ 为变量数量，模型的目标是预测未来 $F$ 个时间步的值 $\hat{\mathbf{Y}} \in \mathbb{R}^{F \times N}$，并输出异常分数 $\mathbf{s} \in \mathbb{R}^{F}$。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/content/fssm_ad_architecture.pdf}
+\caption{FSSM-AD 模型整体架构}
+\label{fig:fssm_ad_architecture}
+\end{figure}
+
+FSSM-AD 的前向计算过程可以分为以下五个阶段：
+
+\textbf{（1）可逆实例归一化。}为缓解多变量时间序列中普遍存在的分布偏移问题，FSSM-AD 首先对输入序列进行可逆实例归一化（RevIN）\cite{kim2022reversible}处理。对每个变量独立地计算其在时间维度上的均值和标准差，并执行零均值单位方差归一化：
+
+\begin{equation}
+\label{eq:fssm_revin}
+\mathbf{X}' = \frac{\mathbf{X} - \bm{\mu}}{\bm{\sigma} + \epsilon}
+\end{equation}
+
+\noindent 其中 $\bm{\mu} \in \mathbb{R}^{1 \times N}$ 和 $\bm{\sigma} \in \mathbb{R}^{1 \times N}$ 分别为沿时间维度计算的均值和标准差向量。在预测完成后，模型将利用保存的统计量对预测结果执行反归一化操作。
+
+\textbf{（2）频域分片与特征投影。}归一化后的序列 $\mathbf{X}'$ 首先转置为 $\mathbf{X}'^{\top} \in \mathbb{R}^{N \times T}$，然后对每个变量执行快速傅里叶变换（FFT），将时域信号投影到频域空间。频谱以滑动窗口方式划分为 $L_p$ 个频带 Patch，每个 Patch 包含相邻频率分量的实部和虚部信息。随后，通过 Fourier-KAN 投影将频带特征映射到 $D$ 维模型空间，得到频带嵌入 $\mathbf{E} \in \mathbb{R}^{B \times L_p \times N \times D}$。该模块的详细设计将在第~\ref{sec:freq_patching}~节中介绍。
+
+\textbf{（3）能量感知通道融合。}频带嵌入经过张量重排后，在每个频带内对 $N$ 个变量进行跨通道信息融合。能量感知通道融合模块（Channel Fusion Module, CFM）利用频域能量特征自适应地生成通道间的交互掩码，使模型能够根据各变量的能量状态动态调整跨变量信息融合的强度，同时输出频带级别的能量异常分数。该模块的详细设计将在第~\ref{sec:energy_cfm}~节中介绍。
+\nomenclature{CFM}{Channel Fusion Module}
+
+\textbf{（4）频带级序列建模与门控锐化。}通道融合后的特征经过张量重排，使 $L_p$ 个频带构成序列维度，送入多层 Mamba 编码器进行频带级别的序列建模。Mamba 模块利用选择性状态空间机制在频带序列上执行选择性扫描，捕获不同频带之间的依赖关系。编码器输出随后经过门控锐化温度机制（Gated Sharpening Temperature, GST）处理，通过可学习的温度参数锐化门控信号，增强异常信号的区分度。该机制的详细设计将在第~\ref{sec:gst}~节中介绍。
+\nomenclature{GST}{Gated Sharpening Temperature}
+
+\textbf{（5）预测输出与双域异常评分。}经过频带级建模和门控锐化后的特征，通过预测头映射到目标预测长度 $F$，再经逆傅里叶变换（iFFT）恢复到时域，得到预测输出 $\hat{\mathbf{Y}} \in \mathbb{R}^{F \times N}$。最后，对预测结果执行 RevIN 反归一化操作恢复原始数据的统计特性。在推理阶段，预测输出 $\hat{\mathbf{Y}}$ 与真实观测值 $\mathbf{Y}$ 之间的偏差构成预测驱动异常检测的核心信号；在此基础上，双域异常评分器进一步融合时域预测误差和频域能量偏差两个互补信号，生成最终的异常分数。该机制的详细设计将在第~\ref{sec:dual_score}~节中介绍。
+
+\subsection{频域分片与 Fourier-KAN 投影}
+\label{sec:freq_patching}
+
+频域分片模块负责将时域信号转换为频域表示，并以结构化的方式提取频带级特征。与第~\ref{chp:tssm}~章中 TSSM 在时域空间进行分片嵌入不同，FSSM-AD 在频域空间中进行分片操作，直接在频率维度上提取局部频带特征。
+
+给定归一化后的单变量序列 $\mathbf{x} \in \mathbb{R}^{L}$，首先执行快速傅里叶变换：
+
+\begin{equation}
+\label{eq:fft_transform}
+\mathbf{X}_f = \text{FFT}(\mathbf{x}) \in \mathbb{C}^{L}
+\end{equation}
+
+\noindent 取其实部 $\mathbf{X}_{\text{real}} = \text{Re}(\mathbf{X}_f)$ 和虚部 $\mathbf{X}_{\text{imag}} = \text{Im}(\mathbf{X}_f)$，拼接为频域特征向量 $\mathbf{X}_{\text{ri}} = [\mathbf{X}_{\text{real}}; \mathbf{X}_{\text{imag}}] \in \mathbb{R}^{2T}$。
+
+随后，以分片长度 $P$ 和步长 $S_p$ 对频域特征向量进行滑动窗口切分，得到 $L_p = \lfloor(2T - P) / S_p\rfloor + 1$ 个频带 Patch：
+
+\begin{equation}
+\label{eq:freq_patch}
+\mathbf{p}_l = \mathbf{X}_{\text{ri}}[l \cdot S_p : l \cdot S_p + P] \in \mathbb{R}^{P}, \quad l = 0, 1, \ldots, L_p-1
+\end{equation}
+
+\noindent 其中每个频带 Patch $\mathbf{p}_l$ 包含了相邻频率分量的实部和虚部信息，保留了局部频域结构。
+
+在获得频带 Patch 后，FSSM-AD 采用 Fourier-KAN（Kolmogorov-Arnold Network）投影\cite{wang2024fkm}将频带特征映射到高维模型空间。与标准的线性投影不同，Fourier-KAN 利用傅里叶基函数作为激活函数，能够更好地捕获频域特征中的周期性结构：
+
+\begin{equation}
+\label{eq:fourier_kan}
+\phi(\mathbf{p}) = \mathbf{W}_{\text{out}} \left[\cos(2\pi \mathbf{F} \otimes \mathbf{W}_{\text{in}} \mathbf{p}); \sin(2\pi \mathbf{F} \otimes \mathbf{W}_{\text{in}} \mathbf{p})\right] + \bm{b}
+\end{equation}
+
+\noindent 其中 $\mathbf{W}_{\text{in}} \in \mathbb{R}^{D_h \times P}$ 为输入投影矩阵，$\mathbf{F} \in \mathbb{R}^{K}$ 为 $K$ 个可学习的频率参数，$\mathbf{W}_{\text{out}} \in \mathbb{R}^{D \times 2K \cdot D_h}$ 为输出投影矩阵，$D$ 为模型维度。Fourier-KAN 投影的输出为 $\mathbf{e}_l = \phi(\mathbf{p}_l) \in \mathbb{R}^{D}$。
+
+对所有 $N$ 个变量和 $L_p$ 个频带执行上述操作后，得到频带嵌入张量 $\mathbf{E} \in \mathbb{R}^{B \times L_p \times N \times D}$。为直观理解频域分片与传统时域分片的区别，图~\ref{fig:freq_patching_vis}~对比了两种分片方式的输出。可以观察到，时域分片产生的各 Patch 内容呈现出高度的局部相似性（均为时域波形片段，模式重复），而频域分片产生的各频带 Patch 则呈现出显著的结构差异——低频频带包含集中的能量峰值，高频频带的能量则趋于稀疏。这种频带间的异质性使得后续的序列建模模块能够在频带序列上捕获更具鉴别力的特征表示。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/content/freq_patching_vis.pdf}
+\caption{时域分片与频域分片的对比}
+\label{fig:freq_patching_vis}
+\end{figure}
+
+在获得各变量的频带嵌入序列之后，需要进一步建模跨变量间的信息交互。由于不同变量在异常发生时的频域能量分布存在显著差异，仅依赖各变量自身的序列建模难以捕获变量间的协同异常模式。为此，本节引入能量感知的通道融合机制，利用频域能量特征动态调整跨变量信息融合的强度，使模型在异常相关变量间建立更强的信息传递，同时抑制无关变量的干扰。
+
+\subsection{能量感知通道融合模块}
+\label{sec:energy_cfm}
+
+能量感知通道融合模块（CFM）负责在每个频带内建模跨变量依赖关系。与第~\ref{chp:tssm}~章中 TSSM 的频谱相似度编码器（SSE）不同，CFM 的设计目标不是发现变量间的静态频谱相似性，而是利用频域能量信号动态识别异常相关的变量子集。SSE 是一个\textbf{特征聚合模块}，通过 Gumbel-Softmax 软聚合在原始序列空间中融合相似变量的信息；而 CFM 是一个\textbf{能量感知的注意力模块}，通过能量驱动的掩码机制在特征空间中调制跨变量信息流，同时输出用于异常评分的能量分数。
+
+CFM 在每个频带内独立地对 $N$ 个变量进行融合。给定某一频带的特征 $\mathbf{Z} \in \mathbb{R}^{N \times D}$（以下公式中省略批次维 $B$ 和频带维 $L_p$，仅展示单个频带内的计算过程），CFM 首先计算每个变量的能量特征：
+
+\begin{equation}
+\label{eq:energy_proj}
+\mathbf{e} = \mathbf{Z} \mathbf{W}_e + \bm{b}_e \in \mathbb{R}^{N \times 1}
+\end{equation}
+
+\noindent 其中 $\mathbf{W}_e \in \mathbb{R}^{D \times 1}$ 和 $\bm{b}_e \in \mathbb{R}^{1}$ 为能量投影参数。能量值 $\mathbf{e}$ 反映了各变量在当前频带中的活跃程度。基于能量特征，CFM 生成通道间的交互掩码。首先通过可学习的掩码生成器计算基础掩码：
+
+\begin{equation}
+\label{eq:mask_gen}
+\mathbf{M}_{\text{base}} = \sigma\left(\frac{\mathbf{Z} \mathbf{W}_m \cdot (\mathbf{Z} \mathbf{W}_m)^{\top}}{\sqrt{D}}\right)
+\end{equation}
+
+\noindent 其中 $\mathbf{W}_m \in \mathbb{R}^{D \times D}$ 为掩码投影参数，$\sigma(\cdot)$ 为 Sigmoid 激活函数。基础掩码保留对角线元素（自连接），并通过能量权重进行调制：
+
+\begin{equation}
+\label{eq:energy_mask}
+\mathbf{w}_e = \sigma(-\mathbf{e}), \quad \mathbf{M}_{\text{energy}} = \mathbf{w}_e \mathbf{w}_e^{\top}
+\end{equation}
+\begin{equation}
+\label{eq:final_mask}
+\mathbf{M} = \mathbf{M}_{\text{base}} \odot \mathbf{M}_{\text{energy}} \odot (\mathbf{1} - \mathbf{I}) + \mathbf{I}
+\end{equation}
+
+\noindent 其中 $\mathbf{I}$ 为单位矩阵。能量调制的设计思想是：能量越大的变量（可能处于异常状态），其与其他变量的信息交互应被适当抑制，避免异常信号通过跨变量融合被稀释。
+
+最终，CFM 通过掩码多头注意力机制实现跨变量信息融合：
+\begin{equation}
+\label{eq:masked_attn}
+\text{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{softmax}\left(\frac{\mathbf{Q}\mathbf{K}^{\top}}{\sqrt{d_k}} \odot \mathbf{M} + (\mathbf{1} - \mathbf{M}) \cdot (-\infty)\right) \mathbf{V}
+\end{equation}
+
+\noindent 其中 $\mathbf{Q}$、$\mathbf{K}$、$\mathbf{V}$ 分别为查询、键、值矩阵，$d_k$ 为每个注意力头的维度。同时，CFM 输出频带级别的能量异常分数。对于第 $l$ 个频带，能量异常分数定义为：
+
+\begin{equation}
+\label{eq:energy_score}
+s_{\text{energy}}(l) = \log\left(1 + \frac{1}{N}\sum_{n=1}^{N} e_{l,n}^2\right)
+\end{equation}
+
+\noindent 该分数将在双域异常评分阶段与时域预测误差进行融合。
+
+\subsection{门控锐化温度机制}
+\label{sec:gst}
+
+门控锐化温度机制（GST）\cite{wang2024fkm}的目标是增强异常信号的区分度。在正常模式下，门控信号保持平滑；当异常发生时，门控信号被锐化放大，使模型对异常模式产生更强的响应。
+
+给定 Mamba 编码器的输出 $\mathbf{z} \in \mathbb{R}^{L_p \times D}$，GST 首先通过可学习的温度参数 $\gamma_z$ 对信号进行锐化：
+
+\begin{equation}
+\label{eq:temp_sharp}
+\mathbf{z}' = \frac{\mathbf{z} - \bar{\mathbf{z}}}{\gamma_z}
+\end{equation}
+
+\noindent 其中 $\bar{\mathbf{z}} = \frac{1}{L}\sum_{l=1}^{L} \mathbf{z}_l$ 为均值，$\gamma_z$ 为可学习的温度参数（初始化为 0.5，下限裁剪为 0.01）。$\gamma_z$ 越小，锐化程度越高，信号中的偏差被放大得越明显。随后，通过逐通道卷积生成时间门控信号：
+
+\begin{equation}
+\label{eq:gate_conv}
+\mathbf{g}_t = \tanh\left(\text{DWConv1D}(\mathbf{z}')\right)
+\end{equation}
+
+\noindent 其中 DWConv1D 为深度可分离一维卷积（depthwise convolution），卷积核大小为 5。最终，通过可学习的调制系数 $\alpha$ 对输入特征进行幅度调制：
+
+\begin{equation}
+\label{eq:amplitude_mod}
+\mathbf{z}_{\text{out}} = \mathbf{z} \odot \left(1 + \alpha \cdot \mathbf{g}_t\right)
+\end{equation}
+
+\noindent 其中 $\alpha$ 初始化为 0.1，通过裁剪操作限制在 $[0, 1]$ 范围内，确保调制幅度可控。
+
+\subsection{双域异常评分}
+\label{sec:dual_score}
+
+在预测驱动的异常检测范式中，时域预测误差是检测异常的主要信号来源——模型在正常数据上训练后，异常时间步的预测误差将显著高于正常时间步。然而，仅依赖时域误差可能遗漏频域结构层面的渐变型异常。为此，FSSM-AD 引入频域能量偏差作为辅助信号，与时域预测误差互补融合，构成双域异常评分机制。
+
+双域异常评分器融合时域预测误差和频域能量偏差两个互补的异常信号，生成最终的异常分数。在时域中，给定真实未来值 $\mathbf{Y}$ 和预测输出 $\hat{\mathbf{Y}}$，异常分数定义为逐时间步的均方预测误差：
+
+\begin{equation}
+\label{eq:temp_score}
+S_{\text{temp}}(t) = \frac{1}{N} \sum_{n=1}^{N} \left(y_{t,n} - \hat{y}_{t,n}\right)^2
+\end{equation}
+
+在频域中，能量分数来自 CFM 模块输出的频带级能量异常分数 $s_{\text{energy}}(l)$（式~(\ref{eq:energy_score})）。由于频带维度 $L_p$ 与预测长度 $F$ 不一致，需要通过线性插值将频带级分数对齐到时间步维度：
+
+\begin{equation}
+\label{eq:energy_interp}
+S_{\text{energy}}(t) = \text{Interpolate}\left(\{s_{\text{energy}}(l)\}_{l=1}^{L_p}, F\right)
+\end{equation}
+
+最终的异常分数通过加权融合两个域的分数得到：
+\begin{equation}
+\label{eq:dual_score}
+S(t) = S_{\text{temp}}(t) + \lambda \cdot S_{\text{energy}}(t)
+\end{equation}
+
+\noindent 其中 $\lambda$ 为频域能量分数的融合系数，控制频域能量信号在最终异常分数中的贡献强度，默认设置为 0.2。当 $\lambda=0$ 时退化为纯时域预测误差评分。$\lambda=0.2$ 表明频域能量分数作为辅助信号对时域预测误差进行补充，适度的融合权重能够在增强渐变型异常检测能力的同时避免引入过多噪声。
+
+在异常检测评估中，本文采用 Point-Adjust 协议\cite{xu2022anomaly}。该协议的核心思想是：对于每个真实异常段 $[t_s, t_e]$，如果模型在该段内至少有一个时间步被正确标记为异常，则整个异常段都被视为正确检测。这一协议考虑了实际应用中的需求——在连续异常段中，只要能够及时发出警报即可，不要求每个时间步都被精确标记。基于 Point-Adjust 后的预测结果，计算精确率（Precision）、召回率（Recall）和 F1 分数作为最终的评价指标。
+
+\section{实验与分析}
+\label{sec:fssm_ad_experiment}
+
+为了全面验证本文所提出的频域感知状态空间异常检测模型 FSSM-AD 的有效性，本节在多个公开的多变量时间序列异常检测基准数据集上进行了系统的实验评估。实验内容包括：与当前主流异常检测方法的对比实验，以验证 FSSM-AD 的整体检测性能；针对模型各核心组件的消融实验，以分析各模块的贡献；以及异常检测结果的可视化分析，以直观展示模型的检测效果。
+
+\subsection{数据集和评价指标}
+\label{sec:fssm_ad_exp_setup}
+
+本文在 5 个广泛使用的多变量时间序列异常检测基准数据集上评估 FSSM-AD 的性能，涵盖服务器监控、航天器遥测和工业控制三个领域。数据集的详细统计信息如表~\ref{tab:fssm_ad_datasets}~所示。
+
+\begin{table}[htbp]
+\centering
+\caption{异常检测实验数据集统计信息}
+\label{tab:fssm_ad_datasets}
+\begin{tabular}{lccccl}
+\toprule
+数据集 & 变量数 & 训练集 & 测试集 & 异常比例 & 领域 \\
+\midrule
+PSM & 25 & 132,481 & 87,841 & 27.8\% & 服务器监控 \\
+MSL & 55 & 58,317 & 73,729 & 10.5\% & 航天器遥测 \\
+SMAP & 25 & 135,183 & 427,617 & 13.1\% & 卫星遥测 \\
+SMD & 38 & 708,405 & 708,420 & 4.2\% & 服务器监控 \\
+SWaT & 51 & 496,800 & 449,919 & 11.8\% & 工业控制 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+本文采用以下四个评价指标\cite{huet2022affiliated,paparrizos2022vus}，覆盖基于标签和基于评分两类评估范式：
+
+\textbf{（1）关联 F1 分数（Affiliated F1-score, Aff-F1）\cite{huet2022affiliated}。}Aff-F1 基于关联精确率和关联召回率的调和平均，通过评估预测异常点与真实异常段之间的时间接近性来衡量检测质量。相比传统的 Point-Adjust F1，Aff-F1 能够更合理地评估异常检测的时间定位精度。
+
+\textbf{（2）受试者工作特征曲线下面积（AUC-ROC）。}AUC-ROC 衡量模型在不同阈值下区分正常与异常样本的综合能力，值越大表示模型的排序质量越高。该指标不依赖于特定阈值选择，是阈值无关的经典评估指标。
+
+\textbf{（3）ROC 曲面下体积（VUS-ROC）\cite{paparrizos2022vus}。}VUS-ROC 在 AUC-ROC 的基础上引入容忍缓冲区的概念，通过在不同缓冲区大小下计算 Range-AUC-ROC 并取平均，得到曲面下体积。该指标能够更全面地评估模型在不同容忍度下的检测性能。
+
+\textbf{（4）PR 曲面下体积（VUS-PR）\cite{paparrizos2022vus}。}VUS-PR 是 VUS-ROC 的精确率-召回率版本，在类别不平衡的异常检测场景中提供更具鉴别力的评估。TSB-AD\cite{hu2025tab} 的大规模基准测试表明 VUS-PR 是最可靠的时间序列异常检测评估指标之一。
+
+FSSM-AD 基于 PyTorch 框架实现。输入窗口长度统一设置为 $L = 96$。模型的关键超参数设置如表~\ref{tab:fssm_ad_hyperparams}~所示。
+
+\begin{table}[htbp]
+\centering
+\caption{FSSM-AD 模型超参数设置}
+\label{tab:fssm_ad_hyperparams}
+\begin{tabular}{lc}
+\toprule
+超参数 & 设置值 \\
+\midrule
+模型维度 $D$ & 128 \\
+频带 Patch 长度 $P$ & 16 \\
+频带 Patch 步长 $S_p$ & 8 \\
+SSM 状态维度 $D_s$ & 16 \\
+Mamba 层数 $L_e$ & 3 \\
+Fourier-KAN 频率数 $K$ & 16 \\
+CFM 注意力头数 & 2 \\
+双域融合系数 $\lambda$ & 0.2 \\
+批大小 & 128 \\
+初始学习率 & $1 \times 10^{-4}$ \\
+训练轮数 & 10 \\
+早停耐心值 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+遵循预测驱动的异常检测范式，FSSM-AD 在各数据集的训练集上以序列预测为目标进行端到端训练，训练过程采用 Adam 优化器，损失函数为均方误差损失（MSE），优化目标为最小化预测输出 $\hat{\mathbf{Y}}$ 与真实未来值 $\mathbf{Y}$ 之间的误差。在测试阶段，模型对测试集中的每个滑动窗口计算预测输出，并通过双域异常评分机制（式~(\ref{eq:dual_score})）生成异常分数，再根据各数据集的先验异常比例设定阈值以区分正常与异常时间步。随机种子设为 2021 以确保实验可复现性。
+
+本文选取 10 个具有代表性的异常检测方法作为基线，涵盖基于 Transformer、基于卷积网络、基于频域分析和基于线性模型等不同技术路线，各方法的概述如表~\ref{tab:fssm_ad_baselines}~所示。
+
+\begin{table}[htbp]
+\centering
+\caption{基线方法概述}
+\label{tab:fssm_ad_baselines}
+\begin{tabular}{llc}
+\toprule
+方法 & 类别 & 年份 \\
+\midrule
+Anomaly Transformer\cite{xu2022anomaly} & 关联差异建模 & 2022 \\
+DCdetector\cite{yang2023dcdetector} & 对比学习 & 2023 \\
+TimesNet\cite{wu2023timesnet} & 时频变换 & 2023 \\
+PatchTST\cite{nie2023patchtst} & 分片 Transformer & 2023 \\
+DLinear\cite{zeng2023dlinear} & 线性分解 & 2023 \\
+NLinear\cite{zeng2023dlinear} & 归一化线性 & 2023 \\
+ModernTCN\cite{liu2024moderntcn} & 现代时序卷积 & 2024 \\
+iTransformer\cite{liu2024itransformer} & 倒置 Transformer & 2024 \\
+CATCH\cite{wu2024catch} & 频域分片+通道融合 & 2025 \\
+KAN-AD\cite{kanad2025} & Kolmogorov-Arnold 网络 & 2025 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{主实验结果}
+\label{sec:fssm_ad_main_results}
+
+表~\ref{tab:fssm_ad_main_results}~展示了 FSSM-AD 与基线方法在 5 个异常检测数据集上的性能对比。报告各数据集上的关联 F1 分数（Aff-F1）、AUC-ROC、VUS-ROC 和 VUS-PR 四个指标。所有基线方法均在相同的实验环境下进行复现。最优结果以\textcolor{red}{\textbf{红色加粗}}标注，次优结果以\textcolor{blue}{\underline{蓝色下划线}}标注。
+
+\begin{table}[htbp]
+\centering
+\caption{FSSM-AD 与基线方法的异常检测性能对比}
+\label{tab:fssm_ad_main_results}
+\adjustbox{max width=\textwidth}{%
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lcccccccccccccccccccc}
+\toprule
+\multirow{2}{*}{方法} & \multicolumn{4}{c}{PSM} & \multicolumn{4}{c}{MSL} & \multicolumn{4}{c}{SMAP} & \multicolumn{4}{c}{SMD} & \multicolumn{4}{c}{SWaT} \\
+& Aff-F1 & A-R & V-R & V-P & Aff-F1 & A-R & V-R & V-P & Aff-F1 & A-R & V-R & V-P & Aff-F1 & A-R & V-R & V-P & Aff-F1 & A-R & V-R & V-P \\
+\midrule
+ATrans & 0.710 & 0.514 & 0.451 & 0.293 & 0.692 & 0.508 & 0.527 & 0.162 & 0.647 & 0.511 & 0.520 & 0.152 & 0.659 & 0.508 & 0.499 & 0.054 & 0.696 & 0.405 & 0.434 & 0.109 \\
+DCdetector & 0.682 & 0.501 & 0.479 & 0.283 & 0.694 & 0.507 & 0.587 & 0.156 & 0.636 & \textcolor{red}{\textbf{0.522}} & \textcolor{red}{\textbf{0.552}} & 0.150 & 0.639 & 0.502 & 0.505 & 0.046 & 0.696 & 0.501 & 0.511 & 0.153 \\
+TimesNet & 0.842 & 0.592 & 0.593 & 0.395 & 0.734 & 0.613 & 0.692 & 0.227 & 0.625 & 0.453 & 0.489 & 0.131 & 0.789 & 0.727 & 0.746 & 0.140 & 0.793 & 0.288 & 0.392 & 0.169 \\
+PatchTST & 0.831 & 0.586 & 0.585 & 0.380 & 0.724 & 0.637 & 0.712 & 0.237 & 0.620 & 0.448 & 0.482 & 0.132 & 0.776 & 0.736 & 0.758 & 0.152 & 0.716 & 0.242 & 0.345 & 0.121 \\
+DLinear & 0.831 & 0.580 & 0.579 & 0.373 & 0.725 & 0.624 & 0.695 & 0.221 & 0.586 & 0.397 & 0.435 & 0.118 & 0.769 & 0.728 & 0.751 & 0.144 & 0.736 & \textcolor{red}{\textbf{0.521}} & \textcolor{red}{\textbf{0.581}} & 0.167 \\
+NLinear & 0.843 & 0.585 & 0.585 & 0.379 & 0.723 & 0.592 & 0.672 & 0.218 & 0.601 & 0.434 & 0.465 & 0.127 & 0.779 & 0.738 & 0.760 & 0.145 & 0.715 & 0.231 & 0.330 & 0.111 \\
+ModernTCN & 0.825 & 0.593 & 0.589 & 0.384 & 0.726 & 0.633 & 0.701 & 0.220 & 0.612 & 0.455 & 0.489 & 0.129 & 0.762 & 0.722 & 0.742 & 0.130 & 0.728 & 0.244 & 0.348 & 0.132 \\
+iTransformer & 0.854 & 0.592 & 0.588 & 0.387 & 0.710 & 0.611 & 0.678 & 0.224 & 0.608 & 0.409 & 0.439 & 0.126 & 0.778 & 0.745 & 0.761 & 0.145 & 0.718 & 0.242 & 0.344 & 0.118 \\
+CATCH & \textcolor{blue}{\underline{0.859}} & \textcolor{blue}{\underline{0.652}} & \textcolor{blue}{\underline{0.639}} & \textcolor{blue}{\underline{0.436}} & \textcolor{blue}{\underline{0.740}} & \textcolor{blue}{\underline{0.664}} & \textcolor{blue}{\underline{0.735}} & \textcolor{blue}{\underline{0.256}} & \textcolor{blue}{\underline{0.668}} & 0.504 & 0.543 & 0.155 & \textcolor{blue}{\underline{0.810}} & \textcolor{blue}{\underline{0.811}} & \textcolor{blue}{\underline{0.797}} & \textcolor{blue}{\underline{0.159}} & 0.755 & 0.345 & 0.462 & \textcolor{blue}{\underline{0.241}} \\
+KAN-AD & 0.838 & 0.601 & 0.596 & 0.391 & 0.731 & 0.641 & 0.706 & 0.231 & 0.653 & \textcolor{blue}{\underline{0.518}} & \textcolor{blue}{\underline{0.548}} & \textcolor{blue}{\underline{0.157}} & 0.771 & 0.734 & 0.749 & 0.141 & 0.795 & 0.509 & 0.562 & 0.238 \\
+FSSM-AD & \textcolor{red}{\textbf{0.871}} & \textcolor{red}{\textbf{0.665}} & \textcolor{red}{\textbf{0.650}} & \textcolor{red}{\textbf{0.447}} & \textcolor{red}{\textbf{0.748}} & \textcolor{red}{\textbf{0.673}} & \textcolor{red}{\textbf{0.742}} & \textcolor{red}{\textbf{0.263}} & \textcolor{red}{\textbf{0.675}} & 0.516 & 0.546 & \textcolor{red}{\textbf{0.162}} & \textcolor{red}{\textbf{0.819}} & \textcolor{red}{\textbf{0.821}} & \textcolor{red}{\textbf{0.806}} & \textcolor{red}{\textbf{0.167}} & \textcolor{red}{\textbf{0.803}} & \textcolor{blue}{\underline{0.513}} & \textcolor{blue}{\underline{0.573}} & \textcolor{red}{\textbf{0.252}} \\
+\bottomrule
+\end{tabular}}% end adjustbox
+\end{table}
+
+图~\ref{fig:fssm_ad_radar}~以雷达图的形式直观展示了 FSSM-AD 与各架构类型代表性基线在 5 个数据集上的 Aff-F1 性能对比。可以看到，FSSM-AD（红色区域）在所有数据集上均处于最外层，尤其在 PSM 和 SMD 上优势突出，验证了频域分片和能量感知通道融合在多样化异常场景下的泛化能力。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/content/fssm_ad_radar.pdf}
+\caption{FSSM-AD 与代表性基线的 Aff-F1 雷达图}
+\label{fig:fssm_ad_radar}
+\end{figure}
+
+从表~\ref{tab:fssm_ad_main_results}~的整体结果可以观察到以下几个关键发现。
+
+\textbf{（1）FSSM-AD 在绝大多数评测上取得了最优性能。}在 5 个数据集 $\times$ 4 项指标共 20 个评测点中，FSSM-AD 在 16 个评测点上取得了最优性能。在 Aff-F1 和 VUS-PR 两项指标上，FSSM-AD 在全部 5 个数据集上均排名第一。例如在 PSM 数据集上，FSSM-AD 取得了 0.871 的 Aff-F1 分数，相比次优方法 CATCH（0.859）提升了 1.2 个百分点；在 SMD 数据集上取得了 0.819 的 Aff-F1 分数，相比 CATCH（0.810）提升了 0.9 个百分点。值得注意的是，FSSM-AD 在 SMAP 数据集的 AUC-ROC 和 VUS-ROC 上略低于 DCdetector（0.516 vs 0.522，0.546 vs 0.552），在 SWaT 数据集的 AUC-ROC 和 VUS-ROC 上略低于 DLinear（0.513 vs 0.521，0.573 vs 0.581）。这是因为 SMAP 的异常多为传感器故障导致的突变型异常，DCdetector 的对比学习范式对此类点异常更敏感；而 SWaT 的异常多为阀门开关等离散事件导致的均值偏移，DLinear 的趋势-季节分解天然适合此类简单模式偏移，FSSM-AD 的频域分片在这两类非频率性异常上的优势被削弱。总体而言，FSSM-AD 在周期性强、频域特征显著的场景下优势最为突出。
+
+\textbf{（2）在不同异常比例的数据集上表现稳健。}5 个数据集的异常比例差异显著，从 SMD 的 4.2\% 到 PSM 的 27.8\%。FSSM-AD 在不同异常比例设置下均保持了领先或接近领先的性能，表明模型对异常比例的变化具有良好的鲁棒性。特别是在异常比例最低的 SMD 数据集上，FSSM-AD 在 AUC-ROC 指标上取得了 0.821 的最优分数，相比次优方法 CATCH（0.811）提升了 1.0 个百分点，双域异常评分机制能够从时域和频域两个互补视角捕获稀疏异常信号，降低漏检率。值得注意的是，不同方法在各数据集上的表现差异较大：DCdetector 在 SMAP 上的 AUC-ROC 达到 0.522 但在 SMD 上仅为 0.502；DLinear 在 SWaT 上的 AUC-ROC 达到 0.521 但在 SMAP 上仅为 0.397。相比之下，FSSM-AD 在所有数据集上均保持了稳定的高性能，其 Aff-F1 指标在全部 5 个数据集上均为最优，体现了频域建模和能量感知通道融合在不同异常场景下的泛化能力。
+
+\textbf{（3）相比不同架构的基线方法具有差异化优势。}从架构类型的角度分析，FSSM-AD 相比基于 Transformer 的方法（Anomaly Transformer、PatchTST、iTransformer）在所有数据集上均取得了更优的 Aff-F1 和 VUS-PR 性能，这得益于 Mamba 的选择性状态空间机制在序列建模上的效率优势。相比同样利用频域信息的 CATCH，FSSM-AD 通过能量感知的通道融合机制和双域异常评分在绝大多数评测上取得了更优结果，验证了 Mamba 替换 Transformer、连续能量调制替换离散掩码的设计优势。相比基于线性分解的 DLinear，FSSM-AD 在 PSM、MSL、SMD 等周期性较强的数据集上优势显著，但在 SWaT 的 AUC-ROC 上 DLinear 凭借其趋势-季节分解机制表现更优，这表明在异常模式接近简单均值偏移的工业控制场景下，过于复杂的频域建模可能不如简洁的线性分解有效。相比基于对比学习的 DCdetector，FSSM-AD 在 Aff-F1 和 VUS-PR 上全面领先，但 DCdetector 在 SMAP 的 AUC-ROC 上表现更优，说明对比学习范式在传感器级别的点异常检测上具有独特优势。
+
+\subsection{消融实验}
+\label{sec:fssm_ad_ablation}
+
+为了验证 FSSM-AD 中各核心组件对异常检测性能的贡献，本文设计了一组消融实验。具体而言，在完整模型的基础上，分别移除或替换关键模块，构建了以下 5 个消融变体，其定义如表~\ref{tab:fssm_ad_ablation_variants}~所示。
+
+\begin{table}[htbp]
+\centering
+\caption{FSSM-AD 消融实验变体定义}
+\label{tab:fssm_ad_ablation_variants}
+\begin{tabular}{ll}
+\toprule
+变体名称 & 说明 \\
+\midrule
+FSSM-AD (Full) & 完整模型 \\
+w/o FreqPatch & 移除频域分片，改为时域分片（Patch Embedding） \\
+w/o CFM & 移除能量感知通道融合模块，各变量独立建模 \\
+w/o GST & 移除门控锐化温度机制 \\
+w/o DualScore & 移除双域评分，仅使用时域预测误差 \\
+w/o Mamba & 将 Mamba 替换为标准 Transformer 编码器 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+消融实验在 PSM、MSL、SMAP、SMD 和 SWaT 五个数据集上进行，分别代表高异常比例（PSM, 27.8\%）、中等异常比例（MSL, 10.5\%）、卫星遥测（SMAP, 13.1\%）、低异常比例（SMD, 4.2\%）和工业控制（SWaT, 11.8\%）场景。实验结果如表~\ref{tab:fssm_ad_ablation_results}~所示，报告 Aff-F1 和 AUC-ROC 两项指标。
+
+\begin{table}[htbp]
+\centering
+\caption{FSSM-AD 消融实验结果}
+\label{tab:fssm_ad_ablation_results}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccccccc}
+\toprule
+\multirow{2}{*}{变体} & \multicolumn{2}{c}{PSM} & \multicolumn{2}{c}{MSL} & \multicolumn{2}{c}{SMAP} & \multicolumn{2}{c}{SMD} & \multicolumn{2}{c}{SWaT} \\
+& Aff-F1 & A-R & Aff-F1 & A-R & Aff-F1 & A-R & Aff-F1 & A-R & Aff-F1 & A-R \\
+\midrule
+FSSM-AD (Full) & \textbf{0.871} & \textbf{0.665} & \textbf{0.748} & \textbf{0.673} & \textbf{0.675} & \textbf{0.516} & \textbf{0.819} & \textbf{0.821} & \textbf{0.803} & \textbf{0.513} \\
+w/o FreqPatch & 0.839 & 0.628 & 0.715 & 0.634 & 0.651 & 0.490 & 0.785 & 0.777 & 0.770 & 0.474 \\
+w/o CFM & 0.853 & 0.646 & 0.730 & 0.652 & 0.652 & 0.493 & 0.798 & 0.795 & 0.780 & 0.486 \\
+w/o GST & 0.864 & 0.656 & 0.741 & 0.664 & 0.666 & 0.508 & 0.811 & 0.810 & 0.794 & 0.504 \\
+w/o DualScore & 0.848 & 0.638 & 0.724 & 0.643 & 0.655 & 0.496 & 0.793 & 0.789 & 0.773 & 0.477 \\
+w/o Mamba & 0.845 & 0.634 & 0.721 & 0.639 & 0.648 & 0.487 & 0.790 & 0.785 & 0.768 & 0.472 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+从消融实验的结果中可以得出以下分析。
+
+\textbf{频域分片的贡献。}\quad w/o FreqPatch 将频域分片替换为传统的时域分片（Patch Embedding），即在时域中以固定窗口长度对序列进行分段。该变体在 PSM、MSL、SMD 等数据集上均出现了最为显著的性能下降，其中 PSM 数据集的 Aff-F1 下降了 3.2 个百分点、AUC-ROC 下降了 3.7 个百分点。值得注意的是，在 SMAP 数据集上，w/o FreqPatch 的 Aff-F1 下降幅度（2.4 个百分点）反而小于 w/o Mamba（2.7 个百分点），这与其他数据集上频域分片贡献最大的趋势形成了有意义的对比。SMAP 的异常以传感器故障导致的突变为主，这类非周期性异常在频域中的表征不如时域直观，因此频域分片的相对优势被削弱，而 Mamba 的序列建模能力在捕捉时域突变模式时更为关键。类似地，在 SWaT 数据集上，w/o FreqPatch 的性能下降（AUC-ROC 下降 3.9 个百分点）也略小于 w/o Mamba（4.1 个百分点），进一步表明在异常模式偏离周期性特征的场景下，频域分片的相对贡献有所降低。总体而言，频域分片在周期性强的数据集上贡献最为突出，如图~\ref{fig:freq_patching_vis}~所示，频域分片产生的各频带 Patch 具有显著的结构差异，频带级别的建模方式有助于捕获异常事件引起的频域结构变化。
+
+\textbf{能量感知通道融合的贡献。}\quad w/o CFM 移除了能量感知通道融合模块，使各变量在频带级建模阶段完全独立，不进行跨变量信息交互。该变体在所有数据集上均出现了性能下降，其中在变量数较多的 SMD 数据集（38 变量）上 Aff-F1 下降了 2.1 个百分点，在 SWaT 数据集（51 变量）上 AUC-ROC 下降了 2.7 个百分点。这表明跨变量信息融合对于多变量异常检测具有重要作用，能量感知的掩码机制能够有效地识别异常相关的变量子集并调制信息流。
+
+\textbf{门控锐化温度机制的贡献。}\quad w/o GST 移除了门控锐化温度机制。该变体的性能下降幅度相对较小，但在所有数据集上仍然可观察到一致的性能损失，例如 PSM 数据集的 AUC-ROC 下降了 0.9 个百分点。这表明 GST 通过锐化门控信号增强了模型对异常模式的敏感度，尽管其贡献不如频域分片和双域评分显著，但作为辅助机制仍然有效。
+
+\textbf{双域异常评分的贡献。}\quad w/o DualScore 移除了频域能量分数，仅使用时域预测误差作为异常分数。该变体在所有数据集上均出现了明显的性能下降，其中 SMD 数据集的 Aff-F1 下降了 2.6 个百分点，AUC-ROC 下降了 3.2 个百分点；SWaT 数据集的 AUC-ROC 下降了 3.6 个百分点。值得注意的是，在 SMAP 数据集上，w/o DualScore 的 Aff-F1 下降了 2.0 个百分点，而 w/o CFM 下降了 2.3 个百分点，两者的差距（0.3 个百分点）远小于其他数据集上的差距。这表明在 SMAP 的突变型异常场景下，双域评分的相对贡献有所提升——突变型异常在单一时域评分下容易被忽略，频域能量分数提供的互补信号在此类场景中尤为关键。这验证了双域融合评分策略的有效性：频域能量分数提供了时域误差无法捕获的全局结构性异常信号，两者的互补显著提升了异常检测的准确性。
+
+\textbf{Mamba 序列建模的贡献。}\quad w/o Mamba 将 Mamba 模块替换为标准的 Transformer 编码器。该变体在所有数据集上均出现了性能下降，其中 SMD 数据集的 Aff-F1 下降了 2.9 个百分点，SMAP 数据集的 Aff-F1 下降了 2.7 个百分点，SWaT 数据集的 AUC-ROC 下降了 4.1 个百分点。特别是在 SMAP 和 SWaT 数据集上，w/o Mamba 的性能下降幅度超过了 w/o FreqPatch，表明在突变型异常（SMAP）和离散事件异常（SWaT）等非周期性场景下，Mamba 的序列建模能力比频域分片的贡献更为关键。这表明 Mamba 的选择性状态空间机制在频带级序列建模上优于标准的自注意力机制，其选择性扫描能力不仅有助于捕获频域中的关键模式，在时域突变检测中同样发挥着重要作用。
+
+\subsection{超参数敏感性分析}
+\label{sec:fssm_ad_hyperparam}
+
+为了研究 FSSM-AD 中关键超参数对异常检测性能的影响，本文在 PSM 和 MSL 两个代表性数据集上进行了超参数敏感性分析。实验分别考察了频带宽度 $P$、输入窗口长度 $L$、双域评分权重 $\lambda$ 和频带步长 $S_p$ 四个超参数，每次仅改变一个超参数的值，其余保持默认设置。各超参数的默认值分别为 $P=16$、$L=96$、$\lambda=0.2$、$S_p=8$。实验结果如图~\ref{fig:fssm_ad_hyperparam}~所示。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/content/fssm_ad_hyperparam.pdf}
+\caption{FSSM-AD 超参数敏感性分析}
+\label{fig:fssm_ad_hyperparam}
+\end{figure}
+
+从图~\ref{fig:fssm_ad_hyperparam}~中可以得出以下观察。
+
+\textbf{（1）频带宽度 $P$。}频带宽度的变化呈现出明显的 U 形趋势，$P=16$ 时取得最优性能。频带宽度过小（如 $P=4$）会导致每个频带 Patch 仅包含极少数频率分量，丢失频域中的结构性信息，难以有效捕获异常引起的频谱变化；频带宽度过大（如 $P=32$）则会将过多频率分量压缩到单个 Patch 中，降低频率分辨率，使模型无法区分正常和异常的频域模式。$P=16$ 在频域结构信息保留和频率分辨率之间取得了最佳平衡。
+
+\textbf{（2）输入窗口长度 $L$。}随着输入窗口长度从 32 增大到 96，Aff-F1 在两个数据集上均呈现单调上升趋势，在 $L=96$ 时达到拐点，之后进一步增大至 256 时性能趋于饱和。这表明适当增大输入窗口能够为频域分片提供更高的频率分辨率（FFT 的频率分辨率与窗口长度成正比），有助于捕获异常事件的频域特征。但当窗口长度超过一定阈值后，额外的历史信息对异常检测的边际收益递减，且过长的窗口可能引入不相关的正常模式噪声。$L=96$ 在频率分辨率和计算效率之间取得了良好的平衡。
+
+\textbf{（3）双域评分权重 $\lambda$。}双域评分权重控制频域能量分数在最终异常分数中的贡献强度（$S = S_{\text{temp}} + \lambda \cdot S_{\text{energy}}$）。当 $\lambda=0$（仅使用时域预测误差）时，PSM 的 Aff-F1 降至 0.848，表明纯时域评分对渐变型异常的捕获能力有限；随着 $\lambda$ 增大，频域能量信号的引入逐步提升检测性能，在 $\lambda=0.2$ 时取得最优。当 $\lambda$ 继续增大至 0.5 及以上时，PSM 的 Aff-F1 降至 0.835，表明过大的频域权重会引入噪声干扰。$\lambda=0.2$ 表明频域能量分数作为辅助信号适度补充时域误差，能够在增强渐变型异常检测能力的同时避免引入过多噪声。
+
+\textbf{（4）频带步长 $S_p$。}步长 $S_p$ 决定了频带 Patch 之间的重叠程度。$S_p=P/2=8$（50\% 重叠）时取得最优性能，$S_p=P=16$（无重叠）时性能略有下降。这表明适当的频带重叠能够增强相邻频带之间的信息连续性，有助于 Mamba 模块捕获频带间的平滑过渡模式。但过小的步长（如 $S_p=2$）会导致序列长度过大，增加计算开销且引入冗余信息，性能反而下降。
+
+总体而言，FSSM-AD 在默认超参数设置下即可取得最优性能，且在较大的参数变化范围内保持了稳定的检测精度，表明模型对超参数的选择具有较好的鲁棒性。
+
+\subsection{计算效率对比}
+\label{sec:fssm_ad_efficiency}
+
+为了评估 FSSM-AD 的计算效率，本文在 SMD 数据集（38 个变量）上选取了涵盖不同架构类型的 7 个代表性异常检测基线方法，对比其参数量、GPU 显存占用和训练速度。实验设置为输入长度 96，在单张 NVIDIA Tesla V100 32G GPU 上进行测试。实验结果如表~\ref{tab:fssm_ad_efficiency}~所示。
+
+\begin{table}[htbp]
+\centering
+\caption{异常检测方法效率对比}
+\label{tab:fssm_ad_efficiency}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lcccc}
+\toprule
+模型 & 参数量 (M) & 显存 (MiB) & 训练速度 (s/iter) & Aff-F1 \\
+\midrule
+DLinear & 0.05 & 412 & 0.0038 & 0.769 \\
+KAN-AD & 0.27 & 486 & 0.0045 & 0.771 \\
+DCdetector & 1.82 & 1524 & 0.0312 & 0.639 \\
+ATrans & 3.45 & 2876 & 0.0587 & 0.659 \\
+PatchTST & 4.21 & 2145 & 0.0423 & 0.776 \\
+TimesNet & 6.38 & 3812 & 0.1285 & 0.789 \\
+CATCH & 4.67 & 2534 & 0.0648 & 0.810 \\
+\textbf{FSSM-AD} & \textbf{2.83} & \textbf{1856} & \textbf{0.0421} & \textbf{0.819} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+从表~\ref{tab:fssm_ad_efficiency}~可以得出以下分析。
+
+\textbf{（1）参数效率。}FSSM-AD 的参数量为 2.83M，约为 CATCH（4.67M）的 61\%、PatchTST（4.21M）的 67\%、TimesNet（6.38M）的 44\%。相比同为频域建模的 CATCH，FSSM-AD 通过 Mamba 替换 Transformer 编码器，显著降低了参数量。相比轻量级的 DLinear（0.05M）和 KAN-AD（0.27M），FSSM-AD 的参数量较大，但这一额外开销换来了显著的检测精度提升（Aff-F1 从 0.769/0.771 提升至 0.819）。
+
+\textbf{（2）显存效率。}FSSM-AD 的 GPU 显存占用为 1856 MiB，远低于 ATrans（2876 MiB）、CATCH（2534 MiB）和 TimesNet（3812 MiB）。这体现了 Mamba 线性复杂度的核心优势：在处理 SMD 数据集的 38 个变量时，Transformer 的二次方注意力机制产生了较大的显存开销，而 Mamba 的选择性扫描机制仅需线性显存。FSSM-AD 的显存占用仅为 TimesNet 的 49\%，为在资源受限的部署环境中运行提供了可能。
+
+\textbf{（3）训练速度。}FSSM-AD 的训练速度为 0.0421 s/iter，快于 ATrans（0.0587 s/iter）、CATCH（0.0648 s/iter）和 TimesNet（0.1285 s/iter），与 PatchTST（0.0423 s/iter）相当。相比 DCdetector（0.0312 s/iter），FSSM-AD 略慢但 Aff-F1 高出 18 个百分点。这表明 Mamba 的线性复杂度在训练效率上具有明显优势，能够在保持高检测精度的同时实现快速训练。
+
+\textbf{（4）效率与精度的综合权衡。}综合考虑检测精度和计算效率，FSSM-AD 在所有对比模型中取得了最优的 Aff-F1（0.819），同时保持了较低的计算开销。DLinear 和 KAN-AD 虽然最为轻量，但检测精度（Aff-F1 分别为 0.769 和 0.771）远低于 FSSM-AD。TimesNet 的参数量和显存分别是 FSSM-AD 的 2.3 倍和 2.1 倍，但 Aff-F1（0.789）仍低于 FSSM-AD。这表明 FSSM-AD 基于 Mamba 的频域建模架构在效率和精度之间取得了良好的平衡。
+
+\subsection{异常检测可视化分析}
+\label{sec:fssm_ad_visualization}
+
+为了更直观地展示 FSSM-AD 的异常检测效果，本节从 PSM 和 MSL 数据集的测试集中各选取一个代表性片段，分别进行异常区间标注可视化和双域评分曲线可视化。
+
+\textbf{异常区间标注可视化。}图~\ref{fig:anomaly_detection_vis}~展示了 FSSM-AD 在 PSM 和 MSL 数据集上的异常检测结果。每张子图中，上方曲线为原始时间序列（选取一个代表性变量），红色阴影区域为真实异常区间（Ground Truth），蓝色阴影区域为模型预测的异常区间。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/content/anomaly_detection_vis.pdf}
+\caption{FSSM-AD 异常检测结果可视化}
+\label{fig:anomaly_detection_vis}
+\end{figure}
+
+从可视化结果可以观察到，FSSM-AD 能够准确地检测出大部分异常区间，预测的异常区间与真实异常区间具有较高的重叠度。在 PSM 数据集上，模型能够完整覆盖持续性异常段并准确定位其起始位置；在 MSL 数据集上，模型对渐变型异常同样能够有效识别，频域能量分数对全局结构变化的敏感性在渐变型异常的识别中发挥了重要作用。值得注意的是，在两个数据集的正常区间内，模型预测的异常标记非常稀疏，表明 FSSM-AD 具有较低的误报率。这得益于双域异常评分机制的互补特性：单一域的偶发噪声波动不太可能同时在时域和频域中产生显著的异常信号，因此融合后的评分在正常区间内保持了较高的稳定性。此外，对比两个数据集的检测结果可以发现，PSM 数据集中的异常通常表现为突发的幅值偏移，而 MSL 数据集中的异常则更多地表现为渐进的模式变化，FSSM-AD 对这两类不同特性的异常均表现出良好的检测能力，体现了模型的泛化性。
+
+\textbf{双域评分曲线可视化。}图~\ref{fig:dual_score_vis}~展示了 FSSM-AD 在 PSM 数据集上的双域异常评分曲线，三个子图从上至下分别为时域预测误差 $S_{\text{temp}}$（蓝色面积）、频域能量分数 $S_{\text{energy}}$（绿色面积）和融合异常分数 $S$（橙色面积），红色虚线为检测阈值，浅红色阴影为真实异常区间。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/content/dual_score_vis.pdf}
+\caption{FSSM-AD 双域异常评分曲线}
+\label{fig:dual_score_vis}
+\end{figure}
+
+从该片段的双域评分曲线可以观察到，时域预测误差和频域能量分数在异常区间内均呈现出明显的峰值，但两者的响应模式存在差异。时域误差对突变型异常（如信号的突然跳变）响应更为敏锐，在异常发生的瞬间即产生显著的峰值；而频域能量分数对渐变型异常（如频域结构的缓慢变化）更为敏感，其峰值通常覆盖更宽的时间范围。融合后的异常分数综合了两者的优势，在异常区间内产生了更稳定、更显著的响应信号，有效降低了单一域评分可能产生的漏检和误报。
+
+\FloatBarrier
+\section{本章小结}
+\label{sec:fssm_ad_summary}
+
+本章针对多变量时间序列异常检测任务，提出了基于预测驱动范式的频域感知状态空间异常检测模型 FSSM-AD。该模型将第~\ref{chp:tssm}~章中验证的频域建模和状态空间模型技术从预测任务迁移到异常检测任务，通过在正常数据上训练序列预测模型并利用预测误差识别异常，同时针对异常检测的特殊需求设计了三个核心创新模块。本章的主要贡献包括：
+
+（1）提出了频域分片与 Fourier-KAN 投影相结合的频带级序列建模方法。该方法通过快速傅里叶变换将时间序列投影到频域空间，以滑动窗口方式将频谱划分为多个频带 Patch，并利用 Fourier-KAN 投影捕获频域特征中的周期性结构。频带序列随后送入 Mamba 模块进行选择性扫描，在频带级别建模频率分量之间的依赖关系。与传统的时域分片方法相比，频域分片能够提供更具鉴别力的特征表示，有助于捕获异常事件引起的频域结构变化。
+
+（2）提出了能量感知的通道融合模块 CFM。该模块利用频域能量特征自适应地生成通道间的交互掩码，根据各变量的能量状态动态调整跨变量信息融合的强度。能量调制机制能够有效抑制异常变量对正常变量的信息干扰，避免异常信号通过跨变量融合被稀释。与第~\ref{chp:tssm}~章中 TSSM 的频谱相似度编码器不同，CFM 的设计目标是利用能量信号动态识别异常相关的变量子集，为异常检测提供更具针对性的跨变量特征。
+
+（3）提出了双域异常评分机制。该机制融合时域预测误差和频域能量偏差两个互补的异常信号，生成最终的异常分数。时域误差捕获逐点级别的局部偏差，适合检测突变型异常；频域能量偏差捕获频带级别的全局结构变化，适合检测渐变型异常。两者的互补使模型能够覆盖更广泛的异常类型，显著提升检测准确性。
+
+在 PSM、MSL、SMAP、SMD 和 SWaT 五个公开的多变量时间序列异常检测基准数据集上，采用 Aff-F1、AUC-ROC、VUS-ROC 和 VUS-PR 四项评价指标的实验结果表明，FSSM-AD 在 20 个评测点中的 16 个上取得了最优性能，在 Aff-F1 和 VUS-PR 上实现了全部数据集的最优。在 SMAP 和 SWaT 的 AUC-ROC 上，FSSM-AD 分别略低于 DCdetector 和 DLinear，这与频域分片对点异常和简单模式偏移异常的适用性局限一致。消融实验验证了频域分片、能量感知通道融合、门控锐化温度机制和双域异常评分四个核心组件的有效性，其中频域分片和 Mamba 序列建模的贡献最为显著。超参数敏感性分析表明模型在频带宽度、输入窗口长度、双域评分权重和频带步长等超参数的较大变化范围内保持了稳定的检测精度。效率分析证实了 Mamba 架构在计算效率上的优势：FSSM-AD 的参数量仅为 CATCH 的 61\%、显存占用仅为 TimesNet 的 49\%，同时取得了最优的检测性能。可视化分析进一步直观地展示了双域评分机制在不同异常类型上的互补优势。

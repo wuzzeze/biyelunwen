@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620">
+  <style>
+    text { font-family: "SimSun", "STSong", "Songti SC", "宋体", serif; fill: #222; }
+    .box { fill: #ffffff; stroke: #333333; stroke-width: 1.5; rx: 6; ry: 6; }
+    .arrow-line { stroke: #333333; stroke-width: 1.2; fill: none; }
+    .arrow-head { fill: #333333; stroke: none; }
+    .dashed { stroke-dasharray: 6,4; }
+    .label { font-size: 13px; fill: #666666; }
+    .title { font-size: 16px; font-weight: bold; }
+    .title-sm { font-size: 14.5px; }
+  </style>
+
+  <!-- 第一章 绪论 -->
+  <rect class="box" x="340" y="20" width="280" height="48"/>
+  <text class="title" x="480" y="50" text-anchor="middle">第一章  绪论</text>
+
+  <!-- 箭头 1→2 -->
+  <line class="arrow-line" x1="480" y1="68" x2="480" y2="108"/>
+  <polygon class="arrow-head" points="480,114 475,104 485,104"/>
+
+  <!-- 第二章 -->
+  <rect class="box" x="280" y="114" width="400" height="48"/>
+  <text class="title-sm" x="480" y="144" text-anchor="middle">第二章  相关工作与理论基础</text>
+
+  <!-- 分叉线 -->
+  <line class="arrow-line" x1="480" y1="162" x2="480" y2="185"/>
+  <line class="arrow-line" x1="260" y1="185" x2="700" y2="185"/>
+
+  <!-- 左分支箭头 -->
+  <line class="arrow-line" x1="260" y1="185" x2="260" y2="225"/>
+  <polygon class="arrow-head" points="260,231 255,221 265,221"/>
+
+  <!-- 右分支箭头 -->
+  <line class="arrow-line" x1="700" y1="185" x2="700" y2="225"/>
+  <polygon class="arrow-head" points="700,231 695,221 705,221"/>
+
+  <!-- 第三章 -->
+  <rect class="box" x="100" y="231" width="320" height="48"/>
+  <text class="title-sm" x="260" y="261" text-anchor="middle">第三章  TSSM预测方法</text>
+
+  <!-- 第四章 -->
+  <rect class="box" x="540" y="231" width="320" height="48"/>
+  <text class="title-sm" x="700" y="261" text-anchor="middle">第四章  FSSM-AD检测方法</text>
+
+  <!-- 技术递进虚线箭头 3→4 -->
+  <line class="arrow-line dashed" x1="420" y1="255" x2="530" y2="255"/>
+  <polygon class="arrow-head" points="536,255 526,250 526,260"/>
+  <text class="label" x="480" y="243" text-anchor="middle">技术递进</text>
+
+  <!-- 汇合线 -->
+  <line class="arrow-line" x1="260" y1="279" x2="260" y2="302"/>
+  <line class="arrow-line" x1="700" y1="279" x2="700" y2="302"/>
+  <line class="arrow-line" x1="260" y1="302" x2="700" y2="302"/>
+
+  <!-- 汇合箭头 -->
+  <line class="arrow-line" x1="480" y1="302" x2="480" y2="342"/>
+  <polygon class="arrow-head" points="480,348 475,338 485,338"/>
+
+  <!-- 第五章 -->
+  <rect class="box" x="260" y="348" width="440" height="48"/>
+  <text class="title-sm" x="480" y="378" text-anchor="middle">第五章  系统设计与实现</text>
+
+  <!-- 箭头 5→6 -->
+  <line class="arrow-line" x1="480" y1="396" x2="480" y2="436"/>
+  <polygon class="arrow-head" points="480,442 475,432 485,432"/>
+
+  <!-- 第六章 -->
+  <rect class="box" x="340" y="442" width="280" height="48"/>
+  <text class="title" x="480" y="472" text-anchor="middle">第六章  总结与展望</text>
+
+</svg>

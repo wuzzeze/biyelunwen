@@ -1,0 +1,244 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="freq-patching-module" name="频域分片与Fourier-KAN投影">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="1" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ==================== 左半部分：频域分片模块 ==================== -->
+        <!-- 左侧大分组框 -->
+        <mxCell id="left-group" value="频域分片模块" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=14;fillColor=#f0f5ff;strokeColor=#6c8ebf;dashed=1;dashPattern=8 4;container=0;collapsible=0;strokeWidth=2;fontFamily=system-ui;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="540" height="920" as="geometry" />
+        </mxCell>
+
+        <!-- L0: 输入 x ∈ R^{N×T} -->
+        <mxCell id="input-label" value="&lt;b&gt;输入&lt;/b&gt;  $$\mathbf{x} \in \mathbb{R}^{N \times T}$$" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontFamily=system-ui;" vertex="1" parent="1">
+          <mxGeometry x="170" y="50" width="240" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- 波形示意 -->
+        <mxCell id="wave-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="200" y="80" width="180" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: 波形 → FFT -->
+        <mxCell id="e-input-fft" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#555555;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" source="wave-box" target="fft-box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- L1: FFT -->
+        <mxCell id="fft-box" value="快速傅里叶变换 (FFT)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;fontFamily=system-ui;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="160" y="140" width="260" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: FFT → 实部 -->
+        <mxCell id="e-fft-real" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#555555;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="fft-box" target="real-box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: FFT → 虚部 -->
+        <mxCell id="e-fft-imag" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#555555;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="fft-box" target="imag-box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- L2: 实部 -->
+        <mxCell id="real-box" value="&lt;b&gt;实部&lt;/b&gt;&lt;br&gt;▊▊▋▍▌▎▍▏" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontFamily=system-ui;strokeWidth=1.2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="60" y="230" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="real-label" value="$$\mathbf{X}_{real} \in \mathbb{R}^{N \times T}$$" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#1a5276;fontFamily=system-ui;" vertex="1" parent="1">
+          <mxGeometry x="70" y="310" width="160" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- L2: 虚部 -->
+        <mxCell id="imag-box" value="&lt;b&gt;虚部&lt;/b&gt;&lt;br&gt;▊▋▍▌▎▍▏▎" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f0fe;strokeColor=#4a6fa5;fontSize=11;fontFamily=system-ui;strokeWidth=1.2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="340" y="230" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="imag-label" value="$$\mathbf{X}_{imag} \in \mathbb{R}^{N \times T}$$" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#1a5276;fontFamily=system-ui;" vertex="1" parent="1">
+          <mxGeometry x="350" y="310" width="160" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: 实部 → Unfold -->
+        <mxCell id="e-real-unfold" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#555555;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="real-box" target="unfold-box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: 虚部 → Unfold -->
+        <mxCell id="e-imag-unfold" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#555555;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="imag-box" target="unfold-box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- L3: Unfold -->
+        <mxCell id="unfold-box" value="滑动窗口分片 (Unfold)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;fontFamily=system-ui;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="160" y="370" width="260" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: Unfold → 实部Patches -->
+        <mxCell id="e-unfold-rpatch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#555555;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="unfold-box" target="real-patches" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: Unfold → 虚部Patches -->
+        <mxCell id="e-unfold-ipatch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#555555;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="unfold-box" target="imag-patches" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- L4: 实部 Patches -->
+        <mxCell id="real-patches" value="▊ ▊ ▊" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=system-ui;strokeWidth=1.2;fontColor=#b8860b;" vertex="1" parent="1">
+          <mxGeometry x="60" y="460" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="rpatch-label" value="$$\mathbf{P}^{R} \in \mathbb{R}^{N \times L \times p}$$" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#1a5276;fontFamily=system-ui;" vertex="1" parent="1">
+          <mxGeometry x="70" y="530" width="160" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- L4: 虚部 Patches -->
+        <mxCell id="imag-patches" value="▊ ▊ ▊" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f0fe;strokeColor=#4a6fa5;fontSize=16;fontFamily=system-ui;strokeWidth=1.2;fontColor=#4a6fa5;" vertex="1" parent="1">
+          <mxGeometry x="340" y="460" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ipatch-label" value="$$\mathbf{P}^{I} \in \mathbb{R}^{N \times L \times p}$$" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#1a5276;fontFamily=system-ui;" vertex="1" parent="1">
+          <mxGeometry x="350" y="530" width="160" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: 实部Patches → Concat -->
+        <mxCell id="e-rpatch-concat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#555555;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="real-patches" target="concat-box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: 虚部Patches → Concat -->
+        <mxCell id="e-ipatch-concat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#555555;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="imag-patches" target="concat-box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- L5: Concat -->
+        <mxCell id="concat-box" value="拼接 (Concat)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;fontFamily=system-ui;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="160" y="600" width="260" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: Concat → Permute -->
+        <mxCell id="e-concat-permute" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#555555;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="concat-box" target="permute-box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- L6: Permute -->
+        <mxCell id="permute-box" value="维度重排 (Permute)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;fontFamily=system-ui;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="160" y="690" width="260" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="permute-label" value="$$\mathbb{R}^{N \times L \times 2p} \to \mathbb{R}^{L \times N \times 2p}$$" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#1a5276;fontFamily=system-ui;" vertex="1" parent="1">
+          <mxGeometry x="180" y="740" width="240" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- 连接虚线: 左半部分 → 右半部分 -->
+        <mxCell id="e-connect" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#888888;strokeWidth=1.5;dashed=1;dashPattern=5 3;endArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0;entryDx=0;entryDy=0;" edge="1" source="permute-box" target="right-group" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== 右半部分：Fourier-KAN 投影 ==================== -->
+        <!-- 右侧大分组框 -->
+        <mxCell id="right-group" value="Fourier-KAN 投影" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=14;fillColor=#faf5ff;strokeColor=#9673a6;dashed=1;dashPattern=8 4;container=0;collapsible=0;strokeWidth=2;fontFamily=system-ui;" vertex="1" parent="1">
+          <mxGeometry x="620" y="20" width="560" height="920" as="geometry" />
+        </mxCell>
+
+        <!-- R0: 输入 P -->
+        <mxCell id="r-input-label" value="&lt;b&gt;输入&lt;/b&gt;  $$\mathbf{P} \in \mathbb{R}^{L \times N \times 2p}$$" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontFamily=system-ui;" vertex="1" parent="1">
+          <mxGeometry x="770" y="50" width="250" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: 输入P → Linear分支 -->
+        <mxCell id="e-input-linear" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#555555;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="r-input-label" target="linear-box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: 输入P → 缩放分支 -->
+        <mxCell id="e-input-scale" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="r-input-label" target="scale-box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 线性分支: Linear(2p→D) -->
+        <mxCell id="linear-box" value="Linear(2p → D)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=1;fontFamily=system-ui;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="660" y="140" width="200" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: Linear → h_linear -->
+        <mxCell id="e-linear-hlabel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#555555;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="linear-box" target="h-linear-label" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="h-linear-label" value="$$\mathbf{h}_{linear}$$" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=2;fontColor=#1a5276;fontFamily=system-ui;" vertex="1" parent="1">
+          <mxGeometry x="710" y="230" width="100" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Fourier分支: 缩放 x/s -->
+        <mxCell id="scale-box" value="缩放  x/s" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;fontFamily=system-ui;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="940" y="140" width="200" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: 缩放 → Fourier基函数 -->
+        <mxCell id="e-scale-fourier" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="scale-box" target="fourier-basis-box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Fourier 基函数 φ(x) -->
+        <mxCell id="fourier-basis-box" value="Fourier 基函数  φ(x)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;fontFamily=system-ui;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="940" y="240" width="200" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: Fourier基函数 → V -->
+        <mxCell id="e-fourier-v" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="fourier-basis-box" target="v-linear-box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- V: Linear(2F·2p → r) -->
+        <mxCell id="v-linear-box" value="V: Linear(2F·2p → r)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;fontFamily=system-ui;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="940" y="340" width="200" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: V → U -->
+        <mxCell id="e-v-u" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="v-linear-box" target="u-linear-box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- U: Linear(r → D) -->
+        <mxCell id="u-linear-box" value="U: Linear(r → D)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;fontFamily=system-ui;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="940" y="440" width="200" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: U → h_fourier -->
+        <mxCell id="e-u-hfourier" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="u-linear-box" target="h-fourier-label" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="h-fourier-label" value="$$\mathbf{h}_{fourier}$$" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=2;fontColor=#1a5276;fontFamily=system-ui;" vertex="1" parent="1">
+          <mxGeometry x="990" y="530" width="100" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: h_linear → 融合 -->
+        <mxCell id="e-hlinear-merge" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#555555;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="h-linear-label" target="merge-circle" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: h_fourier → 融合 -->
+        <mxCell id="e-hfourier-merge" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="h-fourier-label" target="merge-circle" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 融合圆 (+) -->
+        <mxCell id="merge-circle" value="+" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=18;fontStyle=1;fontColor=#82b366;strokeWidth=2;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="870" y="620" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="merge-text" value="融合" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;fontColor=#82b366;fontFamily=system-ui;" vertex="1" parent="1">
+          <mxGeometry x="930" y="630" width="50" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- 箭头: 融合 → 输出 -->
+        <mxCell id="e-merge-output" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetSize=auto;html=1;strokeColor=#82b366;strokeWidth=2;endArrow=block;endFill=1;" edge="1" source="merge-circle" target="output-box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 输出框 -->
+        <mxCell id="output-box" value="&lt;b&gt;输出&lt;/b&gt;  $$\mathbf{E} \in \mathbb{R}^{L \times N \times D}$$" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontFamily=system-ui;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="750" y="730" width="290" height="50" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

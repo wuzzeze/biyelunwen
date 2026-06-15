@@ -1,0 +1,1105 @@
+{
+  "slide-0": {
+    "shape-0": {
+      "left": 4.65,
+      "top": 1.52,
+      "width": 7.68,
+      "height": 2.39,
+      "paragraphs": [
+        {
+          "text": "基于优化编码策略的多变量时间序列预测方法研究",
+          "alignment": "CENTER",
+          "font_size": 48.0,
+          "bold": true,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 48.0
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 8.82,
+      "top": 5.22,
+      "width": 3.28,
+      "height": 0.65,
+      "paragraphs": [
+        {
+          "text": "2025/6/26",
+          "alignment": "RIGHT",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 13.81,
+      "top": 8.68,
+      "width": 1.66,
+      "height": 0.65,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.14,
+          "overflow_bottom": 1.84
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.03
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "答辩人",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 15.41,
+      "top": 8.72,
+      "width": 0.59,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.67,
+          "overflow_bottom": 1.79
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-2": 0.03,
+          "shape-4": 0.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "：",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 15.77,
+      "top": 8.68,
+      "width": 1.42,
+      "height": 0.65,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.86,
+          "overflow_bottom": 1.84
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "吴子澳",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    }
+  },
+  "slide-1": {
+    "shape-0": {
+      "left": 4.48,
+      "top": 6.34,
+      "width": 0.66,
+      "height": 0.66,
+      "paragraphs": [
+        {
+          "text": "01",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 5.34,
+      "top": 6.27,
+      "width": 3.29,
+      "height": 0.73,
+      "paragraphs": [
+        {
+          "text": "研究背景",
+          "font_size": 32.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 10.24,
+      "top": 6.34,
+      "width": 0.66,
+      "height": 0.66,
+      "paragraphs": [
+        {
+          "text": "02",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 11.1,
+      "top": 6.27,
+      "width": 3.29,
+      "height": 0.73,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.06
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "分解编码框架",
+          "font_size": 32.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 4.48,
+      "top": 8.14,
+      "width": 0.66,
+      "height": 0.66,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 1.3
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "03",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 5.34,
+      "top": 8.07,
+      "width": 3.29,
+      "height": 0.73,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 1.3
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "通道聚类模块",
+          "font_size": 32.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 10.24,
+      "top": 8.14,
+      "width": 0.66,
+      "height": 0.66,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 1.3
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "04",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 11.1,
+      "top": 8.07,
+      "width": 3.29,
+      "height": 1.43,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.06,
+          "overflow_bottom": 2.0
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "实验结果与可行性分析",
+          "font_size": 32.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 41.6
+        }
+      ]
+    }
+  },
+  "slide-2": {
+    "shape-0": {
+      "left": 11.68,
+      "top": 2.89,
+      "width": 2.93,
+      "height": 2.89,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.28
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-1": 0.13,
+          "shape-2": 1.39
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "01",
+          "font_size": 166.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.46,
+      "top": 4.35,
+      "width": 10.41,
+      "height": 0.7,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 0.13,
+          "shape-2": 0.08
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "研究背景",
+          "alignment": "CENTER",
+          "font_size": 40.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 11.68,
+      "top": 4.26,
+      "width": 2.79,
+      "height": 0.5,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.14
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 1.39,
+          "shape-1": 0.08
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "PART ONE",
+          "font_name": "Arial",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-3": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "研究背景"
+        }
+      ]
+    }
+  },
+  "slide-4": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "现有模型的局限性"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.32,
+      "top": 1.57,
+      "width": 3.13,
+      "height": 0.7,
+      "paragraphs": [
+        {
+          "text": "仅仅擅长单一依赖",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "color": "EAB908",
+          "line_spacing": 31.2
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 8.93,
+      "top": 1.57,
+      "width": 3.04,
+      "height": 0.7,
+      "paragraphs": [
+        {
+          "text": "过拟合等问题",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "EAB908",
+          "line_spacing": 31.2
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 1.27,
+      "top": 2.55,
+      "width": 3.23,
+      "height": 3.69,
+      "paragraphs": [
+        {
+          "text": "线性模型：擅长顺序依赖，但难以捕捉复杂语义模式。",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        },
+        {
+          "text": "Transformer：通过注意力机制学习语义依赖，但缺乏时序结构归纳偏置（如位置编码无法完全弥补自注意力的排列不变性）。",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "line_spacing": 26.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 8.84,
+      "top": 2.59,
+      "width": 3.23,
+      "height": 3.68,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-5": 2.45
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "虽能同时处理顺序和语义依赖，但存在过度非线性导致的过拟合问题，且缺乏显式的交叉变量建模机制。",
+          "bullet": true,
+          "level": 0,
+          "alignment": "JUSTIFY",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "color": "000000",
+          "line_spacing": 28.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 10.01,
+      "top": 4.71,
+      "width": 3.07,
+      "height": 1.19,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-4": 2.45
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "线性模型/Transformers等",
+          "alignment": "CENTER",
+          "line_spacing": 15.6
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 10.46,
+      "top": 6.31,
+      "width": 3.07,
+      "height": 1.19,
+      "overflow": {
+        "slide": {
+          "overflow_right": 0.2
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "传统SSMs如RNN、Mamba等",
+          "alignment": "CENTER",
+          "font_size": 18.0,
+          "theme_color": "BACKGROUND_1",
+          "line_spacing": 23.4
+        }
+      ]
+    }
+  },
+  "slide-5": {
+    "shape-0": {
+      "left": 11.68,
+      "top": 2.89,
+      "width": 2.93,
+      "height": 2.89,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.28
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-1": 0.13,
+          "shape-2": 1.39
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "02",
+          "font_size": 166.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.46,
+      "top": 4.35,
+      "width": 10.41,
+      "height": 0.7,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.13
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 0.13,
+          "shape-2": 0.08
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "分解编码框架",
+          "alignment": "CENTER",
+          "font_size": 40.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 52.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 11.68,
+      "top": 4.26,
+      "width": 2.79,
+      "height": 0.5,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.14
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 1.39,
+          "shape-1": 0.08
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "PART TWO",
+          "font_name": "Arial",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-6": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "分解编码框架"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.5,
+      "top": 1.3,
+      "width": 5.17,
+      "height": 3.68,
+      "paragraphs": [
+        {
+          "text": "🧩 框架模型概述：",
+          "alignment": "JUSTIFY",
+          "bold": true,
+          "line_spacing": 18.0
+        },
+        {
+          "text": "本模型提出一种优化编码策略—分解依赖，通过双路并行，用 S - Mamba 挖掘时间依赖、使用 CCM 提取跨变量依赖；最后拼接依赖特征，输入前馈网络映射到预测任务空间，输出多变量时间序列预测结果，实现解耦依赖特征到预测结果的转化，提升模型对特征理解与建模效率。",
+          "alignment": "JUSTIFY",
+          "line_spacing": 18.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 1.5,
+      "top": 5.16,
+      "width": 5.17,
+      "height": 1.83,
+      "paragraphs": [
+        {
+          "text": "✅ S-mamba：时间依赖，包括顺序依赖和      语义依赖",
+          "line_spacing": 24.0
+        },
+        {
+          "text": "✅ CCM通道聚类模块：跨变量依赖",
+          "line_spacing": 24.0
+        }
+      ]
+    }
+  },
+  "slide-7": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "S-Mamba的设计与实现"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 0.98,
+      "top": 1.64,
+      "width": 4.08,
+      "height": 3.68,
+      "paragraphs": [
+        {
+          "text": "🧩 概述：",
+          "alignment": "JUSTIFY",
+          "bold": true,
+          "line_spacing": 18.0
+        },
+        {
+          "text": "传统 SSMs如 Mamba中的非线性激活函数如ReLU，在低信息密度的时间序列数据中易引发过拟合。移除 SSMs 中冗余的非线性操作（ Conv1D 与 SSM 层间的激活函数），保留门控机制中的非线性以保证稳定性。",
+          "alignment": "JUSTIFY",
+          "font_name": "Inter",
+          "bold": false,
+          "italic": false,
+          "line_spacing": 18.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 6.45,
+      "top": 5.45,
+      "width": 2.13,
+      "height": 0.4,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.1
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "传统Mamba结构"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 10.22,
+      "top": 5.45,
+      "width": 1.88,
+      "height": 0.4,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.1
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "S-Mamba结构"
+        }
+      ]
+    }
+  },
+  "slide-8": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "基于S-Mamba提取时间依赖"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 0.72,
+      "top": 1.31,
+      "width": 11.89,
+      "height": 4.58,
+      "paragraphs": [
+        {
+          "text": "顺序依赖建模\u000b依托 SSM 的递归结构，通过参数化矩阵设计的状态转移方程，天然保留时序数据的先后顺序特征，对比传统 Transformer 的自注意力机制因置换不变性，难以维持顺序依赖。",
+          "bullet": true,
+          "level": 0,
+          "font_name": "Inter",
+          "font_size": 24.0,
+          "bold": true,
+          "italic": false,
+          "color": "000000"
+        },
+        {
+          "text": "语义依赖强化\u000b采用 “分块策略（Patching）+ 位置编码” 组合：",
+          "bullet": true,
+          "level": 0,
+          "font_name": "Inter",
+          "font_size": 24.0,
+          "bold": true,
+          "italic": false,
+          "color": "000000"
+        },
+        {
+          "text": "分块：将长序列切分为局部片段，通过多层 Conv1D 提取短期语义单元，避免长序列语义稀释",
+          "bullet": true,
+          "level": 1,
+          "font_name": "Inter",
+          "font_size": 24.0,
+          "bold": false,
+          "italic": false,
+          "color": "000000"
+        },
+        {
+          "text": "位置编码：加入加法位置编码，嵌入时间戳信息，强化时序位置感知",
+          "bullet": true,
+          "level": 1,
+          "font_name": "Inter",
+          "font_size": 24.0,
+          "bold": false,
+          "italic": false,
+          "color": "000000"
+        },
+        {
+          "text": "示例：从电力负荷序列中识别季节性周期、趋势拐点等高层语义模式",
+          "bullet": true,
+          "level": 1,
+          "font_name": "Inter",
+          "font_size": 24.0,
+          "bold": false,
+          "italic": false,
+          "color": "000000"
+        }
+      ]
+    }
+  },
+  "slide-9": {
+    "shape-0": {
+      "left": 11.68,
+      "top": 2.89,
+      "width": 2.93,
+      "height": 2.89,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.28
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-1": 0.13,
+          "shape-2": 1.39
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "03",
+          "font_size": 166.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.46,
+      "top": 4.35,
+      "width": 10.41,
+      "height": 0.7,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.13
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 0.13,
+          "shape-2": 0.08
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "通道聚类模块",
+          "alignment": "CENTER",
+          "font_size": 40.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 52.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 11.68,
+      "top": 4.26,
+      "width": 2.79,
+      "height": 0.5,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.14
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 1.39,
+          "shape-1": 0.08
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "PART THREE",
+          "font_name": "Arial",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-10": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "通道聚合模块CCM",
+          "bold": true
+        }
+      ]
+    }
+  },
+  "slide-11": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "Cluster Assigner的具体实现"
+        }
+      ]
+    }
+  },
+  "slide-12": {
+    "shape-0": {
+      "left": 11.68,
+      "top": 2.89,
+      "width": 2.93,
+      "height": 2.89,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.28
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-1": 0.13,
+          "shape-2": 1.39
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "04",
+          "font_size": 166.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.46,
+      "top": 4.34,
+      "width": 10.41,
+      "height": 0.7,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.13
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 0.13,
+          "shape-2": 0.08
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "实验结果与可行性分析",
+          "alignment": "CENTER",
+          "font_size": 40.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 52.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 11.68,
+      "top": 4.26,
+      "width": 2.79,
+      "height": 0.5,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.14
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 1.39,
+          "shape-1": 0.08
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "PART FOUR",
+          "font_name": "Arial",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-13": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "工业数据集elevator"
+        }
+      ]
+    }
+  },
+  "slide-14": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "工业数据集elevator"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.19,
+      "top": 1.35,
+      "width": 11.26,
+      "height": 1.01,
+      "paragraphs": [
+        {
+          "text": "模型已经在工业数据集elevator完成初步验证。测试数据集使用14744台杭州市在用物联网电梯作为数据源，数据集的变量包括物联网电梯信息、运行信息、故障信息、维保信息以及天气节假日等信息，对未来一个月的全量电梯故障进行预测。"
+        }
+      ]
+    }
+  },
+  "slide-15": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "Elevator数据集实验验证"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.19,
+      "top": 1.15,
+      "width": 9.65,
+      "height": 1.92,
+      "paragraphs": [
+        {
+          "text": "由于故障预测可认为是有/无故障的二分类任务，故在各个测试模型的输出层添加一个完全一样的输出分类。以数据集中2024.3月的杭州电梯困人故障为预测目标，对于几个代表性模型进行对比实验，结果如表所示。"
+        },
+        {
+          "text": "从实验数据来看，我们的基于依赖解耦的时间序列预测模型在真实世界的多变量时间序列预测中展现出显著优势，有效率达 33.8%，远高于 PatchTST (CI) 的 22.1%、TimesNet (CD) 的 29.3% 和 TimeXer (CD) 的 26.9%。"
+        }
+      ]
+    }
+  },
+  "slide-16": {
+    "shape-0": {
+      "left": 3.87,
+      "top": 2.85,
+      "width": 8.72,
+      "height": 1.0,
+      "placeholder_type": "BODY",
+      "default_font_size": 54.0,
+      "paragraphs": [
+        {
+          "text": "请专家评委批评指正"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 8.13,
+      "top": 5.52,
+      "width": 3.28,
+      "height": 0.65,
+      "paragraphs": [
+        {
+          "text": "2025/6/26",
+          "alignment": "RIGHT",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 13.08,
+      "top": 8.98,
+      "width": 1.66,
+      "height": 0.65,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.4,
+          "overflow_bottom": 2.14
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.04
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "答辩人",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 14.67,
+      "top": 9.02,
+      "width": 0.59,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.94,
+          "overflow_bottom": 2.09
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-2": 0.04,
+          "shape-4": 0.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "：",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 15.04,
+      "top": 8.98,
+      "width": 1.42,
+      "height": 0.65,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.13,
+          "overflow_bottom": 2.14
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "吴子澳",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    }
+  }
+}

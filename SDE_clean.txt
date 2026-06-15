@@ -1,0 +1,926 @@
+--- Page 1 ---
+SDE: A Simplified and Disentangled Dependency Encoding
+Framework for State Space Models in Time Series Forecasting
+ZixuanWeng JindongHan
+TheHongKongUniversityofScienceandTechnology TheHongKongUniversityofScienceandTechnology
+(Guangzhou) HongKong,China
+Guangzhou,Guangdong,China jhanao@connect.ust.hk
+zxweng0701@gmail.com
+WenzhaoJiang HaoLiu∗
+TheHongKongUniversityofScienceandTechnology TheHongKongUniversityofScienceandTechnology
+(Guangzhou) (Guangzhou)
+Guangzhou,Guangdong,China Guangzhou,Guangdong,China
+wjiang431@connect.hkust-gz.edu.cn TheHongKongUniversityofScienceandTechnology
+HongKong,China
+liuh@ust.hk
+Abstract SDE-enhancedSSMsconsistentlyoutperformstate-of-the-arttime
+Inrecentyears,advancementsindeeplearninghavespurredthe seriesforecastingmodels.
+developmentofnumerousmodelsforLong-termTimeSeriesFore-
+CCSConcepts
+casting(LTSF).However,mostexistingapproachesstruggletofully
+capturethecomplexandstructureddependenciesinherentintime •Informationsystems→Spatial-temporalsystems;•Com-
+series data. In this work, we identify and formally define three putingmethodologies→Artificialintelligence.
+criticaldependenciesthatarefundamentaltoforecastingaccuracy:
+orderdependencyandsemanticdependencyalongthetemporal Keywords
+dimension,aswellascross-variatedependencyacrossthefeature
+Timeseriesforecasting;Disentangledencoding;Statespacemodel
+dimension.Thesedependenciesareoftentreatedinisolation,and
+improperhandlingcanintroducenoiseanddegradeforecasting ACMReferenceFormat:
+performance.Tobridgethisgap,weinvestigatethepotentialof ZixuanWeng,JindongHan,WenzhaoJiang,andHaoLiu.2025.SDE:A
+StateSpaceModels(SSMs)forLTSFandemphasizetheirinherent SimplifiedandDisentangledDependencyEncodingFrameworkforState
+advantagesincapturingtheseessentialdependencies.Additionally, SpaceModelsinTimeSeriesForecasting.InProceedingsofthe31stACM
+SIGKDDConferenceonKnowledgeDiscoveryandDataMiningV.2(KDD’25),
+weempiricallyobservethatexcessivenonlinearityinconventional
+August3–7,2025,Toronto,ON,Canada.ACM,NewYork,NY,USA,12pages.
+SSMsintroduceredundancywhenappliedtosemanticallysparse
+https://doi.org/10.1145/3711896.3737119
+timeseriesdata.Motivatedbythisinsight,weproposeSDE(Simpli-
+fiedandDisentangledDependencyEncoding),anovelframework
+KDDAvailabilityLink:
+designedtoenhancethecapabilityofSSMsforLTSF.Specifically,we
+Thesourcecodeofthispaperhasbeenmadepubliclyavailableathttps:
+firsteliminateunnecessarynonlinearitiesinvanillaSSMs,thereby
+//github.com/YukinoAsuna/SAMBA.
+improvingthesuitabilityfortimeseriesforecasting.Buildingon
+thisfoundation,weintroduceadisentangledencodingstrategy,
+1 Introduction
+whichempowersSSMstoefficientlymodelcross-variatedepen-
+dencieswhilemitigatinginterferencebetweenthetemporaland Long-termTimeSeriesForecasting(LTSF)playsacrucialrolein
+featuredimensions.Furthermore,weproviderigoroustheoretical numerousreal-worldapplications,suchasearlydisasterwarning
+justificationstosubstantiateourdesignchoices.Extensiveexper- systemsandlong-termenergyplanning[29,32,34,37].Theeffec-
+imentsonninereal-worldbenchmarkdatasetsdemonstratethat tivenessofLTSFmodelsreliesheavilyontheirabilitytocapture
+meaningfuldependenciesfromextensivehistoricalobservations.
+∗HaoLiuisthecorrespondingauthor. Asaresult,traditionalapproachesoftenleverageperiodicityand
+trendpatternstoguidemodeldesignandenhanceinterpretabil-
+Permissiontomakedigitalorhardcopiesofallorpartofthisworkforpersonalor
+ity [32]. However, the recent success of linear models [35] and
+classroomuseisgrantedwithoutfeeprovidedthatcopiesarenotmadeordistributed
+forprofitorcommercialadvantageandthatcopiesbearthisnoticeandthefullcitation patchingstrategiesinTransformers[25]suggeststhatexistingfor-
+onthefirstpage.Copyrightsforcomponentsofthisworkownedbyothersthanthe mulationsmayoverlookdeeperandmoreessentialfactorsthat
+author(s)mustbehonored.Abstractingwithcreditispermitted.Tocopyotherwise,or
+drivepredictabilityintimeseries.
+republish,topostonserversortoredistributetolists,requirespriorspecificpermission
+and/orafee.Requestpermissionsfrompermissions@acm.org. Inthiswork,werevisitthefoundationsoftimeseriesmodeling
+KDD’25,Toronto,ON,Canada bydecomposingtemporaldependenciesintothreekeyaspects:(i)
+©2025Copyrightheldbytheowner/author(s).PublicationrightslicensedtoACM.
+orderdependency,whichreflectsthesequentialstructureacross
+ACMISBN979-8-4007-1454-2/2025/08
+https://doi.org/10.1145/3711896.3737119 timesteps;(ii)semanticdependency,whichcaptureshigh-level
+
+--- Page 2 ---
+KDD’25,August3–7,2025,Toronto,ON,Canada ZixuanWengetal.
+temporalpatternsbeyondsurfacenumericalvalues;and(iii)cross- simplificationanddisentangledencodingstrategy.(1)Simplifica-
+variatedependency,whichmodelsinteractionsamongvariables tionmechanism:Weeliminateunnecessarynonlinearcomponents
+inmultivariatetimeseries.WearguethateffectiveLTSFrequires fromexistingSSMs,suchasRNNsandMamba.Ourempiricaland
+carefulmodelingofallthreedependencies.Thisprovidesaunified theoreticalanalysisshowthatsuchnonlinearitiesoftencauseover-
+lensforanalyzingexistingmodelsandtheirlimitations. fittingintimeserieswithlowsemanticcomplexity.Bysimplify-
+Currently,deepLTSFmodelstypicallyfallintothreeparadigms: ingthesecomponents,weimprovegeneralizationandrobustness
+(i)linear-andMLP-basedmodels[3,6,17,35],(ii)Transformer- acrossdatasets.(2)Disentangledencodingstrategy:Weintroduce
+basedmodels[21,23,25,32,37],and(iii)StateSpaceModels(SSMs) atheoreticallygroundeddisentangledencodingstrategythat
+(e.g.RNN-basedmodels)[14,15,18].ThemajorityofexistingLTSF explicitlyseparatestemporalandcross-variatedependencies.This
+approachesrelyoneitherMLP/linearmodelsorTransformer-based disentangleddesignreducesmutualinterferencebetweendimen-
+architectures.However,bothofthemexhibitfundamentallimita- sionsandisuniversallyapplicableacrossbothSSMandTransformer
+tionsincapturingorderandsemanticdependencies.Linearmodels backbones,enablingflexibleintegration.Throughextensiveexper-
+(e.g., DLinear [35]) excel at preserving temporal order through imentsonmultiplereal-worlddatasets,wedemonstratethatour
+point-wisemappings,butstruggletocapturesemantic-levelpat- method—SDE-Mamba,aMambavariantenhancedbyourframe-
+ternsduetotherestrictedcapacity.Transformermodels[28],in work—consistentlyachievesstate-of-the-artperformance.Notably,
+contrast,areeffectiveinlearningsemanticdependencyviaatten- SDE-Mambaadaptswelltodatasetswithvaryinglevelsofcross-
+tionmechanisms,especiallywhenenhancedwithpatchingstrate- variatecorrelation,underscoringitsrobustnessandgenerality.Our
+gies[25],butoftenlackthestructuralinductivebiasneededtopre- majorcontributionsaresummarizedasfollows:
+servesequentialorder[27,35].Despitetheuseofpositionalencod-
+• Wesystematicallyidentifyandformallydefinethreecritical
+ings,theself-attentionmechanismremainspermutation-invariant,
+typesofdependenciesintimeseriesdata,i.e.,orderdepen-
+limitingitstemporalsensitivity[27].
+dency,semanticdependency,andcross-variatedependency,
+Ontheotherhand,SSMsofferapromisingalternative.Their
+toguidethedesignofLTSFmodels.
+recursivestructurenaturallypreservesorderdependencies[12],
+• Wederivetwokeyinsights:(i)SSMs,comparedtolinear
+andrecentadvancesindeepSSMshavesignificantlyimprovedtheir
+modelsandTransformers,exhibitsuperiorcapabilityincap-
+capacitytocapturesemanticpatterns.Nevertheless,conventional
+turingbothorderandsemanticdependencies;(ii)vanilla
+SSM-basedimplementations,particularlythroughRecurrentNeural
+SSMssufferfromoverfittingwhenappliedtoLTSFdueto
+Networks(RNNs),stillsufferfromgradientvanishingandlimited
+excessivenonlinearoperations.
+parallelismwhenhandlinglong-rangesequentialdependencies,
+• Inresponse,weproposetheSDEframework,whichconsists
+makingthemlesscompetitiveforLTSFtasks[15,18].
+oftwocorecomponents:(i)asimplificationmechanismap-
+Toaddresstheseissues,twomainresearchdirectionsemerged:
+plicabletobothRNN-andMamba-basedSSMs,removing
+(i) improving the efficiency and stability of RNN-style architec-
+excessivenonlinearoperationstoimprovegeneralization;
+tures[15,18],and(ii)developingnewSSMvariantstailoredforlong-
+and(ii)atheoreticallygroundeddisentangledencoding
+rangedependencies,suchastherecentlyproposedMamba[11,26].
+strategythateffectivelyintegratescross-variatedependen-
+While these methods show promise in various sequence tasks,
+cieswhilepreservingthedynamicsofindividualvariates.
+the direct application to LTSF faces two non-trivial challenges:
+• Extensiveexperimentsvalidatetheeffectivenessofourap-
+(1) Order-semantic dependency rebalance: Mamba and sim-
+proach,withSDE-MambaachievingSOTAperformanceacross
+ilarSSMsareprimarilydesignedforlanguagemodeling,where
+multipleLTSFbenchmarks.Furthermore,ouranalysisshow-
+semanticrichnessdominates.Incontrast,timeseriesareoftenlow
+casethebroadapplicabilityofdisentangledencodingstrat-
+ininformationdensity[35]andrequirestrongermodelingofor-
+egy, offering a generalizable framework for future LTSF
+derdependency.Naivelyapplyingsucharchitecturesmayleadto
+modeldevelopment.
+imbalance,overfittingtosemanticnoisewhileignoringessential
+sequentialpatterns.(2)Cross-variatedependencymodeling:
+2 RelatedWorks
+Multivariateforecastingreliesoncapturingvariableinteractions.
+MostSSMslackexplicitmechanismsformodelingcross-variate Deeplearninghasmadesignificantadvancesinthefieldofnatural
+dependencies[13,19].However,existingcross-variatemodeling languageprocessing[7],intelligentInternetofThings[33],speech
+strategies(e.g.,Channel-Dependent(CD)methods)oftenunder- recognition[8],inspiringresearcherstorepurposethesemodels
+performcomparedtoChannel-Independent(CI)approaches[21]. for time series forecasting [37]; [32]. The mainstream methods
+Thisdiscrepancyarisesfromtheover-smoothingeffectinCDmod- forLTSFcurrentlyincludelinearmodelsandTransformer-based
+els,losingtheuniquetemporalfeaturesofindividualvariables[2]. models.Inparticular,becauseofthestrongmodelingcapability
+Whilehybriddesigns(e.g.,CI-then-CD)havebeenproposed[21], ofthetransformer,numerousworkshaveutilizedtransformers
+ourempiricalandtheoreticalanalysisdemonstratethattheystill toachievesuperiorperformance.However,applyingTransform-
+introduceredundantinformationfromweaklycorrelatedvariables, erstolongsequenceforecastingpresentstwomajorchallenges:1)
+ultimatelycompromisingforecastingperformance. computationaloverheadduetoquadraticspace-timecomplexity
+Totackletheabovechallenges,weproposeSDE,aSimplified and2)thedifficultyofcapturinglong-termdependencies.Early
+andDisentangledDependencyEncodingframeworktoenhance approachesconcentratedonmodifyingthearchitecturaldesignto
+SSMsforLTSF.Specifically,SDEconsistsoftwomajorcomponents: reducecomplexity.Forexample,LogTrans[16]introducedconvo-
+lutionalself-attentiontocapturelocalinformationwhileutilizing
+
+--- Page 3 ---
+SDE:ASimplifiedandDisentangledDependencyEncodingFrameworkforStateSpaceModelsinTimeSeriesForecasting KDD’25,August3–7,2025,Toronto,ON,Canada
+LogSparsetechniquestoreducecomplexity.Informer[37]leveraged (1) Order dependency: It refers to the temporal ordering rela-
+aself-attentiondistillationmechanismtoextendtheinputlength tionships among sequentially observed data points of a variate.
+andproposedProbSparseself-attentiontooptimizecomputation Formally,givenobservations𝑐 𝑡 and𝑐 𝑠 where𝑡 <𝑠,weomitthe
+efficiency.Furthermore,Autoformer[32]selectedadecomposed superscript𝑖of𝑐 𝑡 forbrevity.Theorderdependencyissignificant
+structuralframeworktodisintegratetimeandreplacedtraditional forpredictionif
+self-attention mechanisms with autocorrelation mechanisms to 𝐼(𝑐 𝑡;𝑐 𝑠 |𝑡,𝑠) >𝐼(𝑐 𝑡;𝑐 𝑠), (3)
+reducecomplexity.
+where𝐼(·;·)(𝐼(·;·|·))denotesthe(conditional)mutualinformation
+Recently,linearmodelshavedemonstratedsuperiorperformance
+[5].Forexample,theincreasingtrendofdailytemperaturesinthe
+withfewerparametersandhigherefficiency,promptingresearchers
+pastweekhelpspredictthatthetrendwilllikelycontinue.
+toquestionwhethertransformersaresuitableforlongsequence
+(2)Semanticdependency:Itreferstothelatentsemanticrelation-
+forecasting[35].Researchershavebegunexploringhowtolettrans-
+shipsbetweenhistoricalandfuturedatapointsofavariate.Itgoes
+formersexhibittheirpowerfulperformanceinscenarioslikenatural
+beyondthesuperficialtemporalorderinginformation,whichis
+languageprocessingandspeechbasedontheinherentpropertiesof
+morestableacrosstemporalcontexts,andrequiresmoreexpressive
+timeseries.Forexample,consideringthedistributionshiftproblem
+modelstoextract.Formally,thesemanticdependencyissignificant
+inherentintimeseries,methodslikeNon-stationarytransformers
+forpredictionifthereexistsapermutation-invariant(nonlinear)
+[22]haveappliedtechniquestostabilizeandreducetheinherent
+functionS(·)thatmapsinputstosemanticspace,s.t.,
+distributionshiftoftimeseries.Giventheinsufficiencyofsemantic
+informationatindividualtimepoints,thePatchTST[25]model, 𝐻(𝒄𝑇+1:𝑇+𝑆|O(𝒄1:𝑇),S(𝒄1:𝑇)) <𝐻(𝒄𝑇+1:𝑇+𝑆|O(𝒄1:𝑇)). (4)
+by patching to extract local information, addresses the issue of where𝐻(·|𝑋)denotestheconditionalentropyofarandomvariate
+insufficientshort-timeseriessemanticcontent,thusenrichingthe givenvariate𝑋 andO(·)includesadditionalorderdependencies
+semanticcontentofeachtoken.
+w.r.t. numericalinputs.Forinstance,periodicpatternsfacilitate
+RecentresearchshowsthatutilizingtheCIstrategytoachieve
+morepreciseforecastingofseasonaltemperaturepatternsontop
+promisingresults[25],inspiringresearcherstoexploreanewencod-
+ofthepotentialtemporaltrends.
+ingmethodthatcanconsiderbothintra-variateandinter-variate
+(3)Cross-variatedependency:Itreferstothecomplexrelation-
+interactions[3].Crossformer[36]adoptedacross-variateencoding ships between variate𝑖 and 𝑗. The cross-variate dependency is
+methodandatwo-stageattentionmechanismthatconsidersboth significantforpredictingvariate𝑖if
+timeandvariaterelationships.iTransformer[21]appliedadatain-
+versionmethod,consideringthetimeseriescorrespondingtoeach 𝐼(𝒄 𝑖 1:𝑇;𝒄𝑇 𝑖 +1:𝑇+𝑆 |𝒄 1 𝑗 :𝑇 ) >𝐼(𝒄 𝑖 1:𝑇;𝒄𝑇 𝑖 +1:𝑇+𝑆 ).
+variateasatokenandthencapturingtherelationshipsbetween Forinstance,exploitingco-evolvingtemperaturepatternsbetween
+variates using self-attention mechanisms. CARD [30] explicitly thetargetregionandadjacentregionscouldimprovetheprediction
+modelsbothcross-timedependencyandcross-variatedependency, inthetargetregion.
+wherethelatterdirectlymixesthesedependenciesateachmodel
+layer.Asaresult,CARDstillsuffersfromtheissuementionedin 4 EmpiricalExplorationofStateSpaceModel
+theintroduction,whichistheinappropriatemixingofcross-time forLTSF
+andcross-variatedependencies.
+AneffectiveLTSFmodelshouldbeabletotakeadvantageofthe
+Unlikepreviousstudies,weconductacomprehensiveanalysisof
+threetypesofdependenciesdefinedinSection3.Wefirstconduct
+theadvantagesofstatespacemodels(SSMs)inLTSFandpropose
+in-depthablationexperimentstoevaluatefourmodels:twoclassical
+SDE,anenhancedframeworkthatfullyleveragestheirstrengths.
+LTSFmodels,LinearandTransformer,aswellastwostatespace
+Incontrasttoexistingapproaches,SDE-Mambaexplicitlystates-of-
+modelsincapturingthesedependencies.
+the-art(SOTA)performanceacrossdatasetswithvaryingdegrees
+ofintervariatedependencies.
+4.1 WhyStateSpacemodel?ADeepDiveinto
+ItsSuitabilityforLTSF
+3 ProblemFormulation
+ToverifytheapplicabilityofSSMstoLTSF,weselectedSegRNN
+ProblemStatement1. Long-termTimeSeriesForecasting
+[18]andMamba[11]astworepresentativeSSMstoevaluateSSM’s
+(LTSF).ThegoalistolearnamappingfunctionF(·)thatforecasts
+thetemporalevolutionof𝑁 variatesinthefuture𝑆timestepsbased abilitytocapturesequentialdependenciesandsemanticdependen-
+ontheobservationsinthepast𝑇 timesteps,i.e., cies.Toassessthemodels’abilitytocaptureorderdependency,we
+firstmakethefollowingassumption.
+F :R𝑁×𝑇 →R𝑁×𝑆, X↦→Y, (1) Assumption1.Theperformanceofaneffectiveorderdepen-
+dencylearnerissignificantlyinfluencedbytheorderoftheinput
+sequence[35].
+X=(x1 ,...,x𝑇), Y=(x𝑇+1 ,...,x𝑇+𝑆). (2)
+AccordingtoAssumption1,agreaterperformancevariation
+wherex𝑡 = (𝑐 𝑡 1,...,𝑐 𝑡 𝑁) ∈ R𝑁 denotesthestatesof𝑁 variatesat indicatesagreaterrelianceonorderdependency.Inaddition,we
+timestep𝑡. alsoconsidertheSOTAmodel,iTransformerasoneofourbaslines.
+ItisworthnotingthatiTransformerencodestemporalrelationships
+AccurateLTSFdependsoneffectivelycapturingthefollowing using a Linear Model and then uses a Transformer encoder to
+threetypesofdependencies: capture cross-variate dependencies. Ideally, it is expected to be
+
+--- Page 4 ---
+KDD’25,August3–7,2025,Toronto,ON,Canada ZixuanWengetal.
+sensitivetoorderaswell.OurresultsinTable3showthatLinear
+model,MambaandSegRNNsurpasstheTransformerintermsof
+capturingorderdependency.ThisisbecausetheLinearmodel,as
+wellasthestate-spacemodelsMambaandSegRNN,whichprocess
+sequencesrecursively,areallpermutation-variant,i.e.,sensitive
+totheorder.Theirsensitivitytosequenceorderisstrongerthan
+thatoftheTransformer,whichreliesonthepermutation-invariant
+self-attentionmechanism.Thisincreasedsensitivityaccountsfor
+thegreaterperformancedecreaseobservedforthelinearmodel
+andMamba,asillustratedinTable3.
+Toassessthemodel’sabilitytocapturesemanticdependency,
+weintroducethesecondassumption.
+Assumption2.Patchingenhancesthesemanticdependencyof
+asequence[25].
+Forexample,asingletemperaturedatapointisinsufficientto Figure1:Sharpnessattheendofthetraining.Transformer-n
+illustrateatimepattern,butacontinuoussetoftemperaturedata referstoremovingtheactivationfunctionsinTransformer,
+overamorningperiodcanrevealvaluableinsightsintotheday’scli- andMamba-nindicatesthattheMambaremovesactivation
+mateconditions.BasedonAssumption2,wecompareeachmodel’s functions.
+performancevariationbeforeandafterapplyingthepatchingstrat-
+egytotheinputsequence.Amorepronouncedperformanceshift
+Table2:Ablationstudyonnonlinearactivationfunctionon
+post-patchingsuggestsastrongerrelianceonsemanticdependency.
+ETTm1dataset.’Original’meansvanillamodel,’-n’meansre-
+TheexperimentalresultspresentedinTable1underscoreasub-
+movingthenonlinearactivationfunctionand’Patch+’means
+stantialperformancegainintheTransformerafterapplyingthe
+usingpatching.
+patchingstrategy,significantlyoutperformingtheLinearmodel
+underthesameconditions.ThishighlightstheTransformer’ssupe-
+Models Mamba Patch+Mamba Transformer Patch+Transformer
+riorcapabilityinsemanticlearning.TheLinearmodel,constrained
+Metric MSE MAE MSE MAE MSE MAE MSE MAE
+byitslimitedexpressivepower,failstoeffectivelycapturecomplex
+semanticdependencies,furtherjustifyingtherationalebehindour Original 0.674 0.598 0.395 0.419 0.815 0.682 0.414 0.422
+experimentaldesign.Moreover,Mamba,whenintegratedwiththe Original-n 0.635 0.585 0.391 0.403 0.653 0.600 0.406 0.417
+patchingstrategy,demonstratesevengreaterimprovementsover Improvement 5.79% 2.17% 1.01% 1.41% 19.88% 12.02% 1.93% 1.18%
+theLinearmodel,achievingthebestoverallperformance.Thisre-
+sultstronglyvalidatesMamba’seffectivenessinmodelingsemantic
+4.2 ThePitfallsofNonlinearity:Overfittingin
+dependencies.Notably,asSegRNNhasalreadyestablishedtheeffi-
+DeepLTSFModels
+cacyofthepatchingstrategy,wefocussolelyonstatespacemodels
+withMambainthisanalysis. ThesuccessofLinearmodelshaspromptedresearcherstorecon-
+Tosummarize,theevaluationresultspresentedabovedemon- sidertheutilityofmorecomplexarchitectures,suchasTransform-
+stratethatSSMs,includingSegRNNandMamba,uniquelypossess ers[35].InitiallydesignedforNLPtasks,thesemodelsemphasize
+theabilitytocapturebothorderandsemanticdependencies.This semanticdependencyoverorderdependencyandincorporatemul-
+capabilitymakesthemparticularlysuitableforLTSF,wheremain- tiplenonlinearactivationfunctions.Consequently,wehypothesize
+tainingbothorderandsemanticrelationshipsiscrucial. thatthesenonlinearactivationfunctionsmayincreasetheriskof
+overfittingintimeseriesdata,whichpossesslowerinformation
+densitycomparedtonaturallanguage.
+Totestthishypothesis,wecarryoutablationstudiesusingnon-
+linearactivationfunctionsacrossmultiplebackbonemodels:Trans-
+Table1:Resultsofthelinearmodel,Mamba,andTransformer
+former,andMamba,alongwiththeirrespectivevariantsthatincor-
+w/orw/opatchingonETTm1dataset.
+porateapatchingstrategy.AsshowninTable2,includingnonlinear
+activationfunctionsnegativelyimpactsthemodel’sperformance.
+LinearModel Mamba Transformer
+Models Interestingly,removingthesefunctionsresultsinnotableperfor-
+w/opatching w/patching w/opatching w/patching w/opatching w/patching
+Metrics MSE MAE MSE MAE MSE MAE MSE MAE MSE MAE MSE MAE mance improvements. Figure 1 further illustrates this trend by
+96 0.383 0.400 0.366 0.388 0.517 0.508 0.341 0.377 0.643 0.575 0.364 0.394 showingthatsharpness—reflectingthecurvatureofthelosssur-
+192 0.413 0.415 0.400 0.404 0.575 0.546 0.378 0.399 0.805 0.664 0.394 0.404 face—istypicallyassociatedwithincreasedoverfitting.Notably,
+336 0.441 0.435 0.429 0.425 0.730 0.634 0.413 0.421 0.882 0.737 0.429 0.430 removingthenonlinearactivationfunctionleadstoareduction
+720 0.497 0.469 0.485 0.460 0.873 0.704 0.474 0.465 0.928 0.752 0.468 0.4600
+in sharpness, thereby indicating a mitigation of the overfitting
+Avg. 0.434 0.469 0.420 0.419 0.674 0.598 0.402 0.416 0.815 0.682 0.414 0.422
+problem.Thisobservationimpliesthatwhilenonlinearactivation
+functions enhance a model’s capacity forsemantic dependency
+learning,theymaysimultaneouslyimpairitsabilitytogeneralize
+fromtemporalpatternsintimeseriesdata.
+
+--- Page 5 ---
+SDE:ASimplifiedandDisentangledDependencyEncodingFrameworkforStateSpaceModelsinTimeSeriesForecasting KDD’25,August3–7,2025,Toronto,ON,Canada
+Table3:Orderdependencyanalysis.BasedonAssumption1,wecompareeachmodel’sperformancevariationbeforeandafter
+randomlyshufflingthetemporalorderoftestingdatapoints.O.MSEandO.MAEareevaluatedintheoriginaltestset.S.MSE
+andS.MAEareevaluatedintheshufflingtestset.Avg.Dropmeanstheaverageperformancedegradation.
+LinearModel Mamba SegRNN Transformer iTransformer
+Models
+Metric O.MSE S.MSE O.MAE S.MAE O.MSE S.MSE O.MAE S.MAE O.MSE S.MSE O.MAE S.MAE O.MSE S.MSE O.MAES.MAEO.MSE S.MSE O.MAE S.MAE
+1mTTE 96 0.383 0.988 0.400 0.697 0.517 0.922 0.508 0.688 0.336 0.982 0.375 0.659 0.643 0.884 0.575 0.643 0.345 0.892 0.378 0.610
+192 0.413 0.986 0.415 0.697 0.575 0.931 0.546 0.699 0.376 0.979 0.396 0.662 0.805 1.01 0.664 0.730 0.383 0.903 0.395 0.617
+336 0.441 0.987 0.435 0.698 0.730 0.957 0.634 0.703 0.402 1.070 0.415 0.699 0.882 1.12 0.737 0.817 0.423 0.923 0.420 0.630
+720 0.497 0.992 0.469 0.704 0.873 0.973 0.704 0.723 0.458 1.169 0.445 0.739 0.928 1.12 0.752 0.800 0.489 0.932 0.456 0.641
+Avg.Drop - 127.97% - 62.55% - 40.37% - 17.60% - 167.18% - 69.16% - 22.40% - 6.55% - 122.56% - 51.5%
+egnahcxE 96 0.0832 0.210 0.201 0.332 1.260 1.401 0.915 0.943 0.083 0.252 0.200 0.356 0.730 0.738 0.782 0.722 0.0869 0.242 0.207 0.358
+192 0.179 0.325 0.299 0.414 1.398 1.626 1.040 1.060 0.176 0.374 0.296 0.436 1.304 1.284 0.913 0.949 0.179 0.374 0.301 0.450
+336 0.338 0.521 0.418 0.534 1.835 1.921 1.111 1.141 0.332 0.531 0.416 0.537 1.860 1.862 1.090 1.085 0.331 0.555 0.417 0.557
+720 0.903 1.167 0.714 0.822 3.940 4.023 1.687 1.697 0.935 1.190 0.736 0.836 3.860 3.865 1.684 1.685 0.856 1.202 0.698 0.841
+Avg.Drop - 47.89% - 28.80% - 6.38% - 1.85% - 53.80% - 31.37% - -0.06% - -0.63% - 63.33% - 35.89%
+cffiarT
+96 0.656 1.679 0.403 0.882 0.634 1.859 0.363 0.967 0.651 1.634 0.327 0.850 0.788 1.846 0.467 0.918 0.396 1.945 0.271 0.976
+192 0.609 1.665 0.382 0.876 0.637 2.387 0.375 1.120 0.657 1.633 0.332 0.851 0.850 1.715 0.483 0.878 0.416 1.751 0.279 0.916
+336 0.615 1.671 0.385 0.880 0.674 2.428 0.386 1.127 0.678 1.636 0.341 0.853 0.836 1.676 0.480 0.861 0.430 1.801 0.287 0.938
+720 0.656 1.697 0.405 0.882 0.732 1.751 0.414 0.916 0.676 1.779 0.327 0.900 0.859 1.746 0.490 0.880 0.559 1.978 0.375 0.971
+Avg.Drop - 164.67% - 123.49% - 214.72% - 168.53% - 149.33% - 160.29% - 109.51% - 84.22% - 315.05% - 213.61%
+Ouranalysisfurtherrevealsthattheadverseeffectsofnonlinear Tofacilitateaclearandstructuredintroductiontoourapproach,
+activationfunctionsaremostpronouncedinTransformer-based wetakeMambaasarepresentativeexampletoillustratethe
+architectures,withMambatrailing.Interestingly,thisorderisin- detailsandproceduralstepsoftheSDEframework.Theresulting
+verselycorrelatedwiththemodel’sabilitytocaptureorderdepen- architecture,SDE-Mamba,isillustratedinFigure2.
+dency.Thisimpliesthatamodel’scapabilitytograsporderdepen-
+dencycanpartiallymitigatetheoverfittingcausedbynonlinear 5.1 SimplificationMechanismforMamba
+activationfunctions,therebyenhancingitspotentialtogeneralize
+Althoughattentionmechanismexcelinlearningsemanticdepen-
+temporalpatterns.
+dency,itsinherentpermutationinvarianceconstrainsitsabilityto
+accuratelycaptureorderdependency,despitetheuseofpsitional
+5 SDE:SimplifiedandDisentangled encoding [35]. Compared to Transformer, Mamba’s strength in
+LTSFliesinitsuseofselectiveSSMthatissimilartoself-attention
+DependencyEncoding
+butprocessestimeseriesrecursively.ThisapproachenablesMamba
+Asaforementioned,adaptingSSMstoLTSFpresentstwonon-trivial tocaptureorderdependencyandsemanticdependencysimultane-
+challenges.First,existingSSMstendtooverlyrelyonsemantic ously,asdemonstratedinSection4.1.Formally,selectiveSSMcan
+dependencies,whichmayobscuretheintrinsictemporaldynam- bedescribedas:
+ics.Second,effectivelycapturingcross-variatedependencieswith-
+outcompromisingthedistinctcharacteristicsofindividualvari- 𝒉𝑡 =A𝒉𝑡−1 +B𝒙𝑡 , 𝒚𝑡 =C𝒉𝑡 .
+ates.Toaddressthesechallenges,weproposeSDE(Simplifiedand
+whereA∈R𝑁×𝑁 ,andB,C∈R𝑁×𝐷
+arelearnableparametersthat
+DisentangledDependencyEncoding),whichconsistsoftwocore
+components,eachdesignedtomitigateoneoftheseissues.
+mapinputsequence𝒙𝑡
+∈R𝐷
+tooutputsequence𝒚𝑡
+∈R𝐷
+through
+Thefirstcomponent,SimplificationMechanism,ismotivatedby
+anhiddenstate𝒉𝑡
+∈R𝑁
+.Inparticular,AandBarethediscretized
+formsofAandBusing𝚫forseamlessintergrationdeeplearning.
+ouranalysisofMamba’strainingdynamicsinSection4.2,where
+Thediscretizationfunctionsfortheinputtimeseriesaredefinedas:
+weidentifyanoverfittingissuestemmingfromexcessivenonlinear
+activation.Inspiredbythisobservation,weintroduceastructured A=exp(ΔA), B=(𝚫A)−1(exp(𝚫A)−I)·𝚫B.
+simplificationstrategythatremovesunnecessarynonlinearopera-
+tionstraditionallyusedforlearningcomplexrepresentations. BasedondiscreteSSMthathasbeentheoreticallyproventocapture
+The second component is a theoretically grounded disentan- long-rangeorderdependency[12],Mambaintroducesaselection
+gled dependency encoding strategy, which effectively disentan-
+mechanismthatmakesB,Cand𝚫datadependent,allowingitto
+glestemporal(orderandsemanticdependencies)andcross-variate capturesemanticdependencyaswell:
+dependencies.Unlikeconventionalapproachesthatencodethese
+B=Linear𝑁(𝒙𝑡), C=Linear𝑁(𝒙𝑡), 𝚫=softplus(Linear𝑁(𝒙𝑡)).
+dependenciessequentially—oftenleadingtoentangledrepresen-
+tationsthatdilutemeaningfulrelationships—ourframeworkex- InadditiontotheslectiveSSM,eachMambalayerconsistsof
+plicitlymodelstheminparallel.Thisdisentanglementensuresthat twobranches.TheleftbranchshowinFigure3isexpressedas:
+cross-variateinteractionsarecapturedeffectivelywhilepreserving
+thedistincttemporaldynamicsofeachvariate.
+𝒙𝑡 ′ =SelectiveSSM(𝜎(Conv1D(Linear(𝒙𝑡)))).
+
+--- Page 6 ---
+KDD’25,August3–7,2025,Toronto,ON,Canada ZixuanWengetal.
+Figure2:TheoverallframeworkofSDE-Mamba. Figure3:AS-Mambablock.
+Thisbranchisdesignedtoefficientlycapturebothorderandseman- thecross-timeandcross-variatedependencies,wedisentanglethe
+ticdependencies.BuildingonouranalysisinSection4.2andthe tensoralongthetemporaldimensionasE
+𝑖
+𝑡𝑖𝑚𝑒
+∈R𝐽×𝐷
+andalong
+proposedSimplificationMechanism,weeliminatethenonlinear thevariatedimensionasE 𝑖 𝑣𝑎𝑟 ∈R𝑁×𝐷 .
+activationfunctionbetweentheConv1DandSSMlayersinMamba, Cross-time Dependency Modeling. To accurately capture
+leadingtothedevelopmentofS-Mamba.Thisdesignchoiceeffec- cross-timedependency,weindependentlymodeleachvariate.First,
+tivelymitigatestheoverfittingissue,as1Dconvolution,similartoa we introduce the learnable additive position encoding Wpos ∈
+linearlayer,issufficientlyexpressivetocapturecomplextimeseries R𝐽×𝐷 toenhancetheorderinformationofthepatches,modifying
+representationswithoutintroducingunnecessarynonlinearity. theembeddingasE 𝑖
+time
+←E 𝑖
+time
++Wpos,whereE 𝑖
+time
+∈R𝐽×𝐷 .Sub-
+Theremainingpartistheimplementationofagatingmechanism sequently,weprocesseachchannelindependentlythroughasingle
+andresidualoperation,whichcanbewrittenas: F block,equippedwithresidualconnectionsandLayerNormaliza-
+𝒚=LayerNorm(𝒙𝑡 ′⊗(𝜎(Linear(𝒙𝑡)))+𝒙𝑡). tion(LN)[1],formulatedasE 𝑖 time =LN(F(E 𝑖 time )+E 𝑖 time ).Here,F
+representsagenericsequenceencoder,whichcanbeinstantiatedas
+Noticethatweretainthenonlinearactivationwithinthegating aTransformer,Mamba,orRNN,dependingonthespecificmodeling
+mechanism(rightinFigure3)toensurethestabilityandrobustness needs.Inourpresentimplementation,weutilizeS-Mambaasthe
+ofthelearningprocess[4,11]. encoder.Thisprocesseffectivelyextractsbothorderandsemantic
+dependenciesforeachvariate,producingapatchrepresentation
+5.2 DisentangledDependencyEncoding Etime ∈R𝑁×𝐽×𝐷 enrichedwithtemporalinformation.
+PreviousCDapproachesencodecross-timedependency(orderand Cross-variateDependencyModeling.Existingapproaches
+semanticdependencies)andcross-variatedependencysequentially. to modeling cross-variate dependency often entangle temporal
+However,thisparadigmcanintroducelessrelevantcross-timede- andvariateinformation,therebyblurringthedistinctionbetween
+pendencyfromothervariates,negativelyimpactingtheinforma- individualchannels[21].Thisentanglementcandegrademodel
+tivenessoftheembeddingforthetargetvariate.Toaddressthis, performancebyintroducingspuriouscorrelationsandreducingthe
+weproposeatheoreticallysounddisentangledencodingstrategy informativenessoflearnedrepresentations.Toovercomethislimita-
+thatprocessescross-timeandcross-variatedependenciesinparallel. tion,weproposeaunifiedcross-variatedependencyencoderwithin
+Byaggregatinginformationfrombothdimensionsandmapping ourdisentangleddependencyencodingstrategy,designedtodis-
+themintoaunifiedspace,ourstrategyensuresthatthesedependen- entanglethesedependenciesandpreservethestructuralintegrity
+ciesarefullyleveragedwhileminimizingthenegativeinterference ofeachvariate.Inparticular,thisencoderisamodularcomponent
+betweenthem. thatcanbeinstantiatedwithvariousarchitectures,suchasMamba,
+Dependency-specificEmbedding.Theintricateinteractions Transformers,orRNNs,allowingforadaptabilitytodifferentmod-
+withinmultivariatetimeseriesmakedisentanglingcross-timeand elingparadigms.
+cross-variate dependencies a complex challenge. Analyzing the Inourcurrentinstantiation,weemployS-Mambaasthecross-
+inputsofFigure2,weobservethatdifferentvariatesexhibitvarious variatedependencyencoder.SSMs,includingMambaandRNNs,
+periodicitiesandvaluerangesbutshowevidentregularityinlocal inherentlyprocessinputssequentially,whichisnotnaturallysuited
+changes.Thisinsightmotivatedustoconsiderdependenciesfrom forcapturingunorderedcross-variatedependency.Toaddressthis,
+thesubserieslevel.Consequently,wedividethe𝑖-thvariatetime weadaptS-Mambatooperateonanunorderedsetofvariatesby
+seriesc 𝑖 intoseveralpatchesC 𝑖 𝑝 ∈ R𝐽×𝑃 ,where𝐽 isthenumber simplyapplyingittoarandompermutationofthevariateorder.
+ofpatchesand𝑃 referstothelengthofeachpatch.Subsequently, Formally, given an input sequence E 𝑖 var ∈ R𝑁×𝐷 , we apply
+weusealinearprojectionW𝑝 ∈ R𝑃×𝐷 tomapeachpatchinto S-Mamba over a randomly permuted variate order, generating
+the𝐷dimensionalembeddingspaceasE 𝑖 ∈R𝐽×𝐷.Thereafter,we thetransformedrepresentationE 𝑖
+fo
+.Toeffectivelyintegratecross-
+concatenatetheembeddingsofthepatchintoatensorE∈R𝑁×𝐽×𝐷 , variatedependencywhilepreservingthedistinctcharacteristics
+where𝑁 denotesthenumberofvariates.Toseparatelycapture ofeachvariate,weindependentlyprocesspatchescorresponding
+
+--- Page 7 ---
+SDE:ASimplifiedandDisentangledDependencyEncodingFrameworkforStateSpaceModelsinTimeSeriesForecasting KDD’25,August3–7,2025,Toronto,ON,Canada
+to the same time step along the variate dimension, formulated Datasets.Weconductexperimentsonninereal-worlddatasets
+asE 𝑖 =LN(E 𝑖 +E 𝑖 ).Thisencodingstrategyproducespatch following [21]: (1) ECL, (2) ETTh1, (3) ETTh2, (4) ETTm1, (5)
+var fo var
+representations Evar ∈ R𝐽×𝑁×𝐷 , effectively capturing complex ETTm2,(6)Exchange,(7)Traffic,(8)Weather,(9)Solar-Energy.
+cross-variatedependencieswhilemaintainingadisentangledand Baselines.Wecarefullyuse14popularLTSFforecastingmod-
+structuredrepresentation. elsasourbaselinesandcitetheirperformancefrom[21]ifappli-
+UnifiedRepresentationforForecasting.Afterdisentangling cable.Ourbaselinesinclude(1)PretrainedLanguagemodel-based
+andseparatelycapturingcross-timeandcross-variatedependencies, model:FTP([39]);(2)Transformer-basedmodels:Autoformer[32],
+weconcatenatethecorrespondingrepresentationsandutilizea FEDformer[38],Stationary[22],Crossformer[36],PatchTST[25],
+Feed-ForwardNetwork(FFN)toaggregateandmapthemintoa iTransformer[21],CARD[30];(3)Linear-basedmodels:DLinear
+unifiedspace:E𝑜 =FFN(E𝑡𝑖𝑚𝑒||E𝑣𝑎𝑟) ∈R𝑁×𝐽×𝐷 .Inthisway,we [35],TiDE[6],RLinear[17];(5)RNN-basedmodel:SegRNN[18];
+obtainpatchrepresentationsthatcapturethreekeydependencies and(4)TCN-basedmodels:SCINet[20],TimesNet[31].
+withoutintroducingharmfulinterference.Finally,weuseaflatten
+layerwithalinearheadtomapthesepatchrepresentationsE 𝑜 to
+thefinalpredictionresultZ∈R𝑁×𝑆
+.
+TheoreticalDiscussions.Finally,wetheoreticallyanalyzethe 6.1 ExperimentDetails
+sufficient expressiveness of our disentanglement strategy com-
+AllexperimentsareimplementedusingPyTorchonasingleNVIDIA
+pared to LSTF models that alternatively encode cross-time and
+A40 GPU. We optimize the model using ADAM with an initial
+cross-variatedependencies.Tobeginwith,letΦ:R𝐽×𝐷 →R𝐽×𝐷
+learningrateintheset{10−3,5×10−4,10−4}andL2loss.Thebatch
+and Ψ : R𝑁×𝐷 → R𝑁×𝐷 denote a cross-time encoder and a sizeisuniformlysetto{32−128},dependingonthemaximum
+cross-variate encoder, respectively. With a little abuse of nota- GPUcapacity.Toensurethatallmodelscanbefittedeffectively,
+tion,abroadcastingmechanismwillbeappliedwhenencoding thenumberoftrainingepochsisfixedat10withanearlystopping
+3Dtensorinputs.Thenourdisentangledmodelcanbedenotedas mechanism.Bydefault,ourSDE-Mambaencodesboththetime
+F𝑑(·) = FFN(Φ(·)||Ψ(·)),whichencodesthetwotypesofdepen-
+andvariatedimensionsusingasingle-layerSDE-Mambaencoding,
+denciesinparallel.BasedonTheorem3.5in[10]andtheevidence withapatchlengthof16andastrideof8.
+from[21],wefocusoncomparingourmodelwithtime-then-variate Thebaselinemodelsweuseforcomparisonareimplemented
+LSTFmodels,whichcanbedefinedas F𝑡𝑡𝑣(·) = FFN(Ψ(Φ(·))). basedontheTimeSeriesLibrary([31])repository,andtheyarerun
+Withoutlossofgenerality,weonlyconsiderthesingle-layerset- withthehyperparametersettingstheyrecommend.ForCARD,we
+ting.Wefurtherassumethatthecross-timeencoderΦ(·)canbe
+downloadthemodelfromhttps://github.com/wxie9/CARD/tree/main,
+decomposedintoΦ(·)=𝜙(O(·),S(·))+Z(·),whereO(·)andS(·)
+bututilizethesametraininglossastheothermodels(i.e.,theTime
+extractorderandsemanticdependencyrespectively,Z(·)isthe
+SeriesLibraryGitHubrepository)recommendforafaircompari-
+noisycomponent,and𝜙(·) isamapping.Letc 𝑖 := c 𝑇 𝑖 +1:𝑇+𝑆 for son.Additionally,thefullresultsofthepredictionscomefromthe
+simplicity.Ourmaintheoremisasfollows. outcomesreportedbytheiTransformer([21]),ensuringfairness.
+Theorem1. Foranyvariate𝑖,1 ≤ 𝑖 ≤ 𝑁, if(1)𝐼(c 𝑖 ;Z(E)𝑗|
+O(E)𝑗,S(E)𝑗)=0,∀1≤ 𝑗 ≤𝑁 and(2)thedependenciesofdifferent
+variatessatisfy𝐼(c 𝑖 ;S(E)−𝑖|Φ(E)𝑖,O(E)−𝑖) ≤ 𝜖 forsome𝜖 ≥ 0,
+whereO(E)−𝑖 (S(E)−𝑖
+)denotestheorder(semantic)dependenciesof
+6.2 Long-TermTimeSeriesForecasting
+variates except from the𝑖-th one, then the informativeness of the Table4presentsthemultivariatelong-termforecastingresults.In
+representationsoutputbythedisentangledmodelandthetime-then- general,SDE-Mambaoutperformsallbaselinemethods.Specifically,
+variatemodelsatisfy𝐻(c 𝑖|F𝑑(E)𝑖) ≤𝐻(c 𝑖|F𝑡𝑡𝑣(E)𝑖)+𝜖. fortheETTdataset,whichexhibitsweakcross-variatedependency,
+modelsusingtheCDstrategy,suchasiTransformerandCross-
+PleaserefertoAppendixAfordetailedproof.Intuitively,given
+former, underperform the models that use the CI strategy (e.g.,
+theassumptionthatcross-timeencodingcannotextractmorein-
+PatchTST).However,SDE-Mamba,whichintroducescross-variate
+formativesemanticdependenciesfromtheembeddingsofother
+dependency through a disentangled encoding strategy, demon-
+variatesforforecastingthefutureofthetargetvariate,ourdisentan-
+stratessuperiorperformanceoverallmodelsthatusetheCIstrat-
+glementstrategycanextractsufficientdependencieswhilereducing
+egy.Fordatasetswithsignificantcross-variatedependency,suchas
+interferencebetweencross-timeandcross-variateencodingpro-
+Weather,ECL,andTraffic,SDE-Mambaalsoperformscomparable
+cesses.Morediscussionsontherationalityoftheassumptioncan
+toorsuperiortotheSOTAiTransformer.Furthermore,thetable
+befoundinAppendixA.2
+highlightsaremarkableperformanceboostofSDE-SegRNNover
+itspredecessor,SegRNN,reinforcingtheefficacyofourSDEframe-
+6 Experiments
+workinimprovingstate-spacemodels(SSMs).Forinstance,onthe
+WecomprehensivelyevaluatetheproposedSDEframework’sper- Solar-Energydataset,SDE-SegRNNreducestheMSEfrom0.239
+formanceandefficiencyinLTSFandanalyzetheeffectivenessof (SegRNN)to0.225,whileonTraffic,itimprovestheMSEfrom0.670
+eachcomponent.Meanwhile,weextendourdisentangledstrategy (SegRNN)to0.622,confirmingitsabilitytoenhancepredictiveaccu-
+toothermodels,validatingtheproposedframework’suniversality. racyacrossdiversedatasets.Theseresultsvalidatetheeffectiveness
+Webrieflylistthedatasetsandbaselinesbelow.Theimplementation ofourproposedframeworkinadvancingmultivariatelong-term
+detailsareprovidedinAppendix6.1. forecasting.
+
+--- Page 8 ---
+KDD’25,August3–7,2025,Toronto,ON,Canada ZixuanWengetal.
+Table4:Multivariateforecastingresultswithpredictionlengths𝑆 ∈{96,192,336,720}andfixedlookbacklength𝑇 =96.Results
+areaveragedfromallpredictionlengths.FullresultsarelistedinTable8.
+Models SDE-Mamba SDE-SegRNN SegRNN CARD FTP iTransformer RLinear PatchTST Crossformer TiDE TimesNet DLinear SCINet FEDformer Stationary Autoformer
+(Ours) (Ours) [2023] [2024b] [2023] [2023] [2023] [2022] [2022] [2023] [2022] [2023] [2022b] [2022] [2022a] [2021]
+Metric MSE MAE MSE MAE MSE MAE MSE MAE MSEMAE MSE MAE MSEMAE MSEMAE MSE MAE MSEMAE MSEMAE MSE MAE MSEMAE MSEMAE MSEMAE MSE MAE
+ECL 0.1720.268 0.173 0.271 0.189 0.282 0.204 0.291 0.2100.2910.178 0.270 0.2190.2980.2050.2900.244 0.334 0.2510.3440.1920.295 0.212 0.3000.2680.3650.2140.3270.1930.2960.2270.338
+ETTh1 0.443 0.432 0.428 0.435 0.4260.431 0.500 0.474 0.4500.4390.454 0.447 0.4460.4340.4690.4540.529 0.522 0.5410.5070.4580.450 0.456 0.4520.7470.6470.4400.4600.5700.5370.4960.487
+ETTh2 0.3630.392 0.372 0.401 0.383 0.416 0.398 0.416 0.3850.4110.383 0.407 0.3740.3980.3870.4070.942 0.684 0.6110.5500.4140.427 0.559 0.5150.9540.7230.4370.4490.5260.5160.4500.459
+ETTm1 0.3780.394 0.388 0.405 0.393 0.408 0.409 0.407 0.3920.4010.407 0.410 0.4140.4070.3870.4000.513 0.496 0.4190.4190.4000.406 0.403 0.4070.4850.4810.4480.4520.4810.4560.5880.517
+ETTm2 0.276 0.3220.275 0.322 0.283 0.335 0.288 0.332 0.2850.3310.288 0.332 0.2860.3270.2810.3260.757 0.610 0.3580.4040.2910.333 0.350 0.4010.5710.5370.3050.3490.3060.3470.3270.371
+Exchange 0.356 0.401 0.378 0.411 0.382 0.412 0.395 0.421 0.3680.4060.360 0.403 0.3780.4170.3670.4040.940 0.707 0.3700.4130.4160.4430.3540.4140.7500.6260.5190.4290.4610.4540.6130.539
+Traffic 0.4220.276 0.622 0.309 0.670 0.332 0.481 0.321 0.5110.3340.428 0.282 0.6260.3780.4810.3040.550 0.304 0.7600.4730.6200.336 0.625 0.3830.8040.5090.6100.3760.6240.3400.6280.379
+Weather 0.249 0.278 0.250 0.298 0.256 0.302 0.2490.2760.2670.2870.258 0.278 0.2720.2910.2590.2810.259 0.315 0.2710.3200.2590.287 0.265 0.3170.2920.3630.3090.3600.2880.3140.3380.382
+Solar-Energy 0.229 0.2530.225 0.266 0.239 0.282 0.245 0.277 0.2690.3040.233 0.262 0.3690.3560.2700.3070.641 0.639 0.3470.4170.3010.319 0.330 0.4010.2820.3750.2910.3810.2610.3810.8850.711
+6.3 AblationStudy notproperlymodeledandintroducedcross-variatedependency,
+Toverifytherationaleforremovingthenon-linearactivationfunc- whereasourstrategyeffectivelymitigatestheseissues.Therefore,
+tionandthedisentangledencodingstrategy,wechooseourpro- thisdisentangledencodingstrategyisamodel-agnosticmethod
+posed SDE-Mamba as the SOTA benchmark and develop three andcouldpotentiallybeintegratedwithothermodels.
+variantmodels.Figure4showsthatSDE-Mambaconsistentlyout-
+performsothervariants.Excludingeitherthenonlinearactivation 6.5 EfficiencyAnalysisofSDE-Mamba
+functionoranybranchofthedisentangledencodingstrategyre- First,thetimecomplexityofeachMambablockis𝑂(𝐷2𝑇+𝐷𝑇log𝑇)
+sultsinaperformancedecline,demonstratingtheeffectivenessof ([9,11]),where𝐷 isthedimensionoftokenembeddingsand𝑇
+ourarchitectureandstrategy.Afterincorporatingthepatchtech- isthelengthoftokens.AsaSDE-Mambablockonlyremovesthe
+nique,theimpactofthenonlinearactivationfunctiondecreased. nonlinearactivationbeforetheselectionmechanism,itpossesses
+Thisoccursbecausethepatchtechniqueenrichestheinformation thesametimecomplexity.Next,weconsiderthetimecomplex-
+availableforeachtoken,therebyenhancingthecaptureofsemantic ityofthedisentangledmodeling.(i)Thelinearprojectioninthe
+dependency.Additionally,ouranalysisshowsthatremovingthe tokenizationprocesstakestime𝑂(𝑁𝐽𝑃𝐷).(ii)IntheCIlearning,
+cross-variatedependencyencodingbranchleadstoamoresignifi- the token length is the variate number 𝑁, thereby taking time
+cantperformancedegradationontheTrafficdatasetcomparedto 𝑂(𝑁(𝐷2𝐽 +𝐷𝐽log𝐽)).(iii)IntheCDlearning,thedimensionof
+otherdatasets.Thisresultisintuitive,asvariatesintrafficscenarios tokenembeddingsbecomesthepatchnumber𝐽,whilethetoken
+typicallyexhibitstronginterdependencies[13]. length becomes the hidden dimension 𝐷. Considering the bidi-
+rectionaldesign,ittakestime𝑂(2𝐽(𝐷2𝑁 +𝐷𝑁log𝑁)).(iv)The
+FFN-basedaggregationoperationandthefinalpredictionheadtake
+time𝑂(𝑁𝐽𝐷2+𝑁𝐽𝐷𝑆).Ingeneral,thetimecomplexityofSDE-
+Mambais𝑂(𝑁𝐽𝑃𝐷+𝑁(𝐷2𝐽+𝐷𝐽log𝐽)+2𝐽(𝐷2𝑁 +𝐷𝑁log𝑁)+
+(𝑁𝐽𝐷2+𝑁𝐽𝐷𝑆)) =𝑂(𝐷2·𝑁𝐽 +𝐷·𝑁𝐽log(𝑁𝐽)).Thisvalidates
+thatSDE-Mambamaintainsthenearlineartimecomplexityw.r.t.
+ofthepatchnumberandthevariatenumber,akeymeritofMamba,
+whilealsoinheritingtheefficiencyofthepatchingstrategy.
+Inaddition,weprovideadetailedefficiencycomparisonbetween
+Figure4:Ablationstudyofremovingnonlinearactivation SDE-Mambaandthebaselinemodels.AsshowninTable7,SDE-
+functionanddisentangledencodingstrategyinSDE-Mamba. Mambaachievesbothafastertrainingspeedandasmallermemory
+4casesareinclude:1)SDE-Mamba;2)SDE-Mambawithout usagecomparedtomanySOTAtransformer-basedmodels,suchas
+timeencoding;3)SDE-Mambawithoutvariateencoding;4) PatchTSTandCrossformer,whichalsoemployattentionmecha-
+Mambawithdisentangledencoding. nismsintemporaldimensions.Furthermore,SDE-Mambaexhibits
+amuchsmallerincreaseinmemoryconsumptionandtrainingtime
+asinputlengthsgrow,underscoringitssuperioroverallefficiency.
+6.4 EvaluatingtheUniversalityofDisentangled
+EncodingStrategy 6.6 Short-TermForecasting
+WeutilizeTransformerandtheirvariants,includingInformer[37] Inadditiontolong-termforecasting(LTSF),wealsoevaluatethe
+andPatchTST[25],tovalidatetheuniversalityofourproposed proposedSDE-Mambaframeworkonashort-termforecastingtask
+disentangledencodingstrategy.Table6hasdemonstratedourstrat- usingtheM4dataset[24],whichcomprises100,000univariatetime
+egyiseffectivenotonlyforMambabutalsoforTransformer-based seriesfrommarketingdomainssampledatyearly,quarterly,and
+models.Significantimprovementsindicatethatthesemodelshave monthlyfrequencies.AsshowninTable5,thefullSDE-Mamba
+
+--- Page 9 ---
+SDE:ASimplifiedandDisentangledDependencyEncodingFrameworkforStateSpaceModelsinTimeSeriesForecasting KDD’25,August3–7,2025,Toronto,ON,Canada
+Table5:PerformancecomparisonofSDE-Mambaandablation ([25]).Asaresult,SOTAtransformer-basedmodels,suchasiTrans-
+variants.4casesareinclude:1)SDE-Mamba;2)SDE-Mamba formerandPatchTST,haveimprovedtheirdesigntomoreeffec-
+withouttimeencoding;3)SDE-Mambawithoutvariateencod- tivelyutilizealongerlookbackwindow.InevaluatingSDE-Mamba,
+ing;4)Mambawithdisentangledencoding. weexploretwokeyquestions:(1)CanSDE-Mambaeffectivelytake
+advantageofalongerlookbackwindowtoachievemoreaccurate
+SDE-Mamba w/ovariat w/otime w/af iTransformer forecasting?(2)Ifso,howdoesitsperformancecomparetoother
+SMAPE 12.129 12.492 12.279 12.323 12.706 modelsthatcanalsoutilizealongerlookbackwindow?Forcom-
+MASE 14.383 14.876 14.632 14.590 15.269 parison,weselectfourbaselinemodels—DLinear,PatchTST,and
+MAPE 1.652 1.697 1.661 1.693 1.737 iTransformer.Thesemodelshavebeenproventoutilizeextended
+OWA 0.878 0.904 0.887 0.897 0.923
+alookbackwindoweffectively([21,25]).AsshowninFigure5,
+weobserveasteadydecreaseinMSEasthelookbackwindowin-
+creases,confirmingSDE-Mamba’scapacitytolearnfromlonger
+modelconsistentlyachievesthebestperformanceacrossallfour
+temporalcontexts.Moreover,whilebothSDE-Mambaandthebase-
+metrics,demonstratingitsstronggeneralizationabilitybeyondthe
+linemodelscaneffectivelytakeadvantageofalongerlook-back
+LTSF setting. We further conduct ablation studies to assess the
+window,SDE-Mambaconsistentlydemonstratessuperioroverall
+roleofeachcomponent.Allvariantsshowperformancedropsin
+performance.
+mostmetrics,highlightingthenecessityofbothtimeandvariate
+encodingformodelingtemporalandfeature-specificpatterns.
+Table6:Performancegainsofourdisentangledencoding
+strategyonMAEandMSE.
+Transformer PatchTST Informer
+Models
+Metric MSE MAE MSE MAE MSE MAE
+Original 0.997 0.797 0.469 0.454 1.060 0.791
+ETTh1 +disentangled 0.481 0.477 0.450 0.439 0.489 0.485
+Promotion 51.8% 42.2% 4.05% 3.31% 53.9% 38.7% Figure5:Forecastingperformancewiththelookbacklength
+Original 0.773 0.656 0.387 0.400 0.870 0.696 𝑇 ∈{48,96,192,336,720}andfixedpredictionlength𝑆 =96.
+ETTm1 +disentangled 0.454 0.461 0.383 0.396 0.470 0.459
+Promotion 41.3% 29.7% 1.03% 1.00% 46.0% 34.1% 7 ConclusionsandFutureWork
+Original 0.657 0.572 0.259 0.281 0.634 0.548 Inthispaper,weidentifyandrigorouslydefinethreecrucialdepen-
+Weather +disentangled 0.258 0.279 0.248 0.278 0.271 0.330 denciesintimeseries:orderdependency,semanticdependency,and
+Promotion 60.7% 51.2% 4.25% 1.08% 57.3% 39.8% cross-variatedependency.Basedonthesedependencies,weexam-
+inethethreelimitationsofexistingtimeseriesforecastingmodels:
+Table 7: Efficiency Analysis: The GPU memory (MiB) and (1)Theinabilitytocaptureorderandsemanticdependenciessimul-
+speed(runningtime,s/iter)ofeachmodelonTrafficdataset.
+taneously.(2)Thepresenceofoverfittingissues.(3)Theimproper
+Memmeansmemoryfootprint.
+introductionofcross-variatedependency.Wefurtherempirically
+verifythesuperiorityofstatespacemodelasanalternativetolinear
+InputLength 96 336 720 andTransformermodels,despiteitsredundantnonlinearactiva-
+tionfunctions.Buildingontheseinsights,weproposeSDE,anovel
+Models Mem Speed Mem Speed Mem Speed
+frameworkdesignedtoenhancethecapabilityofSSMsforLTSF.
+SDE-Mamba 2235 0.0403 2275 0.0711 2311 0.1232
+Experimentally,SDE-MambaachievesSOTAperformance,validat-
+PatchTST 3065 0.0658 12299 0.2382 25023 0.4845
+ingtherationalityandefficacyofourmethoddesigngroundedin
+iTransformer 3367 0.0456 3389 0.0465 3411 0.0482
+richempiricalfindings.Oureffortsfurtherdemonstratethegreat
+DLinear 579 0.0057 619 0.0082 681 0.0139
+TimesNet 6891 0.2492 7493 0.4059 9807 0.6289 potentialofstatespacemodelsintimeseriesmodeling.Inthefu-
+Crossformer 21899 0.7941 40895 1.426 69771 2.424 ture,weaimtodelvedeeperintodiversetimeseriestasks,pushing
+FEDFormer 1951 0.1356 1957 0.1369 2339 0.1643 theboundariesofanalysiswithstatespacemodel.
+Autoformer 1489 0.0309 1817 0.0362 2799 0.0457
+Acknowledgments
+ThisworkwassupportedbytheNationalKeyR&DProgramof
+6.7 IncreasingLookbackLength China(GrantNo.2023YFF0725004),NationalNaturalScienceFoun-
+Itisintuitivetoexpectthatusingalongerlookbackwindowwould dationofChina(GrantNo.92370204),theGuangzhouBasicand
+enhanceforecastingperformance.However,previousresearchhas AppliedBasicResearchProgramunderGrantNo.2024A04J3279,
+shownthatmosttransformer-basedmodelscannotleveragethe EducationBureauofGuangzhouMunicipality,andCCF-DiDiGAIA
+increasedreceptivefieldtoimprovepredictiveaccuracyeffectively CollaborativeResearchFunds.
+
+--- Page 10 ---
+KDD’25,August3–7,2025,Toronto,ON,Canada ZixuanWengetal.
+References
+preprintarXiv:2211.14730(2022).
+[1] JimmyLeiBa,JamieRyanKiros,andGeoffreyEHinton.2016.Layernormaliza- [26] JonghoPark,JaeseungPark,ZheyangXiong,NayoungLee,JaewoongCho,Samet
+tion.arXivpreprintarXiv:1607.06450(2016). Oymak,KangwookLee,andDimitrisPapailiopoulos.2024.Canmambalearn
+[2] JialinChen,JanEricLenssen,AosongFeng,WeihuaHu,MatthiasFey,Leandros howtolearn?acomparativestudyonin-contextlearningtasks.arXivpreprint
+Tassiulas,JureLeskovec,andRexYing.2024. FromSimilaritytoSuperiority: arXiv:2402.04248(2024).
+ChannelClusteringforTimeSeriesForecasting.arXivpreprintarXiv:2404.01340 [27] Mingtian Tan, Mike A Merrill, Vinayak Gupta, Tim Althoff, and Thomas
+(2024). Hartvigsen.2024. Arelanguagemodelsactuallyusefulfortimeseriesfore-
+[3] Si-AnChen,Chun-LiangLi,NateYoder,SercanOArik,andTomasPfister.2023. casting?.InTheThirty-eighthAnnualConferenceonNeuralInformationProcessing
+Tsmixer:Anall-mlparchitecturefortimeseriesforecasting. arXivpreprint Systems.
+arXiv:2303.06053(2023). [28] AshishVaswani,NoamShazeer,NikiParmar,JakobUszkoreit,LlionJones,
+[4] JunyoungChung,CaglarGulcehre,KyungHyunCho,andYoshuaBengio.2014. AidanNGomez,ŁukaszKaiser,andIlliaPolosukhin.2017. Attentionisall
+Empiricalevaluationofgatedrecurrentneuralnetworksonsequencemodeling. youneed.Advancesinneuralinformationprocessingsystems30(2017).
+arXivpreprintarXiv:1412.3555(2014). [29] HaoWang,JindongHan,WeiFan,andHaoLiu.2024.LanguageModelEmpow-
+[5] ThomasMCover.1999.Elementsofinformationtheory.JohnWiley&Sons. eredSpatio-TemporalForecastingviaPhysics-AwareReprogramming. arXiv
+[6] AbhimanyuDas,WeihaoKong,AndrewLeach,ShaanMathur,RajatSen,and preprintarXiv:2408.14505(2024).
+RoseYu.2023.Long-termforecastingwithtide:Time-seriesdenseencoder.arXiv [30] XueWang,TianZhou,QingsongWen,JinyangGao,BolinDing,andRongJin.
+preprintarXiv:2304.08424(2023). 2024.CARD:Channelalignedrobustblendtransformerfortimeseriesforecasting.
+[7] JacobDevlin,Ming-WeiChang,KentonLee,andKristinaToutanova.2018.Bert: InTheTwelfthInternationalConferenceonLearningRepresentations.
+Pre-trainingofdeepbidirectionaltransformersforlanguageunderstanding.arXiv [31] HaixuWu,TenggeHu,YongLiu,HangZhou,JianminWang,andMingsheng
+preprintarXiv:1810.04805(2018). Long.2022.Timesnet:Temporal2d-variationmodelingforgeneraltimeseries
+[8] LinhaoDong,ShuangXu,andBoXu.2018.Speech-transformer:ano-recurrence analysis.InTheeleventhinternationalconferenceonlearningrepresentations.
+sequence-to-sequencemodelforspeechrecognition.In2018IEEEinternational [32] HaixuWu,JiehuiXu,JianminWang,andMingshengLong.2021.Autoformer:De-
+conferenceonacoustics,speechandsignalprocessing(ICASSP).IEEE,5884–5888. compositiontransformerswithauto-correlationforlong-termseriesforecasting.
+[9] DanielYFu,TriDao,KhaledKSaab,ArminWThomas,AtriRudra,andChristo- Advancesinneuralinformationprocessingsystems34(2021),22419–22430.
+pherRé.2022.Hungryhungryhippos:Towardslanguagemodelingwithstate [33] JingyuXiao,QingsongZou,QingLi,DanZhao,KangLi,ZixuanWeng,Ruoyu
+spacemodels.arXivpreprintarXiv:2212.14052(2022). Li,andYongJiang.2023.Iknowyourintent:Graph-enhancedintent-awareuser
+[10] JianfeiGaoandBrunoRibeiro.2022.OntheEquivalenceBetweenTemporaland deviceinteractionpredictionviacontrastivelearning.ProceedingsoftheACMon
+StaticEquivariantGraphRepresentations.InInternationalConferenceonMachine Interactive,Mobile,WearableandUbiquitousTechnologies7,3(2023),1–28.
+Learning(ProceedingsofMachineLearningResearch,Vol.162).7052–7076. [34] Chin-Chia Michael Yeh, Yujie Fan, Xin Dai, Uday Singh Saini, Vivian Lai,
+[11] AlbertGuandTriDao.2023. Mamba:Linear-timesequencemodelingwith PrinceOseiAboagye,JunpengWang,HuiyuanChen,YanZheng,Zhongfang
+selectivestatespaces.arXivpreprintarXiv:2312.00752(2023). Zhuang,etal.2024.Rpmixer:Shakinguptimeseriesforecastingwithrandompro-
+[12] AlbertGu,IsysJohnson,KaranGoel,KhaledSaab,TriDao,AtriRudra,and jectionsforlargespatial-temporaldata.InProceedingsofthe30thACMSIGKDD
+ChristopherRé.2021.Combiningrecurrent,convolutional,andcontinuous-time ConferenceonKnowledgeDiscoveryandDataMining.3919–3930.
+modelswithlinearstatespacelayers.Advancesinneuralinformationprocessing [35] AilingZeng,MuxiChen,LeiZhang,andQiangXu.2023. Aretransformers
+systems34(2021),572–585. effectivefortimeseriesforecasting?.InProceedingsoftheAAAIconferenceon
+[13] JindongHan,WeijiaZhang,HaoLiu,TaoTao,NaiqiangTan,andHuiXiong.2024. artificialintelligence,Vol.37.11121–11128.
+BigST:LinearComplexitySpatio-TemporalGraphNeuralNetworkforTraffic [36] YunhaoZhangandJunchiYan.2022.Crossformer:Transformerutilizingcross-
+ForecastingonLarge-ScaleRoadNetworks.ProceedingsoftheVLDBEndowment dimensiondependencyformultivariatetimeseriesforecasting.InTheeleventh
+17,5(2024),1081–1090. internationalconferenceonlearningrepresentations.
+[14] SheoYonJhin,SeojinKim,andNoseongPark.2024. AddressingPrediction [37] HaoyiZhou,ShanghangZhang,JieqiPeng,ShuaiZhang,JianxinLi,HuiXiong,
+DelaysinTimeSeriesForecasting:AContinuousGRUApproachwithDerivative andWancaiZhang.2021. Informer:Beyondefficienttransformerforlongse-
+Regularization.InProceedingsofthe30thACMSIGKDDConferenceonKnowledge quencetime-seriesforecasting.InProceedingsoftheAAAIconferenceonartificial
+DiscoveryandDataMining.1234–1245. intelligence,Vol.35.11106–11115.
+[15] YuxinJia,YoufangLin,JingYu,ShuoWang,TianhaoLiu,andHuaiyuWan. [38] TianZhou,ZiqingMa,QingsongWen,XueWang,LiangSun,andRongJin.2022.
+2024.PGN:TheRNN’sNewSuccessorisEffectiveforLong-RangeTimeSeries FEDformer:Frequencyenhanceddecomposedtransformerforlong-termseries
+Forecasting.arXivpreprintarXiv:2409.17703(2024). forecasting.ICML(2022).
+[16] ShiyangLi,XiaoyongJin,YaoXuan,XiyouZhou,WenhuChen,Yu-XiangWang, [39] TianZhou,PeisongNiu,LiangSun,RongJin,etal.2023. Onefitsall:Power
+andXifengYan.2019.Enhancingthelocalityandbreakingthememorybottle- generaltimeseriesanalysisbypretrainedlm.Advancesinneuralinformation
+neckoftransformerontimeseriesforecasting.Advancesinneuralinformation processingsystems36(2023),43322–43355.
+processingsystems32(2019).
+[17] ZheLi,ShiyiQi,YiduoLi,andZenglinXu.2023.Revisitinglong-termtimeseries
+forecasting:Aninvestigationonlinearmapping.arXivpreprintarXiv:2305.10721
+(2023). A TheoreticalDiscussions
+[18] ShengshengLin,WeiweiLin,WentaiWu,FeiyuZhao,RuichaoMo,andHaotong
+Zhang.2023. Segrnn:Segmentrecurrentneuralnetworkforlong-termtime A.1 ProofforTheorem1
+seriesforecasting.arXivpreprintarXiv:2308.11200(2023).
+[19] HaoLiu,YingLi,YanjieFu,HuaiboMei,JingboZhou,XuMa,andHuiXiong. Withoutlossofgenerality,weonlyconsiderthesettingwithtwo
+2020.Polestar:Anintelligent,efficientandnational-widepublictransportation variates,i.e.,𝑁 =2,andtreatthe1stvariateasthetargetvariable.
+r
+o
+o
+n
+u
+K
+ti
+n
+n
+o
+g
+w
+e
+l
+n
+ed
+g
+g
+in
+e
+e
+D
+.I
+i
+n
+sco
+P
+v
+ro
+er
+c
+y
+ee
+&
+din
+D
+g
+a
+s
+t
+o
+a
+f
+M
+th
+i
+e
+ni
+2
+n
+6
+g
+t
+.
+h
+2
+A
+32
+C
+1
+M
+–2
+S
+3
+IG
+29
+K
+.
+DDInternationalConference
+Forsimplicity,weintroducethenotationΨ
+(︂
+(A,B)
+𝑇)︂
+:=Ψ(A,B).
+[20] MinhaoLiu,AilingZeng,MuxiChen,ZhijianXu,QiuxiaLai,LingnaMa,and
+QiangXu.2022. SCINet:timeseriesmodelingandforecastingwithsample Then,wecanexpresstheoutputsof F𝑑(·) and F𝑡𝑡𝑣(·) w.r.t.the
+convolutionandinteraction.NeurIPS(2022). targetvariateasfollows:
+[21] YongLiu,TenggeHu,HaoranZhang,HaixuWu,ShiyuWang,LintaoMa,and
+MingshengLong.2023.itransformer:Invertedtransformersareeffectivefortime
+seriesforecasting.arXivpreprintarXiv:2310.06625(2023).
+[22] YongLiu,HaixuWu,JianminWang,andMingshengLong.2022.Non-stationary (︃ (︂ )︂1)︃
+transformers:Exploringthestationarityintimeseriesforecasting.Advancesin F𝑑(E)1=FFN Φ(E1)||Ψ E1,E2 , (5)
+NeuralInformationProcessingSystems35(2022),9881–9893.
+[23] ZhidingLiu,JiqianYang,MingyueCheng,YucongLuo,andZhiLi.2024.Genera- (︃ (︂ )︂1)︃
+tivepretrainedhierarchicaltransformerfortimeseriesforecasting.InProceedings F𝑡𝑡𝑣(E)1=FFN Ψ Φ(E1),Φ(E2) . (6)
+ofthe30thACMSIGKDDConferenceonKnowledgeDiscoveryandDataMining.
+2003–2013.
+[24] SpyrosMakridakis.2018.M4dataset.https://github.com/M4Competition/M4-
+methods/tree/master/Dataset. Accessed:2025-05-28.
+[25] YuqiNie,NamHNguyen,PhanwadeeSinthong,andJayantKalagnanam.2022. Next,weprovetheinformativenessofoutputrepresentation
+Atimeseriesisworth64words:Long-termforecastingwithtransformers.arXiv fromF𝑑 comparedtothatofF𝑡𝑡𝑣 .Basedontheinformationloss
+
+--- Page 11 ---
+SDE:ASimplifiedandDisentangledDependencyEncodingFrameworkforStateSpaceModelsinTimeSeriesForecasting KDD’25,August3–7,2025,Toronto,ON,Canada
+propertyofdataprocessing,wehave A.2 RationalityoftheAssumption(2)in
+(︃ (︃ (︂ )︂1)︃)︃ Theorem1
+𝐻(c1|F𝑡𝑡𝑣(E)1)=𝐻 c1|FFN Ψ Φ(E1),Φ(E2)
+Weinterprettherationalityoftheassumptionfromtwoperspec-
+(︃ (︃ (︂ )︂1)︃)︃ tives:(1)Whenthelookbackwindowisshort,liketheoftenused
+≥𝐻 c1|FFN Ψ Φ(E1),Φ(E2) 1-hourwindowintrafficpredictiontask[32],thereexistlow-density
+semanticdependencieswithineachvariate’sobservations,while
+(︃ (︃ (︂ )︂1)︃)︃
+=𝐻 c1|FFN Ψ Φ(E1),𝜙(O(E2),S(E2))+Z(E2) theorderdependenciesfromothervariatescouldleadtoadirectim-
+pactonthefutureofthetargetvariateduetocontinuityinphysical
+(︃ (︃ (︂ )︂1)︃ )︃ laws,e.g.,theincreasingtrafficvolumespreadstoneighboringroad
+≥𝐻 c1|FFN Ψ Φ(E1),O(E2) ,S(E2),Z(E2) .
+segments;(2)Evenwhenthelookbackwindowbecomeslonger,the
+(7) widelyadoptedpatchingstrategycompressesthemostusefullocal
+semanticsintoa𝐷-dimfeaturevector,whichisattachedtoeach
+Giventheassumption(1)onthenoisycomponents,wehave
+timestepofembeddingE.Consequently,thesemanticdependen-
+(︃ (︃ (︂ )︂1)︃ )︃ ciesextractedalongthetemporaldimensionofEusuallybecome
+𝐻(c1|F𝑡𝑡𝑣(E)1) ≥𝐻 c1|FFN Ψ Φ(E1),O(E2) ,S(E2) . (8)
+lessinformative.
+Furthermore,bycombiningassumption(2)onthesemanticde- B HyperparameterSensitivity
+pendencies,wehave
+(︃ (︃ (︂ )︂1)︃ )︃
+𝐻(c1|F𝑡𝑡𝑣(E)1) ≥𝐻 c1|FFN Ψ Φ(E1),O(E2) ,S(E2)
+(︃ (︃ (︂ )︂1)︃)︃
+=𝐻 c1|FFN Ψ Φ(E1),O(E2)
+(︃ (︃ (︂ )︂1)︃)︃
+−𝐼 c1;S(E2)|FFN Ψ Φ(E1),O(E2)
+(︃ (︃ (︂ )︂1)︃)︃
+=𝐻 c1|FFN Ψ Φ(E1),O(E2)
+−𝐼(c1;S(E2)|Φ(E1),O(E2))
+(︃ (︃ (︂ )︂1)︃)︃
+≥𝐻 c1|FFN Ψ Φ(E1),O(E2) −𝜖
+(︃ (︃ (︂ )︂1)︃)︃
+≥𝐻 c1|FFN Φ(E1)||Ψ Φ(E1),O(E2) −𝜖
+(︂ (︂ )︂)︂
+≥𝐻 c1|FFN Φ(E1)||O(E2) −𝜖.
+(9)
+ForF𝑑 ,thoughthecross-variatedependencyencodingΨ(·)does
+Figure 6: Hyperparameter sensitivity with respect to the
+notexplicitlymodeltheorderdependenciesinE2,itaggregatesthe
+learningrate,layer,dimension,andthepatchsize.Thelook-
+patchembeddingofthe2ndvariatetothetargetvariateateach backwindowlength𝑇 =96andtheforecastwindowlength
+timestep.ThisenablestheFFN(·)layer,whichtransformstheinput 𝑆 =96
+withalinearmapping,tofurthercapturetheorderdependencies.
+Moreover,accordingtotheempiricalfindingsinTable3aswell Figure6presentstheMeanSquaredError(MSE)performance
+aspreviousworks[17,35],weassumethatlinearmappingisnot ofthreetimeseriesdatasets(ETTm1,ETTh1,andWeather)across
+worsethanothercomplexcross-timeencoderssuchasTransform- four key hyperparameters: learning rate, block number, hidden
+ersandMambaintermsoforderdependencymodeling.Therefore, dimension,andpatchsize.TheresultsdemonstratethatETTm1and
+combininginequality(9),wehave Weatherdatasetsshowperformancedegradationwithincreasing
+learningratesandblocknumbers,whileETTh1maintainsrelatively
+(︃ (︂ )︂1)︃
+𝐻(𝑌 1 |𝐹 𝑑(E)1)=𝐻(𝑌 1 |FFN Φ(E1)||Ψ E1,E2 ) (10) stableperformance.Hiddendimensionscalingrevealsconsistent
+performancedeclineacrossalldatasets,suggestingoverfittingwith
+(︃ (︂ )︂ (︃ (︂ )︂1)︃)︃ largerdimensions.Notably,patchsizeoptimizationexhibitsdistinct
+=𝐻 𝑌 1 |FFN Φ(E1) ||FFN Ψ E1,E2 (11) behaviors,withETTh1displayingaU-shapedcurveoptimalaround
+(︂ )︂ size20,whileWeatherachievesconsistentlysuperiorperformance
+≤𝐻(𝑌 1 |FFN Φ(E1) ||O(E2)) (12) withminimalsensitivitytopatchvariations.Overall,ourproposed
+≤𝐻(𝑌 1 |FFN (︂ Φ(E1)||O(E2) )︂ ) (13) methodexhibitsstrongrobustnessacrossdifferenthyperparameter
+configurationsandmaintainsconsistentperformanceevenunder
+≤𝐻(𝑌 1 |𝐹 𝑡𝑡𝑣(E)1)+𝜖. (14) suboptimalparametersettings.
+
+--- Page 12 ---
+KDD’25,August3–7,2025,Toronto,ON,Canada ZixuanWengetal.
+Table8:Fullresultsofthelong-termforecastingtask.Wecompareextensivecompetitivemodelsunderdifferentprediction
+lengthsfollowingthesettingofTimesNet[2022].Theinputsequencelengthis96forallbaselines.Avgmeanstheaverage
+resultsfromallfourpredictionlengths.
+ModelsSDE-MambaSDE-SegRNN SegRNN CARD FTP iTransformer RLinear PatchTST Crossformer TiDE TimesNet DLinear SCINet FEDformerStationaryAutoformer
+Ours Ours [2023] [2024b] [2023] [2023] [2023] [2022] [2022] [2023] [2022] [2023] [2022b] [2022] [2022a] [2021]
+Metric MSE MAE MSE MAE MSE MAE MSE MAE MSE MAE MSE MAE MSEMAE MSE MAE MSE MAE MSEMAEMSEMAE MSEMAEMSEMAE MSEMAEMSEMAEMSE MAE
+1mTTE 96 0.315 0.357 0.330 0.371 0.3360.375 0.3510.379 0.3350.367 0.334 0.368 0.3550.376 0.3290.3670.404 0.426 0.3640.3870.3380.3750.3450.3720.4180.4380.3790.4190.3860.3980.5050.475
+192 0.360 0.383 0.371 0.394 0.3760.396 0.3860.393 0.3660.385 0.377 0.391 0.3910.392 0.3670.3850.450 0.451 0.3980.4040.3740.3870.3800.3890.4390.4500.4260.4410.4590.4440.5530.496
+336 0.389 0.405 0.400 0.413 0.4020.415 0.4190.412 0.3980.407 0.426 0.420 0.4240.415 0.3990.4100.532 0.515 0.4280.4250.4100.4110.4130.4130.4900.4850.4450.4590.4950.4640.6210.537
+720 0.448 0.440 0.453 0.443 0.4580.445 0.4790.445 0.4610.443 0.491 0.459 0.4870.450 0.4540.4390.666 0.589 0.4870.4610.4780.4500.4740.4530.5950.5500.5430.4900.5850.5160.6710.561
+Avg 0.378 0.394 0.388 0.405 0.3930.408 0.4090.407 0.3920.401 0.407 0.410 0.4140.407 0.3870.4000.513 0.496 0.4190.4190.4000.4060.4030.4070.4850.4810.4480.4520.4810.4560.5880.517
+2mTTE 96 0.172 0.259 0.171 0.256 0.1760.275 0.1850.270 0.1760.262 0.180 0.264 0.1820.265 0.1750.2590.287 0.366 0.2070.3050.1870.2670.1930.2920.2860.3770.2030.2870.1920.2740.2550.339
+192 0.238 0.301 0.242 0.298 0.2470.310 0.2480.308 0.2440.306 0.250 0.309 0.2460.304 0.2410.3020.414 0.492 0.2900.3640.2490.3090.2840.3620.3990.4450.2690.3280.2800.3390.2810.340
+336 0.300 0.340 0.297 0.332 0.3070.349 0.3090.348 0.3090.348 0.311 0.348 0.3070.342 0.3050.3430.597 0.542 0.3770.4220.3210.3510.3690.4270.6370.5910.3250.3660.3340.3610.3390.372
+720 0.394 0.394 0.389 0.404 0.4000.408 0.4110.402 0.4120.410 0.412 0.407 0.4070.398 0.4020.4001.730 1.042 0.5580.5240.4080.4030.5540.5220.9600.7350.4210.4150.4170.4130.4330.432
+Avg 0.276 0.322 0.275 0.322 0.2830.335 0.2880.332 0.2850.331 0.288 0.332 0.2860.327 0.2810.3260.757 0.610 0.3580.4040.2910.3330.3500.4010.5710.5370.3050.3490.3060.3470.3270.371
+1hTTE
+96 0.376 0.400 0.376 0.404 0.3730.396 0.4440.439 0.3800.396 0.386 0.405 0.3860.3950.4140.4190.423 0.448 0.4790.4640.3840.4020.3860.4000.6540.5990.3760.4190.5130.4910.4490.459
+192 0.432 0.429 0.424 0.433 0.4220.4240.5010.471 0.4320.427 0.441 0.436 0.4370.4240.4600.4450.471 0.474 0.5250.4920.4360.4290.4370.4320.7190.6310.4200.4480.5340.5040.5000.482
+336 0.477 0.437 0.455 0.441 0.4550.442 0.5290.485 0.4800.4370.487 0.458 0.4790.446 0.5010.4660.570 0.546 0.5650.5150.4910.4690.4810.4590.7780.6590.4590.4650.5880.5350.5210.496
+720 0.488 0.471 0.458 0.463 0.4550.4610.5240.501 0.5040.485 0.503 0.491 0.4810.470 0.5000.4880.653 0.621 0.5940.5580.5210.5000.5190.5160.8360.6990.5060.5070.6430.6160.5140.512
+Avg 0.443 0.432 0.428 0.435 0.4260.4310.5000.474 0.4500.439 0.454 0.447 0.4460.434 0.4690.4540.529 0.522 0.5410.5070.4580.4500.4560.4520.7470.6470.4400.4600.5700.5370.4960.487
+2hTTE
+96 0.288 0.340 0.280 0.337 0.2970.357 0.3180.361 0.3050.354 0.297 0.349 0.2880.338 0.3020.3480.745 0.584 0.4000.4400.3400.3740.3330.3870.7070.6210.3580.3970.4760.4580.3460.388
+192 0.373 0.390 0.366 0.391 0.3730.400 0.3990.409 0.3890.408 0.380 0.400 0.3740.3900.3880.4000.877 0.656 0.5280.5090.4020.4140.4770.4760.8600.6890.4290.4390.5120.4930.4560.452
+336 0.380 0.406 0.415 0.429 0.4210.440 0.4350.441 0.4150.432 0.428 0.432 0.4150.426 0.4260.4331.043 0.731 0.6430.5710.4520.4520.5940.5411.0000.7440.4960.4870.5520.5510.4820.486
+720 0.412 0.432 0.425 0.446 0.4410.467 0.4380.451 0.4320.451 0.427 0.445 0.4200.440 0.4310.4461.104 0.763 0.8740.6790.4620.4680.8310.6571.2490.8380.4630.4740.5620.5600.5150.511
+Avg 0.363 0.392 0.372 0.401 0.3830.416 0.3980.416 0.3850.411 0.383 0.407 0.3740.398 0.3870.4070.942 0.684 0.6110.5500.4140.4270.5590.5150.9540.7230.4370.4490.5260.5160.4500.459
+LCE
+96 0.146 0.244 0.145 0.245 0.1620.255 0.1810.271 0.1900.273 0.148 0.240 0.2010.281 0.1810.2700.219 0.314 0.2370.3290.1680.2720.1970.2820.2470.3450.1930.3080.1690.2730.2010.317
+192 0.162 0.258 0.166 0.263 0.1740.267 0.1880.277 0.1910.2740.162 0.253 0.2010.283 0.1880.2740.231 0.322 0.2360.3300.1840.2890.1960.2850.2570.3550.2010.3150.1820.2860.2220.334
+336 0.177 0.274 0.172 0.270 0.1910.285 0.2040.292 0.2080.294 0.178 0.269 0.2150.298 0.2040.2930.246 0.337 0.2490.3440.1980.3000.2090.3010.2690.3690.2140.3290.2000.3040.2310.338
+720 0.202 0.297 0.209 0.307 0.2300.321 0.2440.322 0.2510.326 0.225 0.317 0.2570.331 0.2460.3240.280 0.363 0.2840.3730.2200.3200.2450.3330.2990.3900.2460.3550.2220.3210.2540.361
+Avg 0.172 0.268 0.173 0.271 0.1890.282 0.2040.291 0.2100.291 0.178 0.270 0.2190.298 0.2050.2900.244 0.334 0.2510.3440.1920.2950.2120.3000.2680.3650.2140.3270.1930.2960.2270.338
+egnahcxE
+96 0.083 0.202 0.086 0.205 0.0840.2010.0830.1980.0830.200 0.086 0.206 0.0930.217 0.0880.2050.256 0.367 0.0940.2180.1070.2340.0880.2180.2670.3960.1480.2780.1110.2370.1970.323
+192 0.176 0.298 0.175 0295 0.1760.296 0.1820.3030.1740.2950.177 0.299 0.1840.307 0.1760.2990.470 0.509 0.1840.3070.2260.3440.1760.3150.3510.4590.2710.3150.2190.3350.3000.369
+336 0.327 0.413 0.330 0.414 0.3320.416 0.3420.432 0.3490.427 0.331 0.417 0.3510.4320.3010.3971.268 0.883 0.3490.4310.3670.4480.3130.4271.3240.8530.4600.4270.4210.4760.5090.524
+720 0.839 0.689 0.927 0.736 0.9350.736 0.9700.745 0.8640.700 0.847 0.691 0.8860.714 0.9010.7141.767 1.068 0.8520.6980.9640.7460.8390.6951.0580.7971.1950.6951.0920.7691.4470.941
+Avg 0.356 0.401 0.378 0.411 0.3820.412 0.3950.421 0.3680.406 0.360 0.403 0.3780.417 0.3670.4040.940 0.707 0.3700.4130.4160.4430.3540.4140.7500.6260.5190.4290.4610.4540.6130.539
+cffiarT
+96 0.388 0.261 0.600 0.310 0.6510.327 0.4550.313 0.4980.330 0.395 0.268 0.6490.389 0.4620.2950.522 0.290 0.8050.4930.5930.3210.6500.3960.7880.4990.5870.3660.6120.3380.6130.388
+192 0.411 0.271 0.609 0.309 0.6750.332 0.4690.315 0.5000.332 0.417 0.276 0.6010.366 0.4660.2960.530 0.293 0.7560.4740.6170.3360.5980.3700.7890.5050.6040.3730.6130.3400.6160.382
+336 0.428 0.278 0.622 0.300 0.6780.341 0.4820.319 0.5120.332 0.433 0.283 0.6090.369 0.4820.3040.558 0.305 0.7620.4770.6290.3360.6050.3730.7970.5080.6210.3830.6180.3280.6220.337
+720 0.461 0.297 0.655 0.319 0.6760.327 0.5180.338 0.5340.342 0.467 0.302 0.6470.387 0.5140.3220.589 0.328 0.7190.4490.6400.3500.6450.3940.8410.5230.6260.3820.6530.3550.6600.408
+Avg 0.422 0.276 0.622 0.309 0.6700.332 0.4810.321 0.5110.334 0.428 0.282 0.6260.378 0.4810.3040.550 0.304 0.7600.4730.6200.3360.6250.3830.8040.5090.6100.3760.6240.3400.6280.379
+rehtaeW 96 0.165 0.214 0.160 0.228 0.1670.228 0.1640.2120.1860.227 0.174 0.214 0.1920.232 0.1770.2180.158 0.230 0.2020.2610.1720.2200.1960.2550.2210.3060.2170.2960.1730.2230.2660.336
+192 0.214 0.255 0.207 0.272 0.2130.274 0.2120.2530.2320.264 0.221 0.254 0.2400.271 0.2250.2590.206 0.277 0.2420.2980.2190.2610.2370.2960.2610.3400.2760.3360.2450.2850.3070.367
+336 0.271 0.297 0.280 0.318 0.2890.3280.2690.2940.2880.304 0.278 0.296 0.2920.307 0.2780.2970.272 0.335 0.2870.3350.2800.3060.2830.3350.3090.3780.3390.3800.3210.3380.3590.395
+720 0.346 0.347 0.350 0.374 0.3580.377 0.3490.3460.3610.351 0.358 0.347 0.3640.353 0.3540.3480.398 0.418 0.3510.3860.3650.3590.3450.3810.3770.4270.4030.4280.4140.4100.4190.428
+Avg 0.249 0.278 0.250 0.298 0.2560.3020.2490.2760.2670.287 0.258 0.278 0.2720.291 0.2590.2810.259 0.315 0.2710.3200.2590.2870.2650.3170.2920.3630.3090.3600.2880.3140.3380.382
+ygrenE-raloS 96 0.186 0.217 0.195 0.251 0.2190.270 0.2100.249 0.2440.293 0.203 0.237 0.3220.339 0.2340.2860.310 0.331 0.3120.3990.2500.2920.2900.3780.2370.3440.2420.3420.2150.2490.8840.711
+192 0.230 0.251 0.214 0.266 0.2360.282 0.2420.274 0.2650.298 0.233 0.261 0.3590.356 0.2670.3100.734 0.725 0.3390.4160.2960.3180.3200.3980.2800.3800.2850.3800.2540.2720.8340.692
+336 0.253 0.270 0.245 0.274 0.2500.288 0.2600.287 0.2840.312 0.248 0.273 0.3970.369 0.2900.3150.750 0.735 0.3680.4300.3190.3300.3530.4150.3040.3890.2820.3760.2900.2960.9410.723
+720 0.247 0.274 0.246 0.274 0.2510.286 0.2680.296 0.2810.312 0.249 0.275 0.3970.356 0.2890.3170.769 0.765 0.3700.4250.3380.3370.3560.4130.3080.3880.3570.4270.2850.2950.8820.717
+Avg 0.229 0.253 0.225 0.266 0.2390.282 0.2450.277 0.2690.304 0.233 0.262 0.3690.356 0.2700.3070.641 0.639 0.3470.4170.3010.3190.3300.4010.2820.3750.2910.3810.2610.3810.8850.711
+1stCount 22 25 15 7 4 3 3 6 2 2 1 3 0 3 1 2 0 0 0 0 0 0 2 0 0 0 1 0 0 0 0 0
+

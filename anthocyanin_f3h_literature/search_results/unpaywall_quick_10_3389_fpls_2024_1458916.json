@@ -1,0 +1,165 @@
+{
+  "best_oa_location": {
+    "endpoint_id": null,
+    "evidence": "deprecated",
+    "host_type": "publisher",
+    "is_best": true,
+    "license": "cc-by",
+    "oa_date": "2024-12-17",
+    "pmh_id": null,
+    "repository_institution": null,
+    "updated": "deprecated",
+    "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2024.1458916/pdf",
+    "url_for_landing_page": "https://doi.org/10.3389/fpls.2024.1458916",
+    "url_for_pdf": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2024.1458916/pdf",
+    "version": "publishedVersion"
+  },
+  "data_standard": 2,
+  "doi": "10.3389/fpls.2024.1458916",
+  "doi_url": "https://doi.org/10.3389/fpls.2024.1458916",
+  "first_oa_location": {
+    "endpoint_id": null,
+    "evidence": "deprecated",
+    "host_type": "publisher",
+    "is_best": true,
+    "license": "cc-by",
+    "oa_date": "2024-12-17",
+    "pmh_id": null,
+    "repository_institution": null,
+    "updated": "deprecated",
+    "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2024.1458916/pdf",
+    "url_for_landing_page": "https://doi.org/10.3389/fpls.2024.1458916",
+    "url_for_pdf": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2024.1458916/pdf",
+    "version": "publishedVersion"
+  },
+  "genre": "journal-article",
+  "has_repository_copy": true,
+  "is_oa": true,
+  "is_paratext": false,
+  "journal_is_in_doaj": true,
+  "journal_is_oa": true,
+  "journal_issn_l": "1664-462X",
+  "journal_issns": "1664-462X",
+  "journal_name": "Frontiers in Plant Science",
+  "oa_locations": [
+    {
+      "endpoint_id": null,
+      "evidence": "deprecated",
+      "host_type": "publisher",
+      "is_best": true,
+      "license": "cc-by",
+      "oa_date": "2024-12-17",
+      "pmh_id": null,
+      "repository_institution": null,
+      "updated": "deprecated",
+      "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2024.1458916/pdf",
+      "url_for_landing_page": "https://doi.org/10.3389/fpls.2024.1458916",
+      "url_for_pdf": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2024.1458916/pdf",
+      "version": "publishedVersion"
+    },
+    {
+      "endpoint_id": "ac9de7698155b820de7",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "cc-by",
+      "oa_date": "2024-12-17",
+      "pmh_id": "oai:pubmedcentral.nih.gov:11685227",
+      "repository_institution": "National Institutes of Health",
+      "updated": "deprecated",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11685227/pdf/fpls-15-1458916.pdf",
+      "url_for_landing_page": "https://www.ncbi.nlm.nih.gov/pmc/articles/11685227",
+      "url_for_pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11685227/pdf/fpls-15-1458916.pdf",
+      "version": "submittedVersion"
+    }
+  ],
+  "oa_locations_embargoed": [],
+  "oa_status": "gold",
+  "published_date": "2024-12-17",
+  "publisher": "Frontiers Media SA",
+  "title": "Engineering Nicotiana benthamiana for chrysoeriol production using synthetic biology approaches",
+  "updated": "2026-05-06T13:23:02Z",
+  "year": 2024,
+  "z_authors": [
+    {
+      "author_position": "first",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Metabolic Engineering Division, National Institute of Agricultural Science, Rural Development Administration, JeonJu, Republic of Korea"
+      ],
+      "raw_author_name": "Saet Buyl Lee"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": true,
+      "raw_affiliation_strings": [
+        "Metabolic Engineering Division, National Institute of Agricultural Science, Rural Development Administration, JeonJu, Republic of Korea"
+      ],
+      "raw_author_name": "Saet Buyl Lee"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": true,
+      "raw_affiliation_strings": [
+        "Metabolic Engineering Division, National Institute of Agricultural Science, Rural Development Administration, JeonJu, Republic of Korea"
+      ],
+      "raw_author_name": "Sung-eun Lee"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Metabolic Engineering Division, National Institute of Agricultural Science, Rural Development Administration, JeonJu, Republic of Korea"
+      ],
+      "raw_author_name": "Sung-eun Lee"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Metabolic Engineering Division, National Institute of Agricultural Science, Rural Development Administration, JeonJu, Republic of Korea"
+      ],
+      "raw_author_name": "Hyo Lee"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Metabolic Engineering Division, National Institute of Agricultural Science, Rural Development Administration, JeonJu, Republic of Korea"
+      ],
+      "raw_author_name": "Ji-Su Kim"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Metabolic Engineering Division, National Institute of Agricultural Science, Rural Development Administration, JeonJu, Republic of Korea"
+      ],
+      "raw_author_name": "Hyoseon Choi"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Metabolic Engineering Division, National Institute of Agricultural Science, Rural Development Administration, JeonJu, Republic of Korea"
+      ],
+      "raw_author_name": "Sichul Lee"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": true,
+      "raw_affiliation_strings": [
+        "Metabolic Engineering Division, National Institute of Agricultural Science, Rural Development Administration, JeonJu, Republic of Korea"
+      ],
+      "raw_author_name": "Sichul Lee"
+    },
+    {
+      "author_position": "last",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Metabolic Engineering Division, National Institute of Agricultural Science, Rural Development Administration, JeonJu, Republic of Korea"
+      ],
+      "raw_author_name": "Beom-Gi Kim"
+    }
+  ]
+}

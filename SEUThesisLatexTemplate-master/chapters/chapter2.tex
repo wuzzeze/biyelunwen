@@ -1,0 +1,316 @@
+\chapter{相关工作与理论基础}
+\label{chp:related_work}
+
+本文围绕基于状态空间模型的多变量时间序列分析展开研究，涉及多项关键技术。本章将对这些技术的理论基础和研究现状进行介绍，为后续章节的模型设计提供必要的知识支撑。首先，本章介绍状态空间模型的基本理论，从经典的线性时不变系统出发，梳理其向深度学习领域演进的历程，重点阐述本文所采用的选择性状态空间模型 Mamba 的技术原理。然后，本章分别介绍时间序列分解方法和频域分析方法，前者为本文预测模型中的趋势-季节性分离策略提供理论依据，后者为频谱相似度度量和频域分片重构等设计奠定基础。此外，本章还介绍 Kolmogorov-Arnold 网络、Gumbel-Softmax 采样和可逆实例归一化等辅助技术的基本原理，以及时间序列预测和异常检测任务中常用的评价指标。
+
+\section{状态空间模型}
+\label{sec:ssm}
+
+状态空间模型（State Space Model, SSM）是一类通过隐状态描述系统动态演化过程的数学模型，其理论根源可以追溯到控制论和信号处理领域\cite{kalman1960new}。近年来，随着深度学习对长序列建模需求的不断增长，状态空间模型因其线性时间复杂度和理论上无限的感受野而受到广泛关注，逐步发展成为与 Transformer 并列的重要序列建模范式\cite{gu2022s4,gu2023mamba}。本节将从经典状态空间模型出发，依次介绍结构化状态空间模型 S4 和选择性状态空间模型 Mamba 的核心思想与技术细节。
+
+\subsection{经典状态空间模型}
+\label{sec:classical_ssm}
+
+经典状态空间模型源自线性时不变（Linear Time-Invariant, LTI）\nomenclature{LTI}{Linear Time-Invariant}系统理论，通过一组线性微分方程描述系统的输入-状态-输出关系。在连续时间域中，状态空间模型由以下两个方程定义：
+
+\begin{equation}
+\label{eq:ssm_state}
+\dot{\mathbf{h}}(t) = \mathbf{A}\mathbf{h}(t) + \mathbf{B}x(t)
+\end{equation}
+\begin{equation}
+\label{eq:ssm_output}
+y(t) = \mathbf{C}\mathbf{h}(t) + \mathbf{D}x(t)
+\end{equation}
+
+\noindent 其中 $x(t) \in \mathbb{R}$ 为输入信号，$y(t) \in \mathbb{R}$ 为输出信号，$\mathbf{h}(t) \in \mathbb{R}^{H}$ 为隐状态向量，$H$ 为状态维度。$\mathbf{A} \in \mathbb{R}^{H \times H}$ 为状态转移矩阵，描述隐状态的自身演化规律；$\mathbf{B} \in \mathbb{R}^{H \times 1}$ 为输入矩阵，控制输入信号对隐状态的影响；$\mathbf{C} \in \mathbb{R}^{1 \times H}$ 为输出矩阵，将隐状态映射到输出空间；$\mathbf{D} \in \mathbb{R}$ 为直通矩阵，通常在实际应用中被省略或设为零。式~\eqref{eq:ssm_state}~称为状态方程，刻画了隐状态随时间的连续演化过程；式~\eqref{eq:ssm_output}~称为观测方程，描述了如何从隐状态中提取可观测的输出信号。
+
+在深度学习的实际应用中，输入数据通常以离散时间步的形式给出，因此需要将连续时间的状态空间模型离散化为递推形式。常用的离散化方法是零阶保持（Zero-Order Hold, ZOH）\nomenclature{ZOH}{Zero-Order Hold}方法，该方法假设输入信号在每个采样间隔 $\Delta$ 内保持恒定。通过 ZOH 离散化，连续参数 $(\mathbf{A}, \mathbf{B})$ 被转换为离散参数 $(\bar{\mathbf{A}}, \bar{\mathbf{B}})$：
+
+\begin{equation}
+\label{eq:zoh_A}
+\bar{\mathbf{A}} = \exp(\Delta \mathbf{A})
+\end{equation}
+\begin{equation}
+\label{eq:zoh_B}
+\bar{\mathbf{B}} = (\Delta \mathbf{A})^{-1}(\exp(\Delta \mathbf{A}) - \mathbf{I}) \cdot \Delta \mathbf{B}
+\end{equation}
+
+\noindent 其中 $\Delta > 0$ 为离散化步长参数，$\mathbf{I}$ 为单位矩阵。离散化后的状态空间模型可以表示为如下递推形式：
+
+\begin{equation}
+\label{eq:ssm_discrete_state}
+\mathbf{h}_k = \bar{\mathbf{A}}\mathbf{h}_{k-1} + \bar{\mathbf{B}}x_k
+\end{equation}
+\begin{equation}
+\label{eq:ssm_discrete_output}
+y_k = \mathbf{C}\mathbf{h}_k
+\end{equation}
+
+\noindent 其中下标 $k$ 表示离散时间步。式~\eqref{eq:ssm_discrete_state}~和式~\eqref{eq:ssm_discrete_output}~的递推结构在形式上与循环神经网络（RNN）具有高度的相似性——隐状态 $\mathbf{h}_k$ 通过矩阵 $\bar{\mathbf{A}}$ 从前一时刻的状态 $\mathbf{h}_{k-1}$ 递推更新，同时接收当前时刻的输入 $x_k$。然而，与 RNN 不同的是，状态空间模型的参数矩阵 $\bar{\mathbf{A}}$ 和 $\bar{\mathbf{B}}$ 在所有时间步上保持不变（即线性时不变特性），这使得模型可以通过卷积的方式进行高效的并行计算。具体而言，通过递推展开可以得到全局卷积核 $\bar{\mathbf{K}}$：
+
+\begin{equation}
+\label{eq:ssm_conv_kernel}
+\bar{\mathbf{K}} = \left(\mathbf{C}\bar{\mathbf{B}},\ \mathbf{C}\bar{\mathbf{A}}\bar{\mathbf{B}},\ \ldots,\ \mathbf{C}\bar{\mathbf{A}}^{L-1}\bar{\mathbf{B}}\right)
+\end{equation}
+
+\noindent 其中 $L$ 为序列长度。输出序列可以通过输入序列与卷积核 $\bar{\mathbf{K}}$ 的卷积运算一次性计算得到，从而在训练阶段实现 $O(L \log L)$ 的并行计算复杂度（借助快速傅里叶变换加速卷积运算），而在推理阶段则可以切换回 $O(L)$ 的递推模式进行逐步生成。这种递推与卷积的双重计算模式是状态空间模型相较于 Transformer 的重要优势之一。
+
+\subsection{结构化状态空间模型 S4}
+\label{sec:s4}
+
+尽管经典状态空间模型在理论上具有优雅的数学性质，但直接将其应用于深度学习中的长序列建模任务时面临两个关键挑战：（1）状态转移矩阵 $\mathbf{A}$ 的初始化和参数化方式对模型的长程记忆能力有决定性影响，随机初始化的 $\mathbf{A}$ 往往导致梯度消失或爆炸，使模型难以捕获长距离依赖；（2）卷积核 $\bar{\mathbf{K}}$ 的计算涉及矩阵幂运算 $\bar{\mathbf{A}}^k$，当序列长度 $L$ 较大时，直接计算的数值稳定性和计算效率都难以保证。
+
+结构化状态空间模型 S4（Structured State Space for Sequences）\cite{gu2022s4}通过两项关键技术解决了上述问题。第一项技术是 HiPPO（High-order Polynomial Projection Operators）初始化\cite{gu2020hippo}。HiPPO 理论提出了一种基于正交多项式投影的状态转移矩阵初始化方案，其核心思想是使隐状态 $\mathbf{h}(t)$ 在任意时刻都能最优地压缩和记忆历史输入信号。具体而言，HiPPO 矩阵定义为：
+
+\begin{equation}
+\label{eq:hippo}
+(\text{HiPPO})_{nk} =
+\begin{cases}
+-(2n+1)^{1/2}(2k+1)^{1/2} & \text{if } n > k \\
+-(n+1) & \text{if } n = k \\
+0 & \text{if } n < k
+\end{cases}
+\end{equation}
+
+\noindent 使用 HiPPO 矩阵初始化 $\mathbf{A}$ 后，状态空间模型在理论上能够以有限维的隐状态最优地逼近对任意长度历史信号的记忆，从根本上解决了长程依赖建模中的梯度消失问题。
+
+第二项关键技术是对角化参数化。Gu 等人\cite{gupta2022diagonal}发现，将状态转移矩阵 $\mathbf{A}$ 限制为对角矩阵（即 S4D 变体）不仅不会显著损失模型的表达能力，还能将卷积核 $\bar{\mathbf{K}}$ 的计算从 $O(H^2 L)$ 降低到 $O(HL)$，极大地提升了计算效率。在对角化参数化下，状态空间模型的每个状态维度独立演化，递推计算可以高效地并行执行。
+
+S4 及其变体（S4D\cite{gupta2022diagonal}、S5\cite{smith2023s5}、Liquid-S4\cite{hasani2023liquid}等）在多个长序列建模基准任务上取得了突破性的性能，首次证明了状态空间模型在序列建模领域的巨大潜力。然而，S4 系列模型的一个根本局限在于其线性时不变特性——模型参数在所有时间步上保持不变，无法根据输入内容动态调整信息的保留和遗忘策略，这限制了模型对内容感知的序列建模能力。
+
+\subsection{选择性状态空间模型 Mamba}
+\label{sec:mamba}
+
+为了克服 S4 系列模型的线性时不变局限，Gu 和 Dao\cite{gu2023mamba} 提出了选择性状态空间模型 Mamba（Selective State Space Model, S6）。Mamba 的核心创新在于将状态空间模型的参数从固定常量变为输入依赖的动态函数，使模型能够根据当前输入内容自适应地调整信息的选择和过滤策略。
+
+具体而言，在 Mamba 中，输入矩阵 $\mathbf{B}$、输出矩阵 $\mathbf{C}$ 和离散化步长 $\Delta$ 不再是全局共享的固定参数，而是由当前时间步的输入 $x_k$ 通过线性投影动态生成：
+
+\begin{equation}
+\label{eq:mamba_B}
+\mathbf{B}_k = \text{Linear}_B(x_k)
+\end{equation}
+\begin{equation}
+\label{eq:mamba_C}
+\mathbf{C}_k = \text{Linear}_C(x_k)
+\end{equation}
+\begin{equation}
+\label{eq:mamba_delta}
+\Delta_k = \text{Softplus}\left(\text{Linear}_\Delta(x_k)\right)
+\end{equation}
+
+\noindent 其中 $\text{Linear}(\cdot)$ 表示线性投影层，$\text{Softplus}(\cdot) = \log(1 + \exp(\cdot))$ 保证步长参数为正值。通过这种输入依赖的参数化机制，Mamba 打破了传统状态空间模型的线性时不变约束，使得模型在每个时间步都能根据输入内容动态决定：（1）通过 $\mathbf{B}_k$ 控制哪些输入信息应该被写入隐状态；（2）通过 $\mathbf{C}_k$ 控制从隐状态中读取哪些信息作为输出；（3）通过 $\Delta_k$ 控制离散化的粒度，间接调节对当前输入的关注程度。
+
+在架构设计上，如图~\ref{fig:mamba_architecture}~所示，Mamba 将 H3\cite{fu2023hungry} 模型的序列建模能力（SSM + 卷积）与门控多层感知机（Gated MLP）的门控机制融合为统一的架构块：左侧分支通过卷积和选择性 SSM 实现序列变换，右侧分支通过 SiLU 激活函数实现门控，二者经逐元素乘法融合后通过线性投影输出。
+
+然而，输入依赖的参数化也带来了一个计算上的挑战：由于参数在每个时间步都不同，模型无法再利用全局卷积核进行并行计算。为此，Mamba 设计了一种硬件感知的并行扫描（Parallel Scan）算法，利用 GPU 的层次化内存结构（SRAM 和 HBM）高效地实现选择性扫描操作，在保持线性时间复杂度 $O(L)$ 的同时实现了接近卷积模式的计算速度。与 Transformer 的自注意力机制 $O(L^2)$ 的计算复杂度相比，Mamba 的线性复杂度 $O(L)$ 使其能够高效地处理超长序列，同时通过选择性机制保持了与 Transformer 相当甚至更优的建模能力\cite{gu2023mamba}。在此基础上，Dao 和 Gu\cite{dao2024mamba2} 进一步提出了 Mamba-2，通过建立选择性状态空间模型与结构化注意力之间的理论对偶关系（Structured State Space Duality, SSD），将核心计算重新表述为半可分矩阵（Semi-Separable Matrix）的乘法运算，利用矩阵乘法的硬件优化进一步提升了训练速度和模型性能。
+
+在时间序列分析领域，Mamba 已被广泛应用于预测\cite{ahamed2024timemachine,hu2024timessm,sde2025,peng2024mou}和异常检测\cite{xu2022anomaly}等任务，S-Mamba\cite{wang2024smamba} 和 SiMBA\cite{patro2024simba} 分别从不同角度验证了其有效性。与此同时，时间序列分析领域也呈现出多种技术路线并行发展的态势：在 Transformer 方向上，研究者持续探索更高效的注意力机制和序列表示方式\cite{chen2024pathformer,wang2024card,ilbert2024samformer}；时间序列基础模型成为新的研究热点，Timer\cite{liu2024timer}、Chronos\cite{ansari2024chronos}、MOMENT\cite{goswami2024moment}、UniTS\cite{gao2024units} 和 TTMs\cite{ekambaram2024ttms} 等工作从大规模预训练的角度进行了探索；大语言模型与时间序列的结合也受到广泛关注\cite{jin2024timellm,cao2024tempo,chang2024llmts,zhou2023onefitsall,liu2024taming,woo2024unified}；在通道建模策略方面，ModernTCN\cite{liu2024moderntcn}、CrossGNN\cite{zhang2024crossgnn} 和 TimeSiam\cite{dong2024timesiam} 分别从卷积、图神经网络和自监督预训练的角度丰富了多变量建模的技术手段。TFB\cite{qiu2024tfb} 和 TimeSeriesLib\cite{das2024decoder} 等基准评测平台的建立也为不同方法的公平比较提供了基础。在上述多种技术路线中，选择性状态空间模型凭借其线性复杂度和内容感知的选择性机制，展现出独特的优势，已成为时间序列分析领域的重要技术基础之一。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/content/mamba_architecture.pdf}
+\caption{Mamba 架构及其设计灵感来源}
+\label{fig:mamba_architecture}
+\end{figure}
+
+\section{序列分解方法}
+\label{sec:decomposition}
+
+时间序列分解是时间序列分析中的经典方法论，其核心思想是将复杂的时间序列信号分解为若干具有明确物理含义的成分，分别进行分析和建模\cite{cleveland1990stl}。通过显式地分离不同尺度的信号成分，分解方法能够降低建模难度，使预测模型针对各成分的不同特性采取差异化的建模策略。例如，趋势成分反映序列的长期演化方向，适合用低通滤波或线性模型建模；季节性成分呈现周期性波动，可通过频域方法或周期感知的模块进行捕获；残差成分则包含随机扰动，需要模型具备对噪声的鲁棒性。经典的加法分解模型将时间序列 $Y(t)$ 表示为三个成分的叠加：
+
+\begin{equation}
+\label{eq:additive_decomposition}
+Y(t) = T(t) + S(t) + R(t)
+\end{equation}
+
+\noindent 其中 $T(t)$ 为趋势成分（Trend），刻画序列的长期演化方向；$S(t)$ 为季节性成分（Seasonality），描述序列的周期性波动模式；$R(t)$ 为残差成分（Residual），包含去除趋势和季节性后的随机波动。
+
+在传统统计方法中，STL（Seasonal and Trend decomposition using Loess）\cite{cleveland1990stl}是最具代表性的分解方法。STL 通过局部加权回归（Loess）迭代地提取趋势成分和季节性成分，具有对异常值鲁棒、可处理任意周期长度等优点。经验模态分解（Empirical Mode Decomposition, EMD）\cite{huang1998emd}则采用自适应的筛分过程将信号分解为一系列本征模态函数（Intrinsic Mode Function, IMF），适用于非线性非平稳信号的分析。
+
+在深度学习时代，序列分解思想被引入到神经网络架构的设计中，成为提升时间序列预测性能的重要策略。Autoformer\cite{wu2021autoformer} 首次将滑动平均分解嵌入到 Transformer 的每一层中，通过简单的一维平均池化操作提取趋势成分：
+
+\begin{equation}
+\label{eq:moving_avg_trend}
+\mathbf{X}_{\text{trend}} = \text{AvgPool}\left(\text{Padding}(\mathbf{X}), k\right)
+\end{equation}
+\begin{equation}
+\label{eq:moving_avg_seasonal}
+\mathbf{X}_{\text{seasonal}} = \mathbf{X} - \mathbf{X}_{\text{trend}}
+\end{equation}
+
+\noindent 其中 $k$ 为滑动窗口大小，$\text{Padding}(\cdot)$ 为边界填充操作以保持序列长度不变。这种轻量级的分解方式计算开销极小，但能够有效地将序列中的低频趋势信息和高频季节性信息分离，使后续的编码器能够分别针对不同成分进行专门化的建模。
+
+在 Autoformer 之后，序列分解策略被广泛采用。ETSformer\cite{woo2022etsformer} 借鉴指数平滑方法，设计了可学习的分解模块来提取趋势、季节性和增长成分。TimeMixer\cite{wang2024timemixer} 提出多尺度可分解混合架构，在不同时间尺度上分别处理分解后的成分，通过过去可分解混合（Past Decomposable Mixing）和未来多预测器混合（Future Multi-Predictor Mixing）实现多尺度信息的有效融合。Non-stationary Transformer\cite{liu2022nonstationary} 通过去平稳化注意力和序列平稳化机制应对时间序列的非平稳性问题，其本质也是一种隐式的分解策略。
+
+序列分解方法的核心优势在于，通过显式地分离不同频率特性的成分，降低了单一模型同时建模多种模式的难度。如图~\ref{fig:decomposition_vis}~所示，原始时间序列经过分解后可得到变化缓慢的趋势成分和呈现周期性波动的季节性成分。趋势成分具有平滑性，适合用简单的线性模型或低频特征提取器处理；季节性成分具有周期性和局部波动性，适合用注意力机制或状态空间模型捕获其重复模式。这种"分而治之"的策略为本文第~\ref{chp:tssm}~章中时间分解编码器（TDE）的设计提供了重要的理论基础。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/content/ch2_decomposition_vis.pdf}
+\caption{序列分解可视化示例}
+\label{fig:decomposition_vis}
+\end{figure}
+
+\section{频域分析方法}
+\label{sec:frequency_analysis}
+
+频域分析是信号处理领域的基础工具，通过将时域信号变换到频域空间，揭示信号中隐含的频率结构和周期性模式\cite{oppenheim1999discrete,chen2024signal_decomposition}。近年来，频域方法在深度学习时间序列分析中得到了广泛应用，为时间序列的特征提取和模式识别提供了互补的视角\cite{yi2023survey,li2025fdtcn_ts_forecast}。
+
+\subsection{傅里叶变换基础}
+\label{sec:fourier_basics}
+
+离散傅里叶变换（Discrete Fourier Transform, DFT）\nomenclature{DFT}{Discrete Fourier Transform}是将离散时域信号变换到频域的基本工具。对于长度为 $L$ 的离散时间序列 $\{x_0, x_1, \ldots, x_{L-1}\}$，其 DFT 定义为：
+
+\begin{equation}
+\label{eq:dft}
+X_f = \sum_{t=0}^{L-1} x_t \cdot e^{-j2\pi ft/L}, \quad f = 0, 1, \ldots, L-1
+\end{equation}
+
+\noindent 其中 $j = \sqrt{-1}$ 为虚数单位，$f$ 为频率索引，$X_f \in \mathbb{C}$ 为频率 $f$ 对应的复数频谱系数。每个频谱系数 $X_f$ 包含两个信息：幅度谱和相位谱，分别定义为：
+
+\begin{equation}
+\label{eq:amplitude_spectrum}
+|X_f| = \sqrt{\text{Re}(X_f)^2 + \text{Im}(X_f)^2}
+\end{equation}
+\begin{equation}
+\label{eq:phase_spectrum}
+\angle X_f = \arctan\left(\frac{\text{Im}(X_f)}{\text{Re}(X_f)}\right)
+\end{equation}
+
+\noindent 其中 $\text{Re}(\cdot)$ 和 $\text{Im}(\cdot)$ 分别表示复数的实部和虚部。幅度谱 $|X_f|$ 反映了频率 $f$ 对应的周期性模式在信号中的强度，相位谱 $\angle X_f$ 则描述了该周期性模式的相位偏移。
+
+快速傅里叶变换（Fast Fourier Transform, FFT）\nomenclature{FFT}{Fast Fourier Transform}\cite{cooley1965fft}是 DFT 的高效计算算法，通过分治策略将 DFT 的计算复杂度从 $O(L^2)$ 降低到 $O(L \log L)$，使得频域变换在大规模数据处理中成为可行的操作。在深度学习框架中，FFT 已被实现为高度优化的基础算子，可以方便地集成到神经网络的前向和反向传播过程中。
+
+频域表示的一个重要性质是能量守恒（Parseval 定理），即信号在时域和频域中的总能量相等。这意味着频域变换不会丢失信息，而是将信息从时间维度重新组织到频率维度。对于具有明显周期性模式的时间序列，频域表示通常比时域表示更加紧凑——少数几个频率分量即可捕获信号的主要特征，这为频域中的特征压缩和高效建模提供了理论基础。
+
+\subsection{频域方法在时间序列分析中的应用}
+\label{sec:freq_in_ts}
+
+频域方法在时间序列分析中的应用可以从以下几个方面进行归纳。
+
+频域注意力机制是将频域分析与 Transformer 架构相结合的代表性方向。FEDformer\cite{zhou2022fedformer} 提出在频域中执行稀疏注意力计算，利用傅里叶变换和小波变换将时间序列投影到频域空间，在频域中随机选择固定数量的频率分量进行注意力计算，实现了 $O(L)$ 的线性复杂度。这种方法的优势在于，频域中的全局信息混合天然地对应时域中的长程依赖建模，无需像时域注意力那样显式地计算所有位置对之间的关联。
+
+频域特征学习是另一个重要方向。FreTS\cite{yi2024frequency} 证明了在频域中应用多层感知机（MLP）比在时域中更为有效，因为频域表示能够将分散在时域中的周期性模式集中到少数频率分量上，降低了模型的学习难度。FITS\cite{xu2024fits} 进一步将这一思想推向极致，仅使用约 10K 参数在频域中进行低通滤波和线性插值，即可取得与复杂深度模型相当的预测性能，揭示了频域表示在时间序列预测中的高效性。FreDo\cite{liu2024frednormer} 则从频域归一化的角度出发，提出了一种基于频率分量重要性的自适应归一化策略。
+
+频域分片（Frequency Patching）是近期提出的一种新颖的频域建模策略。CATCH\cite{wu2024catch} 将频谱划分为多个频带 Patch，以频带为基本单元进行序列建模，在频带级别捕获频率分量之间的局部和全局依赖关系。这种策略与时域中的分片嵌入（Patch Embedding）\cite{nie2023patchtst}具有对称性：时域分片在时间轴上提取局部时间段特征，频域分片则在频率轴上提取局部频带特征，两者分别从不同的信号表示空间实现信息的层次化压缩。
+
+可学习的频率分解是频域方法的最新发展方向之一。FreDN\cite{an2025fredn} 提出了一种端到端可学习的频率分解方法，通过神经网络自适应地将频谱划分为不同的频率子空间，分别进行建模后再融合，避免了传统频域方法中固定频率划分的局限性。在跨变量建模方面，DUET\cite{cheng2025duet} 提出基于频谱相似度的双聚类增强方法，通过频域中的马氏距离度量变量间的相似性，并利用 Gumbel-Softmax 采样实现可微分的稀疏聚合，为频域信息在跨变量建模中的应用提供了新的思路。此外，通道自适应建模策略\cite{nie2024channel,liu2025channel}也从频域特征的角度探索了变量间关系的动态建模方法。
+
+上述频域方法的发展表明，频域分析不仅是传统信号处理的工具，更是深度学习时间序列分析中不可或缺的技术手段。本文第~\ref{chp:tssm}~章中的频谱相似度编码器（SSE）利用频域特征度量变量间的相似性，第~\ref{chp:fssm_ad}~章中的频域分片和双域异常评分机制则进一步挖掘了频域信息在异常检测中的应用潜力。
+
+\section{其他关键技术}
+\label{sec:other_techniques}
+
+除状态空间模型、序列分解和频域分析外，本文的研究工作还涉及 Kolmogorov-Arnold 网络、Gumbel-Softmax 采样和可逆实例归一化等关键技术。本节将分别介绍这些技术的基本原理。
+
+\subsection{Kolmogorov-Arnold 网络}
+\label{sec:kan}
+
+Kolmogorov-Arnold 网络（Kolmogorov-Arnold Network, KAN）\nomenclature{KAN}{Kolmogorov-Arnold Network}\cite{liu2024kan}是一种基于 Kolmogorov-Arnold 表示定理\cite{kolmogorov1957representation}的新型神经网络架构。与传统多层感知机（MLP）在节点上使用固定的激活函数不同，KAN 将可学习的激活函数放置在网络的边（即连接权重）上，每条边对应一个独立的单变量函数。
+
+Kolmogorov-Arnold 表示定理指出，任何定义在有界域上的多元连续函数 $f: [0,1]^n \to \mathbb{R}$ 都可以表示为有限个单变量连续函数的复合与求和：
+
+\begin{equation}
+\label{eq:ka_theorem}
+f(x_1, x_2, \ldots, x_n) = \sum_{q=0}^{2n} \Phi_q\left(\sum_{p=1}^{n} \phi_{q,p}(x_p)\right)
+\end{equation}
+
+\noindent 其中 $\phi_{q,p}: [0,1] \to \mathbb{R}$ 和 $\Phi_q: \mathbb{R} \to \mathbb{R}$ 均为单变量连续函数。KAN 将这一理论推广为多层网络结构，每一层的计算可以表示为：
+
+\begin{equation}
+\label{eq:kan_layer}
+\mathbf{x}_{l+1,j} = \sum_{i=1}^{n_l} \phi_{l,j,i}(\mathbf{x}_{l,i}), \quad j = 1, 2, \ldots, n_{l+1}
+\end{equation}
+
+\noindent 其中 $\phi_{l,j,i}$ 为第 $l$ 层中从第 $i$ 个输入节点到第 $j$ 个输出节点的可学习激活函数。在原始 KAN 中，这些激活函数通过 B-spline 基函数参数化。
+
+与 MLP 相比，KAN 的优势在于其更强的函数逼近能力和更好的可解释性。然而，B-spline 参数化的计算开销较大，限制了 KAN 在大规模应用中的效率。为此，Fourier-KAN\cite{xu2024fourierkan} 提出用傅里叶基函数替代 B-spline 基函数来参数化边上的激活函数，利用傅里叶级数天然适合表示周期性函数的特性，在保持 KAN 表达能力的同时显著降低了计算复杂度。本文第~\ref{chp:fssm_ad}~章中的频域分片投影模块即采用 Fourier-KAN 作为频带特征的映射函数，充分利用其对频域周期性特征的建模优势。
+
+\subsection{Gumbel-Softmax 采样}
+\label{sec:gumbel_softmax}
+
+Gumbel-Softmax\cite{jang2017categorical,maddison2017concrete}是一种用于离散随机变量的可微分近似采样方法，解决了神经网络中离散选择操作不可微分的问题。
+
+在许多实际应用中，模型需要从一组离散的候选项中进行选择（例如从多个变量中选择最相关的子集），但标准的 $\arg\max$ 操作是不可微分的，无法通过反向传播进行端到端训练。Gumbel-Softmax 通过引入 Gumbel 噪声和温度参数，将离散采样过程松弛为连续的可微分操作。
+
+具体而言，给定离散分布的对数概率 $\bm{\pi} = (\pi_1, \pi_2, \ldots, \pi_K)$，Gumbel-Softmax 采样过程为：
+
+\begin{equation}
+\label{eq:gumbel_softmax}
+z_i = \frac{\exp\left((\log \pi_i + g_i) / \tau\right)}{\sum_{k=1}^{K} \exp\left((\log \pi_k + g_k) / \tau\right)}, \quad i = 1, 2, \ldots, K
+\end{equation}
+
+\noindent 其中 $g_i = -\log(-\log(u_i))$ 为 Gumbel 噪声，$u_i \sim \text{Uniform}(0, 1)$ 为均匀分布采样，$\tau > 0$ 为温度参数。当温度 $\tau \to 0$ 时，Gumbel-Softmax 的输出趋近于 one-hot 向量，等价于从离散分布中精确采样；当 $\tau$ 较大时，输出趋近于均匀分布，探索性更强。
+
+在实际训练中，通常采用温度退火（Temperature Annealing）策略，在训练初期使用较高的温度以增强探索，随着训练的进行逐步降低温度使采样结果趋近于离散选择。这种策略在保证梯度可传播的同时，使模型最终学习到接近离散的选择策略。Gumbel-Softmax 技术已被广泛应用于神经架构搜索、离散变分自编码器以及时间序列分析中的变量选择等场景\cite{cheng2025duet}。
+
+本文第~\ref{chp:tssm}~章中的频谱相似度编码器（SSE）利用 Gumbel-Softmax 机制实现可微分的稀疏变量选择，使每个变量能够自适应地选择与其频谱特征最相似的少数变量进行信息聚合。
+
+\subsection{可逆实例归一化}
+\label{sec:revin}
+
+可逆实例归一化（Reversible Instance Normalization, RevIN）\cite{kim2022reversible}是一种专门为时间序列设计的归一化方法，旨在缓解时间序列数据中普遍存在的分布偏移（Distribution Shift）问题。
+
+时间序列数据的一个显著特点是其统计特性（如均值和方差）随时间不断变化，导致训练数据和测试数据之间存在分布差异。传统的批归一化（Batch Normalization）和层归一化（Layer Normalization）在处理这种非平稳性时效果有限，因为它们使用全局统计量进行归一化，无法适应每个样本的局部统计特性。实例归一化（Instance Normalization）\cite{ulyanov2016instance}虽然能够对每个样本独立归一化，但在归一化过程中丢失了原始数据的统计信息，导致模型输出无法恢复到原始数据的分布空间。
+
+RevIN 通过一种对称的归一化-反归一化机制解决了上述问题。在模型的输入端，RevIN 对每个变量独立地计算其在时间维度上的均值和标准差，并执行零均值单位方差归一化：
+
+\begin{equation}
+\label{eq:revin_normalize}
+\hat{x}_{t,n} = \frac{x_{t,n} - \mu_n}{\sigma_n + \epsilon}
+\end{equation}
+
+\noindent 其中 $\mu_n = \frac{1}{L}\sum_{t=1}^{L} x_{t,n}$ 和 $\sigma_n = \sqrt{\frac{1}{L}\sum_{t=1}^{L}(x_{t,n} - \mu_n)^2}$ 分别为第 $n$ 个变量在时间维度上的均值和标准差，$\epsilon$ 为保证数值稳定性的小常数。在模型的输出端，利用保存的统计量对预测结果执行反归一化操作：
+
+\begin{equation}
+\label{eq:revin_denormalize}
+\tilde{y}_{t,n} = \hat{y}_{t,n} \cdot \sigma_n + \mu_n
+\end{equation}
+
+\noindent 这种对称设计使得模型在归一化后的标准空间中进行学习，避免了非平稳性对模型训练的干扰，同时通过反归一化恢复了预测结果的原始统计特性。RevIN 已被广泛应用于各类时间序列预测和异常检测模型中\cite{nie2023patchtst,liu2024itransformer}，成为处理时间序列分布偏移问题的标准技术。本文第~\ref{chp:tssm}~章和第~\ref{chp:fssm_ad}~章的模型均采用 RevIN 作为输入预处理模块。
+
+\section{评价指标}
+\label{sec:evaluation_metrics}
+
+本文的研究涉及时间序列预测和时间序列异常检测两个任务，本节分别介绍这两个任务的评价指标。
+
+\subsection{时间序列预测评价指标}
+\label{sec:forecasting_metrics}
+
+时间序列预测任务的评价指标用于衡量模型预测值与真实值之间的偏差程度。本文采用以下两个广泛使用的指标。
+
+均方误差（Mean Squared Error, MSE）\nomenclature{MSE}{Mean Squared Error}衡量预测值与真实值之间的平均平方偏差：
+
+\begin{equation}
+\label{eq:ch2_mse}
+\text{MSE} = \frac{1}{F \times N} \sum_{t=1}^{F} \sum_{n=1}^{N} \left(y_{t,n} - \hat{y}_{t,n}\right)^2
+\end{equation}
+
+\noindent 其中 $F$ 为预测长度，$N$ 为变量数量，$y_{t,n}$ 和 $\hat{y}_{t,n}$ 分别为第 $t$ 个时间步第 $n$ 个变量的真实值和预测值。MSE 对较大的预测误差赋予更高的惩罚权重，适合评估模型对极端偏差的控制能力。
+
+平均绝对误差（Mean Absolute Error, MAE）\nomenclature{MAE}{Mean Absolute Error}衡量预测值与真实值之间的平均绝对偏差：
+
+\begin{equation}
+\label{eq:ch2_mae}
+\text{MAE} = \frac{1}{F \times N} \sum_{t=1}^{F} \sum_{n=1}^{N} \left|y_{t,n} - \hat{y}_{t,n}\right|
+\end{equation}
+
+\noindent MAE 对所有预测误差赋予相同的权重，相比 MSE 对异常值更加鲁棒，能够更均衡地反映模型的整体预测精度。在实际评估中，MSE 和 MAE 通常同时报告，以从不同角度全面评价模型的预测性能。
+
+\subsection{时间序列异常检测评价指标}
+\label{sec:anomaly_metrics}
+
+时间序列异常检测任务的评价指标用于衡量模型区分正常时间点和异常时间点的能力。传统的 Point-Adjust F1 评估协议\cite{xu2022anomaly}虽然被广泛使用，但近期研究\cite{schmidl2022anomaly,wu2021current}指出其可能导致对模型性能的过度乐观估计。为了提供更全面、更可靠的性能评价，本文采用以下四个评价指标\cite{huet2022affiliated,paparrizos2022vus}，覆盖基于标签和基于评分两类评估范式。
+
+关联 F1 分数（Affiliated F1-score, Aff-F1）\cite{huet2022affiliated}基于关联精确率和关联召回率的调和平均，通过评估预测异常点与真实异常段之间的时间接近性来衡量检测质量。相比传统的 Point-Adjust F1，Aff-F1 能够更合理地评估异常检测的时间定位精度。
+
+受试者工作特征曲线下面积（AUC-ROC）衡量模型在不同阈值下区分正常与异常样本的综合能力，值越大表示模型的排序质量越高。该指标不依赖于特定阈值选择，是阈值无关的经典评估指标。
+
+ROC 曲面下体积（VUS-ROC）\cite{paparrizos2022vus}在 AUC-ROC 的基础上引入容忍缓冲区的概念，通过在不同缓冲区大小下计算 Range-AUC-ROC 并取平均，得到曲面下体积。该指标能够更全面地评估模型在不同容忍度下的检测性能。
+
+PR 曲面下体积（VUS-PR）\cite{paparrizos2022vus}是 VUS-ROC 的精确率-召回率版本，在类别不平衡的异常检测场景中提供更具鉴别力的评估。TSB-AD\cite{hu2025tab} 的大规模基准测试表明 VUS-PR 是最可靠的时间序列异常检测评估指标之一。
+
+\section{本章小结}
+\label{sec:ch2_summary}
+
+本章围绕本文的研究需求，对相关理论基础和关键技术进行了介绍。在序列建模方面，本章梳理了状态空间模型从经典线性时不变系统到 S4 再到 Mamba 的发展脉络，Mamba 的选择性机制和线性复杂度使其成为本文两个模型的核心建模组件。在时间序列的信号处理方面，本章分别介绍了序列分解方法和频域分析方法，前者为第~\ref{chp:tssm}~章的时间分解编码器提供了理论依据，后者为第~\ref{chp:tssm}~章的频谱相似度编码和第~\ref{chp:fssm_ad}~章的频域分片重构奠定了基础。在辅助技术方面，本章介绍了 Kolmogorov-Arnold 网络、Gumbel-Softmax 采样和可逆实例归一化的基本原理，这些技术将在后续章节的模型设计中发挥具体作用。最后，本章给出了预测和异常检测任务的评价指标定义，为后续实验的性能评估提供了标准。

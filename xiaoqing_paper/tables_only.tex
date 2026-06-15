@@ -1,0 +1,85 @@
+\documentclass[10pt,a4paper,UTF8]{ctexart}
+\usepackage[top=3cm,bottom=3cm,left=2cm,right=2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\setlength{\heavyrulewidth}{1.5pt}
+\setlength{\lightrulewidth}{1.5pt}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\renewcommand{\normalsize}{\fontsize{10.5pt}{12.6pt}\selectfont}
+\normalsize
+\begin{document}
+
+\begin{table}[H]
+\centering
+\caption{主实验结果（MSE / MAE）}
+\label{tab:main}
+\fontsize{7pt}{9pt}\selectfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccccccccccc}
+\toprule
+\multirow{2}{*}{模型} & \multicolumn{2}{c}{Weather} & \multicolumn{2}{c}{ETTh1} & \multicolumn{2}{c}{ETTh2} & \multicolumn{2}{c}{ETTm1} & \multicolumn{2}{c}{ETTm2} & \multicolumn{2}{c}{ECL} & \multicolumn{2}{c}{Traffic} \\
+ & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE \\
+\midrule
+\multicolumn{15}{l}{预测长度 96} \\
+iTransformer & 0.174 & 0.214 & 0.386 & 0.405 & 0.340 & 0.374 & 0.334 & 0.368 & 0.180 & 0.264 & 0.148 & 0.240 & 0.395 & 0.268 \\
+PatchTST & 0.177 & 0.218 & 0.414 & 0.419 & 0.340 & 0.374 & 0.329 & 0.367 & 0.175 & \textcolor{blue}{\underline{0.259}} & 0.181 & 0.270 & 0.462 & 0.295 \\
+Crossformer & 0.158 & 0.230 & 0.423 & 0.448 & 0.745 & 0.584 & 0.404 & 0.426 & 0.287 & 0.366 & 0.219 & 0.314 & 0.522 & 0.290 \\
+DLinear & 0.196 & 0.255 & 0.386 & 0.400 & 0.337 & 0.386 & 0.345 & 0.372 & 0.193 & 0.292 & 0.167 & 0.260 & 0.625 & 0.383 \\
+TimesNet & 0.172 & 0.220 & 0.384 & 0.402 & 0.340 & 0.374 & 0.338 & 0.375 & 0.187 & 0.267 & 0.168 & 0.272 & 0.593 & 0.321 \\
+FITS & \textcolor{blue}{\underline{0.152}} & \textcolor{blue}{\underline{0.199}} & \textcolor{blue}{\underline{0.376}} & \textcolor{blue}{\underline{0.397}} & \textcolor{red}{\textbf{0.281}} & \textcolor{red}{\textbf{0.338}} & \textcolor{red}{\textbf{0.308}} & \textcolor{red}{\textbf{0.351}} & \textcolor{blue}{\underline{0.170}} & \textcolor{blue}{\underline{0.259}} & \textcolor{red}{\textbf{0.138}} & \textcolor{red}{\textbf{0.236}} & \textcolor{red}{\textbf{0.372}} & \textcolor{red}{\textbf{0.259}} \\
+TSSM & \textcolor{red}{\textbf{0.149}} & \textcolor{red}{\textbf{0.196}} & \textcolor{red}{\textbf{0.375}} & \textcolor{red}{\textbf{0.396}} & \textcolor{blue}{\underline{0.290}} & \textcolor{blue}{\underline{0.345}} & \textcolor{blue}{\underline{0.312}} & \textcolor{blue}{\underline{0.355}} & \textcolor{red}{\textbf{0.168}} & \textcolor{red}{\textbf{0.256}} & \textcolor{blue}{\underline{0.140}} & \textcolor{blue}{\underline{0.238}} & \textcolor{blue}{\underline{0.375}} & \textcolor{blue}{\underline{0.261}} \\
+\multicolumn{15}{l}{预测长度 192} \\
+iTransformer & 0.221 & 0.254 & \textcolor{blue}{\underline{0.425}} & 0.430 & 0.380 & 0.400 & 0.377 & 0.391 & 0.250 & 0.309 & \textcolor{blue}{\underline{0.162}} & \textcolor{blue}{\underline{0.253}} & 0.417 & 0.276 \\
+PatchTST & 0.225 & 0.259 & 0.460 & 0.446 & 0.388 & 0.400 & 0.367 & 0.385 & 0.241 & 0.302 & 0.188 & 0.274 & 0.466 & 0.296 \\
+Crossformer & 0.206 & 0.277 & 0.513 & 0.491 & 0.877 & 0.656 & 0.450 & 0.451 & 0.414 & 0.492 & 0.231 & 0.322 & 0.530 & 0.293 \\
+DLinear & 0.237 & 0.296 & 0.443 & 0.436 & 0.383 & 0.418 & 0.380 & 0.389 & 0.284 & 0.362 & 0.184 & 0.289 & 0.598 & 0.370 \\
+TimesNet & 0.219 & 0.261 & 0.429 & \textcolor{red}{\textbf{0.429}} & 0.402 & 0.414 & 0.374 & 0.387 & 0.249 & 0.309 & 0.201 & 0.315 & 0.617 & 0.336 \\
+FITS & \textcolor{blue}{\underline{0.192}} & \textcolor{blue}{\underline{0.243}} & \textcolor{red}{\textbf{0.416}} & \textcolor{red}{\textbf{0.429}} & \textcolor{blue}{\underline{0.356}} & \textcolor{blue}{\underline{0.393}} & \textcolor{red}{\textbf{0.343}} & \textcolor{red}{\textbf{0.370}} & \textcolor{red}{\textbf{0.229}} & \textcolor{red}{\textbf{0.297}} & 0.170 & 0.268 & \textcolor{blue}{\underline{0.400}} & \textcolor{blue}{\underline{0.272}} \\
+TSSM & \textcolor{red}{\textbf{0.191}} & \textcolor{red}{\textbf{0.242}} & \textcolor{blue}{\underline{0.425}} & 0.430 & \textcolor{red}{\textbf{0.345}} & \textcolor{red}{\textbf{0.384}} & \textcolor{blue}{\underline{0.355}} & \textcolor{blue}{\underline{0.378}} & \textcolor{blue}{\underline{0.232}} & \textcolor{blue}{\underline{0.298}} & \textcolor{red}{\textbf{0.153}} & \textcolor{red}{\textbf{0.249}} & \textcolor{red}{\textbf{0.398}} & \textcolor{red}{\textbf{0.270}} \\
+\multicolumn{15}{l}{预测长度 336} \\
+iTransformer & 0.278 & 0.296 & \textcolor{blue}{\underline{0.500}} & \textcolor{blue}{\underline{0.488}} & 0.428 & 0.432 & 0.426 & 0.420 & 0.311 & 0.348 & 0.178 & \textcolor{blue}{\underline{0.269}} & 0.433 & 0.283 \\
+PatchTST & 0.278 & 0.297 & 0.514 & 0.497 & 0.426 & 0.433 & 0.399 & 0.410 & 0.305 & 0.343 & 0.204 & 0.293 & 0.482 & 0.304 \\
+Crossformer & 0.272 & 0.335 & 0.570 & 0.556 & 1.043 & 0.731 & 0.532 & 0.515 & 0.597 & 0.542 & 0.246 & 0.337 & 0.558 & 0.305 \\
+DLinear & 0.283 & 0.335 & \textcolor{blue}{\underline{0.500}} & 0.494 & 0.448 & 0.465 & 0.413 & 0.413 & 0.369 & 0.427 & 0.209 & 0.301 & 0.605 & 0.373 \\
+TimesNet & 0.280 & 0.306 & 0.521 & 0.500 & 0.452 & 0.452 & 0.410 & 0.411 & 0.321 & 0.351 & 0.198 & 0.300 & 0.629 & 0.336 \\
+FITS & \textcolor{blue}{\underline{0.247}} & \textcolor{blue}{\underline{0.284}} & \textcolor{red}{\textbf{0.457}} & \textcolor{red}{\textbf{0.468}} & \textcolor{red}{\textbf{0.378}} & \textcolor{red}{\textbf{0.413}} & \textcolor{blue}{\underline{0.378}} & \textcolor{blue}{\underline{0.393}} & \textcolor{red}{\textbf{0.265}} & \textcolor{red}{\textbf{0.322}} & \textcolor{red}{\textbf{0.170}} & \textcolor{red}{\textbf{0.268}} & \textcolor{red}{\textbf{0.407}} & \textcolor{red}{\textbf{0.272}} \\
+TSSM & \textcolor{red}{\textbf{0.245}} & \textcolor{red}{\textbf{0.282}} & \textcolor{blue}{\underline{0.500}} & \textcolor{blue}{\underline{0.488}} & \textcolor{blue}{\underline{0.416}} & \textcolor{blue}{\underline{0.427}} & \textcolor{red}{\textbf{0.376}} & \textcolor{red}{\textbf{0.392}} & \textcolor{blue}{\underline{0.287}} & \textcolor{blue}{\underline{0.337}} & \textcolor{blue}{\underline{0.172}} & 0.270 & \textcolor{blue}{\underline{0.410}} & \textcolor{blue}{\underline{0.275}} \\
+\multicolumn{15}{l}{预测长度 720} \\
+iTransformer & 0.358 & 0.347 & \textcolor{blue}{\underline{0.503}} & \textcolor{blue}{\underline{0.491}} & \textcolor{blue}{\underline{0.427}} & \textcolor{blue}{\underline{0.445}} & 0.491 & 0.459 & 0.412 & 0.407 & 0.225 & 0.317 & 0.467 & \textcolor{red}{\textbf{0.302}} \\
+PatchTST & 0.354 & 0.348 & 0.534 & 0.504 & 0.431 & 0.446 & 0.454 & 0.439 & 0.402 & 0.400 & 0.246 & 0.324 & 0.514 & 0.322 \\
+Crossformer & 0.398 & 0.418 & 0.570 & 0.556 & 1.104 & 0.763 & 0.666 & 0.589 & 1.730 & 1.042 & 0.280 & 0.363 & 0.589 & 0.328 \\
+DLinear & 0.345 & 0.381 & \textcolor{blue}{\underline{0.503}} & \textcolor{blue}{\underline{0.491}} & 0.605 & 0.551 & 0.474 & 0.453 & 0.554 & 0.522 & 0.246 & 0.355 & 0.645 & 0.394 \\
+TimesNet & 0.365 & 0.359 & 0.519 & 0.516 & 0.462 & 0.468 & 0.478 & 0.450 & 0.408 & 0.403 & 0.220 & 0.320 & 0.640 & 0.350 \\
+FITS & \textcolor{red}{\textbf{0.318}} & \textcolor{red}{\textbf{0.330}} & \textcolor{red}{\textbf{0.481}} & \textcolor{red}{\textbf{0.456}} & \textcolor{blue}{\underline{0.427}} & 0.446 & \textcolor{red}{\textbf{0.424}} & \textcolor{red}{\textbf{0.421}} & \textcolor{red}{\textbf{0.376}} & \textcolor{red}{\textbf{0.395}} & \textcolor{red}{\textbf{0.212}} & \textcolor{red}{\textbf{0.304}} & \textcolor{blue}{\underline{0.461}} & 0.316 \\
+TSSM & \textcolor{blue}{\underline{0.322}} & \textcolor{blue}{\underline{0.335}} & \textcolor{blue}{\underline{0.503}} & \textcolor{blue}{\underline{0.491}} & \textcolor{red}{\textbf{0.410}} & \textcolor{red}{\textbf{0.432}} & \textcolor{blue}{\underline{0.440}} & \textcolor{blue}{\underline{0.432}} & \textcolor{blue}{\underline{0.380}} & \textcolor{blue}{\underline{0.396}} & \textcolor{blue}{\underline{0.214}} & \textcolor{blue}{\underline{0.306}} & \textcolor{red}{\textbf{0.458}} & \textcolor{blue}{\underline{0.314}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{消融实验结果（平均 MSE / MAE）}
+\label{tab:ablation}
+\fontsize{7pt}{9pt}\selectfont
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lcccccccc}
+\toprule
+\multirow{2}{*}{变体} & \multicolumn{2}{c}{Weather} & \multicolumn{2}{c}{ETTh2} & \multicolumn{2}{c}{ETTm2} & \multicolumn{2}{c}{Traffic} \\
+& MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE \\
+\midrule
+TSSM (Full) & \textbf{0.228} & \textbf{0.267} & \textbf{0.363} & \textbf{0.395} & \textbf{0.267} & \textbf{0.323} & \textbf{0.410} & \textbf{0.280} \\
+w/o TDE & 0.261 & 0.289 & 0.398 & 0.418 & 0.295 & 0.342 & 0.425 & 0.291 \\
+w/o SSE & 0.248 & 0.279 & 0.385 & 0.408 & 0.282 & 0.335 & 0.448 & 0.305 \\
+w/o Gate & 0.239 & 0.274 & 0.374 & 0.402 & 0.275 & 0.329 & 0.419 & 0.286 \\
+w/o Decomp & 0.252 & 0.283 & 0.390 & 0.412 & 0.288 & 0.338 & 0.418 & 0.284 \\
+w/o Spectral & 0.244 & 0.276 & 0.382 & 0.406 & 0.280 & 0.333 & 0.436 & 0.298 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

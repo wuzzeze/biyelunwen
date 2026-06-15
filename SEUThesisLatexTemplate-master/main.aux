@@ -1,0 +1,654 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand*\HyPL@Entry[1]{}
+\HyPL@Entry{0<</S/D>>}
+\providecommand \oddpage@label [2]{}
+\HyPL@Entry{1<</S/D>>}
+\HyPL@Entry{4<</S/R>>}
+\HyPL@Entry{5<</S/R>>}
+\@writefile{toc}{\contentsline {chapter}{摘 ~~~\hskip 1em\relax 要}{I}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{Abstract~}{II}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{插图目录}{VII}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{表格目录}{IX}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{术语与符号列表}{X}{section*.10}\protected@file@percent }
+\citation{sezer2020financial}
+\citation{lam2023graphcast}
+\citation{wu2024catch}
+\citation{rajpurkar2022ai}
+\citation{wen2023transformers,wang2024deep,mao2023deep_ts_survey,liang2023deep_ts_forecast}
+\citation{lim2021time}
+\citation{zhou2021informer}
+\citation{sezer2020financial}
+\citation{lam2023graphcast}
+\citation{jiang2023pdformer}
+\citation{hochreiter1997lstm,cho2014gru}
+\citation{vaswani2017attention}
+\citation{zhou2021informer,wu2021autoformer,nie2023patchtst}
+\citation{gu2023mamba,sde2025}
+\citation{darban2022deep,chen2025ts_anomaly_survey}
+\citation{xu2022anomaly,hundman2018detecting}
+\citation{zhao2020mtadgat}
+\HyPL@Entry{15<</S/D>>}
+\@writefile{toc}{\contentsline {chapter}{\numberline {第一章\hspace  {.3em}}绪论}{1}{chapter.1}\protected@file@percent }
+\@writefile{lof}{\addvspace {10.0pt}}
+\@writefile{lot}{\addvspace {10.0pt}}
+\newlabel{chp:introduction}{{一}{1}{绪论}{chapter.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {1.1}研究背景与意义}{1}{section.1.1}\protected@file@percent }
+\newlabel{sec:research_background}{{1.1}{1}{研究背景与意义}{section.1.1}{}}
+\citation{wen2023transformers,pan2025deep_ts_forecast}
+\citation{liu2021spatiotemporal_survey,wang2024deep}
+\citation{hochreiter1997lstm}
+\citation{cho2014gru}
+\citation{lai2018lstnet}
+\citation{salinas2020deepar}
+\citation{bai2018tcn}
+\citation{vaswani2017attention}
+\citation{li2019enhancing}
+\citation{zhou2021informer}
+\citation{wu2021autoformer}
+\citation{zhou2022fedformer}
+\citation{nie2023patchtst}
+\citation{liu2024itransformer}
+\citation{zeng2023dlinear}
+\@writefile{toc}{\contentsline {section}{\numberline {1.2}国内外研究现状}{2}{section.1.2}\protected@file@percent }
+\newlabel{sec:related_work_overview}{{1.2}{2}{国内外研究现状}{section.1.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.2.1}多变量时间序列预测方法}{2}{subsection.1.2.1}\protected@file@percent }
+\newlabel{sec:forecasting_review}{{1.2.1}{2}{多变量时间序列预测方法}{subsection.1.2.1}{}}
+\citation{gu2022s4}
+\citation{zhang2023effectively}
+\citation{gu2023mamba}
+\citation{ahamed2024timemachine}
+\citation{hu2024timessm}
+\citation{sde2025}
+\citation{peng2024mou}
+\citation{jin2024timellm}
+\citation{cao2024tempo}
+\citation{chang2024llmts}
+\citation{ansari2024chronos}
+\citation{liu2024taming,woo2024unified}
+\citation{yi2023survey,chen2024signal_decomposition}
+\citation{zhou2022fedformer}
+\citation{yi2024frequency}
+\citation{xu2024fits}
+\citation{an2025fredn}
+\citation{wu2021autoformer}
+\citation{wang2024timemixer}
+\citation{liu2022nonstationary}
+\citation{nie2023patchtst}
+\citation{zhang2023crossformer}
+\citation{liu2024itransformer}
+\citation{cheng2025duet}
+\citation{zhao2024rethinking,han2024mcformer}
+\citation{darban2022deep,wu2024industrial_ts_anomaly}
+\citation{zhao2020mtadgat,hundman2018detecting}
+\citation{sellam2025maat}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.2.2}预测驱动的时间序列异常检测方法}{4}{subsection.1.2.2}\protected@file@percent }
+\newlabel{sec:anomaly_detection_review}{{1.2.2}{4}{预测驱动的时间序列异常检测方法}{subsection.1.2.2}{}}
+\citation{darban2022deep}
+\citation{su2019omnianomaly}
+\citation{audibert2020usad}
+\citation{tuli2022tranad}
+\citation{li2021interfusion}
+\citation{luo2025hybrid}
+\citation{hundman2018detecting}
+\citation{zhao2020mtadgat}
+\citation{li2019madgan}
+\citation{deng2021gdn}
+\citation{xu2022anomaly}
+\citation{yang2023dcdetector}
+\citation{zhang2022tfad}
+\citation{wu2024catch}
+\citation{wang2024fkm}
+\citation{sde2025}
+\citation{liu2022nonstationary}
+\citation{cheng2025duet}
+\citation{zhang2022tfad}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.2.3}现有研究的主要问题}{6}{subsection.1.2.3}\protected@file@percent }
+\newlabel{sec:existing_problems}{{1.2.3}{6}{现有研究的主要问题}{subsection.1.2.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {1.3}本文研究内容}{6}{section.1.3}\protected@file@percent }
+\newlabel{sec:research_content}{{1.3}{6}{本文研究内容}{section.1.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {1.4}论文结构安排}{7}{section.1.4}\protected@file@percent }
+\newlabel{sec:thesis_organization}{{1.4}{7}{论文结构安排}{section.1.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1{}-1}{\ignorespaces 论文结构安排}}{8}{figure.caption.11}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:thesis_structure}{{1{}-1}{8}{论文结构安排}{figure.caption.11}{}}
+\citation{kalman1960new}
+\citation{gu2022s4,gu2023mamba}
+\@writefile{toc}{\contentsline {chapter}{\numberline {第二章\hspace  {.3em}}相关工作与理论基础}{9}{chapter.2}\protected@file@percent }
+\@writefile{lof}{\addvspace {10.0pt}}
+\@writefile{lot}{\addvspace {10.0pt}}
+\newlabel{chp:related_work}{{二}{9}{相关工作与理论基础}{chapter.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.1}状态空间模型}{9}{section.2.1}\protected@file@percent }
+\newlabel{sec:ssm}{{2.1}{9}{状态空间模型}{section.2.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1.1}经典状态空间模型}{9}{subsection.2.1.1}\protected@file@percent }
+\newlabel{sec:classical_ssm}{{2.1.1}{9}{经典状态空间模型}{subsection.2.1.1}{}}
+\newlabel{eq:ssm_state}{{2.1}{9}{经典状态空间模型}{equation.2.1}{}}
+\newlabel{eq:ssm_output}{{2.2}{9}{经典状态空间模型}{equation.2.2}{}}
+\citation{gu2022s4}
+\citation{gu2020hippo}
+\newlabel{eq:zoh_A}{{2.3}{10}{经典状态空间模型}{equation.2.3}{}}
+\newlabel{eq:zoh_B}{{2.4}{10}{经典状态空间模型}{equation.2.4}{}}
+\newlabel{eq:ssm_discrete_state}{{2.5}{10}{经典状态空间模型}{equation.2.5}{}}
+\newlabel{eq:ssm_discrete_output}{{2.6}{10}{经典状态空间模型}{equation.2.6}{}}
+\newlabel{eq:ssm_conv_kernel}{{2.7}{10}{经典状态空间模型}{equation.2.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1.2}结构化状态空间模型 S4}{10}{subsection.2.1.2}\protected@file@percent }
+\newlabel{sec:s4}{{2.1.2}{10}{结构化状态空间模型 S4}{subsection.2.1.2}{}}
+\citation{gupta2022diagonal}
+\citation{gupta2022diagonal}
+\citation{smith2023s5}
+\citation{hasani2023liquid}
+\citation{gu2023mamba}
+\citation{fu2023hungry}
+\newlabel{eq:hippo}{{2.8}{11}{结构化状态空间模型 S4}{equation.2.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1.3}选择性状态空间模型 Mamba}{11}{subsection.2.1.3}\protected@file@percent }
+\newlabel{sec:mamba}{{2.1.3}{11}{选择性状态空间模型 Mamba}{subsection.2.1.3}{}}
+\newlabel{eq:mamba_B}{{2.9}{11}{选择性状态空间模型 Mamba}{equation.2.9}{}}
+\newlabel{eq:mamba_C}{{2.10}{11}{选择性状态空间模型 Mamba}{equation.2.10}{}}
+\newlabel{eq:mamba_delta}{{2.11}{11}{选择性状态空间模型 Mamba}{equation.2.11}{}}
+\citation{gu2023mamba}
+\citation{dao2024mamba2}
+\citation{ahamed2024timemachine,hu2024timessm,sde2025,peng2024mou}
+\citation{xu2022anomaly}
+\citation{wang2024smamba}
+\citation{patro2024simba}
+\citation{chen2024pathformer,wang2024card,ilbert2024samformer}
+\citation{liu2024timer}
+\citation{ansari2024chronos}
+\citation{goswami2024moment}
+\citation{gao2024units}
+\citation{ekambaram2024ttms}
+\citation{jin2024timellm,cao2024tempo,chang2024llmts,zhou2023onefitsall,liu2024taming,woo2024unified}
+\citation{liu2024moderntcn}
+\citation{zhang2024crossgnn}
+\citation{dong2024timesiam}
+\citation{qiu2024tfb}
+\citation{das2024decoder}
+\citation{cleveland1990stl}
+\@writefile{lof}{\contentsline {figure}{\numberline {2{}-1}{\ignorespaces Mamba 架构及其设计灵感来源}}{12}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:mamba_architecture}{{2{}-1}{12}{Mamba 架构及其设计灵感来源}{figure.caption.12}{}}
+\citation{cleveland1990stl}
+\citation{huang1998emd}
+\citation{wu2021autoformer}
+\citation{woo2022etsformer}
+\citation{wang2024timemixer}
+\citation{liu2022nonstationary}
+\@writefile{toc}{\contentsline {section}{\numberline {2.2}序列分解方法}{13}{section.2.2}\protected@file@percent }
+\newlabel{sec:decomposition}{{2.2}{13}{序列分解方法}{section.2.2}{}}
+\newlabel{eq:additive_decomposition}{{2.12}{13}{序列分解方法}{equation.2.12}{}}
+\newlabel{eq:moving_avg_trend}{{2.13}{13}{序列分解方法}{equation.2.13}{}}
+\newlabel{eq:moving_avg_seasonal}{{2.14}{13}{序列分解方法}{equation.2.14}{}}
+\citation{oppenheim1999discrete,chen2024signal_decomposition}
+\citation{yi2023survey,li2025fdtcn_ts_forecast}
+\@writefile{lof}{\contentsline {figure}{\numberline {2{}-2}{\ignorespaces 序列分解可视化示例}}{14}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:decomposition_vis}{{2{}-2}{14}{序列分解可视化示例}{figure.caption.13}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.3}频域分析方法}{14}{section.2.3}\protected@file@percent }
+\newlabel{sec:frequency_analysis}{{2.3}{14}{频域分析方法}{section.2.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3.1}傅里叶变换基础}{14}{subsection.2.3.1}\protected@file@percent }
+\newlabel{sec:fourier_basics}{{2.3.1}{14}{傅里叶变换基础}{subsection.2.3.1}{}}
+\newlabel{eq:dft}{{2.15}{14}{傅里叶变换基础}{equation.2.15}{}}
+\citation{cooley1965fft}
+\citation{zhou2022fedformer}
+\citation{yi2024frequency}
+\citation{xu2024fits}
+\citation{liu2024frednormer}
+\citation{wu2024catch}
+\citation{nie2023patchtst}
+\citation{an2025fredn}
+\citation{cheng2025duet}
+\citation{nie2024channel,liu2025channel}
+\newlabel{eq:amplitude_spectrum}{{2.16}{15}{傅里叶变换基础}{equation.2.16}{}}
+\newlabel{eq:phase_spectrum}{{2.17}{15}{傅里叶变换基础}{equation.2.17}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3.2}频域方法在时间序列分析中的应用}{15}{subsection.2.3.2}\protected@file@percent }
+\newlabel{sec:freq_in_ts}{{2.3.2}{15}{频域方法在时间序列分析中的应用}{subsection.2.3.2}{}}
+\citation{liu2024kan}
+\citation{kolmogorov1957representation}
+\citation{xu2024fourierkan}
+\@writefile{toc}{\contentsline {section}{\numberline {2.4}其他关键技术}{16}{section.2.4}\protected@file@percent }
+\newlabel{sec:other_techniques}{{2.4}{16}{其他关键技术}{section.2.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4.1}Kolmogorov-Arnold 网络}{16}{subsection.2.4.1}\protected@file@percent }
+\newlabel{sec:kan}{{2.4.1}{16}{Kolmogorov-Arnold 网络}{subsection.2.4.1}{}}
+\newlabel{eq:ka_theorem}{{2.18}{16}{Kolmogorov-Arnold 网络}{equation.2.18}{}}
+\newlabel{eq:kan_layer}{{2.19}{16}{Kolmogorov-Arnold 网络}{equation.2.19}{}}
+\citation{jang2017categorical,maddison2017concrete}
+\citation{cheng2025duet}
+\citation{kim2022reversible}
+\citation{ulyanov2016instance}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4.2}Gumbel-Softmax 采样}{17}{subsection.2.4.2}\protected@file@percent }
+\newlabel{sec:gumbel_softmax}{{2.4.2}{17}{Gumbel-Softmax 采样}{subsection.2.4.2}{}}
+\newlabel{eq:gumbel_softmax}{{2.20}{17}{Gumbel-Softmax 采样}{equation.2.20}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4.3}可逆实例归一化}{17}{subsection.2.4.3}\protected@file@percent }
+\newlabel{sec:revin}{{2.4.3}{17}{可逆实例归一化}{subsection.2.4.3}{}}
+\citation{nie2023patchtst,liu2024itransformer}
+\newlabel{eq:revin_normalize}{{2.21}{18}{可逆实例归一化}{equation.2.21}{}}
+\newlabel{eq:revin_denormalize}{{2.22}{18}{可逆实例归一化}{equation.2.22}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.5}评价指标}{18}{section.2.5}\protected@file@percent }
+\newlabel{sec:evaluation_metrics}{{2.5}{18}{评价指标}{section.2.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5.1}时间序列预测评价指标}{18}{subsection.2.5.1}\protected@file@percent }
+\newlabel{sec:forecasting_metrics}{{2.5.1}{18}{时间序列预测评价指标}{subsection.2.5.1}{}}
+\newlabel{eq:ch2_mse}{{2.23}{18}{时间序列预测评价指标}{equation.2.23}{}}
+\citation{xu2022anomaly}
+\citation{schmidl2022anomaly,wu2021current}
+\citation{huet2022affiliated,paparrizos2022vus}
+\citation{huet2022affiliated}
+\citation{paparrizos2022vus}
+\citation{paparrizos2022vus}
+\citation{hu2025tab}
+\newlabel{eq:ch2_mae}{{2.24}{19}{时间序列预测评价指标}{equation.2.24}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5.2}时间序列异常检测评价指标}{19}{subsection.2.5.2}\protected@file@percent }
+\newlabel{sec:anomaly_metrics}{{2.5.2}{19}{时间序列异常检测评价指标}{subsection.2.5.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.6}本章小结}{19}{section.2.6}\protected@file@percent }
+\newlabel{sec:ch2_summary}{{2.6}{19}{本章小结}{section.2.6}{}}
+\citation{gu2023mamba}
+\@writefile{toc}{\contentsline {chapter}{\numberline {第三章\hspace  {.3em}}基于时频状态空间模型的多变量时间序列预测方法}{21}{chapter.3}\protected@file@percent }
+\@writefile{lof}{\addvspace {10.0pt}}
+\@writefile{lot}{\addvspace {10.0pt}}
+\newlabel{chp:tssm}{{三}{21}{基于时频状态空间模型的多变量时间序列预测方法}{chapter.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.1}研究动机}{21}{section.3.1}\protected@file@percent }
+\newlabel{sec:tssm_motivation}{{3.1}{21}{研究动机}{section.3.1}{}}
+\citation{sde2025}
+\citation{kim2022reversible}
+\@writefile{toc}{\contentsline {section}{\numberline {3.2}时频状态空间模型}{22}{section.3.2}\protected@file@percent }
+\newlabel{sec:tssm_method}{{3.2}{22}{时频状态空间模型}{section.3.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2.1}模型整体框架}{22}{subsection.3.2.1}\protected@file@percent }
+\newlabel{sec:tssm_overall_framework}{{3.2.1}{22}{模型整体框架}{subsection.3.2.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3{}-1}{\ignorespaces TSSM 模型整体架构}}{23}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:tssm_architecture}{{3{}-1}{23}{TSSM 模型整体架构}{figure.caption.14}{}}
+\newlabel{eq:revin_norm}{{3.1}{23}{模型整体框架}{equation.3.1}{}}
+\newlabel{eq:gate_fusion}{{3.2}{24}{模型整体框架}{equation.3.2}{}}
+\newlabel{eq:fusion_output}{{3.3}{24}{模型整体框架}{equation.3.3}{}}
+\newlabel{eq:fusion_proj}{{3.4}{24}{模型整体框架}{equation.3.4}{}}
+\newlabel{eq:prediction_head}{{3.5}{24}{模型整体框架}{equation.3.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2.2}时间分解编码器}{24}{subsection.3.2.2}\protected@file@percent }
+\newlabel{sec:tssm_tde}{{3.2.2}{24}{时间分解编码器}{subsection.3.2.2}{}}
+\citation{wu2021autoformer}
+\citation{nie2023patchtst}
+\@writefile{lof}{\contentsline {figure}{\numberline {3{}-2}{\ignorespaces 时间分解编码器（TDE）结构}}{25}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:tde_architecture}{{3{}-2}{25}{时间分解编码器（TDE）结构}{figure.caption.15}{}}
+\newlabel{eq:trend_extraction}{{3.6}{25}{时间分解编码器}{equation.3.6}{}}
+\newlabel{eq:seasonal_extraction}{{3.7}{25}{时间分解编码器}{equation.3.7}{}}
+\newlabel{eq:patch_embedding}{{3.8}{25}{时间分解编码器}{equation.3.8}{}}
+\citation{gu2023mamba}
+\citation{cheng2025duet}
+\citation{cheng2025duet}
+\newlabel{eq:tde_gate}{{3.9}{26}{时间分解编码器}{equation.3.9}{}}
+\newlabel{eq:tde_fusion}{{3.10}{26}{时间分解编码器}{equation.3.10}{}}
+\newlabel{eq:ssm_recurrence}{{3.11}{26}{时间分解编码器}{equation.3.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2.3}频谱相似度编码器}{26}{subsection.3.2.3}\protected@file@percent }
+\newlabel{sec:tssm_sse}{{3.2.3}{26}{频谱相似度编码器}{subsection.3.2.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3{}-3}{\ignorespaces 频谱相似度编码器（SSE）结构}}{27}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:sse_architecture}{{3{}-3}{27}{频谱相似度编码器（SSE）结构}{figure.caption.16}{}}
+\newlabel{eq:fft}{{3.13}{27}{频谱相似度编码器}{equation.3.13}{}}
+\newlabel{eq:mahalanobis}{{3.14}{27}{频谱相似度编码器}{equation.3.14}{}}
+\newlabel{eq:spectral_similarity}{{3.15}{27}{频谱相似度编码器}{equation.3.15}{}}
+\citation{jang2017categorical}
+\citation{liu2024itransformer}
+\newlabel{eq:soft_aggregation}{{3.16}{28}{频谱相似度编码器}{equation.3.16}{}}
+\newlabel{eq:residual_aggregation}{{3.17}{28}{频谱相似度编码器}{equation.3.17}{}}
+\citation{wu2021autoformer,nie2023patchtst}
+\@writefile{toc}{\contentsline {section}{\numberline {3.3}实验与分析}{29}{section.3.3}\protected@file@percent }
+\newlabel{sec:tssm_experiment}{{3.3}{29}{实验与分析}{section.3.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.1}数据集和评价指标}{29}{subsection.3.3.1}\protected@file@percent }
+\newlabel{sec:tssm_exp_setup}{{3.3.1}{29}{数据集和评价指标}{subsection.3.3.1}{}}
+\citation{kingma2015adam}
+\citation{kim2022reversible}
+\@writefile{lot}{\contentsline {table}{\numberline {3{}.1}{\ignorespaces 实验数据集统计信息}}{30}{table.caption.17}\protected@file@percent }
+\newlabel{tab:tssm_datasets}{{3{}.1}{30}{实验数据集统计信息}{table.caption.17}{}}
+\newlabel{eq:mse}{{3.18}{30}{数据集和评价指标}{equation.3.18}{}}
+\newlabel{eq:mae}{{3.19}{30}{数据集和评价指标}{equation.3.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.2}实现细节}{30}{subsection.3.3.2}\protected@file@percent }
+\newlabel{sec:tssm_impl_detail}{{3.3.2}{30}{实现细节}{subsection.3.3.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3{}.2}{\ignorespaces TSSM 模型超参数设置}}{30}{table.caption.18}\protected@file@percent }
+\newlabel{tab:tssm_hyperparams}{{3{}.2}{30}{TSSM 模型超参数设置}{table.caption.18}{}}
+\citation{liu2024itransformer}
+\citation{nie2023patchtst}
+\citation{freeformer2025}
+\citation{zeng2023dlinear}
+\citation{wu2023timesnet}
+\citation{wang2024timemixer}
+\citation{skolr2025}
+\citation{cfpt2025}
+\citation{sde2025}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.3}基线方法}{31}{subsection.3.3.3}\protected@file@percent }
+\newlabel{sec:tssm_baselines}{{3.3.3}{31}{基线方法}{subsection.3.3.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3{}.3}{\ignorespaces 基线方法概述}}{31}{table.caption.19}\protected@file@percent }
+\newlabel{tab:tssm_baselines}{{3{}.3}{31}{基线方法概述}{table.caption.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.4}主实验结果与分析}{31}{subsection.3.3.4}\protected@file@percent }
+\newlabel{sec:tssm_main_results}{{3.3.4}{31}{主实验结果与分析}{subsection.3.3.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3{}.4}{\ignorespaces TSSM 与基线方法的预测性能对比}}{32}{table.caption.20}\protected@file@percent }
+\newlabel{tab:tssm_main_results}{{3{}.4}{32}{TSSM 与基线方法的预测性能对比}{table.caption.20}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3{}-4}{\ignorespaces TSSM 与基线方法的性能雷达图}}{33}{figure.caption.21}\protected@file@percent }
+\newlabel{fig:tssm_radar}{{3{}-4}{33}{TSSM 与基线方法的性能雷达图}{figure.caption.21}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3{}-5}{\ignorespaces Weather 数据集上各模型的预测结果可视化（预测长度 96）}}{34}{figure.caption.22}\protected@file@percent }
+\newlabel{fig:vis_weather}{{3{}-5}{34}{Weather 数据集上各模型的预测结果可视化（预测长度 96）}{figure.caption.22}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3{}-6}{\ignorespaces ETTh2 数据集上各模型的预测结果可视化（预测长度 96）}}{35}{figure.caption.23}\protected@file@percent }
+\newlabel{fig:vis_etth2}{{3{}-6}{35}{ETTh2 数据集上各模型的预测结果可视化（预测长度 96）}{figure.caption.23}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3{}-7}{\ignorespaces Traffic 数据集上各模型的预测结果可视化（预测长度 96）}}{35}{figure.caption.24}\protected@file@percent }
+\newlabel{fig:vis_traffic}{{3{}-7}{35}{Traffic 数据集上各模型的预测结果可视化（预测长度 96）}{figure.caption.24}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.5}消融实验}{36}{subsection.3.3.5}\protected@file@percent }
+\newlabel{sec:tssm_ablation}{{3.3.5}{36}{消融实验}{subsection.3.3.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3{}.5}{\ignorespaces TSSM 消融实验变体定义}}{36}{table.caption.25}\protected@file@percent }
+\newlabel{tab:tssm_ablation_variants}{{3{}.5}{36}{TSSM 消融实验变体定义}{table.caption.25}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3{}.6}{\ignorespaces TSSM 消融实验结果（平均 MSE / MAE）}}{36}{table.caption.26}\protected@file@percent }
+\newlabel{tab:tssm_ablation_results}{{3{}.6}{36}{TSSM 消融实验结果（平均 MSE / MAE）}{table.caption.26}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3{}-8}{\ignorespaces ETTh1 数据集上的频谱相似度分析}}{38}{figure.caption.27}\protected@file@percent }
+\newlabel{fig:tssm_spectral_heatmap}{{3{}-8}{38}{ETTh1 数据集上的频谱相似度分析}{figure.caption.27}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.6}超参数敏感性分析}{38}{subsection.3.3.6}\protected@file@percent }
+\newlabel{sec:tssm_hyperparameter}{{3.3.6}{38}{超参数敏感性分析}{subsection.3.3.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3{}-9}{\ignorespaces TSSM 超参数敏感性分析}}{38}{figure.caption.28}\protected@file@percent }
+\newlabel{fig:tssm_hyperparameter}{{3{}-9}{38}{TSSM 超参数敏感性分析}{figure.caption.28}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.7}效率分析}{39}{subsection.3.3.7}\protected@file@percent }
+\newlabel{sec:tssm_efficiency}{{3.3.7}{39}{效率分析}{subsection.3.3.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3{}.7}{\ignorespaces 模型效率对比（Traffic 数据集，Input=96，Predict=96）}}{39}{table.caption.29}\protected@file@percent }
+\newlabel{tab:tssm_efficiency}{{3{}.7}{39}{模型效率对比（Traffic 数据集，Input=96，Predict=96）}{table.caption.29}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.8}不同回看窗口长度分析}{40}{subsection.3.3.8}\protected@file@percent }
+\newlabel{sec:tssm_lookback}{{3.3.8}{40}{不同回看窗口长度分析}{subsection.3.3.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3{}-10}{\ignorespaces 回看窗口长度对预测性能的影响}}{40}{figure.caption.30}\protected@file@percent }
+\newlabel{fig:tssm_lookback}{{3{}-10}{40}{回看窗口长度对预测性能的影响}{figure.caption.30}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.4}本章小结}{41}{section.3.4}\protected@file@percent }
+\newlabel{sec:tssm_summary}{{3.4}{41}{本章小结}{section.3.4}{}}
+\citation{xu2022anomaly}
+\@writefile{toc}{\contentsline {chapter}{\numberline {第四章\hspace  {.3em}}基于频域感知状态空间模型的预测驱动异常检测方法}{43}{chapter.4}\protected@file@percent }
+\@writefile{lof}{\addvspace {10.0pt}}
+\@writefile{lot}{\addvspace {10.0pt}}
+\newlabel{chp:fssm_ad}{{四}{43}{基于频域感知状态空间模型的预测驱动异常检测方法}{chapter.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.1}研究动机}{43}{section.4.1}\protected@file@percent }
+\newlabel{sec:fssm_ad_motivation}{{4.1}{43}{研究动机}{section.4.1}{}}
+\citation{kim2022reversible}
+\@writefile{toc}{\contentsline {section}{\numberline {4.2}FSSM-AD 模型}{44}{section.4.2}\protected@file@percent }
+\newlabel{sec:fssm_ad_method}{{4.2}{44}{FSSM-AD 模型}{section.4.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.1}模型整体框架}{44}{subsection.4.2.1}\protected@file@percent }
+\newlabel{sec:fssm_ad_framework}{{4.2.1}{44}{模型整体框架}{subsection.4.2.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4{}-1}{\ignorespaces FSSM-AD 模型整体架构}}{45}{figure.caption.31}\protected@file@percent }
+\newlabel{fig:fssm_ad_architecture}{{4{}-1}{45}{FSSM-AD 模型整体架构}{figure.caption.31}{}}
+\newlabel{eq:fssm_revin}{{4.1}{45}{模型整体框架}{equation.4.1}{}}
+\citation{wang2024fkm}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.2}频域分片与 Fourier-KAN 投影}{46}{subsection.4.2.2}\protected@file@percent }
+\newlabel{sec:freq_patching}{{4.2.2}{46}{频域分片与 Fourier-KAN 投影}{subsection.4.2.2}{}}
+\newlabel{eq:fft_transform}{{4.2}{46}{频域分片与 Fourier-KAN 投影}{equation.4.2}{}}
+\newlabel{eq:freq_patch}{{4.3}{46}{频域分片与 Fourier-KAN 投影}{equation.4.3}{}}
+\newlabel{eq:fourier_kan}{{4.4}{46}{频域分片与 Fourier-KAN 投影}{equation.4.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4{}-2}{\ignorespaces 时域分片与频域分片的对比}}{47}{figure.caption.32}\protected@file@percent }
+\newlabel{fig:freq_patching_vis}{{4{}-2}{47}{时域分片与频域分片的对比}{figure.caption.32}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.3}能量感知通道融合模块}{47}{subsection.4.2.3}\protected@file@percent }
+\newlabel{sec:energy_cfm}{{4.2.3}{47}{能量感知通道融合模块}{subsection.4.2.3}{}}
+\newlabel{eq:energy_proj}{{4.5}{47}{能量感知通道融合模块}{equation.4.5}{}}
+\citation{wang2024fkm}
+\newlabel{eq:mask_gen}{{4.6}{48}{能量感知通道融合模块}{equation.4.6}{}}
+\newlabel{eq:energy_mask}{{4.7}{48}{能量感知通道融合模块}{equation.4.7}{}}
+\newlabel{eq:final_mask}{{4.8}{48}{能量感知通道融合模块}{equation.4.8}{}}
+\newlabel{eq:masked_attn}{{4.9}{48}{能量感知通道融合模块}{equation.4.9}{}}
+\newlabel{eq:energy_score}{{4.10}{48}{能量感知通道融合模块}{equation.4.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.4}门控锐化温度机制}{48}{subsection.4.2.4}\protected@file@percent }
+\newlabel{sec:gst}{{4.2.4}{48}{门控锐化温度机制}{subsection.4.2.4}{}}
+\newlabel{eq:temp_sharp}{{4.11}{48}{门控锐化温度机制}{equation.4.11}{}}
+\newlabel{eq:gate_conv}{{4.12}{48}{门控锐化温度机制}{equation.4.12}{}}
+\citation{xu2022anomaly}
+\newlabel{eq:amplitude_mod}{{4.13}{49}{门控锐化温度机制}{equation.4.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.5}双域异常评分}{49}{subsection.4.2.5}\protected@file@percent }
+\newlabel{sec:dual_score}{{4.2.5}{49}{双域异常评分}{subsection.4.2.5}{}}
+\newlabel{eq:temp_score}{{4.14}{49}{双域异常评分}{equation.4.14}{}}
+\newlabel{eq:energy_interp}{{4.15}{49}{双域异常评分}{equation.4.15}{}}
+\newlabel{eq:dual_score}{{4.16}{49}{双域异常评分}{equation.4.16}{}}
+\citation{huet2022affiliated,paparrizos2022vus}
+\citation{huet2022affiliated}
+\citation{paparrizos2022vus}
+\citation{paparrizos2022vus}
+\citation{hu2025tab}
+\@writefile{toc}{\contentsline {section}{\numberline {4.3}实验与分析}{50}{section.4.3}\protected@file@percent }
+\newlabel{sec:fssm_ad_experiment}{{4.3}{50}{实验与分析}{section.4.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3.1}数据集和评价指标}{50}{subsection.4.3.1}\protected@file@percent }
+\newlabel{sec:fssm_ad_exp_setup}{{4.3.1}{50}{数据集和评价指标}{subsection.4.3.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4{}.1}{\ignorespaces 异常检测实验数据集统计信息}}{50}{table.caption.33}\protected@file@percent }
+\newlabel{tab:fssm_ad_datasets}{{4{}.1}{50}{异常检测实验数据集统计信息}{table.caption.33}{}}
+\citation{xu2022anomaly}
+\citation{yang2023dcdetector}
+\citation{wu2023timesnet}
+\citation{nie2023patchtst}
+\citation{zeng2023dlinear}
+\citation{zeng2023dlinear}
+\citation{liu2024moderntcn}
+\citation{liu2024itransformer}
+\citation{wu2024catch}
+\citation{kanad2025}
+\@writefile{lot}{\contentsline {table}{\numberline {4{}.2}{\ignorespaces FSSM-AD 模型超参数设置}}{51}{table.caption.34}\protected@file@percent }
+\newlabel{tab:fssm_ad_hyperparams}{{4{}.2}{51}{FSSM-AD 模型超参数设置}{table.caption.34}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3.2}主实验结果}{51}{subsection.4.3.2}\protected@file@percent }
+\newlabel{sec:fssm_ad_main_results}{{4.3.2}{51}{主实验结果}{subsection.4.3.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4{}.3}{\ignorespaces 基线方法概述}}{52}{table.caption.35}\protected@file@percent }
+\newlabel{tab:fssm_ad_baselines}{{4{}.3}{52}{基线方法概述}{table.caption.35}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4{}.4}{\ignorespaces FSSM-AD 与基线方法的异常检测性能对比}}{52}{table.caption.36}\protected@file@percent }
+\newlabel{tab:fssm_ad_main_results}{{4{}.4}{52}{FSSM-AD 与基线方法的异常检测性能对比}{table.caption.36}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4{}-3}{\ignorespaces FSSM-AD 与代表性基线的 Aff-F1 雷达图}}{53}{figure.caption.37}\protected@file@percent }
+\newlabel{fig:fssm_ad_radar}{{4{}-3}{53}{FSSM-AD 与代表性基线的 Aff-F1 雷达图}{figure.caption.37}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3.3}消融实验}{54}{subsection.4.3.3}\protected@file@percent }
+\newlabel{sec:fssm_ad_ablation}{{4.3.3}{54}{消融实验}{subsection.4.3.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4{}.5}{\ignorespaces FSSM-AD 消融实验变体定义}}{54}{table.caption.38}\protected@file@percent }
+\newlabel{tab:fssm_ad_ablation_variants}{{4{}.5}{54}{FSSM-AD 消融实验变体定义}{table.caption.38}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4{}.6}{\ignorespaces FSSM-AD 消融实验结果}}{55}{table.caption.39}\protected@file@percent }
+\newlabel{tab:fssm_ad_ablation_results}{{4{}.6}{55}{FSSM-AD 消融实验结果}{table.caption.39}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3.4}超参数敏感性分析}{56}{subsection.4.3.4}\protected@file@percent }
+\newlabel{sec:fssm_ad_hyperparam}{{4.3.4}{56}{超参数敏感性分析}{subsection.4.3.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4{}-4}{\ignorespaces FSSM-AD 超参数敏感性分析}}{57}{figure.caption.40}\protected@file@percent }
+\newlabel{fig:fssm_ad_hyperparam}{{4{}-4}{57}{FSSM-AD 超参数敏感性分析}{figure.caption.40}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3.5}计算效率对比}{58}{subsection.4.3.5}\protected@file@percent }
+\newlabel{sec:fssm_ad_efficiency}{{4.3.5}{58}{计算效率对比}{subsection.4.3.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4{}.7}{\ignorespaces 异常检测方法效率对比}}{58}{table.caption.41}\protected@file@percent }
+\newlabel{tab:fssm_ad_efficiency}{{4{}.7}{58}{异常检测方法效率对比}{table.caption.41}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3.6}异常检测可视化分析}{59}{subsection.4.3.6}\protected@file@percent }
+\newlabel{sec:fssm_ad_visualization}{{4.3.6}{59}{异常检测可视化分析}{subsection.4.3.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4{}-5}{\ignorespaces FSSM-AD 异常检测结果可视化}}{60}{figure.caption.42}\protected@file@percent }
+\newlabel{fig:anomaly_detection_vis}{{4{}-5}{60}{FSSM-AD 异常检测结果可视化}{figure.caption.42}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4{}-6}{\ignorespaces FSSM-AD 双域异常评分曲线}}{61}{figure.caption.43}\protected@file@percent }
+\newlabel{fig:dual_score_vis}{{4{}-6}{61}{FSSM-AD 双域异常评分曲线}{figure.caption.43}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.4}本章小结}{61}{section.4.4}\protected@file@percent }
+\newlabel{sec:fssm_ad_summary}{{4.4}{61}{本章小结}{section.4.4}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {第五章\hspace  {.3em}}多变量时间序列分析系统的设计与实现}{63}{chapter.5}\protected@file@percent }
+\@writefile{lof}{\addvspace {10.0pt}}
+\@writefile{lot}{\addvspace {10.0pt}}
+\newlabel{chp:system}{{五}{63}{多变量时间序列分析系统的设计与实现}{chapter.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.1}系统需求分析}{63}{section.5.1}\protected@file@percent }
+\newlabel{sec:system_requirements}{{5.1}{63}{系统需求分析}{section.5.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1.1}系统功能性需求}{63}{subsection.5.1.1}\protected@file@percent }
+\newlabel{sec:functional_requirements}{{5.1.1}{63}{系统功能性需求}{subsection.5.1.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1.2}系统非功能性需求}{64}{subsection.5.1.2}\protected@file@percent }
+\newlabel{sec:nonfunctional_requirements}{{5.1.2}{64}{系统非功能性需求}{subsection.5.1.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.2}系统总体设计}{64}{section.5.2}\protected@file@percent }
+\newlabel{sec:system_overall_design}{{5.2}{64}{系统总体设计}{section.5.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2.1}系统功能模块设计}{64}{subsection.5.2.1}\protected@file@percent }
+\newlabel{sec:module_design}{{5.2.1}{64}{系统功能模块设计}{subsection.5.2.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2.2}系统整体架构设计}{64}{subsection.5.2.2}\protected@file@percent }
+\newlabel{sec:architecture_design}{{5.2.2}{64}{系统整体架构设计}{subsection.5.2.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5{}-1}{\ignorespaces 系统功能模块图}}{65}{figure.caption.44}\protected@file@percent }
+\newlabel{fig:system_modules}{{5{}-1}{65}{系统功能模块图}{figure.caption.44}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5{}-2}{\ignorespaces 系统整体架构图}}{65}{figure.caption.45}\protected@file@percent }
+\newlabel{fig:system_architecture}{{5{}-2}{65}{系统整体架构图}{figure.caption.45}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5{}.1}{\ignorespaces 系统技术选型}}{66}{table.caption.46}\protected@file@percent }
+\newlabel{tab:tech_stack}{{5{}.1}{66}{系统技术选型}{table.caption.46}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.3}系统详细设计与实现}{66}{section.5.3}\protected@file@percent }
+\newlabel{sec:system_detailed_design}{{5.3}{66}{系统详细设计与实现}{section.5.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.1}数据库设计}{66}{subsection.5.3.1}\protected@file@percent }
+\newlabel{sec:database_design}{{5.3.1}{66}{数据库设计}{subsection.5.3.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5{}-3}{\ignorespaces 数据库实体关系图}}{67}{figure.caption.47}\protected@file@percent }
+\newlabel{fig:system_er}{{5{}-3}{67}{数据库实体关系图}{figure.caption.47}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.2}数据管理模块的详细设计与实现}{67}{subsection.5.3.2}\protected@file@percent }
+\newlabel{sec:data_module}{{5.3.2}{67}{数据管理模块的详细设计与实现}{subsection.5.3.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5{}.2}{\ignorespaces 数据集表（datasets）字段定义}}{68}{table.caption.48}\protected@file@percent }
+\newlabel{tab:datasets}{{5{}.2}{68}{数据集表（datasets）字段定义}{table.caption.48}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5{}.3}{\ignorespaces 模型架构表（model\_architectures）字段定义}}{68}{table.caption.49}\protected@file@percent }
+\newlabel{tab:model_architectures}{{5{}.3}{68}{模型架构表（model\_architectures）字段定义}{table.caption.49}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5{}.4}{\ignorespaces 模型权重表（model\_info）字段定义}}{69}{table.caption.50}\protected@file@percent }
+\newlabel{tab:model_info}{{5{}.4}{69}{模型权重表（model\_info）字段定义}{table.caption.50}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5{}.5}{\ignorespaces 训练任务表（train\_tasks）字段定义}}{69}{table.caption.51}\protected@file@percent }
+\newlabel{tab:train_tasks}{{5{}.5}{69}{训练任务表（train\_tasks）字段定义}{table.caption.51}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5{}.6}{\ignorespaces 数据管理模块 API 接口}}{70}{table.caption.52}\protected@file@percent }
+\newlabel{tab:data_api}{{5{}.6}{70}{数据管理模块 API 接口}{table.caption.52}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.3}模型管理模块的详细设计与实现}{70}{subsection.5.3.3}\protected@file@percent }
+\newlabel{sec:model_module}{{5.3.3}{70}{模型管理模块的详细设计与实现}{subsection.5.3.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.4}训练与推理模块的详细设计与实现}{70}{subsection.5.3.4}\protected@file@percent }
+\newlabel{sec:train_predict_module}{{5.3.4}{70}{训练与推理模块的详细设计与实现}{subsection.5.3.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.5}实验对比模块的详细设计与实现}{71}{subsection.5.3.5}\protected@file@percent }
+\newlabel{sec:compare_module}{{5.3.5}{71}{实验对比模块的详细设计与实现}{subsection.5.3.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.4}系统测试与展示}{71}{section.5.4}\protected@file@percent }
+\newlabel{sec:system_testing}{{5.4}{71}{系统测试与展示}{section.5.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4.1}系统运行环境}{71}{subsection.5.4.1}\protected@file@percent }
+\newlabel{sec:runtime_environment}{{5.4.1}{71}{系统运行环境}{subsection.5.4.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5{}.7}{\ignorespaces 系统运行环境}}{71}{table.caption.53}\protected@file@percent }
+\newlabel{tab:runtime_env}{{5{}.7}{71}{系统运行环境}{table.caption.53}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4.2}系统功能展示}{72}{subsection.5.4.2}\protected@file@percent }
+\newlabel{sec:system_demo}{{5.4.2}{72}{系统功能展示}{subsection.5.4.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5{}-4}{\ignorespaces 系统仪表盘页面}}{72}{figure.caption.54}\protected@file@percent }
+\newlabel{fig:dashboard_screenshot}{{5{}-4}{72}{系统仪表盘页面}{figure.caption.54}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5{}-5}{\ignorespaces 数据管理页面}}{72}{figure.caption.55}\protected@file@percent }
+\newlabel{fig:dataset_screenshot}{{5{}-5}{72}{数据管理页面}{figure.caption.55}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5{}-6}{\ignorespaces 模型管理页面}}{73}{figure.caption.56}\protected@file@percent }
+\newlabel{fig:model_screenshot}{{5{}-6}{73}{模型管理页面}{figure.caption.56}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5{}-7}{\ignorespaces 模型训练配置页面}}{73}{figure.caption.57}\protected@file@percent }
+\newlabel{fig:train_screenshot}{{5{}-7}{73}{模型训练配置页面}{figure.caption.57}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5{}-8}{\ignorespaces 训练过程监控页面}}{74}{figure.caption.58}\protected@file@percent }
+\newlabel{fig:train_monitor_screenshot}{{5{}-8}{74}{训练过程监控页面}{figure.caption.58}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5{}-9}{\ignorespaces 时间序列预测页面}}{74}{figure.caption.59}\protected@file@percent }
+\newlabel{fig:predict_screenshot}{{5{}-9}{74}{时间序列预测页面}{figure.caption.59}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5{}-10}{\ignorespaces 异常检测页面}}{75}{figure.caption.60}\protected@file@percent }
+\newlabel{fig:anomaly_screenshot}{{5{}-10}{75}{异常检测页面}{figure.caption.60}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5{}-11}{\ignorespaces 预测结果可视化页面}}{75}{figure.caption.61}\protected@file@percent }
+\newlabel{fig:vis_predict_screenshot}{{5{}-11}{75}{预测结果可视化页面}{figure.caption.61}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5{}-12}{\ignorespaces 异常检测结果可视化页面}}{76}{figure.caption.62}\protected@file@percent }
+\newlabel{fig:vis_anomaly_screenshot}{{5{}-12}{76}{异常检测结果可视化页面}{figure.caption.62}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5{}-13}{\ignorespaces 预测实验对比页面}}{76}{figure.caption.63}\protected@file@percent }
+\newlabel{fig:compare_predict_screenshot}{{5{}-13}{76}{预测实验对比页面}{figure.caption.63}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5{}-14}{\ignorespaces 异常检测实验对比页面}}{76}{figure.caption.64}\protected@file@percent }
+\newlabel{fig:compare_anomaly_screenshot}{{5{}-14}{76}{异常检测实验对比页面}{figure.caption.64}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4.3}系统性能分析}{77}{subsection.5.4.3}\protected@file@percent }
+\newlabel{sec:performance_analysis}{{5.4.3}{77}{系统性能分析}{subsection.5.4.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.5}本章小结}{77}{section.5.5}\protected@file@percent }
+\newlabel{sec:system_summary}{{5.5}{77}{本章小结}{section.5.5}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {第六章\hspace  {.3em}}总结与展望}{79}{chapter.6}\protected@file@percent }
+\@writefile{lof}{\addvspace {10.0pt}}
+\@writefile{lot}{\addvspace {10.0pt}}
+\newlabel{chp:conclusion}{{六}{79}{总结与展望}{chapter.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.1}本文总结}{79}{section.6.1}\protected@file@percent }
+\newlabel{sec:conclusion}{{6.1}{79}{本文总结}{section.6.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.2}未来展望}{80}{section.6.2}\protected@file@percent }
+\newlabel{sec:future_work}{{6.2}{80}{未来展望}{section.6.2}{}}
+\bibstyle{template/seumasterthesis}
+\@writefile{toc}{\contentsline {chapter}{致 ~~~\hskip 1em\relax 谢}{81}{section*.65}\protected@file@percent }
+\bibdata{reference}
+\bibcite{sezer2020financial}{{1}{2020}{{Sezer et~al.}}{{Sezer, Gudelek, and Ozbayoglu}}}
+\bibcite{lam2023graphcast}{{2}{2023}{{Lam et~al.}}{{Lam, Sanchez-Gonzalez, Willson, Wirnsberger, Fortunato, Alet, Ravuri, Ewalds, Eaton-Rosen, Hu, et~al.}}}
+\bibcite{wu2024catch}{{3}{2025}{{Wu et~al.}}{{Wu, Qiu, Li, Wang, Hu, Guo, Xiong, and Yang}}}
+\bibcite{rajpurkar2022ai}{{4}{2022}{{Rajpurkar et~al.}}{{Rajpurkar, Chen, Banerjee, and Topol}}}
+\bibcite{wen2023transformers}{{5}{2023}{{Wen et~al.}}{{Wen, Zhou, Zhang, Chen, Ma, Yan, and Sun}}}
+\bibcite{wang2024deep}{{6}{2024{}}{{Wang et~al.}}{{Wang, Wu, Dong, Liu, Long, and Wang}}}
+\bibcite{mao2023deep_ts_survey}{{7}{2023}{{毛远宏\ 等}}{{毛远宏, 孙琛琛, 徐鲁豫, 刘曦, 柴波, and 贺鹏超}}}
+\bibcite{liang2023deep_ts_forecast}{{8}{2023}{{梁宏涛\ 等}}{{梁宏涛, 刘硕, 杜军威, 胡强, and 于旭}}}
+\bibcite{lim2021time}{{9}{2021}{{Lim et~al.}}{{Lim and Zohren}}}
+\bibcite{zhou2021informer}{{10}{2021}{{Zhou et~al.}}{{Zhou, Zhang, Peng, Zhang, Li, Xiong, and Zhang}}}
+\bibcite{jiang2023pdformer}{{11}{2023}{{Jiang et~al.}}{{Jiang, Han, Zhao, and Wang}}}
+\bibcite{hochreiter1997lstm}{{12}{1997}{{Hochreiter et~al.}}{{Hochreiter and Schmidhuber}}}
+\bibcite{cho2014gru}{{13}{2014}{{Cho et~al.}}{{Cho, Van~Merri{\"e}nboer, Gulcehre, Bahdanau, Bougares, Schwenk, and Bengio}}}
+\@writefile{toc}{\contentsline {chapter}{参考文献}{83}{section*.67}\protected@file@percent }
+\bibcite{vaswani2017attention}{{14}{2017}{{Vaswani et~al.}}{{Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin}}}
+\bibcite{wu2021autoformer}{{15}{2021}{{Wu et~al.}}{{Wu, Xu, Wang, and Long}}}
+\bibcite{nie2023patchtst}{{16}{2023}{{Nie et~al.}}{{Nie, Nguyen, Sinthong, and Kalagnanam}}}
+\bibcite{gu2023mamba}{{17}{2024}{{Gu et~al.}}{{Gu and Dao}}}
+\bibcite{sde2025}{{18}{2025}{{Weng et~al.}}{{Weng, Han, Jiang, and Liu}}}
+\bibcite{darban2022deep}{{19}{2024}{{Darban et~al.}}{{Darban, Webb, Pan, Aggarwal, and Salehi}}}
+\bibcite{chen2025ts_anomaly_survey}{{20}{2025}{{陈福荣\ 等}}{{陈福荣, 熊琛, 李婷, 钟超, 马朝阳, 李达, and 王晶}}}
+\bibcite{xu2022anomaly}{{21}{2022}{{Xu et~al.}}{{Xu, Wu, Wang, and Long}}}
+\bibcite{hundman2018detecting}{{22}{2018}{{Hundman et~al.}}{{Hundman, Constantinou, Laporte, Colwell, and Soderstrom}}}
+\bibcite{zhao2020mtadgat}{{23}{2020}{{Zhao et~al.}}{{Zhao, Wang, Duan, Huang, Cao, Tong, Xu, Bai, Tong, and Zhang}}}
+\bibcite{pan2025deep_ts_forecast}{{24}{2025}{{潘志松\ 等}}{{潘志松, 韩笑, and 黎维}}}
+\bibcite{liu2021spatiotemporal_survey}{{25}{2021}{{刘博\ 等}}{{刘博, 王明烁, 李永, 陈洪丽, and 李建强}}}
+\bibcite{lai2018lstnet}{{26}{2018}{{Lai et~al.}}{{Lai, Chang, Yang, and Liu}}}
+\bibcite{salinas2020deepar}{{27}{2020}{{Salinas et~al.}}{{Salinas, Flunkert, Gasthaus, and Januschowski}}}
+\bibcite{bai2018tcn}{{28}{2018}{{Bai et~al.}}{{Bai, Kolter, and Koltun}}}
+\bibcite{li2019enhancing}{{29}{2019{}}{{Li et~al.}}{{Li, Jin, Xuan, Zhou, Chen, Wang, and Yan}}}
+\bibcite{zhou2022fedformer}{{30}{2022}{{Zhou et~al.}}{{Zhou, Ma, Wen, Wang, Sun, and Jin}}}
+\bibcite{liu2024itransformer}{{31}{2024{}}{{Liu et~al.}}{{Liu, Hu, Zhang, Wu, Wang, Ma, and Long}}}
+\bibcite{zeng2023dlinear}{{32}{2023}{{Zeng et~al.}}{{Zeng, Chen, Zhang, and Xu}}}
+\bibcite{gu2022s4}{{33}{2022}{{Gu et~al.}}{{Gu, Goel, and R{\'e}}}}
+\bibcite{zhang2023effectively}{{34}{2023{}}{{Zhang et~al.}}{{Zhang, Saab, Poli, Dao, Goel, and R{\'e}}}}
+\bibcite{ahamed2024timemachine}{{35}{2024}{{Ahamed et~al.}}{{Ahamed and Cheng}}}
+\bibcite{hu2024timessm}{{36}{2024}{{Hu et~al.}}{{Hu, Lan, Zhou, Wen, and Liang}}}
+\bibcite{peng2024mou}{{37}{2024}{{Peng et~al.}}{{Peng, Xiong, Zhu, and Shen}}}
+\bibcite{jin2024timellm}{{38}{2024}{{Jin et~al.}}{{Jin, Wang, Ma, Chu, Zhang, Shi, Chen, Liang, Li, Pan, and Wen}}}
+\bibcite{cao2024tempo}{{39}{2024}{{Cao et~al.}}{{Cao, Jia, Arik, Pfister, Zheng, Ye, and Liu}}}
+\bibcite{chang2024llmts}{{40}{2025}{{Chang et~al.}}{{Chang, Peng, and Chen}}}
+\bibcite{ansari2024chronos}{{41}{2024}{{Ansari et~al.}}{{Ansari, Stella, Turkmen, Zhang, Mercado, Shen, Shchur, Rangapuram, Arango, Kapoor, Zschiegner, Maddix, Wang, Mahoney, Torber, Wilson, Bohlke-Schneider, and Wang}}}
+\bibcite{liu2024taming}{{42}{2024{}}{{Liu et~al.}}{{Liu, Guo, Dai, Li, Bao, Ren, Jiang, and Xia}}}
+\bibcite{woo2024unified}{{43}{2024}{{Woo et~al.}}{{Woo, Liu, Kumar, Xiong, Savarese, and Sahoo}}}
+\bibcite{yi2023survey}{{44}{2023{}}{{Yi et~al.}}{{Yi, Zhang, Cao, Wang, Long, Hu, He, Niu, Fan, and Xiong}}}
+\bibcite{chen2024signal_decomposition}{{45}{2024}{{陈启明\ 等}}{{陈启明, 文青松, 郎恂, 谢磊, and 苏宏业}}}
+\bibcite{yi2024frequency}{{46}{2023{}}{{Yi et~al.}}{{Yi, Zhang, Fan, Wang, Wang, He, Lian, An, Cao, and Niu}}}
+\bibcite{xu2024fits}{{47}{2024}{{Xu et~al.}}{{Xu, Zeng, and Xu}}}
+\bibcite{an2025fredn}{{48}{2025}{{An et~al.}}{{An, You, Li, Tang, Li, Du, and Du}}}
+\bibcite{wang2024timemixer}{{49}{2024{}}{{Wang et~al.}}{{Wang, Wu, Shi, Hu, Luo, Ma, Zhang, and Zhou}}}
+\bibcite{liu2022nonstationary}{{50}{2022}{{Liu et~al.}}{{Liu, Wu, Wang, and Long}}}
+\bibcite{zhang2023crossformer}{{51}{2023{}}{{Zhang et~al.}}{{Zhang and Yan}}}
+\bibcite{cheng2025duet}{{52}{2025{}}{{Qiu et~al.}}{{Qiu, Wu, Lin, Guo, Hu, and Yang}}}
+\bibcite{zhao2024rethinking}{{53}{2024}{{Zhao et~al.}}{{Zhao and Shen}}}
+\bibcite{han2024mcformer}{{54}{2024}{{Han et~al.}}{{Han, Zhu, Chen, Ning, Luo, and Wan}}}
+\bibcite{wu2024industrial_ts_anomaly}{{55}{2024}{{吴越\ 等}}{{吴越 and 曹国彦}}}
+\bibcite{sellam2025maat}{{56}{2025}{{Sellam et~al.}}{{Sellam, Benaissa, Taleb-Ahmed, Patrono, and Distante}}}
+\bibcite{su2019omnianomaly}{{57}{2019}{{Su et~al.}}{{Su, Zhao, Niu, Liu, Sun, and Pei}}}
+\bibcite{audibert2020usad}{{58}{2020}{{Audibert et~al.}}{{Audibert, Michiardi, Guyard, Marti, and Zuluaga}}}
+\bibcite{tuli2022tranad}{{59}{2022}{{Tuli et~al.}}{{Tuli, Casale, and Jennings}}}
+\bibcite{li2021interfusion}{{60}{2021}{{Li et~al.}}{{Li, Zhao, Han, Su, Jiao, Wen, and Pei}}}
+\bibcite{luo2025hybrid}{{61}{2025}{{Shen}}{{}}}
+\bibcite{li2019madgan}{{62}{2019{}}{{Li et~al.}}{{Li, Chen, Jin, Shi, Goh, and Ng}}}
+\bibcite{deng2021gdn}{{63}{2021}{{Deng et~al.}}{{Deng and Hooi}}}
+\bibcite{yang2023dcdetector}{{64}{2023}{{Yang et~al.}}{{Yang, Zhang, Zhou, Wen, and Sun}}}
+\bibcite{zhang2022tfad}{{65}{2022}{{Zhang et~al.}}{{Zhang, Zhou, Wen, and Sun}}}
+\bibcite{wang2024fkm}{{66}{2025{}}{{Wang et~al.}}{{Wang, Wang, Wang, Zhang, and Zhao}}}
+\bibcite{kalman1960new}{{67}{1960}{{Kalman}}{{}}}
+\bibcite{gu2020hippo}{{68}{2020}{{Gu et~al.}}{{Gu, Dao, Ermon, Rudra, and R{\'e}}}}
+\bibcite{gupta2022diagonal}{{69}{2022}{{Gupta et~al.}}{{Gupta, Gu, and Berant}}}
+\bibcite{smith2023s5}{{70}{2023}{{Smith et~al.}}{{Smith, Warrington, and Linderman}}}
+\bibcite{hasani2023liquid}{{71}{2023}{{Hasani et~al.}}{{Hasani, Lechner, Wang, Chahine, Amini, and Rus}}}
+\bibcite{fu2023hungry}{{72}{2023}{{Fu et~al.}}{{Fu, Dao, Saab, Thomas, Rudra, and R{'e}}}}
+\bibcite{dao2024mamba2}{{73}{2024}{{Dao et~al.}}{{Dao and Gu}}}
+\bibcite{wang2024smamba}{{74}{2025{}}{{Wang et~al.}}{{Wang, Kong, Feng, Wang, Yang, Zhao, Wang, and Zhang}}}
+\bibcite{patro2024simba}{{75}{2024}{{Patro et~al.}}{{Patro and Agneeswaran}}}
+\bibcite{chen2024pathformer}{{76}{2024}{{Chen et~al.}}{{Chen, Zhang, Cheng, Shu, Wang, Wen, Yang, and Guo}}}
+\bibcite{wang2024card}{{77}{2024{}}{{Wang et~al.}}{{Wang, Zhou, Wen, Gao, Ding, and Jin}}}
+\bibcite{ilbert2024samformer}{{78}{2024}{{Ilbert et~al.}}{{Ilbert, Odonnat, Feofanov, Virmaux, Palpanas, and Redko}}}
+\bibcite{liu2024timer}{{79}{2024{}}{{Liu et~al.}}{{Liu, Zhang, Li, Huang, Wang, and Long}}}
+\bibcite{goswami2024moment}{{80}{2024}{{Goswami et~al.}}{{Goswami, Szafer, Choudhry, Cai, Li, and Dubrawski}}}
+\bibcite{gao2024units}{{81}{2024}{{Gao et~al.}}{{Gao, Koker, Queen, Hartvigsen, Tsiligkaridis, and Zitnik}}}
+\bibcite{ekambaram2024ttms}{{82}{2024}{{Ekambaram et~al.}}{{Ekambaram, Jati, Nguyen, Dayama, Reddy, Gifford, and Kalagnanam}}}
+\bibcite{zhou2023onefitsall}{{83}{2023}{{Zhou et~al.}}{{Zhou, Niu, Wang, Sun, and Jin}}}
+\bibcite{liu2024moderntcn}{{84}{2024}{{Luo et~al.}}{{Luo and Wang}}}
+\bibcite{zhang2024crossgnn}{{85}{2023}{{Huang et~al.}}{{Huang, Shen, Zhang, Ding, Wang, Chen, and Wang}}}
+\bibcite{dong2024timesiam}{{86}{2024}{{Dong et~al.}}{{Dong, Wu, Wang, Qiu, Zhang, Wang, and Long}}}
+\bibcite{qiu2024tfb}{{87}{2024}{{Qiu et~al.}}{{Qiu, Hu, Zhou, Wu, Du, Zhang, Guo, Zhou, Jensen, Sheng, and Chen}}}
+\bibcite{das2024decoder}{{88}{2024}{{Das et~al.}}{{Das, Kong, Sen, and Zhou}}}
+\bibcite{cleveland1990stl}{{89}{1990}{{Cleveland et~al.}}{{Cleveland, Cleveland, McRae, and Terpenning}}}
+\bibcite{huang1998emd}{{90}{1998}{{Huang et~al.}}{{Huang, Shen, Long, Wu, Shih, Zheng, Yen, Tung, and Liu}}}
+\bibcite{woo2022etsformer}{{91}{2023}{{Woo et~al.}}{{Woo, Liu, Sahoo, Kumar, and Hoi}}}
+\bibcite{oppenheim1999discrete}{{92}{1999}{{Oppenheim et~al.}}{{Oppenheim and Schafer}}}
+\bibcite{li2025fdtcn_ts_forecast}{{93}{2025}{{李辰浩\ 等}}{{李辰浩, 郑红, 张佳鑫, and 徐贤}}}
+\bibcite{cooley1965fft}{{94}{1965}{{Cooley et~al.}}{{Cooley and Tukey}}}
+\bibcite{liu2024frednormer}{{95}{2024}{{Piao et~al.}}{{Piao, Chen, Dong, Matsubara, and Sakurai}}}
+\bibcite{nie2024channel}{{96}{2024}{{Nie et~al.}}{{Nie, Mei, Qin, Sun, and Ma}}}
+\bibcite{liu2025channel}{{97}{2025}{{Lee et~al.}}{{Lee, Park, and Lee}}}
+\bibcite{liu2024kan}{{98}{2024{}}{{Liu et~al.}}{{Liu, Wang, Vaidya, Ruehle, Halverson, Solja{\v {c}}i{\'c}, Hou, and Tegmark}}}
+\bibcite{kolmogorov1957representation}{{99}{1957}{{Kolmogorov}}{{}}}
+\bibcite{xu2024fourierkan}{{100}{2025}{{Xu et~al.}}{{Xu, Chen, Li, Yang, Gao, Zhao, Bian, Yang, Liu, and Yin}}}
+\bibcite{jang2017categorical}{{101}{2017}{{Jang et~al.}}{{Jang, Gu, and Poole}}}
+\bibcite{maddison2017concrete}{{102}{2017}{{Maddison et~al.}}{{Maddison, Mnih, and Teh}}}
+\bibcite{kim2022reversible}{{103}{2022}{{Kim et~al.}}{{Kim, Kim, Tae, Park, Choi, and Choo}}}
+\bibcite{ulyanov2016instance}{{104}{2016}{{Ulyanov et~al.}}{{Ulyanov, Vedaldi, and Lempitsky}}}
+\bibcite{schmidl2022anomaly}{{105}{2022}{{Schmidl et~al.}}{{Schmidl, Wenig, and Papenbrock}}}
+\bibcite{wu2021current}{{106}{2023{}}{{Wu et~al.}}{{Wu and Keogh}}}
+\bibcite{huet2022affiliated}{{107}{2022}{{Huet et~al.}}{{Huet, Navarro, and Rossi}}}
+\bibcite{paparrizos2022vus}{{108}{2022}{{Paparrizos et~al.}}{{Paparrizos, Boniol, Palpanas, Tsay, Elmore, and Franklin}}}
+\bibcite{hu2025tab}{{109}{2025{}}{{Qiu et~al.}}{{Qiu, Li, Qiu, Hu, Zhou, Wu, Li, Guo, Zhou, Sheng, and Yang}}}
+\bibcite{kingma2015adam}{{110}{2015}{{Kingma et~al.}}{{Kingma and Ba}}}
+\bibcite{freeformer2025}{{111}{2025}{{Yue et~al.}}{{Yue, Liu, Ying, Xing, Guo, and Shi}}}
+\bibcite{wu2023timesnet}{{112}{2023{}}{{Wu et~al.}}{{Wu, Hu, Liu, Zhou, Wang, and Long}}}
+\bibcite{skolr2025}{{113}{2025}{{Zhang et~al.}}{{Zhang, Ma, Valkanas, Oreshkin, and Coates}}}
+\bibcite{cfpt2025}{{114}{2025}{{Kou et~al.}}{{Kou, Wang, Shi, Yao, Li, Zhu, Zhang, and Du}}}
+\bibcite{kanad2025}{{115}{2025}{{Zhou et~al.}}{{Zhou, Pei, Sun, Han, Gao, Zhang, Li, Xie, and Pei}}}
+\@writefile{toc}{\contentsline {chapter}{作者简介}{93}{section*.69}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{毕业/学位论文答辩委员会名单}{95}{section*.71}\protected@file@percent }
+\gdef \@abspage@last{111}

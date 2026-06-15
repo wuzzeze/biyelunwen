@@ -1,0 +1,165 @@
+{
+  "best_oa_location": {
+    "endpoint_id": null,
+    "evidence": "deprecated",
+    "host_type": "publisher",
+    "is_best": true,
+    "license": "cc-by",
+    "oa_date": "2023-09-09",
+    "pmh_id": null,
+    "repository_institution": null,
+    "updated": "deprecated",
+    "url": "https://www.mdpi.com/1422-0067/24/18/13874/pdf?version=1694404839",
+    "url_for_landing_page": "https://doi.org/10.3390/ijms241813874",
+    "url_for_pdf": "https://www.mdpi.com/1422-0067/24/18/13874/pdf?version=1694404839",
+    "version": "publishedVersion"
+  },
+  "data_standard": 2,
+  "doi": "10.3390/ijms241813874",
+  "doi_url": "https://doi.org/10.3390/ijms241813874",
+  "first_oa_location": {
+    "endpoint_id": null,
+    "evidence": "deprecated",
+    "host_type": "publisher",
+    "is_best": true,
+    "license": "cc-by",
+    "oa_date": "2023-09-09",
+    "pmh_id": null,
+    "repository_institution": null,
+    "updated": "deprecated",
+    "url": "https://www.mdpi.com/1422-0067/24/18/13874/pdf?version=1694404839",
+    "url_for_landing_page": "https://doi.org/10.3390/ijms241813874",
+    "url_for_pdf": "https://www.mdpi.com/1422-0067/24/18/13874/pdf?version=1694404839",
+    "version": "publishedVersion"
+  },
+  "genre": "journal-article",
+  "has_repository_copy": true,
+  "is_oa": true,
+  "is_paratext": false,
+  "journal_is_in_doaj": false,
+  "journal_is_oa": true,
+  "journal_issn_l": "1422-0067",
+  "journal_issns": "1422-0067,1661-6596",
+  "journal_name": "International Journal of Molecular Sciences",
+  "oa_locations": [
+    {
+      "endpoint_id": null,
+      "evidence": "deprecated",
+      "host_type": "publisher",
+      "is_best": true,
+      "license": "cc-by",
+      "oa_date": "2023-09-09",
+      "pmh_id": null,
+      "repository_institution": null,
+      "updated": "deprecated",
+      "url": "https://www.mdpi.com/1422-0067/24/18/13874/pdf?version=1694404839",
+      "url_for_landing_page": "https://doi.org/10.3390/ijms241813874",
+      "url_for_pdf": "https://www.mdpi.com/1422-0067/24/18/13874/pdf?version=1694404839",
+      "version": "publishedVersion"
+    },
+    {
+      "endpoint_id": "ac9de7698155b820de7",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "cc-by",
+      "oa_date": "2023-09-09",
+      "pmh_id": "oai:pubmedcentral.nih.gov:10531498",
+      "repository_institution": "National Institutes of Health",
+      "updated": "deprecated",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10531498/pdf/ijms-24-13874.pdf",
+      "url_for_landing_page": "https://www.ncbi.nlm.nih.gov/pmc/articles/10531498",
+      "url_for_pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10531498/pdf/ijms-24-13874.pdf",
+      "version": "submittedVersion"
+    },
+    {
+      "endpoint_id": "ee112f0a1ed552ed9a6",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "cc-by",
+      "oa_date": "2023-09-09",
+      "pmh_id": "oai:mdpi.com:/1422-0067/24/18/13874/",
+      "repository_institution": "Multidisciplinary Digital Publishing Institute (Switzerland)",
+      "updated": "deprecated",
+      "url": "https://dx.doi.org/10.3390/ijms241813874",
+      "url_for_landing_page": "https://dx.doi.org/10.3390/ijms241813874",
+      "url_for_pdf": null,
+      "version": "submittedVersion"
+    }
+  ],
+  "oa_locations_embargoed": [],
+  "oa_status": "gold",
+  "published_date": "2023-09-09",
+  "publisher": "MDPI AG",
+  "title": "Polyphenols in Plants: Structure, Biosynthesis, Abiotic Stress Regulation, and Practical Applications (Review)",
+  "updated": "2026-02-10T21:43:31Z",
+  "year": 2023,
+  "z_authors": [
+    {
+      "author_position": "first",
+      "is_corresponding": true,
+      "raw_affiliation_strings": [
+        "K.A. Timiryazev Institute of Plant Physiology, Russian Academy of Sciences, 127276 Moscow, Russia"
+      ],
+      "raw_author_name": "Natalia V. Zagoskina"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "K.A. Timiryazev Institute of Plant Physiology, Russian Academy of Sciences, 127276 Moscow, Russia"
+      ],
+      "raw_author_name": "Maria Y. Zubova"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "K.A. Timiryazev Institute of Plant Physiology, Russian Academy of Sciences, 127276 Moscow, Russia"
+      ],
+      "raw_author_name": "Tatiana L. Nechaeva"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "K.A. Timiryazev Institute of Plant Physiology, Russian Academy of Sciences, 127276 Moscow, Russia"
+      ],
+      "raw_author_name": "Varvara V. Kazantseva"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "K.A. Timiryazev Institute of Plant Physiology, Russian Academy of Sciences, 127276 Moscow, Russia"
+      ],
+      "raw_author_name": "Evgenia A. Goncharuk"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "K.A. Timiryazev Institute of Plant Physiology, Russian Academy of Sciences, 127276 Moscow, Russia"
+      ],
+      "raw_author_name": "Vera M. Katanskaya"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "All Russia Research Institute of Agricultural Biotechnology, Russian Academy of Agricultural Sciences, 127550 Moscow, Russia",
+        "N.V. Tsitsin Main Botanical Garden of Russian Academy of Sciences, 127276 Moscow, Russia"
+      ],
+      "raw_author_name": "Ekaterina N. Baranova"
+    },
+    {
+      "author_position": "last",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "K.A. Timiryazev Institute of Plant Physiology, Russian Academy of Sciences, 127276 Moscow, Russia"
+      ],
+      "raw_author_name": "Maria A. Aksenova"
+    }
+  ]
+}

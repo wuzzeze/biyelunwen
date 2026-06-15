@@ -1,0 +1,15 @@
+{
+  "web_supplement_queries": [
+    "A transient expression tool box for anthocyanin biosynthesis in Nicotiana benthamiana PDF Plant Biotechnology Journal 2024",
+    "Nicotiana benthamiana anthocyanin biosynthesis agroinfiltration Plant Biotechnology Journal",
+    "flavonoid 3-hydroxylase in vitro enzyme activity anthocyanin Planta",
+    "FtF3H1 anthocyanin Frontiers in Plant Science PDF"
+  ],
+  "known_open_pages": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11022804/",
+    "https://www.frontiersin.org/articles/10.3389/fpls.2022.959698/full",
+    "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2024.1458916/full",
+    "https://pubmed.ncbi.nlm.nih.gov/25269395/"
+  ],
+  "note": "web_search outputs were reviewed in chat; this file records supplemental targeted web-search scope and known legal open pages."
+}

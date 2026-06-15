@@ -1,0 +1,583 @@
+{
+  "status": "ok",
+  "message-type": "work-list",
+  "message-version": "1.0.0",
+  "message": {
+    "facets": {},
+    "total-results": 8320306,
+    "items": [
+      {
+        "indexed": {
+          "date-parts": [
+            [
+              2026,
+              4,
+              4
+            ]
+          ],
+          "date-time": "2026-04-04T15:59:26Z",
+          "timestamp": 1775318366694,
+          "version": "3.50.1"
+        },
+        "reference-count": 30,
+        "publisher": "Elsevier BV",
+        "issue": "2",
+        "license": [
+          {
+            "start": {
+              "date-parts": [
+                [
+                  2008,
+                  4,
+                  1
+                ]
+              ],
+              "date-time": "2008-04-01T00:00:00Z",
+              "timestamp": 1207008000000
+            },
+            "content-version": "tdm",
+            "delay-in-days": 0,
+            "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+          },
+          {
+            "start": {
+              "date-parts": [
+                [
+                  2008,
+                  4,
+                  1
+                ]
+              ],
+              "date-time": "2008-04-01T00:00:00Z",
+              "timestamp": 1207008000000
+            },
+            "content-version": "tdm",
+            "delay-in-days": 0,
+            "URL": "https://www.elsevier.com/legal/tdmrep-license"
+          },
+          {
+            "start": {
+              "date-parts": [
+                [
+                  2008,
+                  4,
+                  30
+                ]
+              ],
+              "date-time": "2008-04-30T00:00:00Z",
+              "timestamp": 1209513600000
+            },
+            "content-version": "vor",
+            "delay-in-days": 29,
+            "URL": "http://creativecommons.org/licenses/by-nc-sa/3.0/"
+          }
+        ],
+        "content-domain": {
+          "domain": [
+            "elsevier.com",
+            "sciencedirect.com"
+          ],
+          "crossmark-restriction": true
+        },
+        "short-container-title": [
+          "Molecules and Cells"
+        ],
+        "published-print": {
+          "date-parts": [
+            [
+              2008,
+              4
+            ]
+          ]
+        },
+        "DOI": "10.1016/s1016-8478(23)17587-x",
+        "type": "journal-article",
+        "created": {
+          "date-parts": [
+            [
+              2023,
+              12,
+              31
+            ]
+          ],
+          "date-time": "2023-12-31T13:34:47Z",
+          "timestamp": 1704029687000
+        },
+        "page": "312-316",
+        "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+        "source": "Crossref",
+        "is-referenced-by-count": 44,
+        "title": [
+          "Flavanone 3β-Hydroxylases from Rice: Key Enzymes for Favonol and Anthocyanin Biosynthesis"
+        ],
+        "prefix": "10.1016",
+        "volume": "25",
+        "author": [
+          {
+            "given": "Jeong Ho",
+            "family": "Kim",
+            "sequence": "first",
+            "affiliation": []
+          },
+          {
+            "given": "Yoon Jung",
+            "family": "Lee",
+            "sequence": "additional",
+            "affiliation": []
+          },
+          {
+            "given": "Bong Gyu",
+            "family": "Kim",
+            "sequence": "additional",
+            "affiliation": []
+          },
+          {
+            "given": "Yoongho",
+            "family": "Lim",
+            "sequence": "additional",
+            "affiliation": []
+          },
+          {
+            "given": "Joong-Hoon",
+            "family": "Ahn",
+            "sequence": "additional",
+            "affiliation": []
+          }
+        ],
+        "member": "78",
+        "reference": [
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib1",
+            "doi-asserted-by": "crossref",
+            "first-page": "2788",
+            "DOI": "10.1021/jf010396d",
+            "article-title": "Isolation and characterization of novel benzoates, cinnamates, flavonoids, and lignans from Riesling wine and screening for antioxidant activity",
+            "volume": "49",
+            "author": "Baderschneider",
+            "year": "2001",
+            "journal-title": "J. Agric. Food. Chem"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib2",
+            "doi-asserted-by": "crossref",
+            "first-page": "569",
+            "DOI": "10.1111/j.1432-1033.1986.tb09616.x",
+            "article-title": "Purification and charac-terization of (2S)-flavanone 3-hydroxylase from Petunia hy-brida",
+            "volume": "156",
+            "author": "Britsch",
+            "year": "1986",
+            "journal-title": "Eur. J. Biochem"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib3",
+            "doi-asserted-by": "crossref",
+            "first-page": "5380",
+            "DOI": "10.1016/S0021-9258(18)42777-9",
+            "article-title": "Molecular cloning, sequence analysis, and in vitro expression of flavanone 3ß-hydroxylase from Petunia hybrida",
+            "volume": "267",
+            "author": "Britsch",
+            "year": "1992",
+            "journal-title": "J. Biol. Chem"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib4",
+            "doi-asserted-by": "crossref",
+            "first-page": "441",
+            "DOI": "10.1046/j.1365-313X.1999.00539.x",
+            "article-title": "Isolation and characterization of a flavonoid 3’-hydroxylase cDNA clone corresponding to the Htl locus of Petunia hybrida",
+            "volume": "19",
+            "author": "Brugliera",
+            "year": "1999",
+            "journal-title": "Plant J"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib5",
+            "first-page": "691",
+            "article-title": "Anthocyanin biosynthesis in flowers of Matthiola incana",
+            "volume": "35",
+            "author": "Forkmann",
+            "year": "1980",
+            "journal-title": "Z. Natur-forsch Sect. C. Biosci"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib6",
+            "series-title": "Handbook of natural flavonoids 2 vols",
+            "author": "Harbome",
+            "year": "1999"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib7",
+            "doi-asserted-by": "crossref",
+            "first-page": "121",
+            "DOI": "10.1080/10425170500050742",
+            "article-title": "Cloning and characterization of a flavanone 3-hydroxylase gene from Saussurea medusa",
+            "volume": "16",
+            "author": "Jin",
+            "year": "2005",
+            "journal-title": "DNA Seq"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib8",
+            "doi-asserted-by": "crossref",
+            "first-page": "183",
+            "DOI": "10.1046/j.1365-313X.1999.00524.x",
+            "article-title": "Flavonoid hydroxylase from Catharan-thus roseus: cDNA, heterologous expression, enzyme properties and cell-type specific expression in plants",
+            "volume": "19",
+            "author": "Kaltenbach",
+            "year": "1999",
+            "journal-title": "Plant J"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib9",
+            "doi-asserted-by": "crossref",
+            "first-page": "301",
+            "DOI": "10.1016/S1016-8478(23)13741-1",
+            "article-title": "Cloning and expression of the isoflavone synthase gene (IFS-Tþ) from Trifolium pratense",
+            "volume": "15",
+            "author": "Kim",
+            "year": "2003",
+            "journal-title": "Mol. Cells"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib10",
+            "first-page": "113",
+            "article-title": "O-Methyltransferases from Arabidopsis thaliana. Agric",
+            "volume": "48",
+            "author": "Kim",
+            "year": "2005",
+            "journal-title": "Chem. Biotech"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib11",
+            "doi-asserted-by": "crossref",
+            "first-page": "155",
+            "DOI": "10.1016/j.jbiotec.2005.04.004",
+            "article-title": "Regiospecific methylation of narin-genin to ponciretin by soybean O-methyltransferase expressed in Escherichia coli",
+            "volume": "138",
+            "author": "Kim",
+            "year": "2005",
+            "journal-title": "J. Biotech"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib12",
+            "doi-asserted-by": "crossref",
+            "first-page": "387",
+            "DOI": "10.1016/j.phytochem.2005.11.022",
+            "article-title": "Flavonoid 3′-O-methyltransferase from rice: cDNA cloning, characterization and functional expression",
+            "volume": "67",
+            "author": "Kim",
+            "year": "2006",
+            "journal-title": "Phytochemistry"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib13",
+            "doi-asserted-by": "crossref",
+            "first-page": "141",
+            "DOI": "10.1007/s00299-006-0119-4",
+            "article-title": "Molecular cloning, expression and characterization of a glycosyltransferase from rice",
+            "volume": "25",
+            "author": "Ko",
+            "year": "2006",
+            "journal-title": "Plant Cell Rep"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib14",
+            "doi-asserted-by": "crossref",
+            "first-page": "1688",
+            "DOI": "10.1074/jbc.M006277200",
+            "article-title": "Flavonoid 6-hydroxylase from soybean (Glycine max L.), a novel plant P-450 monooxygenase",
+            "volume": "276",
+            "author": "Latunde-Dada",
+            "year": "2001",
+            "journal-title": "J. Biol. Chem"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib15",
+            "doi-asserted-by": "crossref",
+            "first-page": "14578",
+            "DOI": "10.1073/pnas.212522099",
+            "article-title": "Bottlenecks for metabolic engineering of isoflavone glycoconjugates in Arabidopsis",
+            "volume": "99",
+            "author": "Liu",
+            "year": "2002",
+            "journal-title": "Proc. Natl. Acad. Sci. USA"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib16",
+            "doi-asserted-by": "crossref",
+            "first-page": "364",
+            "DOI": "10.1006/abbi.1999.1676",
+            "article-title": "Purification of recombinant flavanone 3ß-hydro-xylase from Petunia hybrida and assignment of the primary site of proteolytic degradation",
+            "volume": "375",
+            "author": "Lukačin",
+            "year": "2000",
+            "journal-title": "Arch. Biochem. Biophys"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib17",
+            "first-page": "853",
+            "article-title": "Site-directed mutagenesis of the active site serine29O in flavanone 3ß-hydroxylase from Petunia hybrida Eur",
+            "volume": "267",
+            "author": "Lukačin",
+            "year": "2000",
+            "journal-title": "J. Biochem"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib18",
+            "doi-asserted-by": "crossref",
+            "first-page": "353",
+            "DOI": "10.1016/S0014-5793(00)01116-9",
+            "article-title": "The monomeric polypeptide comprises the functional flavanone 3ß-hydroxylase ĩrom Petunia hybrida",
+            "volume": "467",
+            "author": "Lukačin",
+            "year": "2000",
+            "journal-title": "FEBS Lett"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib19",
+            "doi-asserted-by": "crossref",
+            "first-page": "2399",
+            "DOI": "10.1016/j.phytochem.2005.07.013",
+            "article-title": "Flavones and flavone synthases",
+            "volume": "66",
+            "author": "Martens",
+            "year": "2005",
+            "journal-title": "Phytochemistry,"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib20",
+            "doi-asserted-by": "crossref",
+            "first-page": "498",
+            "DOI": "10.1007/s00253-005-1916-3",
+            "article-title": "Efficient production of (2S)-flavones by Escherichia coli containing an artificial biosynthetic gene cluster",
+            "volume": "68",
+            "author": "Miyahisa",
+            "year": "2006",
+            "journal-title": "Appl. Microbiol. Biotechnol"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib21",
+            "doi-asserted-by": "crossref",
+            "first-page": "756",
+            "DOI": "10.1104/pp.104.039826",
+            "article-title": "Comparative genomics of rice and Arabidopsis’, analysis of 727 cytochrome P45O genes and pseudogenes from a monocot and a dicot",
+            "volume": "135",
+            "author": "Nelson",
+            "year": "2004",
+            "journal-title": "Plant Physiol"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib22",
+            "doi-asserted-by": "crossref",
+            "first-page": "435",
+            "DOI": "10.1016/S0031-9422(03)00341-8",
+            "article-title": "Flavanone 3-hydroxylase expression in Citrus paradise and Petunia hybrida seedlings",
+            "volume": "64",
+            "author": "Pelt",
+            "year": "2003",
+            "journal-title": "Phytochemistry"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib23",
+            "doi-asserted-by": "crossref",
+            "first-page": "849",
+            "DOI": "10.1093/jxb/44.5.849",
+            "article-title": "A dilemma of dioxygenases (or where biochemistry and molecular biology fail to meet)",
+            "volume": "44",
+            "author": "Prescott",
+            "year": "2003",
+            "journal-title": "J. Exp. Bot"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib24",
+            "doi-asserted-by": "crossref",
+            "first-page": "245",
+            "DOI": "10.1146/annurev.arplant.47.1.245",
+            "article-title": "Dioxygenases: molecular structure and role in plant metabolism",
+            "volume": "47",
+            "author": "Prescott",
+            "year": "1996",
+            "journal-title": "Ann. Rev. Plant Physiol. Plant Mol. Biol"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib25",
+            "doi-asserted-by": "crossref",
+            "first-page": "589",
+            "DOI": "10.1016/S0031-9422(02)00155-3",
+            "article-title": "In vitro properties of a recombinant flavonol synthase from Arabidopsis thaliana",
+            "volume": "60",
+            "author": "Prescott",
+            "year": "2002",
+            "journal-title": "Phytochemistry"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib26",
+            "doi-asserted-by": "crossref",
+            "first-page": "181",
+            "DOI": "10.1046/j.1365-313X.1999.00365.x",
+            "article-title": "Direct evidence for anthocyanidin synthase as a 2-oxoglutarate-dependent oxygenase: molecular cloning and functional expression of cDNA from a red forma of Perilla frutescens",
+            "volume": "17",
+            "author": "Saito",
+            "year": "1999",
+            "journal-title": "Plant J"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib27",
+            "doi-asserted-by": "crossref",
+            "first-page": "1387",
+            "DOI": "10.1271/bbb.70028",
+            "article-title": "A journey of twenty-five years through the ecological biochemistry of flavonoids",
+            "volume": "71",
+            "author": "Tahara",
+            "year": "2007",
+            "journal-title": "Biosci. Biotechnol. Biochem"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib28",
+            "doi-asserted-by": "crossref",
+            "first-page": "1206",
+            "DOI": "10.1074/jbc.M309228200",
+            "article-title": "Mechanistic studies on three 2-oxoglutarate-dependent oxygenases of flavonoid biosynthesis: Anthocyanidin synthase, flavonol snthase and flavanone 3ß-hydroxylase",
+            "volume": "279",
+            "author": "Turnbull",
+            "year": "2004",
+            "journal-title": "J. Biol. Chem"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib29",
+            "first-page": "399",
+            "article-title": "It takes a garden",
+            "volume": "128",
+            "author": "Winkel-Shirley",
+            "year": "2001",
+            "journal-title": "How work on diverse plant species has contributed to an understanding of flavonoid metabolism. Plant Physiol"
+          },
+          {
+            "key": "10.1016/S1016-8478(23)17587-X_bib30",
+            "doi-asserted-by": "crossref",
+            "first-page": "12432",
+            "DOI": "10.1073/pnas.95.21.12432",
+            "article-title": "Knock-out mutants from an En-1 mutagenized Arabidopsis thaliana population generate phenylpropanoid biosynthesis phenotype",
+            "volume": "95",
+            "author": "Wiseman",
+            "year": "1998",
+            "journal-title": "Proc. Natl. Acad. Sci. USA"
+          }
+        ],
+        "container-title": [
+          "Molecules and Cells"
+        ],
+        "language": "en",
+        "link": [
+          {
+            "URL": "https://api.elsevier.com/content/article/PII:S101684782317587X?httpAccept=text/xml",
+            "content-type": "text/xml",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "https://api.elsevier.com/content/article/PII:S101684782317587X?httpAccept=text/plain",
+            "content-type": "text/plain",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          }
+        ],
+        "deposited": {
+          "date-parts": [
+            [
+              2025,
+              10,
+              19
+            ]
+          ],
+          "date-time": "2025-10-19T17:42:05Z",
+          "timestamp": 1760895725000
+        },
+        "score": 77.34878,
+        "resource": {
+          "primary": {
+            "URL": "https://linkinghub.elsevier.com/retrieve/pii/S101684782317587X"
+          }
+        },
+        "issued": {
+          "date-parts": [
+            [
+              2008,
+              4
+            ]
+          ]
+        },
+        "references-count": 30,
+        "journal-issue": {
+          "issue": "2",
+          "published-print": {
+            "date-parts": [
+              [
+                2008,
+                4
+              ]
+            ]
+          }
+        },
+        "alternative-id": [
+          "S101684782317587X"
+        ],
+        "URL": "https://doi.org/10.1016/s1016-8478(23)17587-x",
+        "ISSN": [
+          "1016-8478"
+        ],
+        "issn-type": [
+          {
+            "value": "1016-8478",
+            "type": "print"
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2008,
+              4
+            ]
+          ]
+        },
+        "assertion": [
+          {
+            "value": "Elsevier",
+            "name": "publisher",
+            "label": "This article is maintained by"
+          },
+          {
+            "value": "Flavanone 3β-Hydroxylases from Rice: Key Enzymes for Favonol and Anthocyanin Biosynthesis",
+            "name": "articletitle",
+            "label": "Article Title"
+          },
+          {
+            "value": "Molecules and Cells",
+            "name": "journaltitle",
+            "label": "Journal Title"
+          },
+          {
+            "value": "https://doi.org/10.1016/S1016-8478(23)17587-X",
+            "name": "articlelink",
+            "label": "CrossRef DOI link to publisher maintained version"
+          },
+          {
+            "value": "article",
+            "name": "content_type",
+            "label": "Content Type"
+          },
+          {
+            "value": "Copyright © 2008 THE AUTHORS. Published by Elsevier Inc on behalf of the Korean Society for Molecular and Cellular Biology. Published by Elsevier Inc.",
+            "name": "copyright",
+            "label": "Copyright"
+          }
+        ]
+      }
+    ],
+    "items-per-page": 1,
+    "query": {
+      "start-index": 0,
+      "search-terms": null
+    }
+  }
+}

@@ -1,0 +1,27 @@
+\addvspace {10.0pt}
+\addvspace {10.0pt}
+\addvspace {10.0pt}
+\contentsline {table}{\numberline {3{}.1}{\ignorespaces 实验数据集统计信息}}{30}{table.caption.17}%
+\contentsline {table}{\numberline {3{}.2}{\ignorespaces TSSM 模型超参数设置}}{30}{table.caption.18}%
+\contentsline {table}{\numberline {3{}.3}{\ignorespaces 基线方法概述}}{31}{table.caption.19}%
+\contentsline {table}{\numberline {3{}.4}{\ignorespaces TSSM 与基线方法的预测性能对比}}{32}{table.caption.20}%
+\contentsline {table}{\numberline {3{}.5}{\ignorespaces TSSM 消融实验变体定义}}{36}{table.caption.25}%
+\contentsline {table}{\numberline {3{}.6}{\ignorespaces TSSM 消融实验结果（平均 MSE / MAE）}}{36}{table.caption.26}%
+\contentsline {table}{\numberline {3{}.7}{\ignorespaces 模型效率对比（Traffic 数据集，Input=96，Predict=96）}}{39}{table.caption.29}%
+\addvspace {10.0pt}
+\contentsline {table}{\numberline {4{}.1}{\ignorespaces 异常检测实验数据集统计信息}}{50}{table.caption.33}%
+\contentsline {table}{\numberline {4{}.2}{\ignorespaces FSSM-AD 模型超参数设置}}{51}{table.caption.34}%
+\contentsline {table}{\numberline {4{}.3}{\ignorespaces 基线方法概述}}{52}{table.caption.35}%
+\contentsline {table}{\numberline {4{}.4}{\ignorespaces FSSM-AD 与基线方法的异常检测性能对比}}{52}{table.caption.36}%
+\contentsline {table}{\numberline {4{}.5}{\ignorespaces FSSM-AD 消融实验变体定义}}{54}{table.caption.38}%
+\contentsline {table}{\numberline {4{}.6}{\ignorespaces FSSM-AD 消融实验结果}}{55}{table.caption.39}%
+\contentsline {table}{\numberline {4{}.7}{\ignorespaces 异常检测方法效率对比}}{58}{table.caption.41}%
+\addvspace {10.0pt}
+\contentsline {table}{\numberline {5{}.1}{\ignorespaces 系统技术选型}}{66}{table.caption.46}%
+\contentsline {table}{\numberline {5{}.2}{\ignorespaces 数据集表（datasets）字段定义}}{68}{table.caption.48}%
+\contentsline {table}{\numberline {5{}.3}{\ignorespaces 模型架构表（model\_architectures）字段定义}}{68}{table.caption.49}%
+\contentsline {table}{\numberline {5{}.4}{\ignorespaces 模型权重表（model\_info）字段定义}}{69}{table.caption.50}%
+\contentsline {table}{\numberline {5{}.5}{\ignorespaces 训练任务表（train\_tasks）字段定义}}{69}{table.caption.51}%
+\contentsline {table}{\numberline {5{}.6}{\ignorespaces 数据管理模块 API 接口}}{70}{table.caption.52}%
+\contentsline {table}{\numberline {5{}.7}{\ignorespaces 系统运行环境}}{71}{table.caption.53}%
+\addvspace {10.0pt}

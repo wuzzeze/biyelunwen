@@ -1,0 +1,185 @@
+{
+  "best_oa_location": {
+    "endpoint_id": null,
+    "evidence": "deprecated",
+    "host_type": "publisher",
+    "is_best": true,
+    "license": "cc-by",
+    "oa_date": "2021-01-08",
+    "pmh_id": null,
+    "repository_institution": null,
+    "updated": "deprecated",
+    "url": "https://www.mdpi.com/2223-7747/10/1/118/pdf",
+    "url_for_landing_page": "https://doi.org/10.3390/plants10010118",
+    "url_for_pdf": "https://www.mdpi.com/2223-7747/10/1/118/pdf",
+    "version": "publishedVersion"
+  },
+  "data_standard": 2,
+  "doi": "10.3390/plants10010118",
+  "doi_url": "https://doi.org/10.3390/plants10010118",
+  "first_oa_location": {
+    "endpoint_id": null,
+    "evidence": "deprecated",
+    "host_type": "publisher",
+    "is_best": true,
+    "license": "cc-by",
+    "oa_date": "2021-01-08",
+    "pmh_id": null,
+    "repository_institution": null,
+    "updated": "deprecated",
+    "url": "https://www.mdpi.com/2223-7747/10/1/118/pdf",
+    "url_for_landing_page": "https://doi.org/10.3390/plants10010118",
+    "url_for_pdf": "https://www.mdpi.com/2223-7747/10/1/118/pdf",
+    "version": "publishedVersion"
+  },
+  "genre": "journal-article",
+  "has_repository_copy": true,
+  "is_oa": true,
+  "is_paratext": false,
+  "journal_is_in_doaj": true,
+  "journal_is_oa": true,
+  "journal_issn_l": "2223-7747",
+  "journal_issns": "2223-7747",
+  "journal_name": "Plants",
+  "oa_locations": [
+    {
+      "endpoint_id": null,
+      "evidence": "deprecated",
+      "host_type": "publisher",
+      "is_best": true,
+      "license": "cc-by",
+      "oa_date": "2021-01-08",
+      "pmh_id": null,
+      "repository_institution": null,
+      "updated": "deprecated",
+      "url": "https://www.mdpi.com/2223-7747/10/1/118/pdf",
+      "url_for_landing_page": "https://doi.org/10.3390/plants10010118",
+      "url_for_pdf": "https://www.mdpi.com/2223-7747/10/1/118/pdf",
+      "version": "publishedVersion"
+    },
+    {
+      "endpoint_id": "156c161607b772ec6d2",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "other-oa",
+      "oa_date": "2021-01-08",
+      "pmh_id": "oai:fulir.irb.hr:6309",
+      "repository_institution": "Ruđer Bošković Institute",
+      "updated": "deprecated",
+      "url": "http://fulir.irb.hr/6309/",
+      "url_for_landing_page": "http://fulir.irb.hr/6309/",
+      "url_for_pdf": "http://fulir.irb.hr/6309/",
+      "version": "submittedVersion"
+    },
+    {
+      "endpoint_id": "8e556f4518885d9a235",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "cc-by-sa",
+      "oa_date": "2021-01-08",
+      "pmh_id": "oai:doaj.org/article:eca360db199b453da9540da7e3e58d2e",
+      "repository_institution": null,
+      "updated": "deprecated",
+      "url": "https://doaj.org/article/eca360db199b453da9540da7e3e58d2e",
+      "url_for_landing_page": "https://doaj.org/article/eca360db199b453da9540da7e3e58d2e",
+      "url_for_pdf": null,
+      "version": "submittedVersion"
+    },
+    {
+      "endpoint_id": "b5e840539009389b1a6",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "other-oa",
+      "oa_date": "2021-01-08",
+      "pmh_id": "oai:europepmc.org:6733592",
+      "repository_institution": "European Bioinformatics Institute",
+      "updated": "deprecated",
+      "url": "http://europepmc.org/pmc/articles/PMC7827553",
+      "url_for_landing_page": "http://europepmc.org/pmc/articles/PMC7827553",
+      "url_for_pdf": null,
+      "version": "submittedVersion"
+    },
+    {
+      "endpoint_id": "ee112f0a1ed552ed9a6",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "cc-by",
+      "oa_date": "2021-01-08",
+      "pmh_id": "oai:mdpi.com:/2223-7747/10/1/118/",
+      "repository_institution": "Multidisciplinary Digital Publishing Institute (Switzerland)",
+      "updated": "deprecated",
+      "url": "https://dx.doi.org/10.3390/plants10010118",
+      "url_for_landing_page": "https://dx.doi.org/10.3390/plants10010118",
+      "url_for_pdf": null,
+      "version": "submittedVersion"
+    },
+    {
+      "endpoint_id": "ac9de7698155b820de7",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "cc-by",
+      "oa_date": "2021-01-08",
+      "pmh_id": "oai:pubmedcentral.nih.gov:7827553",
+      "repository_institution": "National Institutes of Health",
+      "updated": "deprecated",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/7827553",
+      "url_for_landing_page": "https://www.ncbi.nlm.nih.gov/pmc/articles/7827553",
+      "url_for_pdf": null,
+      "version": "submittedVersion"
+    }
+  ],
+  "oa_locations_embargoed": [],
+  "oa_status": "gold",
+  "published_date": "2021-01-08",
+  "publisher": "MDPI AG",
+  "title": "The Role of Polyphenols in Abiotic Stress Response: The Influence of Molecular Structure",
+  "updated": "2026-03-20T23:48:44Z",
+  "year": 2021,
+  "z_authors": [
+    {
+      "author_position": "first",
+      "is_corresponding": true,
+      "raw_affiliation_strings": [
+        "Ruđer Bošković Institute, Bijenička cesta 54, 10000 Zagreb, Croatia"
+      ],
+      "raw_author_name": "Dunja Šamec"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Faculty of Science, University of Sarajevo, Zmaja od Bosne 33–35, 71000 Sarajevo, Bosnia and Herzegovina"
+      ],
+      "raw_author_name": "Erna Karalija"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Department of Biology, Faculty of Science, University of Zagreb, Horvatovac 102a, 10000 Zagreb, Croatia"
+      ],
+      "raw_author_name": "Ivana Šola"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Department of Biology, Faculty of Science, University of Zagreb, Horvatovac 102a, 10000 Zagreb, Croatia"
+      ],
+      "raw_author_name": "Valerija Vujčić Bok"
+    },
+    {
+      "author_position": "last",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Ruđer Bošković Institute, Bijenička cesta 54, 10000 Zagreb, Croatia"
+      ],
+      "raw_author_name": "Branka Salopek-Sondi"
+    }
+  ]
+}

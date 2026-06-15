@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 880" width="1400" height="880"
+     font-family="Helvetica, Arial, sans-serif">
+
+  <defs>
+    <marker id="arrow-up" markerWidth="8" markerHeight="10" refX="4" refY="0" orient="auto">
+      <polygon points="0 10, 4 0, 8 10" fill="#555"/>
+    </marker>
+    <marker id="arrow-up-orange" markerWidth="8" markerHeight="10" refX="4" refY="0" orient="auto">
+      <polygon points="0 10, 4 0, 8 10" fill="#d79b00"/>
+    </marker>
+    <marker id="arrow-up-purple" markerWidth="8" markerHeight="10" refX="4" refY="0" orient="auto">
+      <polygon points="0 10, 4 0, 8 10" fill="#9673a6"/>
+    </marker>
+    <marker id="arrow-up-green" markerWidth="8" markerHeight="10" refX="4" refY="0" orient="auto">
+      <polygon points="0 10, 4 0, 8 10" fill="#82b366"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== 中间主流程（7个模块，自底向上） ==================== -->
+  <!-- 模块: x=470, w=290, h=44, 间距=22 -->
+
+  <!-- 输入标签 -->
+  <text x="615" y="855" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">输入  X ∈ R</text>
+  <text x="690" y="849" font-size="10" fill="#333">T x N</text>
+  <line x1="615" y1="838" x2="615" y2="818" stroke="#555" stroke-width="1.5" marker-end="url(#arrow-up)"/>
+
+  <!-- M1: Instance Norm & FFT Patching (蓝) y=774~816 -->
+  <rect x="470" y="774" width="290" height="42" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.8"/>
+  <text x="615" y="800" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">实例归一化与FFT分片</text>
+  <line x1="615" y1="774" x2="615" y2="750" stroke="#555" stroke-width="1.5" marker-end="url(#arrow-up)"/>
+
+  <!-- M2: Fourier-KAN Projection (蓝) y=706~748 -->
+  <rect x="470" y="706" width="290" height="42" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.8"/>
+  <text x="615" y="732" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">Fourier-KAN 投影</text>
+  <line x1="615" y1="706" x2="615" y2="682" stroke="#555" stroke-width="1.5" marker-end="url(#arrow-up)"/>
+
+  <!-- M3: Energy-Aware CFM (橙) y=636~680 -->
+  <rect x="470" y="636" width="290" height="44" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.8"/>
+  <text x="615" y="654" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">能量感知</text>
+  <text x="615" y="671" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">通道融合 (CFM)</text>
+  <line x1="615" y1="636" x2="615" y2="612" stroke="#555" stroke-width="1.5" marker-end="url(#arrow-up)"/>
+
+  <!-- M4: Mamba Encoder (紫) y=566~610 -->
+  <rect x="470" y="566" width="290" height="44" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.8"/>
+  <text x="615" y="584" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">Mamba 编码器</text>
+  <text x="615" y="601" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">（选择性SSM）</text>
+  <line x1="615" y1="566" x2="615" y2="542" stroke="#555" stroke-width="1.5" marker-end="url(#arrow-up)"/>
+
+  <!-- M5: Gated Sharpening Temperature (黄) y=500~540 -->
+  <rect x="470" y="500" width="290" height="40" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.8"/>
+  <text x="615" y="525" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">门控锐化温度</text>
+  <line x1="615" y1="500" x2="615" y2="476" stroke="#555" stroke-width="1.5" marker-end="url(#arrow-up)"/>
+
+  <!-- M6: Reconstruction & iFFT & DeNorm (绿) y=430~474 -->
+  <rect x="470" y="430" width="290" height="44" rx="8" fill="#d5e8d4" stroke="#82b366" stroke-width="1.8"/>
+  <text x="615" y="448" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">预测头</text>
+  <text x="615" y="465" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">与iFFT反归一化</text>
+  <line x1="615" y1="430" x2="615" y2="406" stroke="#555" stroke-width="1.5" marker-end="url(#arrow-up)"/>
+
+  <!-- M7: Dual-Domain Anomaly Score (红) y=362~404 -->
+  <rect x="470" y="362" width="290" height="42" rx="8" fill="#f8cecc" stroke="#b85450" stroke-width="1.8"/>
+  <text x="615" y="379" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">双域</text>
+  <text x="615" y="396" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">异常评分</text>
+  <line x1="615" y1="362" x2="615" y2="340" stroke="#555" stroke-width="1.5" marker-end="url(#arrow-up)"/>
+
+  <!-- 输出标签 -->
+  <text x="615" y="330" text-anchor="middle" font-size="14" font-weight="bold" fill="#b85450">异常分数  S(t)</text>
+
+
+  <!-- ==================== 左侧: CFM 展开 ==================== -->
+  <!-- 虚线框: x=20, y=500, w=410, h=370 (确保所有内容在框内) -->
+  <rect x="20" y="500" width="410" height="370" rx="12" fill="#fffaf0" stroke="#d79b00"
+        stroke-width="1.8" stroke-dasharray="8,4" opacity="0.95"/>
+  <text x="40" y="522" font-size="11" font-weight="bold" fill="#d79b00">能量感知通道融合模块 (CFM)</text>
+
+  <!-- CFM 输入标注 -->
+  <text x="225" y="858" text-anchor="middle" font-size="10" fill="#555">输入: Z ∈ R</text>
+  <text x="280" y="853" font-size="8" fill="#555">N x D</text>
+  <line x1="225" y1="845" x2="225" y2="830" stroke="#888" stroke-width="1" marker-end="url(#arrow-up)"/>
+
+  <!-- C1: Norm (灰) -->
+  <rect x="135" y="798" width="180" height="30" rx="6" fill="#f5f5f5" stroke="#666" stroke-width="1.2"/>
+  <text x="225" y="818" text-anchor="middle" font-size="10" font-weight="bold" fill="#333">归一化</text>
+  <line x1="225" y1="798" x2="225" y2="782" stroke="#888" stroke-width="1" marker-end="url(#arrow-up)"/>
+
+  <!-- C2: Energy Projection (黄) -->
+  <rect x="135" y="750" width="180" height="30" rx="6" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+  <text x="225" y="770" text-anchor="middle" font-size="10" font-weight="bold" fill="#333">能量投影</text>
+  <text x="330" y="770" font-size="9" fill="#1a5276" font-style="italic">e = W_e Z</text>
+  <!-- Energy Score 虚线分支 -->
+  <line x1="315" y1="765" x2="395" y2="765" stroke="#b85450" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="340" y="755" font-size="8" fill="#b85450" font-weight="bold">S_energy(l)</text>
+  <line x1="225" y1="750" x2="225" y2="734" stroke="#888" stroke-width="1" marker-end="url(#arrow-up)"/>
+
+  <!-- C3: Mask Generator (橙) -->
+  <rect x="135" y="702" width="180" height="30" rx="6" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+  <text x="225" y="722" text-anchor="middle" font-size="10" font-weight="bold" fill="#333">掩码生成器</text>
+  <!-- 掩码矩阵 -->
+  <g transform="translate(335, 700)">
+    <rect x="0" y="0" width="12" height="12" fill="#e8a838" stroke="#999" stroke-width="0.5"/>
+    <rect x="13" y="0" width="12" height="12" fill="#f0f0f0" stroke="#999" stroke-width="0.5"/>
+    <rect x="26" y="0" width="12" height="12" fill="#e8a838" stroke="#999" stroke-width="0.5"/>
+    <rect x="0" y="13" width="12" height="12" fill="#f0f0f0" stroke="#999" stroke-width="0.5"/>
+    <rect x="13" y="13" width="12" height="12" fill="#e8a838" stroke="#999" stroke-width="0.5"/>
+    <rect x="26" y="13" width="12" height="12" fill="#f0f0f0" stroke="#999" stroke-width="0.5"/>
+    <rect x="0" y="26" width="12" height="12" fill="#e8a838" stroke="#999" stroke-width="0.5"/>
+    <rect x="13" y="26" width="12" height="12" fill="#f0f0f0" stroke="#999" stroke-width="0.5"/>
+    <rect x="26" y="26" width="12" height="12" fill="#e8a838" stroke="#999" stroke-width="0.5"/>
+    <text x="19" y="50" text-anchor="middle" font-size="8" fill="#555">掩码 M</text>
+  </g>
+  <line x1="225" y1="702" x2="225" y2="686" stroke="#888" stroke-width="1" marker-end="url(#arrow-up)"/>
+
+  <!-- C4: Energy Modulation (黄) -->
+  <rect x="135" y="654" width="180" height="30" rx="6" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+  <text x="225" y="674" text-anchor="middle" font-size="10" font-weight="bold" fill="#333">能量调制</text>
+  <text x="330" y="674" font-size="9" fill="#1a5276" font-style="italic">M . M_energy</text>
+  <line x1="225" y1="654" x2="225" y2="638" stroke="#888" stroke-width="1" marker-end="url(#arrow-up)"/>
+
+  <!-- C5: Masked Attention (橙) -->
+  <rect x="135" y="602" width="180" height="34" rx="6" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+  <text x="225" y="617" text-anchor="middle" font-size="10" font-weight="bold" fill="#333">掩码注意力</text>
+  <text x="225" y="631" text-anchor="middle" font-size="9" fill="#555">(Q, K, V)</text>
+  <line x1="225" y1="602" x2="225" y2="586" stroke="#888" stroke-width="1" marker-end="url(#arrow-up)"/>
+
+  <!-- C6: Softmax (蓝) -->
+  <rect x="155" y="556" width="140" height="28" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+  <text x="225" y="575" text-anchor="middle" font-size="10" font-weight="bold" fill="#333">Softmax</text>
+  <line x1="225" y1="556" x2="225" y2="540" stroke="#888" stroke-width="1" marker-end="url(#arrow-up)"/>
+
+  <!-- C7: Add & LayerNorm (灰) -->
+  <rect x="135" y="510" width="180" height="28" rx="6" fill="#f5f5f5" stroke="#666" stroke-width="1.2"/>
+  <text x="225" y="529" text-anchor="middle" font-size="10" font-weight="bold" fill="#333">残差与层归一化</text>
+
+  <!-- ==================== 连接: 主流程 CFM <-> 左侧展开 ==================== -->
+  <polygon points="432,658 468,654 468,662" fill="#d79b00"/>
+  <polygon points="468,658 432,654 432,662" fill="#d79b00"/>
+  <line x1="435" y1="658" x2="465" y2="658" stroke="#d79b00" stroke-width="2"/>
+
+
+  <!-- ==================== 右侧: 数据维度变化 ==================== -->
+
+  <!-- === 红色虚线框: Time domain (底部输入) === -->
+  <rect x="810" y="760" width="530" height="100" rx="10" fill="none" stroke="#c0392b"
+        stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="825" y="780" font-size="11" font-weight="bold" fill="#c0392b">时域</text>
+
+  <!-- 输入张量 -->
+  <rect x="850" y="820" width="48" height="28" rx="3" fill="#4472c4" stroke="#444" stroke-width="0.7"/>
+  <rect x="903" y="820" width="48" height="28" rx="3" fill="#5b9bd5" stroke="#444" stroke-width="0.7"/>
+  <rect x="956" y="820" width="48" height="28" rx="3" fill="#70b0e0" stroke="#444" stroke-width="0.7"/>
+  <rect x="1009" y="820" width="48" height="28" rx="3" fill="#8ec6f0" stroke="#444" stroke-width="0.7"/>
+  <!-- 波形 -->
+  <path d="M 850,800 Q 870,790 890,800 Q 910,810 930,800 Q 950,790 970,800" fill="none" stroke="#4472c4" stroke-width="1" opacity="0.6"/>
+  <path d="M 855,798 Q 875,788 895,798 Q 915,808 935,798 Q 955,788 975,798" fill="none" stroke="#5b9bd5" stroke-width="1" opacity="0.6"/>
+  <!-- 维度 -->
+  <text x="1100" y="840" font-size="11" fill="#1a5276" font-weight="bold" font-style="italic">X ∈ R</text>
+  <text x="1155" y="835" font-size="8" fill="#1a5276">N x T</text>
+
+  <!-- 箭头: Time → Freq -->
+  <line x1="1000" y1="760" x2="1000" y2="740" stroke="#555" stroke-width="1.2" marker-end="url(#arrow-up)"/>
+
+
+  <!-- === 蓝色虚线框: Freq domain === -->
+  <rect x="810" y="460" width="530" height="280" rx="10" fill="none" stroke="#2980b9"
+        stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="825" y="480" font-size="11" font-weight="bold" fill="#2980b9">频域</text>
+
+  <!-- L1: FFT 输出 (Real + Imag) -->
+  <text x="840" y="710" font-size="10" font-weight="bold" fill="#2e75b6">实部</text>
+  <rect x="885" y="698" width="30" height="18" rx="2" fill="#4472c4" stroke="#555" stroke-width="0.6"/>
+  <rect x="919" y="698" width="30" height="18" rx="2" fill="#5b9bd5" stroke="#555" stroke-width="0.6"/>
+  <rect x="953" y="698" width="30" height="18" rx="2" fill="#70b0e0" stroke="#555" stroke-width="0.6"/>
+  <circle cx="1000" cy="707" r="1.5" fill="#666"/><circle cx="1010" cy="707" r="1.5" fill="#666"/><circle cx="1020" cy="707" r="1.5" fill="#666"/>
+  <text x="1035" y="711" font-size="9" fill="#1a5276" font-style="italic">P_Ri ∈ R</text>
+  <text x="1110" y="707" font-size="7" fill="#1a5276">N x p</text>
+
+  <text x="840" y="735" font-size="10" font-weight="bold" fill="#2e75b6">虚部</text>
+  <rect x="885" y="723" width="30" height="18" rx="2" fill="#2e75b6" stroke="#555" stroke-width="0.6"/>
+  <rect x="919" y="723" width="30" height="18" rx="2" fill="#4a8cc7" stroke="#555" stroke-width="0.6"/>
+  <rect x="953" y="723" width="30" height="18" rx="2" fill="#6ba3d8" stroke="#555" stroke-width="0.6"/>
+  <circle cx="1000" cy="732" r="1.5" fill="#666"/><circle cx="1010" cy="732" r="1.5" fill="#666"/><circle cx="1020" cy="732" r="1.5" fill="#666"/>
+  <text x="1035" y="736" font-size="9" fill="#1a5276" font-style="italic">P_Ii ∈ R</text>
+  <text x="1110" y="732" font-size="7" fill="#1a5276">N x p</text>
+
+  <!-- 箭头 L1→L2 -->
+  <line x1="950" y1="696" x2="950" y2="676" stroke="#555" stroke-width="1" marker-end="url(#arrow-up)"/>
+
+  <!-- L2: Patching 输出 -->
+  <rect x="860" y="652" width="26" height="20" rx="2" fill="#e8a838" stroke="#555" stroke-width="0.6"/>
+  <rect x="890" y="652" width="26" height="20" rx="2" fill="#f0c060" stroke="#555" stroke-width="0.6"/>
+  <rect x="920" y="652" width="26" height="20" rx="2" fill="#f8d888" stroke="#555" stroke-width="0.6"/>
+  <rect x="950" y="652" width="26" height="20" rx="2" fill="#e8a838" stroke="#555" stroke-width="0.6"/>
+  <rect x="980" y="652" width="26" height="20" rx="2" fill="#f0c060" stroke="#555" stroke-width="0.6"/>
+  <circle cx="1022" cy="662" r="1.5" fill="#666"/><circle cx="1032" cy="662" r="1.5" fill="#666"/><circle cx="1042" cy="662" r="1.5" fill="#666"/>
+  <text x="1060" y="666" font-size="9" fill="#1a5276" font-style="italic">P_i ∈ R</text>
+  <text x="1125" y="662" font-size="7" fill="#1a5276">N x 2p</text>
+
+  <!-- 箭头 L2→L3 + Projection -->
+  <line x1="950" y1="652" x2="950" y2="622" stroke="#555" stroke-width="1" marker-end="url(#arrow-up)"/>
+  <text x="960" y="640" font-size="9" font-weight="bold" fill="#555">投影</text>
+
+  <!-- L3: Fourier-KAN 输出 -->
+  <rect x="860" y="598" width="30" height="20" rx="2" fill="#d79b00" stroke="#555" stroke-width="0.6"/>
+  <rect x="894" y="598" width="30" height="20" rx="2" fill="#e8a838" stroke="#555" stroke-width="0.6"/>
+  <rect x="928" y="598" width="30" height="20" rx="2" fill="#f0c060" stroke="#555" stroke-width="0.6"/>
+  <rect x="962" y="598" width="30" height="20" rx="2" fill="#d79b00" stroke="#555" stroke-width="0.6"/>
+  <circle cx="1010" cy="608" r="1.5" fill="#666"/><circle cx="1020" cy="608" r="1.5" fill="#666"/><circle cx="1030" cy="608" r="1.5" fill="#666"/>
+  <text x="1050" y="612" font-size="9" fill="#1a5276" font-style="italic">E ∈ R</text>
+  <text x="1105" y="608" font-size="7" fill="#1a5276">L x N x D</text>
+
+  <!-- 箭头 L3→L4 + CFM -->
+  <line x1="950" y1="598" x2="950" y2="568" stroke="#d79b00" stroke-width="1.2" marker-end="url(#arrow-up-orange)"/>
+  <text x="960" y="586" font-size="9" font-weight="bold" fill="#d79b00">CFM</text>
+
+  <!-- L4: CFM 输出 -->
+  <rect x="860" y="544" width="30" height="20" rx="2" fill="#d79b00" stroke="#555" stroke-width="0.6"/>
+  <rect x="894" y="544" width="30" height="20" rx="2" fill="#e8a838" stroke="#555" stroke-width="0.6"/>
+  <rect x="928" y="544" width="30" height="20" rx="2" fill="#f0c060" stroke="#555" stroke-width="0.6"/>
+  <rect x="962" y="544" width="30" height="20" rx="2" fill="#d79b00" stroke="#555" stroke-width="0.6"/>
+  <circle cx="1010" cy="554" r="1.5" fill="#666"/><circle cx="1020" cy="554" r="1.5" fill="#666"/><circle cx="1030" cy="554" r="1.5" fill="#666"/>
+  <text x="1050" y="558" font-size="9" fill="#1a5276" font-style="italic">E' ∈ R</text>
+  <text x="1110" y="554" font-size="7" fill="#1a5276">L x N x D</text>
+
+  <!-- 箭头 L4→L5 -->
+  <line x1="950" y1="544" x2="950" y2="514" stroke="#9673a6" stroke-width="1.2" marker-end="url(#arrow-up-purple)"/>
+
+  <!-- L5: Mamba 输出 -->
+  <rect x="860" y="490" width="30" height="20" rx="2" fill="#9673a6" stroke="#555" stroke-width="0.6"/>
+  <rect x="894" y="490" width="30" height="20" rx="2" fill="#b08cc0" stroke="#555" stroke-width="0.6"/>
+  <rect x="928" y="490" width="30" height="20" rx="2" fill="#c4a5d0" stroke="#555" stroke-width="0.6"/>
+  <rect x="962" y="490" width="30" height="20" rx="2" fill="#9673a6" stroke="#555" stroke-width="0.6"/>
+  <circle cx="1010" cy="500" r="1.5" fill="#666"/><circle cx="1020" cy="500" r="1.5" fill="#666"/><circle cx="1030" cy="500" r="1.5" fill="#666"/>
+  <text x="1050" y="504" font-size="9" fill="#1a5276" font-style="italic">H ∈ R</text>
+  <text x="1105" y="500" font-size="7" fill="#1a5276">N x L x D</text>
+
+
+  <!-- === 红色虚线框: Time domain (顶部输出) === -->
+  <rect x="810" y="360" width="530" height="98" rx="10" fill="none" stroke="#c0392b"
+        stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="825" y="380" font-size="11" font-weight="bold" fill="#c0392b">时域</text>
+
+  <!-- 箭头 L5→重构 -->
+  <line x1="950" y1="490" x2="950" y2="462" stroke="#555" stroke-width="1" marker-end="url(#arrow-up)"/>
+
+  <!-- Freq-Rec -->
+  <text x="840" y="430" font-size="10" font-weight="bold" fill="#82b366">频域预测</text>
+  <rect x="910" y="417" width="36" height="18" rx="2" fill="#82b366" stroke="#555" stroke-width="0.6"/>
+  <rect x="950" y="417" width="36" height="18" rx="2" fill="#a0cc8e" stroke="#555" stroke-width="0.6"/>
+  <rect x="990" y="417" width="36" height="18" rx="2" fill="#bee0b0" stroke="#555" stroke-width="0.6"/>
+  <text x="1050" y="430" font-size="9" fill="#1a5276" font-style="italic">X_R, X_I ∈ R</text>
+  <text x="1165" y="426" font-size="7" fill="#1a5276">N x F</text>
+
+  <!-- 箭头 Freq-Rec → Time-Rec -->
+  <line x1="970" y1="415" x2="970" y2="400" stroke="#82b366" stroke-width="1" marker-end="url(#arrow-up-green)"/>
+  <text x="982" y="410" font-size="8" font-weight="bold" fill="#82b366">iFFT</text>
+
+  <!-- Time-Rec -->
+  <text x="840" y="395" font-size="10" font-weight="bold" fill="#82b366">时域预测</text>
+  <rect x="910" y="382" width="36" height="18" rx="2" fill="#5b9bd5" stroke="#555" stroke-width="0.6"/>
+  <rect x="950" y="382" width="36" height="18" rx="2" fill="#70b0e0" stroke="#555" stroke-width="0.6"/>
+  <rect x="990" y="382" width="36" height="18" rx="2" fill="#8ec6f0" stroke="#555" stroke-width="0.6"/>
+  <text x="1050" y="395" font-size="9" fill="#1a5276" font-style="italic">X_hat ∈ R</text>
+  <text x="1140" y="391" font-size="7" fill="#1a5276">N x F</text>
+
+</svg>

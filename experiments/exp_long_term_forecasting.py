@@ -110,6 +110,21 @@ class Exp_Long_Term_Forecast(Exp_Basic):
         if self.args.use_amp:
             scaler = torch.cuda.amp.GradScaler()
 
+        # AdaNSMamba: 训练前全量计算频率稳定性度量
+        if hasattr(self.model, 'freq_norm') and not self.model.freq_norm.stability_computed:
+            print('Computing frequency stability from training data...')
+            self.model.freq_norm.compute_stability(train_loader)
+            print('Frequency stability computed.')
+
+        # 记录训练开始信息
+        total_params = sum(p.numel() for p in self.model.parameters())
+        trainable_params = sum(p.numel() for p in self.model.parameters() if p.requires_grad)
+        logging.info('Model: {} | Total params: {:,} | Trainable: {:,}'.format(self.args.model, total_params, trainable_params))
+        logging.info('Train samples: {} | Val samples: {} | Test samples: {}'.format(len(train_data), len(vali_data), len(test_data)))
+        logging.info('Seq_len: {} | Pred_len: {} | d_model: {} | e_layers: {}'.format(self.args.seq_len, self.args.pred_len, self.args.d_model, self.args.e_layers))
+        logging.info('LR: {} | Batch: {} | Epochs: {} | Patience: {}'.format(self.args.learning_rate, self.args.batch_size, self.args.train_epochs, self.args.patience))
+        total_train_time = time.time()
+
         for epoch in range(self.args.train_epochs):
             iter_count = 0
             train_loss = []
@@ -194,8 +209,17 @@ class Exp_Long_Term_Forecast(Exp_Basic):
 
             print("Epoch: {0}, Steps: {1} | Train Loss: {2:.7f} Vali Loss: {3:.7f} Test Loss: {4:.7f}".format(
                 epoch + 1, train_steps, train_loss, vali_loss, test_loss))
+
+            current_lr = model_optim.param_groups[0]['lr']
+            epoch_duration = time.time() - epoch_time
+            is_best = early_stopping.val_loss_min is None or vali_loss < early_stopping.val_loss_min
+            best_marker = ' *BEST*' if is_best else ''
+            logging.info('Epoch {}/{} ({:.1f}s) | Train: {:.6f} | Vali: {:.6f} | Test: {:.6f} | LR: {:.2e}{}'.format(
+                epoch + 1, self.args.train_epochs, epoch_duration, train_loss, vali_loss, test_loss, current_lr, best_marker))
+
             early_stopping(vali_loss, self.model, path)
             if early_stopping.early_stop:
+                logging.info('Early stopping at epoch {}. Best vali_loss: {:.6f}'.format(epoch + 1, early_stopping.val_loss_min))
                 print("Early stopping")
                 break
             
@@ -206,6 +230,9 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                     print('Updating learning rate to {}'.format(scheduler.get_last_lr()[0]))
 
             # get_cka(self.args, setting, self.model, train_loader, self.device, epoch)
+
+        total_time = time.time() - total_train_time
+        logging.info('Training completed in {:.1f}s ({:.1f}min). Loading best model.'.format(total_time, total_time / 60))
 
         best_model_path = path + '/' + 'checkpoint.pth'
         self.model.load_state_dict(torch.load(best_model_path))

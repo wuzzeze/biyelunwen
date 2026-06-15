@@ -1,0 +1,118 @@
+{
+  "best_oa_location": null,
+  "data_standard": 2,
+  "doi": "10.1021/acs.jafc.4c11168",
+  "doi_url": "https://doi.org/10.1021/acs.jafc.4c11168",
+  "first_oa_location": null,
+  "genre": "journal-article",
+  "has_repository_copy": false,
+  "is_oa": false,
+  "is_paratext": false,
+  "journal_is_in_doaj": false,
+  "journal_is_oa": false,
+  "journal_issn_l": "0021-8561",
+  "journal_issns": "0021-8561,1520-5118",
+  "journal_name": "Journal of Agricultural and Food Chemistry",
+  "oa_locations": [],
+  "oa_locations_embargoed": [],
+  "oa_status": "closed",
+  "published_date": "2025-02-26",
+  "publisher": "American Chemical Society (ACS)",
+  "title": "Two <i>AcMYB22</i> Alleles Differently Regulate Flavonoid Biosynthesis Resulting in Varied Flesh Color in Kiwifruit",
+  "updated": "2025-08-04T14:10:34Z",
+  "year": 2025,
+  "z_authors": [
+    {
+      "author_position": "first",
+      "is_corresponding": true,
+      "raw_affiliation_strings": [
+        "College of Horticulture, Sichuan Agricultural University, Huimin Road 211, Chengdu 611130, China"
+      ],
+      "raw_author_name": "Daolin Ye"
+    },
+    {
+      "author_position": "additional",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "College of Horticulture, Sichuan Agricultural University, Huimin Road 211, Chengdu 611130, China"
+      ],
+      "raw_author_name": "Xinling Liu"
+    },
+    {
+      "author_position": "additional",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "College of Horticulture, Sichuan Agricultural University, Huimin Road 211, Chengdu 611130, China",
+        "College of Horticulture, Sichuan Agricultural University, Huimin Road 211, Chengdu 611130, China"
+      ],
+      "raw_author_name": "Xuefeng Zhang"
+    },
+    {
+      "author_position": "additional",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "College of Horticulture, Sichuan Agricultural University, Huimin Road 211, Chengdu 611130, China"
+      ],
+      "raw_author_name": "Xiaoyan Luo"
+    },
+    {
+      "author_position": "additional",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "College of Horticulture, Sichuan Agricultural University, Huimin Road 211, Chengdu 611130, China"
+      ],
+      "raw_author_name": "Yuxin Lei"
+    },
+    {
+      "author_position": "additional",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "College of Horticulture, Sichuan Agricultural University, Huimin Road 211, Chengdu 611130, China"
+      ],
+      "raw_author_name": "Xueling Wen"
+    },
+    {
+      "author_position": "additional",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "College of Horticulture, Sichuan Agricultural University, Huimin Road 211, Chengdu 611130, China",
+        "College of Horticulture, Sichuan Agricultural University, Huimin Road 211, Chengdu 611130, China"
+      ],
+      "raw_author_name": "Xiaoli Zhang"
+    },
+    {
+      "author_position": "additional",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Key Laboratory of Kiwifruit Breeding and Utilization in Sichuan Province",
+        "Sichuan Academy of Natural Resource Sciences"
+      ],
+      "raw_author_name": "Yue Xie"
+    },
+    {
+      "author_position": "additional",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Key Laboratory of Kiwifruit Breeding and Utilization in Sichuan Province",
+        "Sichuan Academy of Natural Resource Sciences"
+      ],
+      "raw_author_name": "Minzhang Li"
+    },
+    {
+      "author_position": "additional",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "College of Horticulture, Sichuan Agricultural University, Huimin Road 211, Chengdu 611130, China"
+      ],
+      "raw_author_name": "Hui Xia"
+    },
+    {
+      "author_position": "last",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "College of Horticulture, Sichuan Agricultural University, Huimin Road 211, Chengdu 611130, China"
+      ],
+      "raw_author_name": "Dong Liang"
+    }
+  ]
+}

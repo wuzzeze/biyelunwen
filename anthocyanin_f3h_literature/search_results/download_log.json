@@ -1,0 +1,92 @@
+[
+  {
+    "title": "Transgenic expression of flavanone 3‐hydroxylase redirects flavonoid biosynthesis and alleviates anthracnose susceptibility in sorghum",
+    "doi": "10.1111/pbi.13397",
+    "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/pbi.13397",
+    "path": "/Users/wuziao/PycharmProjects/SAMBA/anthocyanin_f3h_literature/pdfs/2020_Wang_Transgenic_expression_of_flavanone_3hydroxylase_redirects_flavonoid_biosynthesis_and_alleviates_anthracnose_susceptibili.pdf",
+    "success": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "title": "Plant cytochrome P450 plasticity and evolution",
+    "doi": "10.1016/j.molp.2021.06.028",
+    "url": "http://www.cell.com/article/S167420522100263X/pdf",
+    "path": "/Users/wuziao/PycharmProjects/SAMBA/anthocyanin_f3h_literature/pdfs/2021_Hansen_Plant_cytochrome_P450_plasticity_and_evolution.pdf",
+    "success": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "title": "UDP-glucosyltransferase regulates grain size and abiotic stress tolerance associated with metabolic flux redirection in rice",
+    "doi": "10.1038/s41467-020-16403-5",
+    "url": "https://www.nature.com/articles/s41467-020-16403-5.pdf",
+    "path": "/Users/wuziao/PycharmProjects/SAMBA/anthocyanin_f3h_literature/pdfs/2020_Dong_UDP-glucosyltransferase_regulates_grain_size_and_abiotic_stress_tolerance_associated_with_metabolic_flux_redirection_in_.pdf",
+    "success": true,
+    "error": "",
+    "bytes": 4000923
+  },
+  {
+    "title": "The Flavonoid Biosynthesis Network in Plants",
+    "doi": "10.3390/ijms222312824",
+    "url": "https://www.mdpi.com/1422-0067/22/23/12824/pdf?version=1637940171",
+    "path": "/Users/wuziao/PycharmProjects/SAMBA/anthocyanin_f3h_literature/pdfs/2021_Liu_The_Flavonoid_Biosynthesis_Network_in_Plants.pdf",
+    "success": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "title": "The Role of Polyphenols in Abiotic Stress Response: The Influence of Molecular Structure",
+    "doi": "10.3390/plants10010118",
+    "url": "https://www.mdpi.com/2223-7747/10/1/118/pdf",
+    "path": "/Users/wuziao/PycharmProjects/SAMBA/anthocyanin_f3h_literature/pdfs/2021_amec_The_Role_of_Polyphenols_in_Abiotic_Stress_Response_The_Influence_of_Molecular_Structure.pdf",
+    "success": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "title": "Contribution of phenylpropanoid metabolism to plant development and plant–environment interactions",
+    "doi": "10.1111/jipb.13054",
+    "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jipb.13054",
+    "path": "/Users/wuziao/PycharmProjects/SAMBA/anthocyanin_f3h_literature/pdfs/2020_Dong_Contribution_of_phenylpropanoid_metabolism_to_plant_development_and_plantenvironment_interactions.pdf",
+    "success": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "title": "Anthocyanin Pigments: Beyond Aesthetics",
+    "doi": "10.3390/molecules25235500",
+    "url": "https://www.mdpi.com/1420-3049/25/23/5500/pdf",
+    "path": "/Users/wuziao/PycharmProjects/SAMBA/anthocyanin_f3h_literature/pdfs/2020_Alappat_Anthocyanin_Pigments_Beyond_Aesthetics.pdf",
+    "success": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "title": "Polyphenols in Plants: Structure, Biosynthesis, Abiotic Stress Regulation, and Practical Applications (Review)",
+    "doi": "10.3390/ijms241813874",
+    "url": "https://www.mdpi.com/1422-0067/24/18/13874/pdf?version=1694404839",
+    "path": "/Users/wuziao/PycharmProjects/SAMBA/anthocyanin_f3h_literature/pdfs/2023_paper_Polyphenols_in_Plants_Structure_Biosynthesis_Abiotic_Stress_Regulation_and_Practical_Applications_Review.pdf",
+    "success": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "title": "MYB-Mediated Regulation of Anthocyanin Biosynthesis",
+    "doi": "10.3390/ijms22063103",
+    "url": "https://www.mdpi.com/1422-0067/22/6/3103/pdf?version=1616394570",
+    "path": "/Users/wuziao/PycharmProjects/SAMBA/anthocyanin_f3h_literature/pdfs/2021_Yan_MYB-Mediated_Regulation_of_Anthocyanin_Biosynthesis.pdf",
+    "success": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "title": "A Review of Classification, Biosynthesis, Biological Activities and Potential Applications of Flavonoids",
+    "doi": "10.3390/molecules28134982",
+    "url": "https://www.mdpi.com/1420-3049/28/13/4982/pdf?version=1687684150",
+    "path": "/Users/wuziao/PycharmProjects/SAMBA/anthocyanin_f3h_literature/pdfs/2023_Shen_A_Review_of_Classification_Biosynthesis_Biological_Activities_and_Potential_Applications_of_Flavonoids.pdf",
+    "success": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "title": "Engineering Nicotiana benthamiana for chrysoeriol production using synthetic biology approaches",
+    "doi": "10.3389/fpls.2024.1458916",
+    "url": "https://www.frontiersin.org/articles/10.3389/fpls.2024.1458916/pdf",
+    "path": "/Users/wuziao/PycharmProjects/SAMBA/anthocyanin_f3h_literature/pdfs/2024_Unknown_Engineering_Nicotiana_benthamiana_for_chrysoeriol_production_using_synthetic_biology_approaches.pdf",
+    "success": true,
+    "error": "",
+    "bytes": 3909805
+  }
+]

@@ -129,3 +129,21 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# 数据和模型
+dataset/
+checkpoints/
+results/
+test_results/
+
+# 环境
+node_modules/
+
+# IDE
+.idea/
+
+# 日志
+logs/
+
+# 大文件
+*.pdf

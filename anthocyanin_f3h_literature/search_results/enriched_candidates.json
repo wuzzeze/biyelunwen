@@ -1,0 +1,2147 @@
+[
+  {
+    "source": "manual_seed",
+    "doi": "10.3389/fpls.2024.1458916",
+    "title": "Engineering Nicotiana benthamiana for chrysoeriol production using synthetic biology approaches",
+    "journal": "Frontiers in Plant Science",
+    "year": 2024,
+    "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2024.1458916/full",
+    "oa_pdf": "https://www.frontiersin.org/articles/10.3389/fpls.2024.1458916/pdf",
+    "manual_note": "Recent Nicotiana benthamiana metabolic engineering reference; useful method comparator.",
+    "is_oa_unpaywall": true,
+    "oa_url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2024.1458916/pdf",
+    "publisher": "Frontiers Media SA",
+    "initial_relevance_score": 16
+  },
+  {
+    "source": "manual_seed",
+    "doi": "10.1021/acs.jafc.4c11168",
+    "title": "Two AcMYB22 Alleles Differently Regulate Flavonoid Biosynthesis",
+    "journal": "Journal of Agricultural and Food Chemistry",
+    "year": 2025,
+    "url": "https://pubs.acs.org/doi/10.1021/acs.jafc.4c11168",
+    "manual_note": "Recent high-quality flavonoid regulation paper; may be paywalled.",
+    "is_oa_unpaywall": false,
+    "oa_pdf": "",
+    "oa_url": "",
+    "publisher": "American Chemical Society (ACS)",
+    "initial_relevance_score": 14
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "Contribution of phenylpropanoid metabolism to plant development and plant–environment interactions",
+    "authors": [
+      "Nai‐Qian Dong",
+      "Hong‐Xuan Lin"
+    ],
+    "year": 2020,
+    "venue": "Journal of Integrative Plant Biology",
+    "doi": "10.1111/jipb.13054",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 1583,
+    "isOpenAccess": true,
+    "pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jipb.13054",
+    "url": "https://openalex.org/W3111397348",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "is_oa_unpaywall": true,
+    "oa_pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jipb.13054",
+    "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jipb.13054",
+    "publisher": "Wiley",
+    "journal": "Journal of Integrative Plant Biology",
+    "initial_relevance_score": 13
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "The Flavonoid Biosynthesis Network in Plants",
+    "authors": [
+      "Weixin Liu",
+      "Yi Feng",
+      "Suhang Yu",
+      "Zhengqi Fan",
+      "Xinlei Li",
+      "Jiyuan Li",
+      "Hengfu Yin"
+    ],
+    "year": 2021,
+    "venue": "International Journal of Molecular Sciences",
+    "doi": "10.3390/ijms222312824",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 908,
+    "isOpenAccess": true,
+    "pdf": "https://www.mdpi.com/1422-0067/22/23/12824/pdf?version=1637940171",
+    "url": "https://openalex.org/W3216174003",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "is_oa_unpaywall": true,
+    "oa_pdf": "https://www.mdpi.com/1422-0067/22/23/12824/pdf?version=1637940171",
+    "oa_url": "https://www.mdpi.com/1422-0067/22/23/12824/pdf?version=1637940171",
+    "publisher": "MDPI AG",
+    "journal": "International Journal of Molecular Sciences",
+    "initial_relevance_score": 13
+  },
+  {
+    "source": "PubMed",
+    "pmid": "38124296",
+    "pmcid": "PMC11022804",
+    "doi": "10.1111/pbi.14261",
+    "title": "A transient expression tool box for anthocyanin biosynthesis in Nicotiana benthamiana.",
+    "authors": [
+      "Grützner R",
+      "König K",
+      "Horn C",
+      "Engler C",
+      "Laub A",
+      "Vogt T",
+      "Marillonnet S"
+    ],
+    "journal": "Plant biotechnology journal",
+    "pubdate": "2024 May",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38124296/",
+    "initial_relevance_score": 12
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "Transgenic expression of flavanone 3‐hydroxylase redirects flavonoid biosynthesis and alleviates anthracnose susceptibility in sorghum",
+    "authors": [
+      "Lanxiang Wang",
+      "Andy C. W. Lui",
+      "Pui Ying Lam",
+      "Guoquan Liu",
+      "Ian D. Godwin",
+      "Clive Lo"
+    ],
+    "year": 2020,
+    "venue": "Plant Biotechnology Journal",
+    "doi": "10.1111/pbi.13397",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 64,
+    "isOpenAccess": true,
+    "pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/pbi.13397",
+    "url": "https://openalex.org/W3022214575",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "is_oa_unpaywall": true,
+    "oa_pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/pbi.13397",
+    "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/pbi.13397",
+    "publisher": "Wiley",
+    "journal": "Plant Biotechnology Journal",
+    "initial_relevance_score": 12
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "The Role of Polyphenols in Abiotic Stress Response: The Influence of Molecular Structure",
+    "authors": [
+      "Dunja Šamec",
+      "Erna Karalija",
+      "Ivana Šola",
+      "Valerija Vujčić",
+      "Branka Salopek-Sondi"
+    ],
+    "year": 2021,
+    "venue": "Plants",
+    "doi": "10.3390/plants10010118",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 645,
+    "isOpenAccess": true,
+    "pdf": "https://www.mdpi.com/2223-7747/10/1/118/pdf",
+    "url": "https://openalex.org/W3118335452",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "is_oa_unpaywall": true,
+    "oa_pdf": "https://www.mdpi.com/2223-7747/10/1/118/pdf",
+    "oa_url": "https://www.mdpi.com/2223-7747/10/1/118/pdf",
+    "publisher": "MDPI AG",
+    "journal": "Plants",
+    "initial_relevance_score": 12
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "Anthocyanin Pigments: Beyond Aesthetics",
+    "authors": [
+      "Bindhu Alappat",
+      "Jayaraj Alappat"
+    ],
+    "year": 2020,
+    "venue": "Molecules",
+    "doi": "10.3390/molecules25235500",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 374,
+    "isOpenAccess": true,
+    "pdf": "https://www.mdpi.com/1420-3049/25/23/5500/pdf",
+    "url": "https://openalex.org/W3110106870",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "is_oa_unpaywall": true,
+    "oa_pdf": "https://www.mdpi.com/1420-3049/25/23/5500/pdf",
+    "oa_url": "https://www.mdpi.com/1420-3049/25/23/5500/pdf",
+    "publisher": "MDPI AG",
+    "journal": "Molecules",
+    "initial_relevance_score": 12
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "UDP-glucosyltransferase regulates grain size and abiotic stress tolerance associated with metabolic flux redirection in rice",
+    "authors": [
+      "Nai‐Qian Dong",
+      "Yuwei Sun",
+      "Tao Guo",
+      "Chuanlin Shi",
+      "Yimin Zhang",
+      "Yi Kan",
+      "You-Huang Xiang",
+      "Zhang Hai"
+    ],
+    "year": 2020,
+    "venue": "Nature Communications",
+    "doi": "10.1038/s41467-020-16403-5",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 354,
+    "isOpenAccess": true,
+    "pdf": "https://www.nature.com/articles/s41467-020-16403-5.pdf",
+    "url": "https://openalex.org/W3031884005",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "is_oa_unpaywall": true,
+    "oa_pdf": "https://www.nature.com/articles/s41467-020-16403-5.pdf",
+    "oa_url": "https://www.nature.com/articles/s41467-020-16403-5.pdf",
+    "publisher": "Springer Science and Business Media LLC",
+    "journal": "Nature Communications",
+    "initial_relevance_score": 12
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "Plant cytochrome P450 plasticity and evolution",
+    "authors": [
+      "Cecilie Cetti Hansen",
+      "David R. Nelson",
+      "Birger Lindberg Møller",
+      "Danièle Werck‐Reichhart"
+    ],
+    "year": 2021,
+    "venue": "Molecular Plant",
+    "doi": "10.1016/j.molp.2021.06.028",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 327,
+    "isOpenAccess": true,
+    "pdf": "http://www.cell.com/article/S167420522100263X/pdf",
+    "url": "https://openalex.org/W3174736387",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "is_oa_unpaywall": true,
+    "oa_pdf": "http://www.cell.com/article/S167420522100263X/pdf",
+    "oa_url": "http://www.cell.com/article/S167420522100263X/pdf",
+    "publisher": "Elsevier BV",
+    "journal": "Molecular Plant",
+    "initial_relevance_score": 12
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "Transient expression vectors for functional genomics, quantification of promoter activity and RNA silencing in plants",
+    "authors": [
+      "Roger P. Hellens",
+      "Andrew C. Allan",
+      "Ellen N. Friel",
+      "Karen Bolitho",
+      "Karryn Grafton",
+      "Matthew D. Templeton",
+      "Sakuntala Karunairetnam",
+      "Andrew P. Gleave"
+    ],
+    "year": 2005,
+    "venue": "Plant Methods",
+    "doi": "10.1186/1746-4811-1-13",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 1806,
+    "isOpenAccess": true,
+    "pdf": "https://plantmethods.biomedcentral.com/counter/pdf/10.1186/1746-4811-1-13",
+    "url": "https://openalex.org/W2099267861",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 11
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "Mechanism of Salinity Tolerance in Plants: Physiological, Biochemical, and Molecular Characterization",
+    "authors": [
+      "Bhaskar Gupta",
+      "Bingru Huang"
+    ],
+    "year": 2014,
+    "venue": "International Journal of Genomics",
+    "doi": "10.1155/2014/701596",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 2075,
+    "isOpenAccess": true,
+    "pdf": "https://downloads.hindawi.com/journals/ijg/2014/701596.pdf",
+    "url": "https://openalex.org/W2009432571",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "initial_relevance_score": 11
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "Flavonoids: a metabolic network mediating plants adaptation to their real estate",
+    "authors": [
+      "Aidyn Mouradov",
+      "Germán Spangenberg"
+    ],
+    "year": 2014,
+    "venue": "Frontiers in Plant Science",
+    "doi": "10.3389/fpls.2014.00620",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 279,
+    "isOpenAccess": true,
+    "pdf": "https://www.frontiersin.org/articles/10.3389/fpls.2014.00620/pdf",
+    "url": "https://openalex.org/W2096158114",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "initial_relevance_score": 11
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "A Proteolytic Regulator Controlling Chalcone Synthase Stability and Flavonoid Biosynthesis in Arabidopsis",
+    "authors": [
+      "Xuebin Zhang",
+      "Carolina E. Abrahan",
+      "Thomas A. Colquhoun",
+      "Chang‐Jun Liu"
+    ],
+    "year": 2017,
+    "venue": "The Plant Cell",
+    "doi": "10.1105/tpc.16.00855",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 205,
+    "isOpenAccess": true,
+    "pdf": "",
+    "url": "https://openalex.org/W2609019401",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 11
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Nicotiana benthamiana transient expression anthocyanin biosynthesis",
+    "title": "Functional Analysis of Cytochrome b5 in Regulating Anthocyanin Biosynthesis in Malus domestica",
+    "authors": [
+      "Fujun Zhang",
+      "Ning Ma",
+      "Haojian Li",
+      "Lianzhen Li",
+      "D.-S. Zhang",
+      "Zhenlu Zhang",
+      "Chun-Xiang You",
+      "Xiaoyan Lu"
+    ],
+    "year": 2024,
+    "venue": "Horticulturae",
+    "doi": "10.3390/horticulturae10101075",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 3,
+    "isOpenAccess": true,
+    "pdf": "https://www.mdpi.com/2311-7524/10/10/1075/pdf?version=1728464342",
+    "url": "https://openalex.org/W4403214938",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 11
+  },
+  {
+    "source": "OpenAlex",
+    "query": "B-ring hydroxylation anthocyanins flavonoid 3 hydroxylase leucoanthocyanidins",
+    "title": "A Review of Classification, Biosynthesis, Biological Activities and Potential Applications of Flavonoids",
+    "authors": [
+      "Chen Shen",
+      "Xiaojing Wang",
+      "Yu Cheng",
+      "Hongsheng Gao",
+      "Xuehao Chen"
+    ],
+    "year": 2023,
+    "venue": "Molecules",
+    "doi": "10.3390/molecules28134982",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 354,
+    "isOpenAccess": true,
+    "pdf": "https://www.mdpi.com/1420-3049/28/13/4982/pdf?version=1687684150",
+    "url": "https://openalex.org/W4382135848",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "is_oa_unpaywall": true,
+    "oa_pdf": "https://www.mdpi.com/1420-3049/28/13/4982/pdf?version=1687684150",
+    "oa_url": "https://www.mdpi.com/1420-3049/28/13/4982/pdf?version=1687684150",
+    "publisher": "MDPI AG",
+    "journal": "Molecules",
+    "initial_relevance_score": 11
+  },
+  {
+    "source": "OpenAlex",
+    "query": "B-ring hydroxylation anthocyanins flavonoid 3 hydroxylase leucoanthocyanidins",
+    "title": "MYB-Mediated Regulation of Anthocyanin Biosynthesis",
+    "authors": [
+      "Huiling Yan",
+      "Xiaona Pei",
+      "Heng Zhang",
+      "Xiang Li",
+      "Xinxin Zhang",
+      "Minghui Zhao",
+      "Vincent L. Chiang",
+      "Ronald R. Sederoff"
+    ],
+    "year": 2021,
+    "venue": "International Journal of Molecular Sciences",
+    "doi": "10.3390/ijms22063103",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 398,
+    "isOpenAccess": true,
+    "pdf": "https://www.mdpi.com/1422-0067/22/6/3103/pdf?version=1616394570",
+    "url": "https://openalex.org/W3137560824",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "is_oa_unpaywall": true,
+    "oa_pdf": "https://www.mdpi.com/1422-0067/22/6/3103/pdf?version=1616394570",
+    "oa_url": "https://www.mdpi.com/1422-0067/22/6/3103/pdf?version=1616394570",
+    "publisher": "MDPI AG",
+    "journal": "International Journal of Molecular Sciences",
+    "initial_relevance_score": 11
+  },
+  {
+    "source": "OpenAlex",
+    "query": "B-ring hydroxylation anthocyanins flavonoid 3 hydroxylase leucoanthocyanidins",
+    "title": "Polyphenols in Plants: Structure, Biosynthesis, Abiotic Stress Regulation, and Practical Applications (Review)",
+    "authors": [
+      "Н. В. Загоскина",
+      "Maria Y. Zubova",
+      "Tatiana L. Nechaeva",
+      "В.В. Казанцева",
+      "Evgenia A. Goncharuk",
+      "Vera M. Katanskaya",
+      "Ekaterina N. Baranova",
+      "Maria A. Aksenova"
+    ],
+    "year": 2023,
+    "venue": "International Journal of Molecular Sciences",
+    "doi": "10.3390/ijms241813874",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 324,
+    "isOpenAccess": true,
+    "pdf": "https://www.mdpi.com/1422-0067/24/18/13874/pdf?version=1694404839",
+    "url": "https://openalex.org/W4386607282",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "is_oa_unpaywall": true,
+    "oa_pdf": "https://www.mdpi.com/1422-0067/24/18/13874/pdf?version=1694404839",
+    "oa_url": "https://www.mdpi.com/1422-0067/24/18/13874/pdf?version=1694404839",
+    "publisher": "MDPI AG",
+    "journal": "International Journal of Molecular Sciences",
+    "initial_relevance_score": 11
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "Multiple functional roles of flavonoids in photoprotection",
+    "authors": [
+      "Giovanni Agati",
+      "Massimiliano Tattini"
+    ],
+    "year": 2010,
+    "venue": "New Phytologist",
+    "doi": "10.1111/j.1469-8137.2010.03269.x",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 777,
+    "isOpenAccess": true,
+    "pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1469-8137.2010.03269.x",
+    "url": "https://openalex.org/W2145950226",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 10
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "Stress-Induced Phenylpropanoid Metabolism.",
+    "authors": [
+      "Richard A. Dixon",
+      "Nancy L. Paiva"
+    ],
+    "year": 1995,
+    "venue": "The Plant Cell",
+    "doi": "10.1105/tpc.7.7.1085",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 3787,
+    "isOpenAccess": true,
+    "pdf": "https://academic.oup.com/plcell/article-pdf/7/7/1085/34748435/plcell_v7_7_1085.pdf",
+    "url": "https://openalex.org/W2148032599",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 10
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "Chemistry and Biological Activities of Flavonoids: An Overview",
+    "authors": [
+      "Shashank Kumar",
+      "Abhay K. Pandey"
+    ],
+    "year": 2013,
+    "venue": "The Scientific World JOURNAL",
+    "doi": "10.1155/2013/162750",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 4771,
+    "isOpenAccess": true,
+    "pdf": "https://downloads.hindawi.com/journals/tswj/2013/162750.pdf",
+    "url": "https://openalex.org/W2067670322",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "initial_relevance_score": 10
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "Flavonoids: biosynthesis, biological functions, and biotechnological applications",
+    "authors": [
+      "Marı́a Lorena Falcone Ferreyra",
+      "Sebastián P. Rius",
+      "Paula Casati"
+    ],
+    "year": 2012,
+    "venue": "Frontiers in Plant Science",
+    "doi": "10.3389/fpls.2012.00222",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 1822,
+    "isOpenAccess": true,
+    "pdf": "https://www.frontiersin.org/articles/10.3389/fpls.2012.00222/pdf",
+    "url": "https://openalex.org/W1966542159",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 10
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "Activation Tagging Identifies a Conserved MYB Regulator of Phenylpropanoid Biosynthesis",
+    "authors": [
+      "Justin Borevitz",
+      "Yiji Xia",
+      "Jack W. Blount",
+      "Richard A. Dixon",
+      "Chris Lamb"
+    ],
+    "year": 2000,
+    "venue": "The Plant Cell",
+    "doi": "10.1105/tpc.12.12.2383",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 1481,
+    "isOpenAccess": true,
+    "pdf": "https://academic.oup.com/plcell/article-pdf/12/12/2383/35422078/plcell_v12_12_2383.pdf",
+    "url": "https://openalex.org/W2119946908",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 10
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "Flavonols Protect Arabidopsis Plants against UV-B Deleterious Effects",
+    "authors": [
+      "Julia Emiliani",
+      "Erich Grotewold",
+      "Marı́a Lorena Falcone Ferreyra",
+      "Paula Casati"
+    ],
+    "year": 2013,
+    "venue": "Molecular Plant",
+    "doi": "10.1093/mp/sst021",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 111,
+    "isOpenAccess": true,
+    "pdf": "http://www.cell.com/article/S167420521460928X/pdf",
+    "url": "https://openalex.org/W1966372831",
+    "abstract": "",
+    "publicationTypes": [
+      "letter"
+    ],
+    "initial_relevance_score": 10
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "Jasmonates: biosynthesis, perception, signal transduction and action in plant stress response, growth and development. An update to the 2007 review in Annals of Botany",
+    "authors": [
+      "Claus Wasternack",
+      "Bettina Hause"
+    ],
+    "year": 2013,
+    "venue": "Annals of Botany",
+    "doi": "10.1093/aob/mct067",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 2529,
+    "isOpenAccess": true,
+    "pdf": "https://academic.oup.com/aob/article-pdf/111/6/1021/17007374/mct067.pdf",
+    "url": "https://openalex.org/W2050018481",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "initial_relevance_score": 10
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "The Phenylpropanoid Pathway in Arabidopsis",
+    "authors": [
+      "Christopher M. Fraser",
+      "Clint Chapple"
+    ],
+    "year": 2011,
+    "venue": "The Arabidopsis Book",
+    "doi": "10.1199/tab.0152",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 823,
+    "isOpenAccess": true,
+    "pdf": "https://bioone.org/journals/the-arabidopsis-book/volume-2011/issue-9/tab.0152/The-Phenylpropanoid-Pathway-in-Arabidopsis/10.1199/tab.0152.pdf",
+    "url": "https://openalex.org/W2069624025",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 10
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "A High Quality Draft Consensus Sequence of the Genome of a Heterozygous Grapevine Variety",
+    "authors": [
+      "Riccardo Velasco",
+      "Andrey Zharkikh",
+      "Michela Troggio",
+      "Dustin Cartwright",
+      "Alessandro Cestaro",
+      "Dmitry Pruss",
+      "Massimo Pindo",
+      "Lisa M. Fitzgerald"
+    ],
+    "year": 2007,
+    "venue": "PLoS ONE",
+    "doi": "10.1371/journal.pone.0001326",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 1085,
+    "isOpenAccess": true,
+    "pdf": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0001326&type=printable",
+    "url": "https://openalex.org/W2115483901",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 10
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "Plant Flavonoids—Biosynthesis, Transport and Involvement in Stress Responses",
+    "authors": [
+      "Elisa Petrussa",
+      "Enrico Braidot",
+      "Marco Zancani",
+      "Carlo Peresson",
+      "Alberto Bertolini",
+      "Sonia Patui",
+      "Angelo Vianello"
+    ],
+    "year": 2013,
+    "venue": "International Journal of Molecular Sciences",
+    "doi": "10.3390/ijms140714950",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 673,
+    "isOpenAccess": true,
+    "pdf": "https://www.mdpi.com/1422-0067/14/7/14950/pdf?version=1403146910",
+    "url": "https://openalex.org/W1970924452",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "initial_relevance_score": 10
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "Biosynthesis and Metabolic Engineering of Anthocyanins in Arabidopsis thaliana",
+    "authors": [
+      "Ming-Zhu Shi",
+      "De‐Yu Xie"
+    ],
+    "year": 2014,
+    "venue": "Recent Patents on Biotechnology",
+    "doi": "10.2174/1872208307666131218123538",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 323,
+    "isOpenAccess": true,
+    "pdf": "http://www.eurekaselect.com/article/58132",
+    "url": "https://openalex.org/W1982608144",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "initial_relevance_score": 10
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "Identification of a Flavonol 7-O-Rhamnosyltransferase Gene Determining Flavonoid Pattern in Arabidopsis by Transcriptome Coexpression Analysis and Reverse Genetics",
+    "authors": [
+      "Keiko Yonekura‐Sakakibara",
+      "Takayuki Tohge",
+      "Rie Niida",
+      "Kazuki Saito"
+    ],
+    "year": 2007,
+    "venue": "Journal of Biological Chemistry",
+    "doi": "10.1074/jbc.m611498200",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 267,
+    "isOpenAccess": true,
+    "pdf": "http://www.jbc.org/article/S0021925820636481/pdf",
+    "url": "https://openalex.org/W2010122020",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 10
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "RNA Interference Silencing of Chalcone Synthase, the First Step in the Flavonoid Biosynthesis Pathway, Leads to Parthenocarpic Tomato Fruits",
+    "authors": [
+      "Elio Schijlen",
+      "C. H. Ric De Vos",
+      "Stefan Martens",
+      "Harry Jonker",
+      "Faye M. Rosin",
+      "Jos Molthoff",
+      "Yury Tikunov",
+      "Gerco C. Angenent"
+    ],
+    "year": 2007,
+    "venue": "PLANT PHYSIOLOGY",
+    "doi": "10.1104/pp.107.100305",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 312,
+    "isOpenAccess": true,
+    "pdf": "https://academic.oup.com/plphys/article-pdf/144/3/1520/35945578/plphys_v144_3_1520.pdf",
+    "url": "https://openalex.org/W2114817617",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 10
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "Tomato as a Source of Carotenoids and Polyphenols Targeted to Cancer Prevention",
+    "authors": [
+      "Raúl Martí",
+      "Salvador Roselló",
+      "Jaime Cebolla‐Cornejo"
+    ],
+    "year": 2016,
+    "venue": "Cancers",
+    "doi": "10.3390/cancers8060058",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 328,
+    "isOpenAccess": true,
+    "pdf": "https://www.mdpi.com/2072-6694/8/6/58/pdf?version=1466417581",
+    "url": "https://openalex.org/W2440667295",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "initial_relevance_score": 10
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "Cyanidin-3-O-glucoside: Physical-Chemistry, Foodomics and Health Effects",
+    "authors": [
+      "Francisco J. Olivas‐Aguirre",
+      "Joaquı́n Rodrigo-García",
+      "Nina del Rocı́o Martı́nez-Ruiz",
+      "Arely Cárdenas",
+      "Sandra Mendoza-Díaz",
+      "Emilio Álvarez‐Parrilla",
+      "Gustavo A. González‐Aguilar",
+      "Laura A. de la Rosa"
+    ],
+    "year": 2016,
+    "venue": "Molecules",
+    "doi": "10.3390/molecules21091264",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 293,
+    "isOpenAccess": true,
+    "pdf": "https://www.mdpi.com/1420-3049/21/9/1264/pdf?version=1474456899",
+    "url": "https://openalex.org/W2523612217",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "initial_relevance_score": 10
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Nicotiana benthamiana transient expression anthocyanin biosynthesis",
+    "title": "Two R2R3-MYB transcription factors, CsMYB33 and CsMYB78 are involved in the regulation of anthocyanin biosynthesis in Cannabis sativa L.",
+    "authors": [
+      "Maridul Kundan",
+      "Umar Gani",
+      "Mohd Fayaz",
+      "Tsering Angmo",
+      "Ravi Kesari",
+      "V. P. Rahul",
+      "Sumeet Gairola",
+      "Prashant Misra"
+    ],
+    "year": 2022,
+    "venue": "Industrial Crops and Products",
+    "doi": "10.1016/j.indcrop.2022.115546",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 39,
+    "isOpenAccess": false,
+    "pdf": "",
+    "url": "https://openalex.org/W4294242252",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 10
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Nicotiana benthamiana transient expression anthocyanin biosynthesis",
+    "title": "<scp><i>Arabidopsis</i></scp> MYB4 plays dual roles in flavonoid biosynthesis",
+    "authors": [
+      "Xiaochen Wang",
+      "Jie Wu",
+      "Mengling Guan",
+      "Cuihuan Zhao",
+      "Pan Geng",
+      "Qiao Zhao"
+    ],
+    "year": 2019,
+    "venue": "The Plant Journal",
+    "doi": "10.1111/tpj.14570",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 338,
+    "isOpenAccess": true,
+    "pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/tpj.14570",
+    "url": "https://openalex.org/W2980892398",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 10
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Tartary buckwheat FtF3'H1 anthocyanin",
+    "title": "Integrative Analysis of Transcriptome and Metabolome Sheds Light on Flavonoid Biosynthesis in the Fruiting Body of Stropharia rugosoannulata",
+    "authors": [
+      "Xian Wu",
+      "Zhihui Du",
+      "Lian Liu",
+      "Zhilin Chen",
+      "Yurong Li",
+      "Shaobin Fu"
+    ],
+    "year": 2024,
+    "venue": "Journal of Fungi",
+    "doi": "10.3390/jof10040254",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 11,
+    "isOpenAccess": true,
+    "pdf": "https://www.mdpi.com/2309-608X/10/4/254/pdf?version=1711532105",
+    "url": "https://openalex.org/W4393217597",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 10
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "Flavonol Synthase Activity and the Regulation of Flavonol and Anthocyanin Biosynthesis during Flower Development in Dianthus caryophyllus L. (Carnation)",
+    "authors": [
+      "Karl Stich",
+      "Thomas Eidenberger",
+      "F. Wurst",
+      "G. Forkmann"
+    ],
+    "year": 1992,
+    "venue": "Zeitschrift für Naturforschung C",
+    "doi": "10.1515/znc-1992-7-811",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 36,
+    "isOpenAccess": true,
+    "pdf": "https://www.degruyter.com/document/doi/10.1515/znc-1992-7-811/pdf",
+    "url": "https://openalex.org/W2290494148",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "Flavanone 3β-Hydroxylases from Rice: Key Enzymes for Favonol and Anthocyanin Biosynthesis",
+    "authors": [
+      "Jeong Ho Kim",
+      "Yoon Jung Lee",
+      "Bong Gyu Kim",
+      "Yoongho Lim",
+      "Joong‐Hoon Ahn"
+    ],
+    "year": 2008,
+    "venue": "Molecules and Cells",
+    "doi": "10.1016/s1016-8478(23)17587-x",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 43,
+    "isOpenAccess": true,
+    "pdf": "",
+    "url": "https://openalex.org/W4390461918",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "is_oa_unpaywall": true,
+    "oa_pdf": "",
+    "oa_url": "https://doi.org/10.1016/s1016-8478(23)17587-x",
+    "publisher": "Elsevier BV",
+    "journal": "Molecules and Cells",
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "Flavanone 3beta-hydroxylases from rice: key enzymes for favonol and anthocyanin biosynthesis.",
+    "authors": [
+      "Jeong Ho Kim",
+      "Yoon Jung Lee",
+      "Bong Gyu Kim",
+      "Yoongho Lim",
+      "Joong‐Hoon Ahn"
+    ],
+    "year": 2008,
+    "venue": "PubMed",
+    "doi": "",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 30,
+    "isOpenAccess": false,
+    "pdf": "",
+    "url": "https://openalex.org/W62614531",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "The Senescence-Induced Staygreen Protein Regulates Chlorophyll Degradation",
+    "authors": [
+      "So‐Yon Park",
+      "Jaewoong Yu",
+      "Jong Sung Park",
+      "Jinjie Li",
+      "Soo‐Cheul Yoo",
+      "Na-Yeoun Lee",
+      "Sang‐Kyu Lee",
+      "Seok-Won Jeong"
+    ],
+    "year": 2007,
+    "venue": "The Plant Cell",
+    "doi": "10.1105/tpc.106.044891",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 574,
+    "isOpenAccess": true,
+    "pdf": "https://academic.oup.com/plcell/article-pdf/19/5/1649/36909310/plcell_v19_5_1649.pdf",
+    "url": "https://openalex.org/W2138665911",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "Biochemical and Molecular Analysis of Pink Tomatoes: Deregulated Expression of the Gene Encoding Transcription Factor SlMYB12 Leads to Pink Tomato Fruit Color",
+    "authors": [
+      "Ana‐Rosa Ballester",
+      "Jos Molthoff",
+      "Ric C. H. de Vos",
+      "Bas te Lintel Hekkert",
+      "Diego Orzáez",
+      "Josefina-Patricia Fernaݩndez-Moreno",
+      "Pasquale Tripodi",
+      "Silvana Grandillo"
+    ],
+    "year": 2009,
+    "venue": "PLANT PHYSIOLOGY",
+    "doi": "10.1104/pp.109.147322",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 404,
+    "isOpenAccess": true,
+    "pdf": "https://academic.oup.com/plphys/article-pdf/152/1/71/37116460/plphys_v152_1_71.pdf",
+    "url": "https://openalex.org/W2029885423",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "Transcriptomic and metabolite analyses of Cabernet Sauvignon grape berry development",
+    "authors": [
+      "Laurent Deluc",
+      "Jérôme Grimplet",
+      "Matthew D. Wheatley",
+      "Richard Tillett",
+      "David R. Quilici",
+      "Craig Osborne",
+      "David A. Schooley",
+      "Karen Schlauch"
+    ],
+    "year": 2007,
+    "venue": "BMC Genomics",
+    "doi": "10.1186/1471-2164-8-429",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 447,
+    "isOpenAccess": true,
+    "pdf": "https://bmcgenomics.biomedcentral.com/counter/pdf/10.1186/1471-2164-8-429",
+    "url": "https://openalex.org/W2146367163",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "Analysis of PRODUCTION OF FLAVONOL GLYCOSIDES‐dependent flavonol glycoside accumulation in <i>Arabidopsis thaliana</i> plants reveals MYB11‐, MYB12‐ and MYB111‐independent flavonol glycoside accumulation",
+    "authors": [
+      "Ralf Stracke",
+      "Oliver Jahns",
+      "Matthias Keck",
+      "Takayuki Tohge",
+      "Karsten Niehaus",
+      "Alisdair R. Fernie",
+      "Bernd Weißhaar"
+    ],
+    "year": 2010,
+    "venue": "New Phytologist",
+    "doi": "10.1111/j.1469-8137.2010.03421.x",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 379,
+    "isOpenAccess": true,
+    "pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1469-8137.2010.03421.x",
+    "url": "https://openalex.org/W2071809726",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "Berry Phenolics of Grapevine under Challenging Environments",
+    "authors": [
+      "António Teixeira",
+      "José Eiras‐Dias",
+      "Simone D. Castellarin",
+      "Hernâni Gerós"
+    ],
+    "year": 2013,
+    "venue": "International Journal of Molecular Sciences",
+    "doi": "10.3390/ijms140918711",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 437,
+    "isOpenAccess": true,
+    "pdf": "https://www.mdpi.com/1422-0067/14/9/18711/pdf?version=1403147322",
+    "url": "https://openalex.org/W1967325476",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "Early Steps in Proanthocyanidin Biosynthesis in the Model Legume <i>Medicago truncatula</i> ",
+    "authors": [
+      "Yongzhen Pang",
+      "Gregory J. Peel",
+      "Elane Wright",
+      "Zeng‐Yu Wang",
+      "Richard A. Dixon"
+    ],
+    "year": 2007,
+    "venue": "PLANT PHYSIOLOGY",
+    "doi": "10.1104/pp.107.107326",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 228,
+    "isOpenAccess": true,
+    "pdf": "https://academic.oup.com/plphys/article-pdf/145/3/601/38100858/plphys_v145_3_601.pdf",
+    "url": "https://openalex.org/W2134273364",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "Tissue-Specific, Development-Dependent Phenolic Compounds Accumulation Profile and Gene Expression Pattern in Tea Plant [Camellia sinensis]",
+    "authors": [
+      "Xiaolan Jiang",
+      "Yajun Liu",
+      "Weiwei Li",
+      "Lei Zhao",
+      "Fei Meng",
+      "Yunsheng Wang",
+      "Huarong Tan",
+      "Hua Yang"
+    ],
+    "year": 2013,
+    "venue": "PLoS ONE",
+    "doi": "10.1371/journal.pone.0062315",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 255,
+    "isOpenAccess": true,
+    "pdf": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0062315&type=printable",
+    "url": "https://openalex.org/W2086127327",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "Light Regulates COP1-Mediated Degradation of HFR1, a Transcription Factor Essential for Light Signaling in Arabidopsis",
+    "authors": [
+      "Jianping Yang",
+      "Rongcheng Lin",
+      "James A. Sullivan",
+      "Ute Hoecker",
+      "Bolin Liu",
+      "Ling Xu",
+      "Xing Wang Deng",
+      "Haiyang Wang"
+    ],
+    "year": 2005,
+    "venue": "The Plant Cell",
+    "doi": "10.1105/tpc.104.030205",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 331,
+    "isOpenAccess": true,
+    "pdf": "",
+    "url": "https://openalex.org/W2148633764",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "Advanced Knowledge of Three Important Classes of Grape Phenolics: Anthocyanins, Stilbenes and Flavonols",
+    "authors": [
+      "Riccardo Flamini",
+      "Fulvio Mattivi",
+      "Mirko De Rosso",
+      "Panagiotis Arapitsas",
+      "Luigi Bavaresco"
+    ],
+    "year": 2013,
+    "venue": "International Journal of Molecular Sciences",
+    "doi": "10.3390/ijms141019651",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 338,
+    "isOpenAccess": true,
+    "pdf": "https://www.mdpi.com/1422-0067/14/10/19651/pdf?version=1403147427",
+    "url": "https://openalex.org/W1969100552",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "The Role of Cytochrome P450 Monooxygenases in Plant-Insect Interactions",
+    "authors": [
+      "Mary A. Schuler"
+    ],
+    "year": 1996,
+    "venue": "PLANT PHYSIOLOGY",
+    "doi": "10.1104/pp.112.4.1411",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 257,
+    "isOpenAccess": true,
+    "pdf": "https://academic.oup.com/plphys/article-pdf/112/4/1411/38696931/plphys_v112_4_1411.pdf",
+    "url": "https://openalex.org/W2084319543",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "F3'H anthocyanin substrate in vitro enzyme assay plant",
+    "title": "Feedback inhibition of the general phenylpropanoid and flavonol biosynthetic pathways upon a compromised flavonol-3-O-glycosylation",
+    "authors": [
+      "Ruohe Yin",
+      "Burkhard Meßner",
+      "Theresa Faus-Keßler",
+      "Thomas Hoffmann",
+      "Wilfried Schwab",
+      "Mohammad‐Reza Hajirezaei",
+      "Veronica von Saint Paul",
+      "Werner Heller"
+    ],
+    "year": 2012,
+    "venue": "Journal of Experimental Botany",
+    "doi": "10.1093/jxb/err416",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 192,
+    "isOpenAccess": true,
+    "pdf": "https://academic.oup.com/jxb/article-pdf/63/7/2465/16933285/err416.pdf",
+    "url": "https://openalex.org/W2132261635",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Nicotiana benthamiana transient expression anthocyanin biosynthesis",
+    "title": "A R2R3-MYB Transcription Factor Regulates the Flavonol Biosynthetic Pathway in a Traditional Chinese Medicinal Plant, Epimedium sagittatum",
+    "authors": [
+      "Wenjun Huang",
+      "A. B. M. Khaldun",
+      "Jianjun Chen",
+      "Chanjuan Zhang",
+      "Haiyan Lv",
+      "Ling Yuan",
+      "Ying Wang"
+    ],
+    "year": 2016,
+    "venue": "Frontiers in Plant Science",
+    "doi": "10.3389/fpls.2016.01089",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 137,
+    "isOpenAccess": true,
+    "pdf": "https://www.frontiersin.org/articles/10.3389/fpls.2016.01089/pdf",
+    "url": "https://openalex.org/W2501589570",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Nicotiana benthamiana transient expression anthocyanin biosynthesis",
+    "title": "Response of plants to water stress",
+    "authors": [
+      "Yuriko Osakabe",
+      "Keishi Osakabe",
+      "Kazuo Shinozaki",
+      "Lam‐Son Phan Tran"
+    ],
+    "year": 2014,
+    "venue": "Frontiers in Plant Science",
+    "doi": "10.3389/fpls.2014.00086",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 1580,
+    "isOpenAccess": true,
+    "pdf": "https://www.frontiersin.org/articles/10.3389/fpls.2014.00086/pdf",
+    "url": "https://openalex.org/W2013148539",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Nicotiana benthamiana transient expression anthocyanin biosynthesis",
+    "title": "CRISPR/Cas Genome Editing and Precision Plant Breeding in Agriculture",
+    "authors": [
+      "Kunling Chen",
+      "Yanpeng Wang",
+      "Rui Zhang",
+      "Huawei Zhang",
+      "Caixia Gao"
+    ],
+    "year": 2019,
+    "venue": "Annual Review of Plant Biology",
+    "doi": "10.1146/annurev-arplant-050718-100049",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 1502,
+    "isOpenAccess": true,
+    "pdf": "https://www.annualreviews.org/doi/pdf/10.1146/annurev-arplant-050718-100049",
+    "url": "https://openalex.org/W2918418208",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Nicotiana benthamiana transient expression anthocyanin biosynthesis",
+    "title": "Fungal Effectors and Plant Susceptibility",
+    "authors": [
+      "Libera Lo Presti",
+      "Daniel Lanver",
+      "Gabriel Schweizer",
+      "Shigeyuki TANAKA",
+      "Liang Liang",
+      "Marie Tollot",
+      "Alga Zuccaro",
+      "Stefanie Reißmann"
+    ],
+    "year": 2015,
+    "venue": "Annual Review of Plant Biology",
+    "doi": "10.1146/annurev-arplant-043014-114623",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 1296,
+    "isOpenAccess": true,
+    "pdf": "https://www.annualreviews.org/doi/pdf/10.1146/annurev-arplant-043014-114623",
+    "url": "https://openalex.org/W2171209136",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Nicotiana benthamiana transient expression anthocyanin biosynthesis",
+    "title": "Molecular genetics of blood‐fleshed peach reveals activation of anthocyanin biosynthesis by <scp>NAC</scp> transcription factors",
+    "authors": [
+      "Hui Zhou",
+      "Kui Lin‐Wang",
+      "Huiliang Wang",
+      "Chao Gu",
+      "Andrew P. Dare",
+      "Richard V. Espley",
+      "Huaping He",
+      "Andrew C. Allan"
+    ],
+    "year": 2015,
+    "venue": "The Plant Journal",
+    "doi": "10.1111/tpj.12792",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 545,
+    "isOpenAccess": true,
+    "pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/tpj.12792",
+    "url": "https://openalex.org/W2113707341",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Nicotiana benthamiana transient expression anthocyanin biosynthesis",
+    "title": "The bZIP transcription factor MdHY5 regulates anthocyanin accumulation and nitrate assimilation in apple",
+    "authors": [
+      "Jian‐Ping An",
+      "Feng‐Jia Qu",
+      "Ji‐Fang Yao",
+      "Xiaona Wang",
+      "Xiaona Wang",
+      "Chun‐Xiang You",
+      "Xiaofei Wang",
+      "Xiaofei Wang"
+    ],
+    "year": 2017,
+    "venue": "Horticulture Research",
+    "doi": "10.1038/hortres.2017.23",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 379,
+    "isOpenAccess": true,
+    "pdf": "https://www.nature.com/articles/hortres201723.pdf",
+    "url": "https://openalex.org/W2624170338",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Nicotiana benthamiana transient expression anthocyanin biosynthesis",
+    "title": "BBX16, a B‐box protein, positively regulates light‐induced anthocyanin accumulation by activating <i>MYB10</i> in red pear",
+    "authors": [
+      "Songling Bai",
+      "Ruiyan Tao",
+      "Yinxin Tang",
+      "Lei Yin",
+      "Yunjing Ma",
+      "Junbei Ni",
+      "Xinhui Yan",
+      "Qinsong Yang"
+    ],
+    "year": 2019,
+    "venue": "Plant Biotechnology Journal",
+    "doi": "10.1111/pbi.13114",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 358,
+    "isOpenAccess": true,
+    "pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/pbi.13114",
+    "url": "https://openalex.org/W2936709629",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Nicotiana benthamiana transient expression anthocyanin biosynthesis",
+    "title": "An important role of the pepper phenylalanine ammonia-lyase gene (PAL1) in salicylic acid-dependent signalling of the defence response to microbial pathogens",
+    "authors": [
+      "Dae Sung Kim",
+      "Byung Kook Hwang"
+    ],
+    "year": 2014,
+    "venue": "Journal of Experimental Botany",
+    "doi": "10.1093/jxb/eru109",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 492,
+    "isOpenAccess": true,
+    "pdf": "https://academic.oup.com/jxb/article-pdf/65/9/2295/17133939/eru109.pdf",
+    "url": "https://openalex.org/W2146586317",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "agroinfiltration tobacco transient expression anthocyanin pathway",
+    "title": "In vitro plant tissue culture: means for production of biological active compounds",
+    "authors": [
+      "Claudia A. Espinosa-Leal",
+      "César A. Puente-Garza",
+      "Silverio García‐Lara"
+    ],
+    "year": 2018,
+    "venue": "Planta",
+    "doi": "10.1007/s00425-018-2910-1",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 555,
+    "isOpenAccess": true,
+    "pdf": "https://link.springer.com/content/pdf/10.1007/s00425-018-2910-1.pdf",
+    "url": "https://openalex.org/W2802491818",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "agroinfiltration tobacco transient expression anthocyanin pathway",
+    "title": "NtMYB4 and NtCHS1 Are Critical Factors in the Regulation of Flavonoid Biosynthesis and Are Involved in Salinity Responsiveness",
+    "authors": [
+      "Daiwen Chen",
+      "Fengyan Wu",
+      "Yiting Li",
+      "Yanli Qian",
+      "Xuhao Pan",
+      "Fengxia Li",
+      "Yuanying Wang",
+      "Zhenying Wu"
+    ],
+    "year": 2019,
+    "venue": "Frontiers in Plant Science",
+    "doi": "10.3389/fpls.2019.00178",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 186,
+    "isOpenAccess": true,
+    "pdf": "https://www.frontiersin.org/articles/10.3389/fpls.2019.00178/pdf",
+    "url": "https://openalex.org/W2917524313",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "agroinfiltration tobacco transient expression anthocyanin pathway",
+    "title": "Identification of candidate flavonoid pathway genes using transcriptome correlation network analysis in ripe strawberry (<i>Fragaria</i>×<i>ananassa</i>) fruits",
+    "authors": [
+      "Jérémy Pillet",
+      "Hao-Wei Yu",
+      "Alan Chambers",
+      "Vance M. Whitaker",
+      "Kevin M. Folta"
+    ],
+    "year": 2015,
+    "venue": "Journal of Experimental Botany",
+    "doi": "10.1093/jxb/erv205",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 106,
+    "isOpenAccess": true,
+    "pdf": "https://academic.oup.com/jxb/article-pdf/66/15/4455/17137632/erv205.pdf",
+    "url": "https://openalex.org/W2171700908",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Tartary buckwheat FtF3'H1 anthocyanin",
+    "title": "The ApWRKY26/ApERF4-ApMYB2 module regulates anthocyanin accumulation for the seasonal leaf color transition in <i>Acer palmatum</i>",
+    "authors": [
+      "Zhu Chen",
+      "Faheem Afzal Shah",
+      "Xiaoyu Lu",
+      "Lu Zhu",
+      "Guo Wei",
+      "Xin Meng",
+      "Qiuyue Ma",
+      "Jie Ren"
+    ],
+    "year": 2025,
+    "venue": "Horticulture Research",
+    "doi": "10.1093/hr/uhaf257",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 4,
+    "isOpenAccess": true,
+    "pdf": "https://academic.oup.com/hr/advance-article-pdf/doi/10.1093/hr/uhaf257/64373287/uhaf257.pdf",
+    "url": "https://openalex.org/W4414468382",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Tartary buckwheat FtF3'H1 anthocyanin",
+    "title": "Metabolome and Transcriptome Analyses of the Molecular Mechanism Underlying Light-Induced Anthocyanin Accumulation in Pepper (Capsicum annuum L.) Peel",
+    "authors": [
+      "Qinqin He",
+      "Li-Ming He",
+      "Zongqin Feng",
+      "Yunyi Xiao",
+      "Qiucheng Qiu",
+      "Jiefeng Liu",
+      "Hanbing Han",
+      "Xinmin Huang"
+    ],
+    "year": 2025,
+    "venue": "Current Issues in Molecular Biology",
+    "doi": "10.3390/cimb47090774",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 1,
+    "isOpenAccess": true,
+    "pdf": "https://www.mdpi.com/1467-3045/47/9/774/pdf?version=1758198644",
+    "url": "https://openalex.org/W4414328535",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "initial_relevance_score": 9
+  },
+  {
+    "source": "PubMed",
+    "pmid": "36092410",
+    "pmcid": "PMC9452690",
+    "doi": "10.3389/fpls.2022.959698",
+    "title": "Tartary buckwheat FtF3'H1 as a metabolic branch switch to increase anthocyanin content in transgenic plant.",
+    "authors": [
+      "Li C",
+      "Yang K",
+      "Yang J",
+      "Wu H",
+      "Chen H",
+      "Wu Q",
+      "Zhao H"
+    ],
+    "journal": "Frontiers in plant science",
+    "pubdate": "2022",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36092410/",
+    "is_oa_unpaywall": true,
+    "oa_pdf": "https://www.frontiersin.org/articles/10.3389/fpls.2022.959698/pdf",
+    "oa_url": "https://www.frontiersin.org/articles/10.3389/fpls.2022.959698/pdf",
+    "publisher": "Frontiers Media SA",
+    "year": 2022,
+    "initial_relevance_score": 8
+  },
+  {
+    "source": "PubMed",
+    "pmid": "40675047",
+    "pmcid": "",
+    "doi": "10.1016/j.plaphy.2025.110246",
+    "title": "Natural variation in the promoter of TaHY5 enhances anthocyanin biosynthesis via upregulated transcription of TaF3H and TaANS in purple grain wheat (Triticum aestivum L.).",
+    "authors": [
+      "Tang M",
+      "Guo J",
+      "Yan G",
+      "Xie Z",
+      "Tian B",
+      "Wang L",
+      "Shi G",
+      "Wei F"
+    ],
+    "journal": "Plant physiology and biochemistry : PPB",
+    "pubdate": "2025 Nov",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40675047/",
+    "initial_relevance_score": 8
+  },
+  {
+    "source": "PubMed",
+    "pmid": "40813431",
+    "pmcid": "PMC12354701",
+    "doi": "10.1038/s41598-025-15557-w",
+    "title": "Three bilberry bHLHs of subgroup IIIf play divergent roles in fruit anthocyanin and flavonoid biosynthesis.",
+    "authors": [
+      "Karppinen K",
+      "Raami L",
+      "Edema H",
+      "Ashraf MF",
+      "Salo HM",
+      "Espley RV",
+      "Jaakola L"
+    ],
+    "journal": "Scientific reports",
+    "pubdate": "2025 Aug 14",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40813431/",
+    "initial_relevance_score": 8
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "Unraveling the Biochemical Base of Dahlia Flower Coloration",
+    "authors": [
+      "Heidi Halbwirth",
+      "G. Muster",
+      "Karl Stich"
+    ],
+    "year": 2008,
+    "venue": "Natural Product Communications",
+    "doi": "10.1177/1934578x0800300807",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 15,
+    "isOpenAccess": true,
+    "pdf": "https://journals.sagepub.com/doi/pdf/10.1177/1934578X0800300807",
+    "url": "https://openalex.org/W2901722452",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 8
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "Molecular Characterization of Rose Flavonoid Biosynthesis Genes and Their Application in Petunia",
+    "authors": [
+      "Kenichi Suzuki",
+      "Sh. Tsuda",
+      "Yûkô Fukui",
+      "Masako Fukuchi‐Mizutani",
+      "Keiko Yonekura‐Sakakibara",
+      "Yoshikazu Tanaka",
+      "Takaaki Kusumi"
+    ],
+    "year": 2000,
+    "venue": "Biotechnology & Biotechnological Equipment",
+    "doi": "10.1080/13102818.2000.10819089",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 20,
+    "isOpenAccess": true,
+    "pdf": "https://www.tandfonline.com/doi/pdf/10.1080/13102818.2000.10819089?needAccess=true&role=button",
+    "url": "https://openalex.org/W1989520509",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 8
+  },
+  {
+    "source": "OpenAlex",
+    "query": "flavonoid 3 hydroxylase anthocyanin substrate enzyme activity",
+    "title": "Flavonoid biosynthesis in petals of Rhododendron simsii",
+    "authors": [
+      "Luc De Cooman",
+      "E. Everaert",
+      "Pierre Faché",
+      "Karel Vande Casteele",
+      "Christiaan F. Van Sumere"
+    ],
+    "year": 1993,
+    "venue": "Phytochemistry",
+    "doi": "10.1016/0031-9422(93)85102-w",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 15,
+    "isOpenAccess": false,
+    "pdf": "",
+    "url": "https://openalex.org/W2021788969",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 8
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Nicotiana benthamiana transient expression anthocyanin biosynthesis",
+    "title": "Functional Analysis of the Arabidopsis <i>PAL</i> Gene Family in Plant Growth, Development, and Response to Environmental Stress  ",
+    "authors": [
+      "Junli Huang",
+      "Min Gu",
+      "Zhibing Lai",
+      "Baofang Fan",
+      "Kai Shi",
+      "Yanhong Zhou",
+      "Jingquan Yu",
+      "Zhixiang Chen"
+    ],
+    "year": 2010,
+    "venue": "PLANT PHYSIOLOGY",
+    "doi": "10.1104/pp.110.157370",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 957,
+    "isOpenAccess": true,
+    "pdf": "https://academic.oup.com/plphys/article-pdf/153/4/1526/37121948/plphys_v153_4_1526.pdf",
+    "url": "https://openalex.org/W2075279785",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 8
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Nicotiana benthamiana transient expression anthocyanin biosynthesis",
+    "title": "An R2R3 MYB transcription factor associated with regulation of the anthocyanin biosynthetic pathway in Rosaceae (on linr)",
+    "authors": [
+      "Kui Lin‐Wang",
+      "Bolitho, Karen",
+      "Grafton, Karryn",
+      "Anne Kortstee",
+      "Karunairetnam, Sakuntala",
+      "McGhie, T.K.",
+      "Espley, R.V.",
+      "Roger P. Hellens"
+    ],
+    "year": 2010,
+    "venue": "DOAJ (DOAJ: Directory of Open Access Journals)",
+    "doi": "10.1186/1471-2229-10-50",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 724,
+    "isOpenAccess": true,
+    "pdf": "",
+    "url": "https://openalex.org/W2098850807",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 8
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Nicotiana benthamiana transient expression anthocyanin biosynthesis",
+    "title": "The <i>Arabidopsis</i> NFYA5 Transcription Factor Is Regulated Transcriptionally and Posttranscriptionally to Promote Drought Resistance",
+    "authors": [
+      "Wenxue Li",
+      "Youko Oono",
+      "Jianhua Zhu",
+      "Xin‐Jian He",
+      "Jianmin Wu",
+      "Kei Iida",
+      "Xiaoyan Lu",
+      "Xinping Cui"
+    ],
+    "year": 2008,
+    "venue": "The Plant Cell",
+    "doi": "10.1105/tpc.108.059444",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 912,
+    "isOpenAccess": true,
+    "pdf": "https://academic.oup.com/plcell/article-pdf/20/8/2238/36915034/plcell_v20_8_2238.pdf",
+    "url": "https://openalex.org/W2158293926",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 8
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Nicotiana benthamiana transient expression anthocyanin biosynthesis",
+    "title": "Sugar signalling and antioxidant network connections in plant cells",
+    "authors": [
+      "Mohammad Reza Bolouri Moghaddam",
+      "Katrien Le Roy",
+      "Xiang Li",
+      "Filip Rolland",
+      "Wim Van den Ende"
+    ],
+    "year": 2010,
+    "venue": "FEBS Journal",
+    "doi": "10.1111/j.1742-4658.2010.07633.x",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 633,
+    "isOpenAccess": true,
+    "pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1742-4658.2010.07633.x",
+    "url": "https://openalex.org/W1595755551",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "initial_relevance_score": 8
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Nicotiana benthamiana transient expression anthocyanin biosynthesis",
+    "title": "Multiple Repeats of a Promoter Segment Causes Transcription Factor Autoregulation in Red Apples",
+    "authors": [
+      "Richard V. Espley",
+      "Cyril Brendolise",
+      "David Chagné",
+      "Sumathi Kutty‐Amma",
+      "Sol Green",
+      "Richard K. Volz",
+      "Jo Putterill",
+      "Henk J. Schouten"
+    ],
+    "year": 2009,
+    "venue": "The Plant Cell",
+    "doi": "10.1105/tpc.108.059329",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 535,
+    "isOpenAccess": true,
+    "pdf": "https://academic.oup.com/plcell/article-pdf/21/1/168/36917077/plcell_v21_1_168.pdf",
+    "url": "https://openalex.org/W2106184652",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 8
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Nicotiana benthamiana transient expression anthocyanin biosynthesis",
+    "title": "The basic helix‐loop‐helix transcription factor CrMYC2 controls the jasmonate‐responsive expression of the <i>ORCA</i> genes that regulate alkaloid biosynthesis in <i>Catharanthus roseus</i>",
+    "authors": [
+      "Hongtao Zhang",
+      "Sabah Hedhili",
+      "Grégory Montiel",
+      "Yanxia Zhang",
+      "Guillaume Chatel",
+      "Martial Pré",
+      "Pascal Gantet",
+      "Johan Memelink"
+    ],
+    "year": 2011,
+    "venue": "The Plant Journal",
+    "doi": "10.1111/j.1365-313x.2011.04575.x",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 346,
+    "isOpenAccess": true,
+    "pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1365-313X.2011.04575.x",
+    "url": "https://openalex.org/W2139648297",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 8
+  },
+  {
+    "source": "OpenAlex",
+    "query": "Nicotiana benthamiana transient expression anthocyanin biosynthesis",
+    "title": "Plant Defense against Insect Herbivores",
+    "authors": [
+      "Joel Fürstenberg-Hägg",
+      "Mika Zagrobelny",
+      "Søren Bak"
+    ],
+    "year": 2013,
+    "venue": "International Journal of Molecular Sciences",
+    "doi": "10.3390/ijms140510242",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 915,
+    "isOpenAccess": true,
+    "pdf": "https://www.mdpi.com/1422-0067/14/5/10242/pdf?version=1403146364",
+    "url": "https://openalex.org/W2103353162",
+    "abstract": "",
+    "publicationTypes": [
+      "review"
+    ],
+    "initial_relevance_score": 8
+  },
+  {
+    "source": "OpenAlex",
+    "query": "agroinfiltration tobacco transient expression anthocyanin pathway",
+    "title": "<i>MYB10</i>plays a major role in the regulation of flavonoid/phenylpropanoid metabolism during ripening of<i>Fragaria</i>×<i>ananassa</i>fruits",
+    "authors": [
+      "Laura Medina‐Puche",
+      "Guadalupe Cumplido-Laso",
+      "Francisco Amil‐Ruíz",
+      "Thomas Hoffmann",
+      "Ludwig Ring",
+      "Antonio Rodríguez-Franco",
+      "José L. Caballero",
+      "Wilfried Schwab"
+    ],
+    "year": 2013,
+    "venue": "Journal of Experimental Botany",
+    "doi": "10.1093/jxb/ert377",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 299,
+    "isOpenAccess": true,
+    "pdf": "https://academic.oup.com/jxb/article-pdf/65/2/401/17139173/ert377.pdf",
+    "url": "https://openalex.org/W1995862960",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 8
+  },
+  {
+    "source": "OpenAlex",
+    "query": "agroinfiltration tobacco transient expression anthocyanin pathway",
+    "title": "Elucidation of the first committed step in betalain biosynthesis enables the heterologous engineering of betalain pigments in plants",
+    "authors": [
+      "Guy Polturak",
+      "Dario Breitel",
+      "Noam Grossman",
+      "Alejandro Sarrion‐Perdigones",
+      "Efrat Weithorn",
+      "Margarita Pliner",
+      "Diego Orzáez",
+      "Antonio Granell"
+    ],
+    "year": 2015,
+    "venue": "New Phytologist",
+    "doi": "10.1111/nph.13796",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 215,
+    "isOpenAccess": true,
+    "pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/nph.13796",
+    "url": "https://openalex.org/W2206786119",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 8
+  },
+  {
+    "source": "OpenAlex",
+    "query": "agroinfiltration tobacco transient expression anthocyanin pathway",
+    "title": "AGROBEST: an efficient Agrobacterium-mediated transient expression method for versatile gene function analyses in Arabidopsis seedlings",
+    "authors": [
+      "Hung‐Yi Wu",
+      "Kun-Hsiang Liu",
+      "Yi‐Chieh Wang",
+      "Jing-Fen Wu",
+      "Wan-Ling Chiu",
+      "Chao‐Ying Chen",
+      "Shu‐Hsing Wu",
+      "Jen Sheen"
+    ],
+    "year": 2014,
+    "venue": "Plant Methods",
+    "doi": "10.1186/1746-4811-10-19",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 192,
+    "isOpenAccess": true,
+    "pdf": "https://plantmethods.biomedcentral.com/counter/pdf/10.1186/1746-4811-10-19",
+    "url": "https://openalex.org/W2167251823",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 8
+  },
+  {
+    "source": "OpenAlex",
+    "query": "agroinfiltration tobacco transient expression anthocyanin pathway",
+    "title": "The jasmonate‐responsive Aa<scp>MYC</scp>2 transcription factor positively regulates artemisinin biosynthesis in <i>Artemisia annua</i>",
+    "authors": [
+      "Qian Shen",
+      "Xu Lu",
+      "Tingxiang Yan",
+      "Xueqing Fu",
+      "Zongyou Lv",
+      "Fangyuan Zhang",
+      "Qifang Pan",
+      "Guofeng Wang"
+    ],
+    "year": 2016,
+    "venue": "New Phytologist",
+    "doi": "10.1111/nph.13874",
+    "pmid": "",
+    "pmcid": "",
+    "citationCount": 293,
+    "isOpenAccess": true,
+    "pdf": "https://nph.onlinelibrary.wiley.com/doi/pdfdirect/10.1111/nph.13874",
+    "url": "https://openalex.org/W2279195969",
+    "abstract": "",
+    "publicationTypes": [
+      "article"
+    ],
+    "initial_relevance_score": 8
+  }
+]

@@ -1,0 +1,177 @@
+\documentclass[10pt,a4paper,UTF8]{ctexart}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{bm}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{hyperref}
+
+\title{TSSM 论文公式与参考文献汇总}
+\author{吴子澳}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{公式汇总}
+
+\subsection{问题定义}
+
+多变量时间序列预测的目标是根据历史观测序列预测未来值。给定包含 $N$ 个变量的历史序列 $\bm{X} = \{x_1, x_2, \ldots, x_L\} \in \mathbb{R}^{L \times N}$，其中 $L$ 为回看窗口长度，模型需要预测未来 $T$ 个时间步的序列 $\hat{\bm{Y}} = \{\hat{x}_{L+1}, \hat{x}_{L+2}, \ldots, \hat{x}_{L+T}\} \in \mathbb{R}^{T \times N}$。
+
+\subsection{RevIN 归一化}
+
+TSSM 首先对输入序列进行可逆实例归一化（RevIN）：
+\begin{equation}
+\bm{X}' = \frac{\bm{X} - \mu(\bm{X})}{\sigma(\bm{X})}
+\end{equation}
+其中 $\mu(\bm{X})$ 和 $\sigma(\bm{X})$ 分别为沿时间维度计算的均值和标准差。
+
+\subsection{序列分解}
+
+时间分解编码器（TDE）首先通过滑动平均将输入序列分解为趋势分量和季节性分量：
+\begin{equation}
+\bm{X}_{\text{trend}} = \text{AvgPool}(\text{Pad}(\bm{X}'), k), \quad \bm{X}_{\text{seasonal}} = \bm{X}' - \bm{X}_{\text{trend}}
+\end{equation}
+其中 $k$ 为滑动窗口大小。
+
+\subsection{门控融合（TDE 内部）}
+
+趋势和季节性分量分别经过分片嵌入后，通过门控机制融合：
+\begin{equation}
+\bm{g} = \sigma(\bm{W}_g [\bm{E}_{\text{seasonal}}; \bm{E}_{\text{trend}}] + \bm{b}_g)
+\end{equation}
+\begin{equation}
+\bm{E}_{\text{fused}} = \bm{g} \odot \bm{E}_{\text{seasonal}} + (1 - \bm{g}) \odot \bm{E}_{\text{trend}}
+\end{equation}
+其中 $\sigma$ 为 Sigmoid 函数，$[\cdot;\cdot]$ 表示拼接操作，$\odot$ 为逐元素乘法。
+
+\subsection{Mamba 选择性状态空间模型}
+
+Mamba 的核心是离散化的状态空间方程：
+\begin{equation}
+\bm{h}_t = \bar{\bm{A}} \bm{h}_{t-1} + \bar{\bm{B}} x_t, \quad y_t = \bm{C} \bm{h}_t
+\end{equation}
+其中 $\bar{\bm{A}} = \exp(\Delta \bm{A})$，$\bar{\bm{B}} = (\Delta \bm{A})^{-1}(\exp(\Delta \bm{A}) - \bm{I}) \cdot \Delta \bm{B}$，$\Delta$ 为可学习的离散化步长。
+
+\subsection{频谱相似度计算}
+
+频谱相似度编码器（SSE）首先通过快速傅里叶变换提取频谱特征，然后计算变量间的马氏距离：
+\begin{equation}
+\bm{F}_i = \text{FFT}(\bm{x}_i), \quad \hat{\bm{F}}_i = \frac{\bm{F}_i}{\|\bm{F}_i\|_2}
+\end{equation}
+\begin{equation}
+d_M(i, j) = \sqrt{(\hat{\bm{F}}_i - \hat{\bm{F}}_j)^\top \bm{A}^\top \bm{A} (\hat{\bm{F}}_i - \hat{\bm{F}}_j)}
+\end{equation}
+其中 $\bm{A} \in \mathbb{R}^{d_f \times d_f}$ 为可学习的距离矩阵。
+
+\subsection{频谱相似度矩阵}
+
+通过带温度参数的 Softmax 函数将距离转换为相似度：
+\begin{equation}
+\bm{S}_{ij} = \frac{\exp(-d_M(i,j) / \tau)}{\sum_{k=1}^{N} \exp(-d_M(i,k) / \tau)}
+\end{equation}
+其中 $\tau$ 为温度参数。
+
+\subsection{Gumbel-Softmax 稀疏软聚合}
+
+利用 Gumbel-Softmax 技巧实现可微分的稀疏采样：
+\begin{equation}
+\bm{S}'_{ij} = \frac{\exp((\log \bm{S}_{ij} + g_{ij}) / \tau_g)}{\sum_{k=1}^{N} \exp((\log \bm{S}_{ik} + g_{ik}) / \tau_g)}
+\end{equation}
+其中 $g_{ij} \sim \text{Gumbel}(0, 1)$，$\tau_g$ 为 Gumbel 温度。
+
+聚合后的特征通过残差连接：
+\begin{equation}
+\bm{x}_i^{\text{agg}} = \bm{x}_i + \alpha \sum_{j=1}^{N} \bm{S}'_{ij} \bm{x}_j
+\end{equation}
+其中 $\alpha \in [0, 0.5]$ 为可学习的聚合强度参数。
+
+\subsection{双分支门控融合}
+
+两个分支的输出通过门控机制融合：
+\begin{equation}
+\bm{g}_{\text{fusion}} = \sigma(\bm{W}_f [\bm{H}_{\text{time}}; \bm{H}_{\text{var}}] + \bm{b}_f)
+\end{equation}
+\begin{equation}
+\bm{H}_{\text{out}} = \bm{g}_{\text{fusion}} \odot \bm{H}_{\text{time}} + (1 - \bm{g}_{\text{fusion}}) \odot \bm{H}_{\text{var}}
+\end{equation}
+
+\subsection{预测输出}
+
+融合特征经过展平和线性投影得到最终预测：
+\begin{equation}
+\hat{\bm{Y}} = \sigma(\bm{X}') \odot (\text{Linear}(\text{Flatten}(\bm{H}_{\text{out}}))) + \mu(\bm{X})
+\end{equation}
+
+\subsection{损失函数}
+
+模型使用均方误差（MSE）作为训练损失：
+\begin{equation}
+\mathcal{L} = \frac{1}{T \times N} \sum_{t=1}^{T} \sum_{n=1}^{N} (\hat{y}_{t,n} - y_{t,n})^2
+\end{equation}
+
+\section{参考文献}
+
+[1] Box G E P, Jenkins G M, Reinsel G C, et al. Time series analysis: forecasting and control[M]. 5th ed. Hoboken: John Wiley \& Sons, 2015.
+
+[2] Hochreiter S, Schmidhuber J. Long short-term memory[J]. Neural Computation, 1997, 9(8): 1735-1780.
+
+[3] Lai G, Chang W C, Yang Y, et al. Modeling long- and short-term temporal patterns with deep neural networks[A]//International ACM SIGIR Conference on Research and Development in Information Retrieval[C]. New York: ACM, 2018: 95-104.
+
+[4] Salinas D, Flunkert V, Gasthaus J, et al. DeepAR: Probabilistic forecasting with autoregressive recurrent networks[J]. International Journal of Forecasting, 2020, 36(3): 1181-1191.
+
+[5] Vaswani A, Shazeer N, Parmar N, et al. Attention is all you need[A]//Advances in Neural Information Processing Systems[C]. Red Hook: Curran Associates, 2017, 30: 5998-6008.
+
+[6] Li S, Jin X, Xuan Y, et al. Enhancing the locality and breaking the memory bottleneck of transformer on time series forecasting[A]//Advances in Neural Information Processing Systems[C]. Red Hook: Curran Associates, 2019, 32: 5243-5253.
+
+[7] Kitaev N, Kaiser L, Levskaya A. Reformer: The efficient transformer[A]//International Conference on Learning Representations[C]. 2020.
+
+[8] Zhou H, Zhang S, Peng J, et al. Informer: Beyond efficient transformer for long sequence time-series forecasting[A]//Proceedings of the AAAI Conference on Artificial Intelligence[C]. 2021, 35(12): 11106-11115.
+
+[9] Wu H, Xu J, Wang J, et al. Autoformer: Decomposition transformers with auto-correlation for long-term series forecasting[A]//Advances in Neural Information Processing Systems[C]. Red Hook: Curran Associates, 2021, 34: 22416-22430.
+
+[10] Zhou T, Ma Z, Wen Q, et al. FEDformer: Frequency enhanced decomposed transformer for long-term series forecasting[A]//International Conference on Machine Learning[C]. 2022: 27268-27286.
+
+[11] Liu Y, Wu H, Wang J, et al. Non-stationary transformers: Exploring the stationarity in time series forecasting[A]//Advances in Neural Information Processing Systems[C]. Red Hook: Curran Associates, 2022, 35: 9881-9893.
+
+[12] Liu M, Zeng A, Chen M, et al. SCINet: Time series modeling and forecasting with sample convolution and interaction[A]//Advances in Neural Information Processing Systems[C]. Red Hook: Curran Associates, 2022, 35: 5816-5828.
+
+[13] Kim T, Kim J, Tae Y, et al. Reversible instance normalization for accurate time-series forecasting against distribution shift[A]//International Conference on Learning Representations[C]. 2022.
+
+[14] Zeng A, Chen M, Zhang L, et al. Are transformers effective for time series forecasting?[A]//Proceedings of the AAAI Conference on Artificial Intelligence[C]. 2023, 37: 11121-11128.
+
+[15] Zhang Y, Yan J. Crossformer: Transformer utilizing cross-dimension dependency for multivariate time series forecasting[A]//International Conference on Learning Representations[C]. 2023.
+
+[16] Wu H, Hu T, Liu Y, et al. TimesNet: Temporal 2D-variation modeling for general time series analysis[A]//International Conference on Learning Representations[C]. 2023.
+
+[17] Chen S A, Li C L, Yoder N, et al. TSMixer: An all-MLP architecture for time series forecasting[J]. Transactions on Machine Learning Research, 2023: 1-23.
+
+[18] Dong J, Wu H, Zhang H, et al. SimMTM: A simple pre-training framework for masked time-series modeling[A]//Advances in Neural Information Processing Systems[C]. Red Hook: Curran Associates, 2023, 36: 56030-56042.
+
+[19] Nie Y, Nguyen N H, Sinthong P, et al. A time series is worth 64 words: Long-term forecasting with transformers[EB/OL]. https://arxiv.org/abs/2211.14730, 2023.
+
+[20] Gu A, Goel K, R\'{e} C. Efficiently modeling long sequences with structured state spaces[A]//Advances in Neural Information Processing Systems[C]. Red Hook: Curran Associates, 2021, 34: 11877-11890.
+
+[21] Gu A, Dao T. Mamba: Linear-time sequence modeling with selective state spaces[EB/OL]. https://arxiv.org/abs/2312.00752, 2023.
+
+[22] Rangapuram S S, Seeger M W, Gasthaus J, et al. Deep state space models for time series forecasting[A]//Advances in Neural Information Processing Systems[C]. Red Hook: Curran Associates, 2018, 31: 7785-7794.
+
+[23] Das A, Kong W, Leber A, et al. Long-term forecasting with TiDE: Time-series dense encoder[A]//International Conference on Machine Learning[C]. 2023: 7076-7086.
+
+[24] Wang S, Wu H, Shi X, et al. TimeMixer: Decomposable multiscale mixing for time series forecasting[A]//International Conference on Learning Representations[C]. 2024.
+
+[25] Liu Y, Hu T, Zhang H, et al. iTransformer: Inverted transformers are effective for time series forecasting[A]//International Conference on Learning Representations[C]. 2024.
+
+[26] Xu Z, Zeng A, Xu Q. FITS: Modeling time series with 10k parameters[A]//International Conference on Learning Representations[C]. 2024.
+
+[27] Yi K, Zhang Q, Fan W, et al. Frequency-domain MLPs are more effective learners in time series forecasting[A]//Advances in Neural Information Processing Systems[C]. Red Hook: Curran Associates, 2023, 36: 76656-76679.
+
+[28] Jang E, Gu S, Poole B. Categorical reparameterization with Gumbel-Softmax[A]//International Conference on Learning Representations[C]. 2017.
+
+[29] Weng Z, Han J, Jiang W, et al. SDE: A simplified and disentangled dependency encoding framework for state space models in time series forecasting[A]//Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining[C]. New York: ACM, 2025.
+
+[30] Qiu X, Wu X, Lin Y, et al. DUET: Dual clustering enhanced multivariate time series forecasting[A]//Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining[C]. New York: ACM, 2025.
+
+\end{document}

@@ -1,0 +1,11 @@
+{
+  "name": "paper-search-read-download",
+  "version": "0.11.0",
+  "description": "支持论文检索、阅读、下载。论文检索（arXiv 通过脚本；ACM 通过浏览器直接操作）。通过 Python 脚本获取 arXiv 论文详情并下载 PDF；对于 ACM dl.acm.org，请直接使用浏览器进行搜索/详情/下载（无登录限制），遇人机验证时用户会配合完成。用户指定了搜索网站后仅在该站操作。当用户需要从 arXiv 或 ACM 搜索/获取/下载论文时使用。",
+  "publishConfig": {
+    "registry": "https://contextlab.alibaba-inc.com/skill"
+  },
+  "aoneKit": {
+    "generated": true
+  }
+}

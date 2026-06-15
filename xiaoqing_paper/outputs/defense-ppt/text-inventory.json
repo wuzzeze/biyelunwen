@@ -1,0 +1,775 @@
+{
+  "slide-0": {
+    "shape-0": {
+      "left": 4.65,
+      "top": 1.52,
+      "width": 7.68,
+      "height": 2.39,
+      "paragraphs": [
+        {
+          "text": "基于优化编码策略的多变量时间序列预测方法研究",
+          "alignment": "CENTER",
+          "font_size": 48.0,
+          "bold": true,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 48.0
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 8.82,
+      "top": 5.22,
+      "width": 3.28,
+      "height": 0.65,
+      "paragraphs": [
+        {
+          "text": "2025/6/26",
+          "alignment": "RIGHT",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 13.81,
+      "top": 8.68,
+      "width": 1.66,
+      "height": 0.65,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.14,
+          "overflow_bottom": 1.84
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.03
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "答辩人",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 15.41,
+      "top": 8.72,
+      "width": 0.59,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 2.67,
+          "overflow_bottom": 1.79
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-2": 0.03,
+          "shape-4": 0.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "：",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 15.77,
+      "top": 8.68,
+      "width": 1.42,
+      "height": 0.65,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.86,
+          "overflow_bottom": 1.84
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "吴子澳",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    }
+  },
+  "slide-1": {
+    "shape-0": {
+      "left": 4.48,
+      "top": 6.34,
+      "width": 0.66,
+      "height": 0.66,
+      "paragraphs": [
+        {
+          "text": "01",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 5.34,
+      "top": 6.27,
+      "width": 3.29,
+      "height": 0.73,
+      "paragraphs": [
+        {
+          "text": "研究背景",
+          "font_size": 32.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 10.24,
+      "top": 6.34,
+      "width": 0.66,
+      "height": 0.66,
+      "paragraphs": [
+        {
+          "text": "02",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 11.1,
+      "top": 6.27,
+      "width": 3.29,
+      "height": 0.73,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.06
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "分解编码框架",
+          "font_size": 32.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 4.48,
+      "top": 8.14,
+      "width": 0.66,
+      "height": 0.66,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 1.3
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "03",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 5.34,
+      "top": 8.07,
+      "width": 3.29,
+      "height": 0.73,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 1.3
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "通道聚类模块",
+          "font_size": 32.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 41.6
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 10.24,
+      "top": 8.14,
+      "width": 0.66,
+      "height": 0.66,
+      "overflow": {
+        "slide": {
+          "overflow_bottom": 1.3
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "04",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "theme_color": "BACKGROUND_1"
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 11.1,
+      "top": 8.07,
+      "width": 3.29,
+      "height": 1.43,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.06,
+          "overflow_bottom": 2.0
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "实验结果与可行性分析",
+          "font_size": 32.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 41.6
+        }
+      ]
+    }
+  },
+  "slide-2": {
+    "shape-0": {
+      "left": 11.68,
+      "top": 2.89,
+      "width": 2.93,
+      "height": 2.89,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.28
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-1": 0.13,
+          "shape-2": 1.39
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "01",
+          "font_size": 166.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.46,
+      "top": 4.35,
+      "width": 10.41,
+      "height": 0.7,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 0.13,
+          "shape-2": 0.08
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "研究背景",
+          "alignment": "CENTER",
+          "font_size": 40.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 11.68,
+      "top": 4.26,
+      "width": 2.79,
+      "height": 0.5,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.14
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 1.39,
+          "shape-1": 0.08
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "PART ONE",
+          "font_name": "Arial",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-3": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "研究背景"
+        }
+      ]
+    }
+  },
+  "slide-4": {
+    "shape-0": {
+      "left": 11.68,
+      "top": 2.89,
+      "width": 2.93,
+      "height": 2.89,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.28
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-1": 0.13,
+          "shape-2": 1.39
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "02",
+          "font_size": 166.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.46,
+      "top": 4.35,
+      "width": 10.41,
+      "height": 0.7,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.13
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 0.13,
+          "shape-2": 0.08
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "分解编码框架",
+          "alignment": "CENTER",
+          "font_size": 40.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 52.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 11.68,
+      "top": 4.26,
+      "width": 2.79,
+      "height": 0.5,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.14
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 1.39,
+          "shape-1": 0.08
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "PART TWO",
+          "font_name": "Arial",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-5": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "Elevator数据集实验验证"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.19,
+      "top": 1.15,
+      "width": 9.65,
+      "height": 1.92,
+      "paragraphs": [
+        {
+          "text": "由于故障预测可认为是有/无故障的二分类任务，故在各个测试模型的输出层添加一个完全一样的输出分类。以数据集中2024.3月的杭州电梯困人故障为预测目标，对于几个代表性模型进行对比实验，结果如表所示。"
+        },
+        {
+          "text": "从实验数据来看，我们的基于依赖解耦的时间序列预测模型在真实世界的多变量时间序列预测中展现出显著优势，有效率达 33.8%，远高于 PatchTST (CI) 的 22.1%、TimesNet (CD) 的 29.3% 和 TimeXer (CD) 的 26.9%。"
+        }
+      ]
+    }
+  },
+  "slide-6": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "Elevator数据集实验验证"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.19,
+      "top": 1.15,
+      "width": 9.65,
+      "height": 1.92,
+      "paragraphs": [
+        {
+          "text": "由于故障预测可认为是有/无故障的二分类任务，故在各个测试模型的输出层添加一个完全一样的输出分类。以数据集中2024.3月的杭州电梯困人故障为预测目标，对于几个代表性模型进行对比实验，结果如表所示。"
+        },
+        {
+          "text": "从实验数据来看，我们的基于依赖解耦的时间序列预测模型在真实世界的多变量时间序列预测中展现出显著优势，有效率达 33.8%，远高于 PatchTST (CI) 的 22.1%、TimesNet (CD) 的 29.3% 和 TimeXer (CD) 的 26.9%。"
+        }
+      ]
+    }
+  },
+  "slide-7": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "Elevator数据集实验验证"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.19,
+      "top": 1.15,
+      "width": 9.65,
+      "height": 1.92,
+      "paragraphs": [
+        {
+          "text": "由于故障预测可认为是有/无故障的二分类任务，故在各个测试模型的输出层添加一个完全一样的输出分类。以数据集中2024.3月的杭州电梯困人故障为预测目标，对于几个代表性模型进行对比实验，结果如表所示。"
+        },
+        {
+          "text": "从实验数据来看，我们的基于依赖解耦的时间序列预测模型在真实世界的多变量时间序列预测中展现出显著优势，有效率达 33.8%，远高于 PatchTST (CI) 的 22.1%、TimesNet (CD) 的 29.3% 和 TimeXer (CD) 的 26.9%。"
+        }
+      ]
+    }
+  },
+  "slide-8": {
+    "shape-0": {
+      "left": 11.68,
+      "top": 2.89,
+      "width": 2.93,
+      "height": 2.89,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.28
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-1": 0.13,
+          "shape-2": 1.39
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "04",
+          "font_size": 166.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.46,
+      "top": 4.34,
+      "width": 10.41,
+      "height": 0.7,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.13
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 0.13,
+          "shape-2": 0.08
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "实验结果与可行性分析",
+          "alignment": "CENTER",
+          "font_size": 40.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 52.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 11.68,
+      "top": 4.26,
+      "width": 2.79,
+      "height": 0.5,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.14
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 1.39,
+          "shape-1": 0.08
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "PART FOUR",
+          "font_name": "Arial",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-9": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "研究背景"
+        }
+      ]
+    }
+  },
+  "slide-10": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "研究背景"
+        }
+      ]
+    }
+  },
+  "slide-11": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "研究背景"
+        }
+      ]
+    }
+  },
+  "slide-12": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "研究背景"
+        }
+      ]
+    }
+  },
+  "slide-13": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "研究背景"
+        }
+      ]
+    }
+  },
+  "slide-14": {
+    "shape-0": {
+      "left": 1.19,
+      "top": 0.26,
+      "width": 8.93,
+      "height": 0.86,
+      "placeholder_type": "TITLE",
+      "default_font_size": 36.0,
+      "paragraphs": [
+        {
+          "text": "研究背景"
+        }
+      ]
+    }
+  },
+  "slide-15": {
+    "shape-0": {
+      "left": 3.87,
+      "top": 2.85,
+      "width": 8.72,
+      "height": 1.0,
+      "placeholder_type": "BODY",
+      "default_font_size": 54.0,
+      "paragraphs": [
+        {
+          "text": "请专家评委批评指正"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 8.13,
+      "top": 5.52,
+      "width": 3.28,
+      "height": 0.65,
+      "paragraphs": [
+        {
+          "text": "2025/6/26",
+          "alignment": "RIGHT",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 13.08,
+      "top": 8.98,
+      "width": 1.66,
+      "height": 0.65,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.4,
+          "overflow_bottom": 2.14
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.04
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "答辩人",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 14.67,
+      "top": 9.02,
+      "width": 0.59,
+      "height": 0.57,
+      "overflow": {
+        "slide": {
+          "overflow_right": 1.94,
+          "overflow_bottom": 2.09
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-2": 0.04,
+          "shape-4": 0.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "：",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 15.04,
+      "top": 8.98,
+      "width": 1.42,
+      "height": 0.65,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.13,
+          "overflow_bottom": 2.14
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.13
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "吴子澳",
+          "font_size": 28.0,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 36.4
+        }
+      ]
+    }
+  }
+}

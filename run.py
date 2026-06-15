@@ -1,8 +1,17 @@
+# ========== macOS 兼容层初始化（必须在其他导入之前）==========
+from compat import setup_mamba_compat
+setup_mamba_compat()
+# ========== 兼容层初始化结束 ==========
+
 import os
 # os.environ["HF_ENDPOINT"]="https://hf-mirror.com"
+# MPS 内存优化设置
+os.environ['PYTORCH_MPS_HIGH_WATERMARK_RATIO'] = '0.0'
+
 import argparse
 import torch
 from experiments.exp_long_term_forecasting import Exp_Long_Term_Forecast
+from experiments.exp_anomaly_detection import Exp_Anomaly_Detection
 import random
 import numpy as np
 import logging
@@ -16,6 +25,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='SAMBA')
 
     # basic config
+    parser.add_argument('--task_name', type=str, required=False, default='long_term_forecast',
+                        help='task name, options: [long_term_forecast, anomaly_detection]')
     parser.add_argument('--is_training', type=int, required=True, default=1, help='status')
     parser.add_argument('--model_id', type=str, required=True, default='test', help='model id')
     parser.add_argument('--model', type=str, required=True, default='SAMBA',
@@ -110,6 +121,7 @@ if __name__ == '__main__':
     parser.add_argument('--use_act', type=bool,default=False,  help='a')
     
     parser.add_argument('--momentum', type=float, default=0.1, help='momentum')
+    parser.add_argument('--anomaly_ratio', type=float, default=1.0, help='prior anomaly ratio (%)')
     parser.add_argument('--dp_rank', type=int,default = 8)
     parser.add_argument('--merge_size',type=int,default = 2)
     parser.add_argument('--alpha', type=float, default=0.5)
@@ -128,7 +140,8 @@ if __name__ == '__main__':
     parser.add_argument('--percent', type=int, default=10)
     parser.add_argument('--freeze', type=int, default=1)
     args = parser.parse_args()
-    args.use_gpu = True if torch.cuda.is_available() and args.use_gpu else False
+    # 支持 CUDA 和 MPS (Apple Silicon)
+    args.use_gpu = True if (torch.cuda.is_available() or torch.backends.mps.is_available()) and args.use_gpu else False
     print("start!")
     if args.use_gpu and args.use_multi_gpu:
         args.devices = args.devices.replace(' ', '')
@@ -149,7 +162,10 @@ if __name__ == '__main__':
     print('Args in experiment:')
     print(args)
 
-    Exp = Exp_Long_Term_Forecast
+    if args.task_name == 'anomaly_detection':
+        Exp = Exp_Anomaly_Detection
+    else:
+        Exp = Exp_Long_Term_Forecast
 
 
     if args.is_training:

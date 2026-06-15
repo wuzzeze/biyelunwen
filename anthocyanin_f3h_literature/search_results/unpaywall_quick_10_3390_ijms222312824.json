@@ -1,0 +1,178 @@
+{
+  "best_oa_location": {
+    "endpoint_id": null,
+    "evidence": "deprecated",
+    "host_type": "publisher",
+    "is_best": true,
+    "license": "cc-by",
+    "oa_date": "2021-11-26",
+    "pmh_id": null,
+    "repository_institution": null,
+    "updated": "deprecated",
+    "url": "https://www.mdpi.com/1422-0067/22/23/12824/pdf?version=1637940171",
+    "url_for_landing_page": "https://doi.org/10.3390/ijms222312824",
+    "url_for_pdf": "https://www.mdpi.com/1422-0067/22/23/12824/pdf?version=1637940171",
+    "version": "publishedVersion"
+  },
+  "data_standard": 2,
+  "doi": "10.3390/ijms222312824",
+  "doi_url": "https://doi.org/10.3390/ijms222312824",
+  "first_oa_location": {
+    "endpoint_id": null,
+    "evidence": "deprecated",
+    "host_type": "publisher",
+    "is_best": true,
+    "license": "cc-by",
+    "oa_date": "2021-11-26",
+    "pmh_id": null,
+    "repository_institution": null,
+    "updated": "deprecated",
+    "url": "https://www.mdpi.com/1422-0067/22/23/12824/pdf?version=1637940171",
+    "url_for_landing_page": "https://doi.org/10.3390/ijms222312824",
+    "url_for_pdf": "https://www.mdpi.com/1422-0067/22/23/12824/pdf?version=1637940171",
+    "version": "publishedVersion"
+  },
+  "genre": "journal-article",
+  "has_repository_copy": true,
+  "is_oa": true,
+  "is_paratext": false,
+  "journal_is_in_doaj": false,
+  "journal_is_oa": true,
+  "journal_issn_l": "1422-0067",
+  "journal_issns": "1422-0067,1661-6596",
+  "journal_name": "International Journal of Molecular Sciences",
+  "oa_locations": [
+    {
+      "endpoint_id": null,
+      "evidence": "deprecated",
+      "host_type": "publisher",
+      "is_best": true,
+      "license": "cc-by",
+      "oa_date": "2021-11-26",
+      "pmh_id": null,
+      "repository_institution": null,
+      "updated": "deprecated",
+      "url": "https://www.mdpi.com/1422-0067/22/23/12824/pdf?version=1637940171",
+      "url_for_landing_page": "https://doi.org/10.3390/ijms222312824",
+      "url_for_pdf": "https://www.mdpi.com/1422-0067/22/23/12824/pdf?version=1637940171",
+      "version": "publishedVersion"
+    },
+    {
+      "endpoint_id": "8e556f4518885d9a235",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "cc-by-sa",
+      "oa_date": "2021-11-26",
+      "pmh_id": "oai:doaj.org/article:fc6376e2837d49cfb21082af8b7d2a5e",
+      "repository_institution": null,
+      "updated": "deprecated",
+      "url": "https://doaj.org/article/fc6376e2837d49cfb21082af8b7d2a5e",
+      "url_for_landing_page": "https://doaj.org/article/fc6376e2837d49cfb21082af8b7d2a5e",
+      "url_for_pdf": null,
+      "version": "submittedVersion"
+    },
+    {
+      "endpoint_id": "ee112f0a1ed552ed9a6",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "cc-by",
+      "oa_date": "2021-11-26",
+      "pmh_id": "oai:mdpi.com:/1422-0067/22/23/12824/",
+      "repository_institution": "Multidisciplinary Digital Publishing Institute (Switzerland)",
+      "updated": "deprecated",
+      "url": "https://dx.doi.org/10.3390/ijms222312824",
+      "url_for_landing_page": "https://dx.doi.org/10.3390/ijms222312824",
+      "url_for_pdf": null,
+      "version": "submittedVersion"
+    },
+    {
+      "endpoint_id": "ac9de7698155b820de7",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "cc-by",
+      "oa_date": "2021-11-26",
+      "pmh_id": "oai:pubmedcentral.nih.gov:8657439",
+      "repository_institution": "National Institutes of Health",
+      "updated": "deprecated",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/8657439",
+      "url_for_landing_page": "https://www.ncbi.nlm.nih.gov/pmc/articles/8657439",
+      "url_for_pdf": null,
+      "version": "submittedVersion"
+    }
+  ],
+  "oa_locations_embargoed": [],
+  "oa_status": "gold",
+  "published_date": "2021-11-26",
+  "publisher": "MDPI AG",
+  "title": "The Flavonoid Biosynthesis Network in Plants",
+  "updated": "2026-03-20T23:48:44Z",
+  "year": 2021,
+  "z_authors": [
+    {
+      "author_position": "first",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Key Laboratory of Forest Genetics and Breeding, Research Institute of Subtropical Forestry, Chinese Academy of Forestry, Hangzhou 311400, China",
+        "State Key Laboratory of Tree Genetics and Breeding, Research Institute of Subtropical Forestry, Chinese Academy of Forestry, Hangzhou 311400, China"
+      ],
+      "raw_author_name": "Weixin Liu"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Key Laboratory of Forest Genetics and Breeding, Research Institute of Subtropical Forestry, Chinese Academy of Forestry, Hangzhou 311400, China",
+        "State Key Laboratory of Tree Genetics and Breeding, Research Institute of Subtropical Forestry, Chinese Academy of Forestry, Hangzhou 311400, China"
+      ],
+      "raw_author_name": "Yi Feng"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Key Laboratory of Forest Genetics and Breeding, Research Institute of Subtropical Forestry, Chinese Academy of Forestry, Hangzhou 311400, China",
+        "State Key Laboratory of Tree Genetics and Breeding, Research Institute of Subtropical Forestry, Chinese Academy of Forestry, Hangzhou 311400, China"
+      ],
+      "raw_author_name": "Suhang Yu"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Key Laboratory of Forest Genetics and Breeding, Research Institute of Subtropical Forestry, Chinese Academy of Forestry, Hangzhou 311400, China",
+        "State Key Laboratory of Tree Genetics and Breeding, Research Institute of Subtropical Forestry, Chinese Academy of Forestry, Hangzhou 311400, China"
+      ],
+      "raw_author_name": "Zhengqi Fan"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Key Laboratory of Forest Genetics and Breeding, Research Institute of Subtropical Forestry, Chinese Academy of Forestry, Hangzhou 311400, China",
+        "State Key Laboratory of Tree Genetics and Breeding, Research Institute of Subtropical Forestry, Chinese Academy of Forestry, Hangzhou 311400, China"
+      ],
+      "raw_author_name": "Xinlei Li"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": true,
+      "raw_affiliation_strings": [
+        "Key Laboratory of Forest Genetics and Breeding, Research Institute of Subtropical Forestry, Chinese Academy of Forestry, Hangzhou 311400, China",
+        "State Key Laboratory of Tree Genetics and Breeding, Research Institute of Subtropical Forestry, Chinese Academy of Forestry, Hangzhou 311400, China"
+      ],
+      "raw_author_name": "Jiyuan Li"
+    },
+    {
+      "author_position": "last",
+      "is_corresponding": true,
+      "raw_affiliation_strings": [
+        "Key Laboratory of Forest Genetics and Breeding, Research Institute of Subtropical Forestry, Chinese Academy of Forestry, Hangzhou 311400, China",
+        "State Key Laboratory of Tree Genetics and Breeding, Research Institute of Subtropical Forestry, Chinese Academy of Forestry, Hangzhou 311400, China"
+      ],
+      "raw_author_name": "Hengfu Yin"
+    }
+  ]
+}

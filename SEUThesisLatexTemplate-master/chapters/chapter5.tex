@@ -1,0 +1,410 @@
+\chapter{多变量时间序列分析系统的设计与实现}
+\label{chp:system}
+
+前两章分别提出了面向多变量时间序列预测的 TSSM 模型和面向异常检测的 FSSM-AD 模型，并通过实验验证了它们的有效性。然而，这些模型的训练、推理和结果分析过程涉及大量的命令行操作和参数配置，对于非专业用户而言使用门槛较高。为了将研究成果转化为易于使用的工具平台，降低模型使用的技术门槛，本章设计并实现了一个多变量时间序列分析系统。该系统集成了数据管理、模型管理、模型训练、时间序列预测、异常检测、结果可视化和实验对比等功能，为用户提供了从数据导入到结果分析的完整工作流程。
+
+\section{系统需求分析}
+\label{sec:system_requirements}
+
+\subsection{系统功能性需求}
+\label{sec:functional_requirements}
+
+根据第~\ref{chp:tssm}~章和第~\ref{chp:fssm_ad}~章的研究内容，结合实际应用场景，本系统需要满足以下功能性需求：
+
+（1）数据管理功能。系统需要支持用户上传自定义的时间序列数据集，并提供数据集的查看、删除等基本管理操作。同时，系统应内置多个标准基准数据集（如 ETTh1、ETTh2、Weather、PSM、MSL 等），方便用户快速开展实验。系统还需自动解析数据集的基本信息，包括变量数量、序列长度和数据类型等。
+
+（2）模型管理功能。系统需要支持多种模型架构的注册和管理，包括本文提出的 TSSM 和 FSSM-AD，以及 PatchTST、iTransformer、DLinear 等基线模型。系统应能够自动扫描已有的模型权重文件（Checkpoint），并将其与对应的模型架构关联。用户可以查看模型的详细信息，包括超参数配置、训练数据集和权重文件路径等。
+
+（3）模型训练功能。系统需要提供可视化的超参数配置界面，用户可以设置学习率、批大小、训练轮数、模型维度等关键参数。训练过程中，系统应实时展示训练损失曲线、学习率变化曲线等监控信息。训练完成后，系统自动保存模型权重并记录最优评估指标。
+
+（4）时间序列预测功能。系统需要支持用户选择已训练的模型和目标数据集，执行时间序列预测任务。预测完成后，系统应计算并展示均方误差（MSE）和平均绝对误差（MAE）等评估指标，并将预测结果持久化存储以供后续分析。
+
+（5）异常检测功能。系统需要支持基于 FSSM-AD 模型的时间序列异常检测任务。检测完成后，系统应计算并展示精确率（Precision）、召回率（Recall）和 F1 分数等评估指标，并提供异常区间的可视化标注。
+
+（6）结果可视化功能。系统需要提供丰富的可视化展示能力，包括预测曲线与真实值的对比图、异常检测结果的区间标注图等，支持多变量的分别展示和交互式缩放。
+
+（7）实验对比功能。系统需要支持多个实验结果的横向对比分析，包括不同模型在同一数据集上的性能对比、指标排名和可视化对比。系统应自动校验对比实验的合理性，确保参与对比的实验使用了相同的数据集。
+
+（8）系统仪表盘功能。系统需要提供全局概览页面，展示数据集数量、模型数量、训练任务数量等统计信息，以及最近的任务执行记录。
+
+\subsection{系统非功能性需求}
+\label{sec:nonfunctional_requirements}
+
+除功能性需求外，系统还需满足以下非功能性需求：
+
+（1）易用性。系统应提供直观的图形化操作界面，用户无需编写代码即可完成数据管理、模型训练、预测推理等操作。界面设计应遵循一致的交互规范，降低用户的学习成本。
+
+（2）响应性能。系统的页面加载和数据查询操作应在合理的时间内完成响应。对于耗时较长的训练和推理任务，系统应采用异步执行机制，避免阻塞用户的其他操作。
+
+（3）可扩展性。系统的模型管理应采用工厂模式等设计模式，支持便捷地接入新的模型架构，无需修改系统的核心代码。数据库设计应具有良好的扩展性，能够适应未来功能的增加。
+
+（4）兼容性。系统应支持主流的操作系统和浏览器环境，前端界面应具有良好的响应式布局，适配不同分辨率的显示设备。
+
+\section{系统总体设计}
+\label{sec:system_overall_design}
+
+\subsection{系统功能模块设计}
+\label{sec:module_design}
+
+根据上述需求分析，本系统划分为八个功能模块，各模块的功能职责和层次关系如图~\ref{fig:system_modules}~所示。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/content/system_modules.pdf}
+    \caption{系统功能模块图}
+    \label{fig:system_modules}
+\end{figure}
+
+系统仪表盘模块提供全局统计概览和任务状态监控，是用户进入系统后的首页。数据管理模块负责数据集的上传、查看、删除和内置数据集的管理。模型管理模块负责模型架构的注册、权重文件的管理和 Checkpoint 的自动扫描。模型训练模块提供超参数配置界面和训练过程监控功能。时间序列预测模块和异常检测模块分别负责预测任务和异常检测任务的创建与执行。结果可视化模块提供预测曲线和异常区间的交互式展示。实验对比模块支持多实验结果的横向对比分析。
+
+\subsection{系统整体架构设计}
+\label{sec:architecture_design}
+
+本系统采用前后端分离的 B/S（Browser/Server）架构，整体分为四个层次：表示层、API 层、业务服务层、数据持久层与模型引擎层。系统的整体架构如图~\ref{fig:system_architecture}~所示。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/content/system_architecture.pdf}
+    \caption{系统整体架构图}
+    \label{fig:system_architecture}
+\end{figure}
+
+（1）表示层。表示层基于 Vue 3 框架构建，采用 Element Plus 作为 UI 组件库，ECharts 作为数据可视化引擎。Vue Router 负责页面路由管理，Axios 负责与后端 API 的 HTTP 通信。表示层包含八个页面视图，分别对应八个功能模块。
+
+（2）API 层。API 层基于 FastAPI 框架构建，提供 RESTful 风格的 API 接口。该层包含八个路由模块（dashboard、dataset、model、model\_arch、train、predict、anomaly、compare），共计约 30 个 API 端点。FastAPI 的自动数据校验（基于 Pydantic）和异步支持确保了接口的健壮性和性能。跨域资源共享（CORS）中间件允许前端跨域访问后端服务。
+
+（3）业务服务层。业务服务层包含六个服务模块，分别负责数据管理（data\_service）、模型管理（model\_service）、模型训练（train\_service）、预测推理（predict\_service）、异常检测（anomaly\_service）和模拟数据初始化（mock\_data\_service）。各服务模块封装了具体的业务逻辑，与路由层解耦，便于独立测试和维护。
+
+（4）数据持久层与模型引擎层。数据持久层基于 SQLAlchemy ORM 框架和 SQLite 数据库，负责系统数据的持久化存储。模型引擎层基于 PyTorch 深度学习框架和 mamba-ssm 库，通过工厂模式（ModelFactory）统一管理九种模型的创建和加载，包括本文提出的 TSSM 和 FSSM-AD，以及 PatchTST、iTransformer、DLinear、Informer、Reformer、Transformer 和 SAMBA 等基线模型。
+
+系统的主要技术选型如表~\ref{tab:tech_stack}~所示。
+
+\begin{table}[htbp]
+    \centering
+    \caption{系统技术选型}
+    \label{tab:tech_stack}
+    \begin{tabular}{lll}
+        \toprule
+        \textbf{层次} & \textbf{技术} & \textbf{说明} \\
+        \midrule
+        前端框架 & Vue 3 & 渐进式 JavaScript 框架 \\
+        UI 组件库 & Element Plus & 基于 Vue 3 的组件库 \\
+        可视化引擎 & ECharts & 交互式数据可视化库 \\
+        HTTP 客户端 & Axios & 基于 Promise 的 HTTP 库 \\
+        后端框架 & FastAPI & 高性能异步 Web 框架 \\
+        ORM 框架 & SQLAlchemy & Python SQL 工具包和 ORM \\
+        数据库 & SQLite & 轻量级嵌入式关系数据库 \\
+        深度学习框架 & PyTorch & 动态计算图深度学习框架 \\
+        SSM 库 & mamba-ssm & Mamba 状态空间模型实现 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{系统详细设计与实现}
+\label{sec:system_detailed_design}
+
+\subsection{数据库设计}
+\label{sec:database_design}
+
+本系统采用 SQLite 作为数据库引擎，通过 SQLAlchemy ORM 框架定义数据模型。系统共设计了六张数据表，分别用于存储数据集信息、模型架构信息、模型权重信息、训练任务、预测任务和异常检测任务。各表之间的实体关系如图~\ref{fig:system_er}~所示。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/content/system_er.pdf}
+    \caption{数据库实体关系图}
+    \label{fig:system_er}
+\end{figure}
+
+数据集表（datasets）存储系统中所有数据集的元信息，其字段定义如表~\ref{tab:datasets}~所示。
+
+\begin{table}[htbp]
+    \centering
+    \caption{数据集表（datasets）字段定义}
+    \label{tab:datasets}
+    \begin{tabular}{llll}
+        \toprule
+        \textbf{字段名} & \textbf{类型} & \textbf{约束} & \textbf{说明} \\
+        \midrule
+        id & Integer & 主键，自增 & 数据集唯一标识 \\
+        name & String(100) & 非空 & 数据集名称 \\
+        description & Text & -- & 数据集描述 \\
+        file\_path & String(500) & 非空 & 数据文件路径 \\
+        num\_variables & Integer & -- & 变量数量 \\
+        seq\_length & Integer & -- & 序列总长度 \\
+        data\_type & String(20) & 默认 unknown & 数据类型 \\
+        is\_builtin & Integer & 默认 0 & 是否为内置数据集 \\
+        created\_time & DateTime & 默认当前时间 & 创建时间 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+模型架构表（model\_architectures）存储系统支持的所有模型架构信息，其字段定义如表~\ref{tab:model_architectures}~所示。
+
+\begin{table}[htbp]
+    \centering
+    \caption{模型架构表（model\_architectures）字段定义}
+    \label{tab:model_architectures}
+    \begin{tabular}{llll}
+        \toprule
+        \textbf{字段名} & \textbf{类型} & \textbf{约束} & \textbf{说明} \\
+        \midrule
+        id & Integer & 主键，自增 & 架构唯一标识 \\
+        name & String(100) & 非空，唯一 & 架构名称 \\
+        description & Text & -- & 架构描述 \\
+        code\_path & String(500) & -- & 模型代码文件路径 \\
+        param\_info & JSON & -- & 参数说明 \\
+        is\_builtin & Integer & 默认 0 & 是否为内置架构 \\
+        created\_time & DateTime & 默认当前时间 & 创建时间 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+模型权重表（model\_info）存储已训练模型的权重文件信息，通过 architecture\_id 字段与模型架构表建立一对多的关联关系，其字段定义如表~\ref{tab:model_info}~所示。
+
+\begin{table}[htbp]
+    \centering
+    \caption{模型权重表（model\_info）字段定义}
+    \label{tab:model_info}
+    \begin{tabular}{llll}
+        \toprule
+        \textbf{字段名} & \textbf{类型} & \textbf{约束} & \textbf{说明} \\
+        \midrule
+        id & Integer & 主键，自增 & 模型唯一标识 \\
+        model\_name & String(100) & 非空 & 模型名称 \\
+        model\_type & String(50) & 非空 & 模型类型 \\
+        architecture\_id & Integer & 外键 & 关联的架构 ID \\
+        weight\_path & String(500) & -- & 权重文件路径 \\
+        dataset\_name & String(100) & -- & 训练数据集名称 \\
+        pred\_len & Integer & -- & 预测长度 \\
+        d\_model & Integer & -- & 模型维度 \\
+        e\_layers & Integer & -- & 编码器层数 \\
+        hyperparams & JSON & -- & 超参数配置 \\
+        is\_builtin & Integer & 默认 0 & 是否为内置模型 \\
+        created\_time & DateTime & 默认当前时间 & 创建时间 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+训练任务表（train\_tasks）记录所有模型训练任务的执行信息，其字段定义如表~\ref{tab:train_tasks}~所示。
+
+\begin{table}[htbp]
+    \centering
+    \caption{训练任务表（train\_tasks）字段定义}
+    \label{tab:train_tasks}
+    \begin{tabular}{llll}
+        \toprule
+        \textbf{字段名} & \textbf{类型} & \textbf{约束} & \textbf{说明} \\
+        \midrule
+        id & Integer & 主键，自增 & 任务唯一标识 \\
+        task\_name & String(100) & 非空 & 任务名称 \\
+        model\_type & String(50) & 非空 & 模型类型 \\
+        dataset\_name & String(100) & 非空 & 数据集名称 \\
+        status & String(20) & 默认 pending & 任务状态 \\
+        hyperparams & JSON & -- & 超参数配置 \\
+        train\_log & Text & -- & 训练日志 \\
+        best\_metric & JSON & -- & 最优评估指标 \\
+        model\_id & Integer & -- & 产出的模型 ID \\
+        created\_time & DateTime & 默认当前时间 & 创建时间 \\
+        finished\_time & DateTime & -- & 完成时间 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+预测任务表（predict\_tasks）和异常检测任务表（anomaly\_tasks）分别记录预测和异常检测任务的执行信息。预测任务表包含 model\_id（使用的模型 ID）、dataset\_name（预测数据集名称）、pred\_len（预测长度）、mse 和 mae（评估指标）、result\_path（结果文件路径）等字段。异常检测任务表包含 model\_id、dataset\_name、precision\_score、recall\_score、f1\_score（评估指标）、result\_path 等字段。两张表均通过 model\_id 字段与模型权重表建立关联。
+
+\subsection{数据管理模块的详细设计与实现}
+\label{sec:data_module}
+
+数据管理模块负责系统中数据集的全生命周期管理，包括数据集的上传、查看、删除和内置数据集的初始化。该模块的 API 接口设计如表~\ref{tab:data_api}~所示。
+
+\begin{table}[htbp]
+    \centering
+    \caption{数据管理模块 API 接口}
+    \label{tab:data_api}
+    \begin{tabular}{llll}
+        \toprule
+        \textbf{接口路径} & \textbf{方法} & \textbf{功能} \\
+        \midrule
+        /api/datasets & GET & 获取数据集列表 \\
+        /api/datasets/\{id\} & GET & 获取数据集详情 \\
+        /api/datasets/upload & POST & 上传数据集文件 \\
+        /api/datasets/\{id\} & DELETE & 删除数据集 \\
+        /api/datasets/\{id\}/preview & GET & 预览数据集内容 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+在系统启动时，数据管理服务（data\_service）会自动执行内置数据集的初始化操作。该过程扫描预设的数据目录，将 ETTh1、ETTh2、ETTm1、ETTm2、Weather、ECL、Traffic 等预测数据集和 PSM、MSL、SMAP、SMD、SWaT 等异常检测数据集注册到数据库中。对于用户上传的数据集，系统会自动解析 CSV 文件的列信息，提取变量数量和序列长度等元数据。
+
+\subsection{模型管理模块的详细设计与实现}
+\label{sec:model_module}
+
+模型管理模块采用工厂模式（Factory Pattern）实现模型的统一创建和加载。模型工厂（ModelFactory）是该模块的核心组件，其设计思路是将模型的创建逻辑封装在统一的接口中，使得上层业务代码无需关心具体模型的实现细节。
+
+模型工厂的 create\_model 方法接收模型类型（model\_type）和配置字典（configs）两个参数，根据模型类型动态导入对应的模型类并创建实例。目前系统支持九种模型类型：TSSM、FSSM\_AD、SAMBA、DLinear、Informer、PatchTST、Reformer、Transformer 和 iTransformer。当需要接入新的模型架构时，只需在工厂方法中添加对应的导入分支，无需修改其他代码，体现了开闭原则。
+
+模型工厂还提供 load\_checkpoint 方法，用于加载已保存的模型权重。该方法自动检测运行设备（GPU/MPS/CPU），并使用 PyTorch 的 map\_location 参数确保权重能够正确加载到当前可用的设备上。
+
+在系统启动时，模型管理服务（model\_service）会执行两项初始化操作：（1）注册内置模型架构，将 TSSM、FSSM-AD 等模型的名称、描述和参数信息写入模型架构表；（2）扫描 Checkpoint 目录，自动发现已有的模型权重文件，解析文件名中的模型类型、数据集名称和预测长度等信息，并将其注册到模型权重表中。
+
+\subsection{训练与推理模块的详细设计与实现}
+\label{sec:train_predict_module}
+
+训练模块负责模型训练任务的创建、执行和监控。用户通过前端界面选择模型类型、数据集和超参数配置后，系统创建训练任务记录并启动训练流程。训练过程中，系统通过实验管理器（Exp\_Forecast 或 Exp\_Anomaly）调用模型工厂创建模型实例，加载数据集，执行训练循环。训练完成后，系统自动保存最优模型权重，更新训练任务的状态和评估指标。
+
+预测模块负责时间序列预测任务的执行。用户选择已训练的模型和目标数据集后，系统通过模型工厂加载模型权重，执行前向推理，计算 MSE 和 MAE 指标，并将预测结果序列化存储到文件系统中。预测结果包含真实值序列和预测值序列，供可视化模块读取和展示。
+
+异常检测模块的工作流程与预测模块类似，但在评估指标和结果处理上有所不同。异常检测任务使用 FSSM-AD 模型的双域异常评分机制生成异常分数序列，通过阈值判定异常时间点，计算精确率、召回率和 F1 分数。检测结果包含异常分数序列和异常标签序列，供可视化模块进行异常区间的标注展示。
+
+\subsection{实验对比模块的详细设计与实现}
+\label{sec:compare_module}
+
+实验对比模块支持用户选择多个已完成的实验结果进行横向对比分析。该模块的核心设计包括对比合理性校验和多维度对比分析两个方面。
+
+在对比合理性校验方面，系统要求参与对比的实验必须使用相同的数据集，以确保对比结果的公平性。当用户选择的实验使用了不同的数据集时，系统会给出警告提示并拒绝执行对比操作。
+
+在多维度对比分析方面，系统提供指标对比表格和排名分析。对于预测任务，系统对比各实验的 MSE 和 MAE 指标，并按照指标值从小到大进行排名。对于异常检测任务，系统对比各实验的 Precision、Recall 和 F1 分数。对比结果以表格和图表的形式展示，帮助用户直观地了解不同模型的性能差异。
+
+\section{系统测试与展示}
+\label{sec:system_testing}
+
+\subsection{系统运行环境}
+\label{sec:runtime_environment}
+
+本系统的开发和测试环境配置如表~\ref{tab:runtime_env}~所示。
+
+\begin{table}[htbp]
+    \centering
+    \caption{系统运行环境}
+    \label{tab:runtime_env}
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{项目} & \textbf{配置} \\
+        \midrule
+        操作系统 & macOS Sequoia 15.3 \\
+        处理器 & Apple M2 Pro \\
+        内存 & 16 GB \\
+        Python 版本 & 3.10 \\
+        Node.js 版本 & 18.x \\
+        PyTorch 版本 & 2.1.0 \\
+        Vue 版本 & 3.3.x \\
+        浏览器 & Google Chrome 120+ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+系统的启动流程如下：首先启动后端服务，FastAPI 应用在启动时自动执行数据库初始化、内置数据集注册、内置模型架构注册和 Checkpoint 扫描等自举操作；随后启动前端开发服务器，Vue 应用通过 Axios 与后端 API 进行通信。
+
+\subsection{系统功能展示}
+\label{sec:system_demo}
+
+本节展示系统各功能模块的界面和操作流程。
+
+（1）系统仪表盘。系统仪表盘页面展示全局统计信息，包括数据集总数、模型总数、训练任务数和预测任务数等关键指标，以及最近执行的任务列表。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/content/5_dashboard.jpg}
+    \caption{系统仪表盘页面}
+    \label{fig:dashboard_screenshot}
+\end{figure}
+
+（2）数据管理。数据管理页面以表格形式展示所有数据集的基本信息，支持数据集的上传、查看详情和删除操作。内置数据集以特殊标识区分，不可删除。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/content/5_dataset.jpg}
+    \caption{数据管理页面}
+    \label{fig:dataset_screenshot}
+\end{figure}
+
+（3）模型管理。模型管理页面展示系统中已注册的模型架构和已训练的模型权重信息。用户可以查看每个模型的详细配置，包括模型类型、训练数据集、超参数和权重文件路径等。系统启动时自动扫描 Checkpoint 目录并注册发现的模型权重。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/content/5_model.jpg}
+    \caption{模型管理页面}
+    \label{fig:model_screenshot}
+\end{figure}
+
+（4）模型训练。模型训练页面提供超参数配置表单，用户可以选择模型类型、数据集，并设置学习率、批大小、训练轮数等参数。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/content/5_train.jpg}
+    \caption{模型训练配置页面}
+    \label{fig:train_screenshot}
+\end{figure}
+
+（5）训练过程监控。训练任务启动后，系统提供实时的训练过程监控功能。页面动态展示训练损失（Loss）曲线和学习率（Learning Rate）变化曲线，用户可以直观地观察模型的收敛状态。训练完成后，系统自动保存模型权重并更新评估指标。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/content/5_train_monitor.jpg}
+    \caption{训练过程监控页面}
+    \label{fig:train_monitor_screenshot}
+\end{figure}
+
+（6）时间序列预测。预测页面展示预测任务的配置和结果。用户选择模型和数据集后执行预测，系统展示 MSE 和 MAE 指标以及预测曲线与真实值的对比图。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/content/5_predict.jpg}
+    \caption{时间序列预测页面}
+    \label{fig:predict_screenshot}
+\end{figure}
+
+（7）异常检测。异常检测页面展示检测任务的配置和结果。检测完成后，系统展示 Precision、Recall 和 F1 分数，并在时间序列图上以红色区间标注检测到的异常段。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/content/5_anomaly.jpg}
+    \caption{异常检测页面}
+    \label{fig:anomaly_screenshot}
+\end{figure}
+
+（8）预测结果可视化。预测结果可视化页面以折线图形式展示真实值与预测值的对比，支持多变量的分别展示和交互式缩放，用户可以直观地评估模型的预测效果。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/content/5_visualization_predict.jpg}
+    \caption{预测结果可视化页面}
+    \label{fig:vis_predict_screenshot}
+\end{figure}
+
+（9）异常检测结果可视化。异常检测结果可视化页面在时间序列图上以红色区间标注检测到的异常段，同时展示异常评分曲线和阈值线，帮助用户理解模型的检测逻辑。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/content/5_visualization_anomaly.jpg}
+    \caption{异常检测结果可视化页面}
+    \label{fig:vis_anomaly_screenshot}
+\end{figure}
+
+（10）预测实验对比。预测实验对比页面支持用户选择同一数据集上多个模型的预测结果进行横向对比，以柱状图和排名表格展示不同模型的 MSE 和 MAE 指标差异。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/content/5_compare_predict.jpg}
+    \caption{预测实验对比页面}
+    \label{fig:compare_predict_screenshot}
+\end{figure}
+
+（11）异常检测实验对比。异常检测实验对比页面支持用户选择同一数据集上多个模型的检测结果进行横向对比，以表格形式展示不同模型的 Precision、Recall 和 F1 指标差异。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/content/5_compare_anomaly.jpg}
+    \caption{异常检测实验对比页面}
+    \label{fig:compare_anomaly_screenshot}
+\end{figure}
+
+\subsection{系统性能分析}
+\label{sec:performance_analysis}
+
+为验证系统的响应性能，对系统的主要操作进行了测试。数据集列表查询的平均响应时间约为 50 毫秒，模型列表查询的平均响应时间约为 30 毫秒，预测任务创建的平均响应时间约为 100 毫秒。上述测试结果表明，系统的数据查询和任务管理操作均能在较短时间内完成响应，满足用户的交互需求。对于模型训练和推理等计算密集型任务，系统采用异步执行机制，任务提交后立即返回响应，用户可通过轮询或页面刷新查看任务执行状态，不会阻塞其他操作。
+
+\section{本章小结}
+\label{sec:system_summary}
+
+本章设计并实现了一个多变量时间序列分析系统，将第~\ref{chp:tssm}~章和第~\ref{chp:fssm_ad}~章提出的 TSSM 和 FSSM-AD 模型集成到一个统一的工具平台中。系统采用前后端分离的 B/S 架构，前端基于 Vue 3 和 Element Plus 构建交互界面，后端基于 FastAPI 提供 RESTful API 服务，数据持久层基于 SQLAlchemy 和 SQLite 实现，模型引擎层基于 PyTorch 通过工厂模式统一管理九种深度学习模型的创建和加载。数据库设计包含数据集、模型架构、模型权重和三类任务共六张数据表，支撑系统的数据持久化需求。系统实现了系统仪表盘、数据管理、模型管理、模型训练、时间序列预测、异常检测、结果可视化和实验对比八个功能模块，为用户提供了从数据导入到结果分析的完整工作流程。系统测试结果表明，主要操作的平均响应时间均在 100 毫秒以内，计算密集型任务通过异步执行机制避免阻塞用户交互，整体满足实际使用需求。

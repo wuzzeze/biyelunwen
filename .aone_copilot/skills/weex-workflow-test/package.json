@@ -1,0 +1,11 @@
+{
+  "name": "weex-workflow-test",
+  "version": "0.10.0",
+  "description": "前端开发全流程编排器。当用户需要从零开始创建前端项目、进行前端开发、或涉及设计稿转代码时，使用此 skill。适用于：新建前端工程、使用组件库开发、设计稿转代码(d2c)等场景。",
+  "publishConfig": {
+    "registry": "https://contextlab.alibaba-inc.com/skill"
+  },
+  "aoneKit": {
+    "generated": true
+  }
+}

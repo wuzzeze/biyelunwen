@@ -1,0 +1,11 @@
+{
+  "name": "tbstars-scholar-paper-search",
+  "version": "0.1.0",
+  "description": "基于阿里巴巴集团星辰学术平台的论文查询下载技能，支持搜索学术论文、获取论文详细信息及下载链接。使用时请提供搜索关键词或文档ID，适用于学术研究、文献调研等场景。",
+  "publishConfig": {
+    "registry": "https://contextlab.alibaba-inc.com/skill"
+  },
+  "aoneKit": {
+    "generated": true
+  }
+}

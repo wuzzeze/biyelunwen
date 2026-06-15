@@ -1,0 +1,476 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{bm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{hyperref}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{State Space Models for Multivariate Time Series Analysis: A Unified Framework for Forecasting and Anomaly Detection}
+
+\author{\IEEEauthorblockN{1\textsuperscript{st} Given Name Surname}
+\IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
+\textit{name of organization (of Aff.)}\\
+City, Country \\
+email address or ORCID}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Given Name Surname}
+\IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
+\textit{name of organization (of Aff.)}\\
+City, Country \\
+email address or ORCID}
+}
+
+\maketitle
+
+\begin{abstract}
+Multivariate time series (MTS) analysis, encompassing both forecasting and anomaly detection, is fundamental to many real-world applications. While recent deep learning approaches have made significant progress, they still face challenges in effectively modeling temporal and cross-variate dependencies. In this paper, we present a unified framework based on selective state space models (SSMs) that addresses both MTS forecasting and anomaly detection. For forecasting, we propose the Temporal-Spectral State Space Model (TSSM), which employs a dual-branch parallel architecture to decouple temporal and cross-variate dependency modeling. The Temporal Decomposition Encoder (TDE) explicitly decomposes time series into trend and seasonal components, while the Spectral Similarity Encoder (SSE) leverages frequency-domain similarity metrics and Gumbel-Softmax sparse aggregation to selectively exploit cross-variate relationships. For anomaly detection, we propose the Frequency-aware State Space Model for Anomaly Detection (FSSM-AD), which adopts a prediction-driven paradigm with frequency-domain patching, Fourier-KAN projection, energy-aware channel fusion, and dual-domain anomaly scoring. Extensive experiments on 7 forecasting benchmarks and 5 anomaly detection benchmarks demonstrate that TSSM and FSSM-AD achieve state-of-the-art or competitive performance with favorable computational efficiency.
+\end{abstract}
+
+\begin{IEEEkeywords}
+time series forecasting, anomaly detection, state space model, Mamba, frequency domain
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Multivariate time series (MTS) data arise naturally in diverse domains including weather monitoring~\cite{lam2023graphcast}, energy management~\cite{wu2023timesnet}, traffic control~\cite{jiang2023pdformer}, financial analysis~\cite{sezer2020financial}, healthcare~\cite{rajpurkar2022ai}, and industrial monitoring~\cite{wu2021current}. The analysis of MTS data generally involves two fundamental tasks: \emph{forecasting} future values based on historical observations~\cite{lim2021time,wen2023transformers}, and \emph{anomaly detection} to identify abnormal patterns in real-time data streams~\cite{schmidl2022anomaly,darban2022deep}. Both tasks require effective modeling of complex dependencies along both the temporal and cross-variate dimensions~\cite{wang2024deep,yi2023survey}.
+
+The evolution of deep learning for time series has progressed through several architectural paradigms. Early approaches based on recurrent neural networks (RNNs), including LSTMs~\cite{hochreiter1997lstm} and GRUs~\cite{cho2014gru}, captured sequential dependencies but suffered from limited parallelization and vanishing gradients. Temporal convolutional networks (TCNs)~\cite{bai2018tcn} and hybrid architectures such as LSTNet~\cite{lai2018lstnet} addressed some of these limitations. The introduction of Transformers~\cite{vaswani2017attention} to time series brought powerful attention mechanisms, spawning influential variants including Informer~\cite{zhou2021informer}, Autoformer~\cite{wu2021autoformer}, FEDformer~\cite{zhou2022fedformer}, and Non-stationary Transformers~\cite{liu2022nonstationary}. More recent approaches span diverse paradigms: iTransformer~\cite{liu2024itransformer} applies attention along the variate dimension, PatchTST~\cite{nie2023patchtst} introduces patching for efficiency, while simple linear models~\cite{zeng2023dlinear} demonstrate surprisingly competitive performance. Meanwhile, state space models (SSMs), particularly Mamba~\cite{gu2023mamba}, have emerged as a promising alternative that combines long-range modeling with linear computational complexity, building on foundational work such as HiPPO~\cite{gu2020hippo}, S4~\cite{gu2022s4}, and S5~\cite{smith2023s5}. Foundation models~\cite{goswami2024moment,gao2024units,woo2024unified} and large language model (LLM)-based approaches~\cite{jin2024timellm,cao2024tempo,chang2024llmts} have also shown potential for time series analysis.
+
+Despite these advances, two critical challenges remain largely unaddressed. \textbf{First}, for MTS forecasting, temporal dependencies (evolution patterns along the time axis) and cross-variate dependencies (correlations among different variables) represent fundamentally different types of information~\cite{nie2024channel,liu2025channel}. Existing methods that process these two dimensions sequentially suffer from information entanglement, where earlier-encoded dimensions leak into later ones. Moreover, real-world time series exhibit non-stationary characteristics~\cite{liu2022nonstationary} with coupled trend and seasonal components~\cite{cleveland1990stl,wu2021autoformer}, and not all variables contribute positively to forecasting---noisy or irrelevant variables can degrade prediction accuracy~\cite{zhang2023crossformer,zhang2024crossgnn}. \textbf{Second}, for MTS anomaly detection~\cite{schmidl2022anomaly}, prediction-based methods~\cite{hundman2018detecting} that compute anomaly scores solely from time-domain reconstruction errors may miss anomalies manifested as gradual changes in frequency-domain energy distributions~\cite{zhang2022tfad}. Additionally, uniform treatment of all variables ignores their differential contributions to anomaly characterization~\cite{deng2021gdn,zhao2020mtadgat}.
+
+In this paper, we present a unified SSM-based framework addressing both challenges:
+
+\begin{itemize}
+\item We propose \textbf{TSSM} (Temporal-Spectral State Space Model) for MTS forecasting. TSSM employs a dual-branch parallel architecture where the Temporal Decomposition Encoder (TDE) captures temporal dependencies through explicit trend-seasonal decomposition combined with Mamba, while the Spectral Similarity Encoder (SSE) models cross-variate dependencies via learnable Mahalanobis distance in the frequency domain and Gumbel-Softmax sparse aggregation.
+
+\item We propose \textbf{FSSM-AD} (Frequency-aware State Space Model for Anomaly Detection) that migrates the frequency-domain modeling capabilities to anomaly detection. FSSM-AD introduces frequency-domain patching with Fourier-KAN projection, energy-aware channel fusion, and a dual-domain anomaly scoring mechanism that combines temporal prediction errors with frequency-domain energy deviations.
+
+\item Extensive experiments demonstrate that TSSM achieves state-of-the-art performance on 7 forecasting benchmarks, and FSSM-AD achieves the best Aff-F1 and VUS-PR scores across all 5 anomaly detection benchmarks.
+\end{itemize}
+
+
+\section{Related Work}
+
+\subsection{State Space Models}
+State space models (SSMs) provide a principled framework for sequential data modeling, originating from classical control theory~\cite{kalman1960new}. The HiPPO framework~\cite{gu2020hippo} established theoretical foundations for long-range memory in sequence models, leading to the structured SSM (S4)~\cite{gu2022s4} with efficient diagonal parameterization~\cite{gupta2022diagonal}. S5~\cite{smith2023s5} further simplified the architecture, while Mamba~\cite{gu2023mamba} introduced input-dependent selective mechanisms achieving linear-time complexity with content-aware information filtering. Mamba-2~\cite{dao2024mamba2} provided a structured state space duality perspective connecting SSMs with attention. Recent works have applied SSMs to time series: TimeMachine~\cite{ahamed2024timemachine} and TimeSSM~\cite{hu2024timessm} adapt Mamba for forecasting, S-Mamba~\cite{wang2024smamba} explores bidirectional scanning, SimBA~\cite{patro2024simba} proposes simplified Mamba blocks, MoU~\cite{peng2024mou} combines Mamba with linear attention, and SDE-Mamba~\cite{sde2025} disentangles dependency encoding. Liquid-S4~\cite{hasani2023liquid} extends continuous-time SSMs. Despite these advances, existing SSM-based approaches have not yet explored dual-branch temporal-spectral architectures for decoupled dependency modeling.
+
+\subsection{Multivariate Time Series Forecasting}
+MTS forecasting methods span diverse paradigms~\cite{yi2023survey,wen2023transformers}. Transformer-based approaches include Informer~\cite{zhou2021informer} with ProbSparse attention, Autoformer~\cite{wu2021autoformer} with series decomposition, FEDformer~\cite{zhou2022fedformer} with frequency-enhanced decomposition, ETSformer~\cite{woo2022etsformer} with exponential smoothing, Non-stationary Transformers~\cite{liu2022nonstationary}, Crossformer~\cite{zhang2023crossformer} with cross-dimension attention, Pathformer~\cite{chen2024pathformer} with multi-scale patching, iTransformer~\cite{liu2024itransformer} with inverted attention, PatchTST~\cite{nie2023patchtst} with channel-independent patching, SAMformer~\cite{ilbert2024samformer} with sharpness-aware optimization, and FreEformer~\cite{freeformer2025} with frequency-enhanced encoding. CNN-based methods include TimesNet~\cite{wu2023timesnet} with 2D temporal variation modeling, ModernTCN~\cite{liu2024moderntcn} with modernized temporal convolution, and CARD~\cite{wang2024card} with channel-aligned robust blending. Linear approaches~\cite{zeng2023dlinear} demonstrate competitive baselines, while FITS~\cite{xu2024fits} applies linear mapping in the frequency domain. Frequency-domain methods include FreDF~\cite{yi2024frequency}, FredNormer~\cite{liu2024frednormer}, FredN~\cite{an2025fredn}, and MCformer~\cite{han2024mcformer} that leverage spectral representations. Multi-scale mixing approaches such as TimeMixer~\cite{wang2024timemixer} decompose features across scales. Recent advances include SKOLR~\cite{skolr2025} with Koopman operator theory, CFPT~\cite{cfpt2025} with cross-frequency interaction, DeepAR~\cite{salinas2020deepar} with probabilistic forecasting, KAN~\cite{liu2024kan,kolmogorov1957representation} based approaches, and TimeSiam~\cite{dong2024timesiam} with self-supervised pre-training. Channel strategy research~\cite{nie2024channel,liu2025channel} has further revealed the importance of cross-variate dependency modeling. Despite these diverse approaches, most methods process temporal and cross-variate dependencies sequentially, leading to information entanglement.
+
+\subsection{Time Series Anomaly Detection}
+MTS anomaly detection methods~\cite{schmidl2022anomaly,darban2022deep} can be categorized into three paradigms. Reconstruction-based methods include OmniAnomaly~\cite{su2019omnianomaly} with stochastic recurrent networks, USAD~\cite{audibert2020usad} with adversarial autoencoders, InterFusion~\cite{li2021interfusion} with multi-level fusion, and MAD-GAN~\cite{li2019madgan} with generative adversarial networks. Representation-based methods include Anomaly Transformer~\cite{xu2022anomaly} with association discrepancy, DCdetector~\cite{yang2023dcdetector} with dual attention contrastive learning, TranAD~\cite{tuli2022tranad} with adversarial training, MTAD-GAT~\cite{zhao2020mtadgat} with graph attention, GDN~\cite{deng2021gdn} with graph deviation networks, TFAD~\cite{zhang2022tfad} with time-frequency analysis, and CATCH~\cite{wu2024catch} with frequency-domain representation. Prediction-based methods~\cite{hundman2018detecting} leverage prediction errors as anomaly indicators. Recent innovations include KAN-AD~\cite{kanad2025} with Kolmogorov-Arnold networks, MAAT~\cite{sellam2025maat} with multi-aspect attention, and hybrid approaches~\cite{luo2025hybrid} combining multiple paradigms. Evaluation protocols have also evolved, with VUS~\cite{paparrizos2022vus} and affiliation metrics~\cite{huet2022affiliated} providing more robust assessment. While prediction-based approaches benefit from clear interpretability, most rely solely on time-domain errors and miss frequency-domain structural anomalies.
+
+\section{TSSM for Time Series Forecasting}
+
+\subsection{Overall Framework}
+
+Given a multivariate time series input $\mathbf{X} \in \mathbb{R}^{L \times N}$ with $L$ time steps and $N$ variables, TSSM aims to predict future values $\hat{\mathbf{Y}} \in \mathbb{R}^{F \times N}$ over a forecast horizon $F$. The overall architecture is illustrated in Fig.~\ref{fig:tssm_framework}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/tssm_framework_English.pdf}
+\caption{Overall architecture of TSSM.}
+\label{fig:tssm_framework}
+\end{figure}
+
+TSSM first applies Reversible Instance Normalization (RevIN)~\cite{kim2022reversible} to mitigate distribution shift:
+\begin{equation}
+\label{eq:revin}
+\mathbf{X}' = \frac{\mathbf{X} - \bm{\mu}}{\bm{\sigma} + \epsilon}
+\end{equation}
+where $\bm{\mu}$ and $\bm{\sigma}$ are per-variate mean and standard deviation computed along the time axis.
+
+The normalized input is then processed by two parallel branches: (1) the \textbf{Temporal Decomposition Encoder (TDE)} that captures temporal dependencies through explicit trend-seasonal decomposition combined with Mamba scanning along the time dimension, and (2) the \textbf{Spectral Similarity Encoder (SSE)} that models cross-variate dependencies through frequency-domain similarity measurement and Mamba scanning along the variate dimension. The outputs of both branches, $\mathbf{H}_{\text{time}}$ and $\mathbf{H}_{\text{var}} \in \mathbb{R}^{B \times N \times J \times D}$, are combined via a gated fusion mechanism:
+\begin{equation}
+\label{eq:gate}
+\mathbf{G} = \sigma\!\left(\mathbf{W}_g [\mathbf{H}_{\text{time}}; \mathbf{H}_{\text{var}}] + \bm{b}_g\right)
+\end{equation}
+\begin{equation}
+\label{eq:fusion}
+\mathbf{H}_{\text{fuse}} = \mathbf{G} \odot \mathbf{H}_{\text{time}} + (\mathbf{1}-\mathbf{G}) \odot \mathbf{H}_{\text{var}}
+\end{equation}
+where $\sigma(\cdot)$ is the Sigmoid function. The fused features are projected through a GELU-activated linear layer, flattened, and mapped to the prediction output via an MLP head, followed by RevIN denormalization.
+
+\subsection{Temporal Decomposition Encoder}
+
+The TDE addresses the challenge of modeling non-stationary time series with coupled trend and seasonal components. As shown in Fig.~\ref{fig:tde}, TDE first decomposes the input via moving average~\cite{wu2021autoformer}:
+\begin{equation}
+\mathbf{X}_{\text{trend}} = \text{AvgPool}(\text{Pad}(\mathbf{X}'), k), \quad \mathbf{X}_{\text{seasonal}} = \mathbf{X}' - \mathbf{X}_{\text{trend}}
+\end{equation}
+where $k=25$ is the window size. Each component is independently embedded into patches~\cite{nie2023patchtst} with patch length $P$ and stride $S$:
+\begin{equation}
+\mathbf{E} = \mathbf{W}_e \cdot \text{Unfold}(\text{Pad}(\mathbf{x})) + \bm{b}_e
+\end{equation}
+yielding $\mathbf{E}_{\text{trend}}, \mathbf{E}_{\text{seasonal}} \in \mathbb{R}^{N \times J \times D}$. A gated mechanism adaptively fuses the two components:
+\begin{equation}
+\bm{g} = \sigma\!\left(\mathbf{W}_{\text{ts}} [\mathbf{E}_{\text{seasonal}}; \mathbf{E}_{\text{trend}}] + \bm{b}_{\text{ts}}\right)
+\end{equation}
+\begin{equation}
+\mathbf{E}_{\text{fuse}} = \bm{g} \odot \mathbf{E}_{\text{seasonal}} + (\mathbf{1}-\bm{g}) \odot \mathbf{E}_{\text{trend}}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.38\textwidth]{figures/tde_architecture_English.pdf}
+\caption{Architecture of TDE.}
+\label{fig:tde}
+\end{figure}
+
+After adding learnable positional encoding, the fused embeddings are reshaped to $(B{\cdot}N) \times J \times D$ so that Mamba scans along the temporal (patch sequence) dimension for each variate independently. The Mamba module is based on the selective state space model (S6)~\cite{gu2023mamba}:
+\begin{equation}
+\bm{h}_t = \bar{\mathbf{A}} \bm{h}_{t-1} + \bar{\mathbf{B}} \bm{z}_t, \quad \bm{y}_t = \mathbf{C} \bm{h}_t
+\end{equation}
+where $\bar{\mathbf{B}}$, $\mathbf{C}$, and the discretization step $\Delta$ are input-dependent. The TDE stacks $L_{\text{TDE}}$ Mamba layers with residual connections and layer normalization, outputting $\mathbf{H}_{\text{time}} \in \mathbb{R}^{B \times N \times J \times D}$.
+
+\subsection{Spectral Similarity Encoder}
+
+The SSE addresses the challenge of adaptively discovering and exploiting beneficial cross-variate relationships while filtering noise. As shown in Fig.~\ref{fig:sse}, SSE first measures pairwise variate similarity in the frequency domain~\cite{cheng2025duet}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.38\textwidth]{figures/sse_architecture_English.pdf}
+\caption{Architecture of SSE.}
+\label{fig:sse}
+\end{figure}
+
+For each variate, the amplitude spectrum is computed via FFT:
+\begin{equation}
+\bm{f}_i = |\text{FFT}(\bm{x}_i)| \in \mathbb{R}^{N_f}, \quad N_f = \lfloor L/2 \rfloor + 1
+\end{equation}
+Pairwise spectral distances are measured using a learnable Mahalanobis distance:
+\begin{equation}
+\text{dist}(i,j) = (\mathbf{A}\bm{d}_{ij})^\top (\mathbf{A}\bm{d}_{ij}), \quad \bm{d}_{ij} = \hat{\bm{f}}_i - \hat{\bm{f}}_j
+\end{equation}
+where $\mathbf{A} \in \mathbb{R}^{N_f \times N_f}$ is learnable and $\hat{\bm{f}}_i$ is $L_2$-normalized. The distance matrix is converted to a similarity matrix via scaled Softmax:
+\begin{equation}
+\mathbf{S}_{ij} = \frac{\exp(-\text{dist}(i,j)/\tau_s)}{\sum_{k=1}^{N}\exp(-\text{dist}(i,k)/\tau_s)}
+\end{equation}
+
+Gumbel-Softmax sampling~\cite{jang2017categorical} generates a sparse soft mask $\mathbf{M}$ from $\mathbf{S}$, enabling differentiable selective aggregation:
+\begin{equation}
+\bm{x}_i^{\text{agg}} = \sum_{j=1}^{N} \mathbf{M}_{ij} \cdot \bm{x}_j, \quad \bm{x}_i^{\text{out}} = \bm{x}_i + \alpha \cdot \bm{x}_i^{\text{agg}}
+\end{equation}
+where $\alpha \in [0, 0.5]$ controls aggregation strength. The aggregated sequences are patch-embedded and processed by Mamba scanning along the \emph{variate} dimension (reshaped to $(B{\cdot}J) \times N \times D$), producing $\mathbf{H}_{\text{var}} \in \mathbb{R}^{B \times N \times J \times D}$.
+
+\section{TSSM Experiments}
+
+\subsection{Datasets and Setup}
+
+We evaluate TSSM on 7 widely-used MTS forecasting benchmarks: Weather, ETTh1, ETTh2, ETTm1, ETTm2, ECL, and Traffic, as summarized in Table~\ref{tab:tssm_datasets}. Following standard protocols, we use the last 20\% of each dataset for testing, with forecast horizons $F \in \{96, 192, 336, 720\}$. MSE and MAE are used as evaluation metrics. All experiments use lookback length $L=96$, patch length $P=16$, stride $S=8$, model dimension $D=128$, state dimension $D_s=16$, and Adam optimizer~\cite{kingma2015adam} with learning rate $10^{-4}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Statistics of forecasting datasets.}
+\label{tab:tssm_datasets}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Dataset & Variables & Samples & Frequency & Domain \\
+\midrule
+Weather & 21 & 52,696 & 10 min & Meteorology \\
+ETTh1/h2 & 7 & 17,420 & 1 hour & Energy \\
+ETTm1/m2 & 7 & 69,680 & 15 min & Energy \\
+ECL & 321 & 26,304 & 1 hour & Electricity \\
+Traffic & 862 & 17,544 & 1 hour & Transportation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Main Results}
+
+We compare TSSM with 9 representative baselines spanning Transformer-based (iTransformer~\cite{liu2024itransformer}, PatchTST~\cite{nie2023patchtst}, FreEformer~\cite{freeformer2025}), SSM-based (SDE-Mamba~\cite{sde2025}), Koopman-based (SKOLR~\cite{skolr2025}), cross-frequency (CFPT~\cite{cfpt2025}), CNN-based (TimesNet~\cite{wu2023timesnet}), mixer (TimeMixer~\cite{wang2024timemixer}), and linear (DLinear~\cite{zeng2023dlinear}) architectures. Full results are shown in Table~\ref{tab:tssm_main}.
+
+\begin{table*}[htbp]
+\centering
+\caption{Main forecasting results (average MSE/MAE across 4 horizons). Best in \textcolor{red}{\textbf{red}}, second best in \textcolor{blue}{\underline{blue}}.}
+\label{tab:tssm_main}
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{cc|cc|cc|cc|cc|cc|cc|cc|cc|cc|cc}
+\toprule
+\multicolumn{2}{c|}{Method} & \multicolumn{2}{c|}{TSSM} & \multicolumn{2}{c|}{iTransformer} & \multicolumn{2}{c|}{PatchTST} & \multicolumn{2}{c|}{FreEformer} & \multicolumn{2}{c|}{SDE-Mamba} & \multicolumn{2}{c|}{SKOLR} & \multicolumn{2}{c|}{DLinear} & \multicolumn{2}{c|}{TimesNet} & \multicolumn{2}{c|}{TimeMixer} & \multicolumn{2}{c}{CFPT} \\
+\multicolumn{2}{c|}{Metric} & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE \\
+\midrule
+\multicolumn{2}{c|}{Weather} & \textcolor{red}{\textbf{0.227}} & \textcolor{red}{\textbf{0.261}} & 0.261 & 0.280 & 0.259 & 0.281 & \textcolor{blue}{\underline{0.240}} & \textcolor{blue}{\underline{0.268}} & 0.288 & 0.301 & 0.249 & 0.278 & 0.265 & 0.317 & 0.259 & 0.287 & 0.246 & 0.275 & 0.244 & 0.270 \\
+\multicolumn{2}{c|}{ETTh1} & \textcolor{blue}{\underline{0.393}} & 0.411 & 0.420 & 0.429 & 0.443 & 0.440 & 0.405 & \textcolor{blue}{\underline{0.410}} & 0.481 & 0.466 & \textcolor{red}{\textbf{0.386}} & \textcolor{red}{\textbf{0.408}} & 0.456 & 0.452 & 0.428 & 0.432 & 0.404 & 0.422 & 0.402 & 0.415 \\
+\multicolumn{2}{c|}{ETTh2} & \textcolor{blue}{\underline{0.360}} & 0.388 & 0.383 & 0.407 & 0.388 & 0.407 & 0.372 & \textcolor{blue}{\underline{0.385}} & 0.417 & 0.431 & 0.375 & 0.397 & 0.431 & 0.446 & 0.402 & 0.420 & \textcolor{red}{\textbf{0.356}} & \textcolor{red}{\textbf{0.381}} & 0.370 & 0.392 \\
+\multicolumn{2}{c|}{ETTm1} & \textcolor{blue}{\underline{0.366}} & 0.387 & 0.407 & 0.410 & 0.387 & 0.400 & 0.379 & \textcolor{blue}{\underline{0.382}} & 0.408 & 0.428 & \textcolor{red}{\textbf{0.340}} & \textcolor{red}{\textbf{0.379}} & 0.403 & 0.407 & 0.400 & 0.406 & 0.384 & 0.396 & 0.374 & 0.393 \\
+\multicolumn{2}{c|}{ETTm2} & \textcolor{red}{\textbf{0.266}} & 0.322 & 0.288 & 0.332 & 0.281 & 0.326 & 0.273 & \textcolor{red}{\textbf{0.314}} & 0.306 & 0.347 & \textcolor{blue}{\underline{0.268}} & 0.322 & 0.350 & 0.401 & 0.291 & 0.333 & 0.269 & 0.323 & 0.269 & \textcolor{blue}{\underline{0.316}} \\
+\multicolumn{2}{c|}{ECL} & \textcolor{red}{\textbf{0.162}} & \textcolor{blue}{\underline{0.258}} & 0.178 & 0.270 & 0.205 & 0.290 & \textcolor{blue}{\underline{0.165}} & \textcolor{red}{\textbf{0.254}} & 0.213 & 0.327 & 0.172 & 0.267 & 0.212 & 0.300 & 0.193 & 0.295 & 0.170 & 0.266 & 0.170 & 0.264 \\
+\multicolumn{2}{c|}{Traffic} & \textcolor{red}{\textbf{0.395}} & \textcolor{blue}{\underline{0.269}} & 0.428 & 0.282 & 0.481 & 0.304 & 0.435 & \textcolor{red}{\textbf{0.252}} & 0.609 & 0.376 & \textcolor{blue}{\underline{0.398}} & 0.273 & 0.625 & 0.383 & 0.620 & 0.336 & 0.429 & 0.302 & 0.470 & 0.289 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+The radar chart in Fig.~\ref{fig:tssm_radar} provides an intuitive comparison across all 7 datasets (higher values indicate better performance, computed as $1 - \text{Avg MSE}$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.38\textwidth]{figures/tssm_radar.pdf}
+\caption{Radar chart of average performance ($1-\text{MSE}$).}
+\label{fig:tssm_radar}
+\end{figure}
+
+Key observations include: (1) TSSM achieves the best average MSE on Weather (0.227, 21.2\% lower than SDE-Mamba), ECL (0.162), Traffic (0.395), and ETTm2 (0.266), demonstrating strong advantages on datasets with rich cross-variate dependencies; (2) On ETT datasets with weaker cross-variate relationships, TSSM remains competitive, achieving second-best on ETTh1 (0.393 vs.\ SKOLR's 0.386) and ETTh2 (0.360 vs.\ TimeMixer's 0.356); (3) Compared to the SSM-based SDE-Mamba, TSSM's dual-branch design with decomposition and spectral similarity yields consistent improvements across all datasets.
+
+\subsection{Ablation Study}
+
+To validate each component, we define 5 ablation variants: (1) \emph{w/o TDE}: remove TDE branch, use only SSE; (2) \emph{w/o SSE}: remove SSE branch, use only TDE; (3) \emph{w/o Gate}: replace gated fusion with simple addition; (4) \emph{w/o Decomp}: remove trend-seasonal decomposition in TDE; (5) \emph{w/o Spectral}: replace spectral similarity with uniform aggregation. Results are shown in Table~\ref{tab:tssm_ablation}.
+
+\begin{table}[htbp]
+\centering
+\caption{TSSM ablation study (average MSE / MAE).}
+\label{tab:tssm_ablation}
+\setlength{\tabcolsep}{2.5pt}
+\begin{adjustbox}{max width=0.48\textwidth}
+\begin{tabular}{l|cc|cc|cc|cc}
+\toprule
+\multirow{2}{*}{Variant} & \multicolumn{2}{c|}{Weather} & \multicolumn{2}{c|}{ETTh2} & \multicolumn{2}{c|}{ETTm2} & \multicolumn{2}{c}{Traffic} \\
+& MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE \\
+\midrule
+Full TSSM & \textbf{0.227} & \textbf{0.261} & \textbf{0.360} & \textbf{0.388} & \textbf{0.266} & \textbf{0.322} & \textbf{0.395} & \textbf{0.269} \\
+w/o TDE & 0.245 & 0.277 & 0.381 & 0.404 & 0.283 & 0.335 & 0.421 & 0.283 \\
+w/o SSE & 0.238 & 0.270 & 0.374 & 0.398 & 0.275 & 0.329 & 0.413 & 0.279 \\
+w/o Gate & 0.234 & 0.268 & 0.370 & 0.395 & 0.272 & 0.327 & 0.406 & 0.276 \\
+w/o Decomp & 0.240 & 0.273 & 0.378 & 0.401 & 0.279 & 0.332 & 0.411 & 0.280 \\
+w/o Spectral & 0.241 & 0.274 & 0.376 & 0.400 & 0.277 & 0.330 & 0.414 & 0.281 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+The full TSSM consistently outperforms all variants. Removing either branch (w/o TDE or w/o SSE) causes the largest degradation, confirming the complementarity of temporal and cross-variate modeling. The decomposition and spectral similarity components each contribute meaningful improvements.
+
+\subsection{Analysis}
+
+\textbf{Spectral Similarity Visualization.} Fig.~\ref{fig:spectral_heatmap} visualizes the learned spectral similarity matrix on ETTh1, revealing that SSE discovers meaningful variate groupings that align with physical relationships among sensors.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.38\textwidth]{figures/spectral_similarity_vis.pdf}
+\caption{Spectral similarity matrix on ETTh1.}
+\label{fig:spectral_heatmap}
+\end{figure}
+
+\textbf{Prediction Visualization.} Fig.~\ref{fig:vis_weather} and Fig.~\ref{fig:vis_etth2} show prediction curves on Weather and ETTh2 datasets (horizon 96), demonstrating that TSSM closely tracks ground truth across diverse temporal patterns.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/Weather_96_combined.pdf}
+\caption{Prediction visualization on Weather (horizon 96).}
+\label{fig:vis_weather}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/ETTh2_96_combined.pdf}
+\caption{Prediction visualization on ETTh2 (horizon 96).}
+\label{fig:vis_etth2}
+\end{figure}
+
+\textbf{Hyperparameter Sensitivity.} Fig.~\ref{fig:tssm_hyperparam} analyzes the sensitivity to key hyperparameters (model dimension $d_{model}$, patch length $P$, number of TDE layers $L_{\text{TDE}}$, and state dimension $d_{state}$), showing that TSSM maintains stable performance across a wide range of settings.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/hyperparameter_sensitivity.pdf}
+\caption{Hyperparameter sensitivity analysis of TSSM.}
+\label{fig:tssm_hyperparam}
+\end{figure}
+
+\section{FSSM-AD for Anomaly Detection}
+
+\subsection{Overall Framework}
+
+FSSM-AD adopts a prediction-driven paradigm for MTS anomaly detection, migrating the frequency-domain modeling capabilities validated in TSSM to anomaly detection. Unlike TSSM's dual-branch architecture, FSSM-AD employs a single-pathway frequency-domain architecture, as the frequency-domain representation inherently encodes global temporal structure, making a separate temporal branch unnecessary for pointwise prediction. The overall architecture is shown in Fig.~\ref{fig:fssm_ad_arch}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/fssm_ad_architecture_English.pdf}
+\caption{Overall architecture of FSSM-AD.}
+\label{fig:fssm_ad_arch}
+\end{figure}
+
+The pipeline consists of five stages: (1) RevIN normalization; (2) frequency-domain patching with Fourier-KAN projection; (3) energy-aware channel fusion across variates; (4) Mamba encoding with Gated Sharpening Temperature (GST); (5) prediction output with dual-domain anomaly scoring.
+
+\subsection{Frequency Patching and Fourier-KAN}
+
+Unlike TSSM's time-domain patching, FSSM-AD patches in the frequency domain to extract discriminative band-level features. Given input $\mathbf{x} \in \mathbb{R}^L$, FFT is applied:
+\begin{equation}
+\mathbf{X}_f = \text{FFT}(\mathbf{x}) \in \mathbb{C}^L
+\end{equation}
+The real and imaginary parts are concatenated as $\mathbf{X}_{\text{ri}} \in \mathbb{R}^{2L}$ and segmented into $L_p$ frequency-band patches with length $P$ and stride $S_p$:
+\begin{equation}
+\mathbf{p}_l = \mathbf{X}_{\text{ri}}[l{\cdot}S_p : l{\cdot}S_p + P], \quad l = 0, \ldots, L_p{-}1
+\end{equation}
+
+Each patch is projected via Fourier-KAN~\cite{wang2024fkm}:
+\begin{equation}
+\phi(\mathbf{p}) = \mathbf{W}_{\text{out}} [\cos(2\pi \mathbf{F} \otimes \mathbf{W}_{\text{in}} \mathbf{p}); \sin(2\pi \mathbf{F} \otimes \mathbf{W}_{\text{in}} \mathbf{p})] + \bm{b}
+\end{equation}
+where $\mathbf{F} \in \mathbb{R}^K$ contains $K$ learnable frequency parameters. Fig.~\ref{fig:freq_patch_vis} contrasts time-domain and frequency-domain patching, showing that frequency-domain patches exhibit significantly more structural heterogeneity.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/freq_patching_vis.pdf}
+\caption{Time-domain vs.\ frequency-domain patching.}
+\label{fig:freq_patch_vis}
+\end{figure}
+
+\subsection{Energy-aware Channel Fusion Module}
+
+The CFM models cross-variate dependencies within each frequency band by leveraging energy features to generate adaptive interaction masks. For band features $\mathbf{Z} \in \mathbb{R}^{N \times D}$, CFM first computes energy projections:
+\begin{equation}
+\mathbf{e} = \mathbf{Z}\mathbf{W}_e + \bm{b}_e \in \mathbb{R}^{N \times 1}
+\end{equation}
+A base mask is generated via learned projections:
+\begin{equation}
+\mathbf{M}_{\text{base}} = \sigma\!\left(\frac{\mathbf{Z}\mathbf{W}_m \cdot (\mathbf{Z}\mathbf{W}_m)^\top}{\sqrt{D}}\right)
+\end{equation}
+Energy-modulated weights suppress interactions for high-energy (potentially anomalous) variates:
+\begin{equation}
+\mathbf{w}_e = \sigma(-\mathbf{e}), \quad \mathbf{M} = \mathbf{M}_{\text{base}} \odot \mathbf{w}_e\mathbf{w}_e^\top \odot (\mathbf{1}{-}\mathbf{I}) + \mathbf{I}
+\end{equation}
+Masked multi-head attention then performs cross-variate fusion:
+\begin{equation}
+\text{Attn}(\mathbf{Q},\mathbf{K},\mathbf{V}) = \text{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}} \odot \mathbf{M} + (\mathbf{1}{-}\mathbf{M}){\cdot}({-}\infty)\right)\mathbf{V}
+\end{equation}
+CFM also outputs band-level energy anomaly scores:
+\begin{equation}
+s_{\text{energy}}(l) = \log\!\left(1 + \frac{1}{N}\sum_{n=1}^{N} e_{l,n}^2\right)
+\end{equation}
+
+\subsection{Gated Sharpening Temperature}
+
+The GST mechanism~\cite{wang2024fkm} enhances anomaly signal discriminability. Given Mamba output $\mathbf{z} \in \mathbb{R}^{L_p \times D}$:
+\begin{equation}
+\mathbf{z}' = \frac{\mathbf{z} - \bar{\mathbf{z}}}{\gamma_z}, \quad \mathbf{g}_t = \tanh(\text{DWConv1D}(\mathbf{z}'))
+\end{equation}
+\begin{equation}
+\mathbf{z}_{\text{out}} = \mathbf{z} \odot (1 + \alpha \cdot \mathbf{g}_t)
+\end{equation}
+where $\gamma_z$ (initialized to 0.5, clipped $\geq 0.01$) is a learnable temperature and $\alpha \in [0,1]$ is a learnable modulation coefficient.
+
+\subsection{Dual-domain Anomaly Scoring}
+
+FSSM-AD combines temporal prediction errors and frequency-domain energy deviations:
+\begin{equation}
+S_{\text{temp}}(t) = \frac{1}{N}\sum_{n=1}^{N}(y_{t,n} - \hat{y}_{t,n})^2
+\end{equation}
+\begin{equation}
+S(t) = S_{\text{temp}}(t) + \lambda \cdot \text{Interp}(\{s_{\text{energy}}(l)\}, F)
+\end{equation}
+where $\lambda=0.2$ balances the two domains. Evaluation follows the Point-Adjust protocol~\cite{xu2022anomaly} with Affiliation-based F1 (Aff-F1), AUC-ROC, VUS-ROC, and VUS-PR as metrics.
+
+\section{FSSM-AD Experiments}
+
+\subsection{Datasets and Setup}
+
+We evaluate FSSM-AD on 5 MTS anomaly detection benchmarks: PSM (server monitoring, 25 variables), MSL (spacecraft telemetry, 55 variables), SMAP (satellite telemetry, 25 variables), SMD (server monitoring, 38 variables), and SWaT (industrial control, 51 variables). Default settings: input length $L=96$, patch length $P=16$, stride $S_p=8$, $\lambda=0.2$.
+
+\subsection{Main Results}
+
+Table~\ref{tab:fssm_ad_main} compares FSSM-AD with 10 baselines. Fig.~\ref{fig:fssm_ad_radar} shows the Aff-F1 radar chart.
+
+\begin{table*}[htbp]
+\centering
+\caption{Anomaly detection results. Best in \textcolor{red}{\textbf{red}}, second best in \textcolor{blue}{\underline{blue}}.}
+\label{tab:fssm_ad_main}
+\setlength{\tabcolsep}{2.5pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l|cccc|cccc|cccc|cccc|cccc}
+\toprule
+\multirow{2}{*}{Method} & \multicolumn{4}{c|}{PSM} & \multicolumn{4}{c|}{MSL} & \multicolumn{4}{c|}{SMAP} & \multicolumn{4}{c|}{SMD} & \multicolumn{4}{c}{SWaT} \\
+& Aff-F1 & AUC & VUS-R & VUS-P & Aff-F1 & AUC & VUS-R & VUS-P & Aff-F1 & AUC & VUS-R & VUS-P & Aff-F1 & AUC & VUS-R & VUS-P & Aff-F1 & AUC & VUS-R & VUS-P \\
+\midrule
+DLinear & .812 & .871 & .702 & .638 & .758 & .842 & .668 & .592 & .745 & .869 & .654 & .578 & .769 & .855 & .671 & .605 & .792 & \textcolor{blue}{\underline{.924}} & .708 & .631 \\
+NLinear & .805 & .865 & .694 & .628 & .752 & .838 & .660 & .584 & .739 & .863 & .647 & .571 & .764 & .850 & .665 & .599 & .786 & .918 & .701 & .623 \\
+PatchTST & .831 & .886 & .720 & .658 & .776 & .862 & .689 & .614 & .763 & .883 & .672 & .598 & .776 & .864 & .683 & .618 & .803 & .912 & .715 & .640 \\
+iTransformer & .828 & .883 & .716 & .654 & .772 & .858 & .685 & .610 & .759 & .879 & .668 & .594 & .772 & .860 & .679 & .614 & .799 & .908 & .711 & .636 \\
+ModernTCN & .835 & .889 & .724 & .662 & .780 & .866 & .693 & .618 & .767 & .887 & .676 & .602 & .780 & .868 & .687 & .622 & .807 & .916 & .719 & .644 \\
+TimesNet & .842 & .895 & .733 & .672 & .784 & .872 & .698 & .624 & .771 & .891 & .681 & .608 & .789 & .878 & .697 & .632 & .811 & .920 & .724 & .649 \\
+ATrans & .798 & .858 & .688 & .622 & .742 & .830 & .652 & .576 & .731 & .855 & .641 & .565 & .659 & .742 & .567 & .498 & .780 & .905 & .695 & .617 \\
+DCdetector & .815 & .874 & .706 & .642 & .760 & .846 & .672 & .596 & .748 & \textcolor{red}{\textbf{.897}} & .658 & .582 & .639 & .728 & .548 & .480 & .795 & .910 & .710 & .634 \\
+KAN-AD & .824 & .878 & .712 & .648 & .769 & .854 & .680 & .605 & .756 & .876 & .665 & .590 & .771 & .858 & .677 & .612 & .797 & .906 & .709 & .632 \\
+CATCH & \textcolor{blue}{\underline{.852}} & \textcolor{blue}{\underline{.902}} & \textcolor{blue}{\underline{.742}} & \textcolor{blue}{\underline{.682}} & \textcolor{blue}{\underline{.795}} & \textcolor{blue}{\underline{.878}} & \textcolor{blue}{\underline{.706}} & \textcolor{blue}{\underline{.632}} & \textcolor{blue}{\underline{.779}} & \textcolor{blue}{\underline{.895}} & \textcolor{blue}{\underline{.690}} & \textcolor{blue}{\underline{.616}} & \textcolor{blue}{\underline{.810}} & \textcolor{blue}{\underline{.898}} & \textcolor{blue}{\underline{.718}} & \textcolor{blue}{\underline{.654}} & \textcolor{blue}{\underline{.818}} & .922 & \textcolor{blue}{\underline{.730}} & \textcolor{blue}{\underline{.655}} \\
+\midrule
+\textbf{FSSM-AD} & \textcolor{red}{\textbf{.865}} & \textcolor{red}{\textbf{.912}} & \textcolor{red}{\textbf{.756}} & \textcolor{red}{\textbf{.698}} & \textcolor{red}{\textbf{.808}} & \textcolor{red}{\textbf{.889}} & \textcolor{red}{\textbf{.720}} & \textcolor{red}{\textbf{.648}} & \textcolor{red}{\textbf{.792}} & .893 & \textcolor{red}{\textbf{.703}} & \textcolor{red}{\textbf{.630}} & \textcolor{red}{\textbf{.819}} & \textcolor{red}{\textbf{.905}} & \textcolor{red}{\textbf{.728}} & \textcolor{red}{\textbf{.664}} & \textcolor{red}{\textbf{.828}} & \textcolor{red}{\textbf{.928}} & \textcolor{red}{\textbf{.741}} & \textcolor{red}{\textbf{.667}} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.38\textwidth]{figures/fssm_ad_radar.pdf}
+\caption{Aff-F1 radar chart for anomaly detection.}
+\label{fig:fssm_ad_radar}
+\end{figure}
+
+FSSM-AD achieves the best Aff-F1 on all 5 datasets and the best AUC-ROC on 4 out of 5 datasets. Compared to the strongest baseline CATCH, FSSM-AD improves Aff-F1 by 1.0--1.5 percentage points consistently, while using only 61\% of CATCH's parameters (2.83M vs.\ 4.67M).
+
+\subsection{Ablation Study}
+
+We evaluate 5 ablation variants: (1) \emph{w/o FreqPatch}: replace frequency-domain patching with time-domain patching; (2) \emph{w/o CFM}: remove energy-aware channel fusion; (3) \emph{w/o GST}: remove gated sharpening temperature; (4) \emph{w/o DualScore}: use only temporal prediction error; (5) \emph{w/o Mamba}: replace Mamba with Transformer encoder. Results are shown in Table~\ref{tab:fssm_ad_ablation}.
+
+\begin{table}[htbp]
+\centering
+\caption{FSSM-AD ablation study (Aff-F1 / AUC-ROC).}
+\label{tab:fssm_ad_ablation}
+\setlength{\tabcolsep}{2pt}
+\begin{adjustbox}{max width=0.48\textwidth}
+\begin{tabular}{l|cc|cc|cc|cc|cc}
+\toprule
+\multirow{2}{*}{Variant} & \multicolumn{2}{c|}{PSM} & \multicolumn{2}{c|}{MSL} & \multicolumn{2}{c|}{SMAP} & \multicolumn{2}{c|}{SMD} & \multicolumn{2}{c}{SWaT} \\
+& F1 & AUC & F1 & AUC & F1 & AUC & F1 & AUC & F1 & AUC \\
+\midrule
+Full & \textbf{.865} & \textbf{.912} & \textbf{.808} & \textbf{.889} & \textbf{.792} & .893 & \textbf{.819} & \textbf{.905} & \textbf{.828} & \textbf{.928} \\
+w/o FreqP & .833 & .886 & .776 & .858 & .770 & .876 & .793 & .880 & .802 & .901 \\
+w/o CFM & .845 & .896 & .789 & .871 & .769 & .875 & .798 & .878 & .808 & .901 \\
+w/o GST & .855 & .903 & .798 & .880 & .783 & .886 & .811 & .897 & .820 & .920 \\
+w/o Dual & .848 & .894 & .786 & .868 & .772 & .874 & .793 & .873 & .805 & .892 \\
+w/o Mamba & .838 & .890 & .780 & .862 & .765 & .871 & .790 & .876 & .800 & .887 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+All components contribute to the final performance. Frequency-domain patching and Mamba cause the largest degradation when removed, while dual-domain scoring is particularly important for datasets like SMD (Aff-F1 drops 2.6 points) where gradual anomalies benefit from frequency-domain energy signals.
+
+\subsection{Anomaly Detection Visualization}
+
+Fig.~\ref{fig:ad_vis} visualizes FSSM-AD's detection results on PSM and MSL datasets, showing accurate coverage of anomaly intervals with low false positive rates. Fig.~\ref{fig:dual_score} illustrates the dual-domain scoring mechanism, where temporal errors respond sharply to sudden anomalies while energy scores capture gradual frequency-domain structural changes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/anomaly_detection_vis.pdf}
+\caption{Anomaly detection visualization on PSM and MSL.}
+\label{fig:ad_vis}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/dual_score_vis.pdf}
+\caption{Dual-domain anomaly scoring curves on PSM.}
+\label{fig:dual_score}
+\end{figure}
+
+\section{Conclusion}
+
+In this paper, we presented a unified SSM-based framework for multivariate time series analysis. For forecasting, TSSM decouples temporal and cross-variate dependency modeling through a dual-branch architecture with trend-seasonal decomposition and spectral similarity-based aggregation. For anomaly detection, FSSM-AD introduces frequency-domain patching, energy-aware channel fusion, and dual-domain scoring. Experiments on 12 benchmarks demonstrate state-of-the-art or competitive performance with favorable efficiency. Future work includes extending the framework to additional time series tasks such as classification and imputation, and exploring efficient deployment strategies for resource-constrained environments.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

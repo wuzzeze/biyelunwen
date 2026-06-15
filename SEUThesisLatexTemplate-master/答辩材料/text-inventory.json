@@ -1,0 +1,2632 @@
+{
+  "slide-0": {
+    "shape-0": {
+      "left": 0.73,
+      "top": 2.04,
+      "width": 6.34,
+      "height": 0.96,
+      "placeholder_type": "BODY",
+      "default_font_size": 54.0,
+      "paragraphs": [
+        {
+          "text": "毕业课题"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 0.73,
+      "top": 3.01,
+      "width": 6.34,
+      "height": 0.96,
+      "placeholder_type": "BODY",
+      "default_font_size": 54.0,
+      "paragraphs": [
+        {
+          "text": "论文答辩PPT模板"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 0.73,
+      "top": 3.98,
+      "width": 6.34,
+      "height": 0.31,
+      "placeholder_type": "BODY",
+      "default_font_size": 54.0,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.07
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "Graduation Thesis Defense PPT Template"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 0.71,
+      "top": 4.79,
+      "width": 2.74,
+      "height": 0.44,
+      "paragraphs": [
+        {
+          "text": "答辩人：XXXX",
+          "font_name": "Arial",
+          "font_size": 20.0,
+          "italic": false,
+          "underline": false,
+          "theme_color": "ACCENT_2",
+          "line_spacing": 20.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 3.63,
+      "top": 4.79,
+      "width": 2.49,
+      "height": 0.44,
+      "paragraphs": [
+        {
+          "text": "指导老师：XXXX",
+          "font_name": "Arial",
+          "font_size": 20.0,
+          "italic": false,
+          "underline": false,
+          "theme_color": "ACCENT_2",
+          "line_spacing": 20.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 0.73,
+      "top": 5.36,
+      "width": 4.03,
+      "height": 0.44,
+      "paragraphs": [
+        {
+          "text": "答辩日期：XXXX/XX/XX",
+          "font_name": "Arial",
+          "font_size": 20.0,
+          "italic": false,
+          "underline": false,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 20.0
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-1": {
+    "shape-0": {
+      "left": 8.27,
+      "top": 0.89,
+      "width": 2.21,
+      "height": 0.57,
+      "paragraphs": [
+        {
+          "text": "课题背景",
+          "font_name": "微软雅黑",
+          "font_size": 28.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "445437",
+          "line_spacing": 28.0
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 8.61,
+      "top": 1.93,
+      "width": 2.21,
+      "height": 0.57,
+      "paragraphs": [
+        {
+          "text": "论文结构",
+          "font_name": "微软雅黑",
+          "font_size": 28.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "445437",
+          "line_spacing": 28.0
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 15.81,
+      "top": 1.61,
+      "width": 0.86,
+      "height": 0.77,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.34
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-3": 0.62
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "01",
+          "font_name": "微软雅黑",
+          "font_size": 40.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "line_spacing": 40.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 15.83,
+      "top": 1.58,
+      "width": 0.88,
+      "height": 0.77,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.37
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-2": 0.62
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "01",
+          "font_name": "微软雅黑",
+          "font_size": 40.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "FFCC00",
+          "line_spacing": 40.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 8.9,
+      "top": 2.96,
+      "width": 3.14,
+      "height": 0.57,
+      "paragraphs": [
+        {
+          "text": "研究方法与过程",
+          "font_name": "微软雅黑",
+          "font_size": 28.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "445437",
+          "line_spacing": 28.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 8.9,
+      "top": 4.0,
+      "width": 3.03,
+      "height": 0.57,
+      "paragraphs": [
+        {
+          "text": "研究分析与成果",
+          "font_name": "微软雅黑",
+          "font_size": 28.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "445437",
+          "line_spacing": 28.0
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 16.43,
+      "top": 3.68,
+      "width": 0.86,
+      "height": 0.77,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.95
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-7": 0.62
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "02",
+          "font_name": "微软雅黑",
+          "font_size": 40.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "line_spacing": 40.0
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 16.45,
+      "top": 3.65,
+      "width": 0.88,
+      "height": 0.77,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.99
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-6": 0.62
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "02",
+          "font_name": "微软雅黑",
+          "font_size": 40.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "FFCC00",
+          "line_spacing": 40.0
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 8.61,
+      "top": 5.04,
+      "width": 2.21,
+      "height": 0.57,
+      "paragraphs": [
+        {
+          "text": "主要结论",
+          "font_name": "微软雅黑",
+          "font_size": 28.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "445437",
+          "line_spacing": 28.0
+        }
+      ]
+    },
+    "shape-9": {
+      "left": 8.27,
+      "top": 6.08,
+      "width": 2.21,
+      "height": 0.57,
+      "paragraphs": [
+        {
+          "text": "参考文献",
+          "font_name": "微软雅黑",
+          "font_size": 28.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "445437",
+          "line_spacing": 28.0
+        }
+      ]
+    },
+    "shape-10": {
+      "left": 16.83,
+      "top": 5.75,
+      "width": 0.86,
+      "height": 0.77,
+      "overflow": {
+        "slide": {
+          "overflow_right": 4.36
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-11": 0.62
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "03",
+          "font_name": "微软雅黑",
+          "font_size": 40.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "line_spacing": 40.0
+        }
+      ]
+    },
+    "shape-11": {
+      "left": 16.85,
+      "top": 5.72,
+      "width": 0.88,
+      "height": 0.77,
+      "overflow": {
+        "slide": {
+          "overflow_right": 4.39
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-10": 0.62
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "03",
+          "font_name": "微软雅黑",
+          "font_size": 40.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "FFCC00",
+          "line_spacing": 40.0
+        }
+      ]
+    },
+    "shape-12": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "微软雅黑",
+          "font_size": 14.0,
+          "bold": false,
+          "italic": true,
+          "underline": false,
+          "color": "445437",
+          "line_spacing": 14.0
+        }
+      ]
+    },
+    "shape-13": {
+      "left": 16.83,
+      "top": 7.82,
+      "width": 0.86,
+      "height": 0.77,
+      "overflow": {
+        "slide": {
+          "overflow_right": 4.36,
+          "overflow_bottom": 1.09
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-14": 0.62
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "04",
+          "font_name": "微软雅黑",
+          "font_size": 40.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "line_spacing": 40.0
+        }
+      ]
+    },
+    "shape-14": {
+      "left": 16.85,
+      "top": 7.79,
+      "width": 0.88,
+      "height": 0.77,
+      "overflow": {
+        "slide": {
+          "overflow_right": 4.39,
+          "overflow_bottom": 1.07
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-13": 0.62
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "04",
+          "font_name": "微软雅黑",
+          "font_size": 40.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "FFCC00",
+          "line_spacing": 40.0
+        }
+      ]
+    },
+    "shape-15": {
+      "left": 16.43,
+      "top": 9.89,
+      "width": 0.86,
+      "height": 0.77,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.95,
+          "overflow_bottom": 3.16
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-16": 0.62
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "05",
+          "font_name": "微软雅黑",
+          "font_size": 40.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "line_spacing": 40.0
+        }
+      ]
+    },
+    "shape-16": {
+      "left": 16.45,
+      "top": 9.86,
+      "width": 0.88,
+      "height": 0.77,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.99,
+          "overflow_bottom": 3.13
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-15": 0.62
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "05",
+          "font_name": "微软雅黑",
+          "font_size": 40.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "FFCC00",
+          "line_spacing": 40.0
+        }
+      ]
+    },
+    "shape-17": {
+      "left": 15.81,
+      "top": 11.96,
+      "width": 0.86,
+      "height": 0.77,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.34,
+          "overflow_bottom": 5.23
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-18": 0.62
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "06",
+          "font_name": "微软雅黑",
+          "font_size": 40.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "line_spacing": 40.0
+        }
+      ]
+    },
+    "shape-18": {
+      "left": 15.83,
+      "top": 11.93,
+      "width": 0.88,
+      "height": 0.77,
+      "overflow": {
+        "slide": {
+          "overflow_right": 3.37,
+          "overflow_bottom": 5.2
+        }
+      },
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-17": 0.62
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "06",
+          "font_name": "微软雅黑",
+          "font_size": 40.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "color": "FFCC00",
+          "line_spacing": 40.0
+        }
+      ]
+    }
+  },
+  "slide-2": {
+    "shape-0": {
+      "left": -0.21,
+      "top": 4.58,
+      "width": 5.87,
+      "height": 0.79,
+      "placeholder_type": "BODY",
+      "default_font_size": 44.0,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-1": 0.35
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "课题背景"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": -0.21,
+      "top": 5.31,
+      "width": 5.87,
+      "height": 0.46,
+      "placeholder_type": "BODY",
+      "default_font_size": 44.0,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 0.35
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "Paper Background"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-3": {
+    "shape-0": {
+      "left": 1.33,
+      "top": 0.38,
+      "width": 9.76,
+      "height": 0.44,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的章节标题→图示✪14✪图文并列"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 3.55,
+      "top": 1.68,
+      "width": 3.05,
+      "height": 0.51,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 3.55,
+      "top": 2.36,
+      "width": 9.05,
+      "height": 0.71,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "主题和样式也有助于文档保持协调。当您单击设计并选择新的主题时，图片、图表或图形将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 6.72,
+      "top": 4.4,
+      "width": 3.05,
+      "height": 0.51,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 0.73,
+      "top": 5.05,
+      "width": 9.05,
+      "height": 0.71,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "主题和样式也有助于文档保持协调。当您单击设计并选择新的主题时，图片、图表或图形将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-4": {
+    "shape-0": {
+      "left": 1.33,
+      "top": 0.38,
+      "width": 9.76,
+      "height": 0.44,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的章节标题→图示✪19✪层次关系"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 4.65,
+      "top": 2.09,
+      "width": 4.03,
+      "height": 1.24,
+      "paragraphs": [
+        {
+          "text": "主题和样式也有助于文档保持协调。当应用样式时，您的标题会进行更改以匹配新的主题",
+          "alignment": "CENTER",
+          "font_name": "+mn-ea",
+          "font_size": 18.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "line_spacing": 23.4
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 5.39,
+      "top": 1.65,
+      "width": 2.55,
+      "height": 0.44,
+      "paragraphs": [
+        {
+          "text": "请输入你的小标题",
+          "alignment": "CENTER",
+          "font_name": "Arial",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 20.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 0.72,
+      "top": 2.63,
+      "width": 2.57,
+      "height": 0.44,
+      "paragraphs": [
+        {
+          "text": "请输入你的小标题",
+          "font_name": "Arial",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 20.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 0.72,
+      "top": 3.06,
+      "width": 3.48,
+      "height": 1.24,
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表或图形将会更改以匹配新的主题",
+          "font_name": "+mn-ea",
+          "font_size": 18.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "line_spacing": 23.4
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 9.12,
+      "top": 3.06,
+      "width": 3.48,
+      "height": 1.24,
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表或图形将会更改以匹配新的主题",
+          "alignment": "RIGHT",
+          "font_name": "+mn-ea",
+          "font_size": 18.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "line_spacing": 23.4
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 10.03,
+      "top": 2.63,
+      "width": 2.57,
+      "height": 0.44,
+      "paragraphs": [
+        {
+          "text": "请输入你的小标题",
+          "alignment": "RIGHT",
+          "font_name": "Arial",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 20.0
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 4.32,
+      "top": 5.25,
+      "width": 4.69,
+      "height": 0.59,
+      "paragraphs": [
+        {
+          "text": "请输入你的主标题",
+          "alignment": "CENTER",
+          "font_size": 32.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 4.32,
+      "top": 5.93,
+      "width": 4.69,
+      "height": 0.47,
+      "paragraphs": [
+        {
+          "text": "请输入你的副标题",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-9": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-5": {
+    "shape-0": {
+      "left": 1.33,
+      "top": 0.38,
+      "width": 9.76,
+      "height": 0.44,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的章节标题→图示✪13✪图文并列"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.03,
+      "top": 3.99,
+      "width": 2.93,
+      "height": 0.43,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 5.19,
+      "top": 3.99,
+      "width": 2.93,
+      "height": 0.43,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 9.35,
+      "top": 3.99,
+      "width": 2.93,
+      "height": 0.43,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 0.9,
+      "top": 4.73,
+      "width": 3.2,
+      "height": 1.62,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 5.06,
+      "top": 4.73,
+      "width": 3.2,
+      "height": 1.62,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 9.22,
+      "top": 4.73,
+      "width": 3.2,
+      "height": 1.62,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-6": {
+    "shape-0": {
+      "left": -0.0,
+      "top": 4.58,
+      "width": 5.87,
+      "height": 0.79,
+      "placeholder_type": "BODY",
+      "default_font_size": 44.0,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-1": 0.35
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "研究方法与过程"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": -0.0,
+      "top": 5.31,
+      "width": 5.87,
+      "height": 0.46,
+      "placeholder_type": "BODY",
+      "default_font_size": 44.0,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 0.35
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "Research Methods And Processes"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "微软雅黑",
+          "font_size": 14.0,
+          "bold": false,
+          "italic": true,
+          "underline": false,
+          "color": "445437",
+          "line_spacing": 14.0
+        }
+      ]
+    }
+  },
+  "slide-7": {
+    "shape-0": {
+      "left": 1.33,
+      "top": 0.38,
+      "width": 9.76,
+      "height": 0.44,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的章节标题→图示✪13✪图文并列"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.03,
+      "top": 3.99,
+      "width": 2.93,
+      "height": 0.43,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 5.19,
+      "top": 3.99,
+      "width": 2.93,
+      "height": 0.43,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 9.35,
+      "top": 3.99,
+      "width": 2.93,
+      "height": 0.43,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 0.9,
+      "top": 4.73,
+      "width": 3.2,
+      "height": 1.62,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 5.06,
+      "top": 4.73,
+      "width": 3.2,
+      "height": 1.62,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 9.22,
+      "top": 4.73,
+      "width": 3.2,
+      "height": 1.62,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-8": {
+    "shape-0": {
+      "left": 1.33,
+      "top": 0.38,
+      "width": 9.76,
+      "height": 0.44,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的章节标题→图示✪15✪图文并列"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 0.72,
+      "top": 1.46,
+      "width": 11.88,
+      "height": 0.8,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "主题和样式也有助于文档保持协调。当您单击设计并选择新的主题时，图片、图表或 SmartArt 图形将会更改以匹配新的主题。当应用样式时，您的标题会进行更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 5.9,
+      "top": 2.86,
+      "width": 2.93,
+      "height": 0.5,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 9.44,
+      "top": 2.86,
+      "width": 2.93,
+      "height": 0.5,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 5.77,
+      "top": 3.65,
+      "width": 3.2,
+      "height": 0.81,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 9.31,
+      "top": 3.65,
+      "width": 3.2,
+      "height": 0.81,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会"
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 5.9,
+      "top": 4.92,
+      "width": 2.93,
+      "height": 0.5,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 9.44,
+      "top": 4.92,
+      "width": 2.93,
+      "height": 0.5,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 5.77,
+      "top": 5.71,
+      "width": 3.2,
+      "height": 0.81,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会"
+        }
+      ]
+    },
+    "shape-9": {
+      "left": 9.31,
+      "top": 5.71,
+      "width": 3.2,
+      "height": 0.81,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会"
+        }
+      ]
+    },
+    "shape-10": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-9": {
+    "shape-0": {
+      "left": 1.33,
+      "top": 0.38,
+      "width": 9.76,
+      "height": 0.44,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的章节标题→图示✪14✪图文并列"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 3.55,
+      "top": 1.68,
+      "width": 3.05,
+      "height": 0.51,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 3.55,
+      "top": 2.36,
+      "width": 9.05,
+      "height": 0.71,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "主题和样式也有助于文档保持协调。当您单击设计并选择新的主题时，图片、图表或图形将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 6.72,
+      "top": 4.4,
+      "width": 3.05,
+      "height": 0.51,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 0.73,
+      "top": 5.05,
+      "width": 9.05,
+      "height": 0.71,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "主题和样式也有助于文档保持协调。当您单击设计并选择新的主题时，图片、图表或图形将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-10": {
+    "shape-0": {
+      "left": 1.33,
+      "top": 0.38,
+      "width": 9.76,
+      "height": 0.44,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的章节标题→图示✪14✪图文并列"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 3.55,
+      "top": 1.68,
+      "width": 3.05,
+      "height": 0.51,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 3.55,
+      "top": 2.36,
+      "width": 9.05,
+      "height": 0.71,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "主题和样式也有助于文档保持协调。当您单击设计并选择新的主题时，图片、图表或图形将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 6.72,
+      "top": 4.4,
+      "width": 3.05,
+      "height": 0.51,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 0.73,
+      "top": 5.05,
+      "width": 9.05,
+      "height": 0.71,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "主题和样式也有助于文档保持协调。当您单击设计并选择新的主题时，图片、图表或图形将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-11": {
+    "shape-0": {
+      "left": 1.33,
+      "top": 0.38,
+      "width": 9.76,
+      "height": 0.44,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的章节标题→图示✪23✪条形图"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 4.32,
+      "top": 1.22,
+      "width": 4.69,
+      "height": 0.64,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的主标题"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 4.32,
+      "top": 1.9,
+      "width": 4.69,
+      "height": 0.51,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的副标题"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-12": {
+    "shape-0": {
+      "left": 1.33,
+      "top": 0.38,
+      "width": 9.76,
+      "height": 0.44,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的章节标题→图示✪24✪柱状图"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 4.32,
+      "top": 1.22,
+      "width": 4.69,
+      "height": 0.64,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的主标题"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 4.32,
+      "top": 1.9,
+      "width": 4.69,
+      "height": 0.51,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的副标题"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 0.92,
+      "top": 5.43,
+      "width": 3.68,
+      "height": 1.24,
+      "paragraphs": [
+        {
+          "text": "主题和样式也有助于文档保持协调。当应用样式时，您的标题会进行更改以匹配新的主题",
+          "alignment": "CENTER",
+          "font_name": "+mn-ea",
+          "font_size": 18.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "line_spacing": 23.4
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 1.49,
+      "top": 4.99,
+      "width": 2.55,
+      "height": 0.44,
+      "paragraphs": [
+        {
+          "text": "请输入你的小标题",
+          "alignment": "CENTER",
+          "font_name": "Arial",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 20.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-13": {
+    "shape-0": {
+      "left": -0.0,
+      "top": 4.58,
+      "width": 5.87,
+      "height": 0.79,
+      "placeholder_type": "BODY",
+      "default_font_size": 44.0,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-1": 0.35
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "研究分析与成果"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": -0.0,
+      "top": 5.31,
+      "width": 5.87,
+      "height": 0.46,
+      "placeholder_type": "BODY",
+      "default_font_size": 44.0,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 0.35
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "Research Analysis And Results"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-14": {
+    "shape-0": {
+      "left": 1.33,
+      "top": 0.38,
+      "width": 9.76,
+      "height": 0.44,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的章节标题→图示✪14✪图文并列"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 3.55,
+      "top": 1.68,
+      "width": 3.05,
+      "height": 0.51,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 3.55,
+      "top": 2.36,
+      "width": 9.05,
+      "height": 0.71,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "主题和样式也有助于文档保持协调。当您单击设计并选择新的主题时，图片、图表或图形将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 6.72,
+      "top": 4.4,
+      "width": 3.05,
+      "height": 0.51,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 0.73,
+      "top": 5.05,
+      "width": 9.05,
+      "height": 0.71,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "主题和样式也有助于文档保持协调。当您单击设计并选择新的主题时，图片、图表或图形将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-15": {
+    "shape-0": {
+      "left": 1.33,
+      "top": 0.38,
+      "width": 9.76,
+      "height": 0.44,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的章节标题→图示✪15✪图文并列"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 0.72,
+      "top": 1.46,
+      "width": 11.88,
+      "height": 0.8,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "主题和样式也有助于文档保持协调。当您单击设计并选择新的主题时，图片、图表或 SmartArt 图形将会更改以匹配新的主题。当应用样式时，您的标题会进行更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 5.9,
+      "top": 2.86,
+      "width": 2.93,
+      "height": 0.5,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 9.44,
+      "top": 2.86,
+      "width": 2.93,
+      "height": 0.5,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 5.77,
+      "top": 3.65,
+      "width": 3.2,
+      "height": 0.81,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 9.31,
+      "top": 3.65,
+      "width": 3.2,
+      "height": 0.81,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会"
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 5.9,
+      "top": 4.92,
+      "width": 2.93,
+      "height": 0.5,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 9.44,
+      "top": 4.92,
+      "width": 2.93,
+      "height": 0.5,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 5.77,
+      "top": 5.71,
+      "width": 3.2,
+      "height": 0.81,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会"
+        }
+      ]
+    },
+    "shape-9": {
+      "left": 9.31,
+      "top": 5.71,
+      "width": 3.2,
+      "height": 0.81,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会"
+        }
+      ]
+    },
+    "shape-10": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-16": {
+    "shape-0": {
+      "left": 1.33,
+      "top": 0.38,
+      "width": 9.76,
+      "height": 0.44,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的章节标题→图示✪14✪图文并列"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 3.55,
+      "top": 1.68,
+      "width": 3.05,
+      "height": 0.51,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 3.55,
+      "top": 2.36,
+      "width": 9.05,
+      "height": 0.71,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "主题和样式也有助于文档保持协调。当您单击设计并选择新的主题时，图片、图表或图形将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 6.72,
+      "top": 4.4,
+      "width": 3.05,
+      "height": 0.51,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 0.73,
+      "top": 5.05,
+      "width": 9.05,
+      "height": 0.71,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "主题和样式也有助于文档保持协调。当您单击设计并选择新的主题时，图片、图表或图形将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-17": {
+    "shape-0": {
+      "left": 1.33,
+      "top": 0.38,
+      "width": 9.76,
+      "height": 0.44,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的章节标题→图示✪23✪条形图"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 4.32,
+      "top": 1.22,
+      "width": 4.69,
+      "height": 0.64,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的主标题"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 4.32,
+      "top": 1.9,
+      "width": 4.69,
+      "height": 0.51,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的副标题"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-18": {
+    "shape-0": {
+      "left": 1.33,
+      "top": 0.38,
+      "width": 9.76,
+      "height": 0.44,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的章节标题→图示✪24✪柱状图"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 4.32,
+      "top": 1.22,
+      "width": 4.69,
+      "height": 0.64,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的主标题"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 4.32,
+      "top": 1.9,
+      "width": 4.69,
+      "height": 0.51,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的副标题"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 0.92,
+      "top": 5.43,
+      "width": 3.68,
+      "height": 1.24,
+      "paragraphs": [
+        {
+          "text": "主题和样式也有助于文档保持协调。当应用样式时，您的标题会进行更改以匹配新的主题",
+          "alignment": "CENTER",
+          "font_name": "+mn-ea",
+          "font_size": 18.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "line_spacing": 23.4
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 1.49,
+      "top": 4.99,
+      "width": 2.55,
+      "height": 0.44,
+      "paragraphs": [
+        {
+          "text": "请输入你的小标题",
+          "alignment": "CENTER",
+          "font_name": "Arial",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 20.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-19": {
+    "shape-0": {
+      "left": -0.0,
+      "top": 4.58,
+      "width": 5.87,
+      "height": 0.79,
+      "placeholder_type": "BODY",
+      "default_font_size": 44.0,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-1": 0.35
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "主要结论"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": -0.0,
+      "top": 5.31,
+      "width": 5.87,
+      "height": 0.46,
+      "placeholder_type": "BODY",
+      "default_font_size": 44.0,
+      "overlap": {
+        "overlapping_shapes": {
+          "shape-0": 0.35
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "Main Conclusions"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "微软雅黑",
+          "font_size": 14.0,
+          "bold": false,
+          "italic": true,
+          "underline": false,
+          "color": "445437",
+          "line_spacing": 14.0
+        }
+      ]
+    }
+  },
+  "slide-20": {
+    "shape-0": {
+      "left": 1.33,
+      "top": 0.38,
+      "width": 9.76,
+      "height": 0.44,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的章节标题→图示✪15✪图文并列"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 0.72,
+      "top": 1.46,
+      "width": 11.88,
+      "height": 0.8,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "主题和样式也有助于文档保持协调。当您单击设计并选择新的主题时，图片、图表或 SmartArt 图形将会更改以匹配新的主题。当应用样式时，您的标题会进行更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 5.9,
+      "top": 2.86,
+      "width": 2.93,
+      "height": 0.5,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 9.44,
+      "top": 2.86,
+      "width": 2.93,
+      "height": 0.5,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 5.77,
+      "top": 3.65,
+      "width": 3.2,
+      "height": 0.81,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 9.31,
+      "top": 3.65,
+      "width": 3.2,
+      "height": 0.81,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会"
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 5.9,
+      "top": 4.92,
+      "width": 2.93,
+      "height": 0.5,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 9.44,
+      "top": 4.92,
+      "width": 2.93,
+      "height": 0.5,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 5.77,
+      "top": 5.71,
+      "width": 3.2,
+      "height": 0.81,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会"
+        }
+      ]
+    },
+    "shape-9": {
+      "left": 9.31,
+      "top": 5.71,
+      "width": 3.2,
+      "height": 0.81,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会"
+        }
+      ]
+    },
+    "shape-10": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-21": {
+    "shape-0": {
+      "left": 1.33,
+      "top": 0.38,
+      "width": 9.76,
+      "height": 0.44,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的章节标题→图示✪13✪图文并列"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 1.03,
+      "top": 3.99,
+      "width": 2.93,
+      "height": 0.43,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 5.19,
+      "top": 3.99,
+      "width": 2.93,
+      "height": 0.43,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 9.35,
+      "top": 3.99,
+      "width": 2.93,
+      "height": 0.43,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的标题"
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 0.9,
+      "top": 4.73,
+      "width": 3.2,
+      "height": 1.62,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 5.06,
+      "top": 4.73,
+      "width": 3.2,
+      "height": 1.62,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 9.22,
+      "top": 4.73,
+      "width": 3.2,
+      "height": 1.62,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表将会更改以匹配新的主题"
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-22": {
+    "shape-0": {
+      "left": 1.33,
+      "top": 0.38,
+      "width": 9.76,
+      "height": 0.44,
+      "placeholder_type": "BODY",
+      "paragraphs": [
+        {
+          "text": "请输入你的章节标题→图示✪19✪层次关系"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 4.65,
+      "top": 2.09,
+      "width": 4.03,
+      "height": 1.24,
+      "paragraphs": [
+        {
+          "text": "主题和样式也有助于文档保持协调。当应用样式时，您的标题会进行更改以匹配新的主题",
+          "alignment": "CENTER",
+          "font_name": "+mn-ea",
+          "font_size": 18.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "line_spacing": 23.4
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 5.39,
+      "top": 1.65,
+      "width": 2.55,
+      "height": 0.44,
+      "paragraphs": [
+        {
+          "text": "请输入你的小标题",
+          "alignment": "CENTER",
+          "font_name": "Arial",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 20.0
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 0.72,
+      "top": 2.63,
+      "width": 2.57,
+      "height": 0.44,
+      "paragraphs": [
+        {
+          "text": "请输入你的小标题",
+          "font_name": "Arial",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 20.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 0.72,
+      "top": 3.06,
+      "width": 3.48,
+      "height": 1.24,
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表或图形将会更改以匹配新的主题",
+          "font_name": "+mn-ea",
+          "font_size": 18.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "line_spacing": 23.4
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 9.12,
+      "top": 3.06,
+      "width": 3.48,
+      "height": 1.24,
+      "paragraphs": [
+        {
+          "text": "当您单击设计并选择新的主题时，图片、图表或图形将会更改以匹配新的主题",
+          "alignment": "RIGHT",
+          "font_name": "+mn-ea",
+          "font_size": 18.0,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "line_spacing": 23.4
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 10.03,
+      "top": 2.63,
+      "width": 2.57,
+      "height": 0.44,
+      "paragraphs": [
+        {
+          "text": "请输入你的小标题",
+          "alignment": "RIGHT",
+          "font_name": "Arial",
+          "font_size": 20.0,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 20.0
+        }
+      ]
+    },
+    "shape-7": {
+      "left": 4.32,
+      "top": 5.25,
+      "width": 4.69,
+      "height": 0.59,
+      "paragraphs": [
+        {
+          "text": "请输入你的主标题",
+          "alignment": "CENTER",
+          "font_size": 32.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-8": {
+      "left": 4.32,
+      "top": 5.93,
+      "width": 4.69,
+      "height": 0.47,
+      "paragraphs": [
+        {
+          "text": "请输入你的副标题",
+          "alignment": "CENTER",
+          "font_size": 24.0,
+          "bold": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    },
+    "shape-9": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  },
+  "slide-23": {
+    "shape-0": {
+      "left": 0.73,
+      "top": 2.04,
+      "width": 6.34,
+      "height": 0.96,
+      "placeholder_type": "BODY",
+      "default_font_size": 54.0,
+      "paragraphs": [
+        {
+          "text": "感谢各位老师的"
+        }
+      ]
+    },
+    "shape-1": {
+      "left": 0.73,
+      "top": 3.01,
+      "width": 6.34,
+      "height": 0.96,
+      "placeholder_type": "BODY",
+      "default_font_size": 54.0,
+      "paragraphs": [
+        {
+          "text": "悉心指导！"
+        }
+      ]
+    },
+    "shape-2": {
+      "left": 0.73,
+      "top": 3.98,
+      "width": 6.34,
+      "height": 0.31,
+      "placeholder_type": "BODY",
+      "default_font_size": 54.0,
+      "overflow": {
+        "frame": {
+          "overflow_bottom": 0.07
+        }
+      },
+      "paragraphs": [
+        {
+          "text": "Thanks For Your Guidance"
+        }
+      ]
+    },
+    "shape-3": {
+      "left": 0.71,
+      "top": 4.79,
+      "width": 2.74,
+      "height": 0.44,
+      "paragraphs": [
+        {
+          "text": "答辩人：XXXX",
+          "font_name": "Arial",
+          "font_size": 20.0,
+          "italic": false,
+          "underline": false,
+          "theme_color": "ACCENT_2",
+          "line_spacing": 20.0
+        }
+      ]
+    },
+    "shape-4": {
+      "left": 3.63,
+      "top": 4.79,
+      "width": 2.49,
+      "height": 0.44,
+      "paragraphs": [
+        {
+          "text": "指导老师：XXXX",
+          "font_name": "Arial",
+          "font_size": 20.0,
+          "italic": false,
+          "underline": false,
+          "theme_color": "ACCENT_2",
+          "line_spacing": 20.0
+        }
+      ]
+    },
+    "shape-5": {
+      "left": 0.73,
+      "top": 5.36,
+      "width": 4.03,
+      "height": 0.44,
+      "paragraphs": [
+        {
+          "text": "答辩日期：XXXX/XX/XX",
+          "font_name": "Arial",
+          "font_size": 20.0,
+          "italic": false,
+          "underline": false,
+          "theme_color": "ACCENT_1",
+          "line_spacing": 20.0
+        }
+      ]
+    },
+    "shape-6": {
+      "left": 0.72,
+      "top": 6.82,
+      "width": 3.66,
+      "height": 0.4,
+      "placeholder_type": "DATE",
+      "paragraphs": [
+        {
+          "text": "止于至善",
+          "font_name": "+mn-ea",
+          "italic": true,
+          "theme_color": "ACCENT_1"
+        }
+      ]
+    }
+  }
+}

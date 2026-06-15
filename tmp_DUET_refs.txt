@@ -1,0 +1,185 @@
+[1] [27] QiheHuang,LeiShen,RuixinZhang,JiahuanCheng,ShouhongDing,Zhengyang
+
+[2] [1] DiyarAkayandMehmetAtak.2007.Greypredictionwithrollingmechanism Zhou,andYangWang.2024.HDMixer:HierarchicalDependencywithExtendable
+forelectricitydemandforecastingofTurkey.energy32,9(2007),1670–1675. PatchforMultivariateTimeSeriesForecasting.InAAAI.12608–12616.
+
+[3] [2] JimmyLeiBa,JamieRyanKiros,andGeoffreyEHinton.2016.Layernormaliza- [28] QiheHuang,LeiShen,RuixinZhang,ShouhongDing,BinwuWang,Zhengyang
+tion.arXivpreprintarXiv:1607.06450(2016). Zhou,andYangWang.2023.CrossGNN:ConfrontingNoisyMultivariateTime
+
+[4] [3] EOranBrighamandREMorrow.1967.ThefastFouriertransform.IEEEspectrum SeriesViaCrossInteractionRefinement.InNeurIPS.46885–46902.
+4,12(1967),63–70. [29] QiheHuang,ZhengyangZhou,KuoYang,GengyuLin,ZhongchaoYi,andYang
+
+[5] [4] PeterJBrockwellandRichardADavis.1991.Timeseries:theoryandmethods. Wang.2024.LeRet:Language-EmpoweredRetentiveNetworkforTimeSeries
+Springerscience&businessmedia. Forecasting.InIJCAI.4165–4173.
+
+[6] [5] DavidCampos,TungKieu,ChenjuanGuo,FeitengHuang,KaiZheng,BinYang, [30] XuanwenHuang,YangYang,YangWang,ChunpingWang,ZhishengZhang,
+andChristianS.Jensen.2022.UnsupervisedTimeSeriesOutlierDetectionwith JiarongXu,LeiChen,andMichalisVazirgiannis.2022.DGraph:ALarge-Scale
+Diversity-DrivenConvolutionalEnsembles. Proc.VLDBEndow.15,3(2022), FinancialDatasetforGraphAnomalyDetection.InNeurIPS.22765–22777.
+611–623. [31] EricJang,ShixiangGu,andBenPoole.2017. CategoricalReparameterization
+
+[7] [6] DavidCampos,MiaoZhang,BinYang,TungKieu,ChenjuanGuo,andChristianS. withGumbel-Softmax.InICLR.
+Jensen.2023. LightTS:LightweightTimeSeriesClassificationwithAdaptive [32] DucKieu,TungKieu,PengHan,BinYang,ChristianS.Jensen,andBacLe.2024.
+EnsembleDistillation.Proc.ACMManag.Data1,2(2023),171:1–171:27. TEAM:TopologicalEvolution-awareFrameworkforTrafficForecasting.Proc.
+
+[8] [7] PengChen,YingyingZhang,YunyaoCheng,YangShu,YihangWang,Qingsong VLDBEndow.18(2024).
+Wen,BinYang,andChenjuanGuo.2024.Pathformer:Multi-scaleTransformers [33] TaesungKim,JinheeKim,YunwonTae,CheonbokPark,Jang-HoChoi,and
+withAdaptivePathwaysforTimeSeriesForecasting.InICLR. JaegulChoo.2021.Reversibleinstancenormalizationforaccuratetime-series
+
+[9] [8] ZhichaoChen,LeileiDing,ZhixuanChu,YuchengQi,JianminHuang,andHao forecastingagainstdistributionshift.InICLR.
+Wang.2023. MonotonicNeuralOrdinaryDifferentialEquation:Time-series [34] DiederikP.KingmaandMaxWelling.2014.Auto-EncodingVariationalBayes.In
+ForecastingforCumulativeData.InCIKM.4523–4529. ICLR.
+
+[10] [9] YunyaoCheng,PengChen,ChenjuanGuo,KaiZhao,QingsongWen,BinYang, [35] WendiLi,XiaoYang,WeiqingLiu,YingceXia,andJiangBian.2022. Ddg-da:
+andChristianS.Jensen.2023.WeaklyGuidedAdaptationforRobustTimeSeries Datadistributiongenerationforpredictableconceptdriftadaptation.InAAAI,
+Forecasting.Proc.VLDBEndow.17,4(2023),766–779. Vol.36.4092–4100.
+
+[11] [10] Razvan-GabrielCirstea,ChenjuanGuo,BinYang,TungKieu,XuanyiDong,and [36] ZheLi,XiangfeiQiu,PengChen,YihangWang,HanyinCheng,YangShu,Jilin
+ShiruiPan.2022.Triformer:Triangular,Variable-SpecificAttentionsforLong Hu,ChenjuanGuo,AoyingZhou,QingsongWen,etal.2024.FoundTS:Com-
+SequenceMultivariateTimeSeriesForecasting.InIJCAI.1994–2001. prehensiveandUnifiedBenchmarkingofFoundationModelsforTimeSeries
+
+[12] [11] Razvan-GabrielCirstea,BinYang,ChenjuanGuo,TungKieu,andShiruiPan. Forecasting.arXivpreprintarXiv:2410.11802(2024).
+2022. Towardsspatio-temporalawaretraffictimeseriesforecasting.InICDE. [37] ShengshengLin,WeiweiLin,KeyiWu,SongboWang,MinxianXu,andJamesZ
+2900–2913. Wang.2024.Cocv:Acompressionalgorithmfortime-seriesdatawithcontinuous
+
+[13] [12] TaoDai,BeiliangWu,PeiyuanLiu,NaiqiLi,JigangBao,YongJiang,andShu-Tao constantvaluesinIoT-basedmonitoringsystems.InternetofThings25(2024),
+Xia.2024.PeriodicityDecouplingFrameworkforLong-termSeriesForecasting. 101049.
+InICLR. [38] ShengshengLin,WeiweiLin,WentaiWu,HaojunChen,andJunjieYang.2024.
+
+[14] [13] TaoDai,BeiliangWu,PeiyuanLiu,NaiqiLi,XueYuerong,Shu-TaoXia,andZex- SparseTSF:ModelingLong-termTimeSeriesForecastingwith1kParameters.In
+uanZhu.2024.DDN:Dual-domainDynamicNormalizationforNon-stationary ICML.30211–30226.
+TimeSeriesForecasting.InNeurIPS. [39] ShengshengLin,WeiweiLin,HUXinyi,WentaiWu,RuichaoMo,andHaocheng
+
+[15] [14] AbhimanyuDas,WeihaoKong,AndrewLeach,ShaanMathur,RajatSen,and Zhong.2024.CycleNet:EnhancingTimeSeriesForecastingthroughModeling
+RoseYu.2023.Long-termForecastingwithTiDE:Time-seriesDenseEncoder. PeriodicPatterns.InNeurIPS.
+Trans.Mach.Learn.Res.2023(2023). [40] ShengshengLin,WeiweiLin,FeiyuZhao,andHaojunChen.2025.Benchmarking
+
+[16] [15] YuntaoDu,JindongWang,WenjieFeng,SinnoJialinPan,TaoQin,RenjunXu, andrevisitingtimeseriesforecastingmethodsincloudworkloadprediction.
+andChongjunWang.2021.AdaRNN:AdaptiveLearningandForecastingofTime ClusterComputing28,1(2025),71.
+Series.InCIKM.402–411. [41] PeiyuanLiu,BeiliangWu,YifanHu,NaiqiLi,TaoDai,JigangBao,andShu-tao
+
+[17] [16] WeiFan,PengyangWang,DongkunWang,DongjieWang,YuanchunZhou,and Xia.2024. TimeBridge:Non-StationarityMattersforLong-termTimeSeries
+YanjieFu.2023.Dish-TS:AGeneralParadigmforAlleviatingDistributionShift Forecasting.arXivpreprintarXiv:2410.04442(2024).
+inTimeSeriesForecasting.InAAAI.7522–7529. [42] PeiyuanLiu,BeiliangWu,NaiqiLi,TaoDai,FengmaoLei,JigangBao,Yong
+
+[18] [17] ZiquanFang,LuPan,LuChen,YuntaoDu,andYunjunGao.2021.MDTP:AMulti- Jiang,andShu-TaoXia.2024.WFTNet:ExploitingGlobalandLocalPeriodicity
+sourceDeepTrafficPredictionFrameworkoverSpatio-TemporalTrajectoryData. inLong-TermTimeSeriesForecasting.InICASSP.5960–5964.
+Proc.VLDBEndow.14,8(2021),1289–1297. [43] QinghuaLiu,PaulBoniol,ThemisPalpanas,andJohnPaparrizos.2024.Time-
+
+[19] [18] HongfanGao,WangmengShen,XiangfeiQiu,RonghuiXu,JilinHu,andBinYang. SeriesAnomalyDetection:OverviewandNewTrends.Proc.VLDBEndow.17,12
+2024.DiffImp:EfficientDiffusionModelforProbabilisticTimeSeriesImputation (2024),4229–4232.
+withBidirectionalMambaBackbone.arXivpreprintarXiv:2410.13338(2024). [44] QinshuoLiu,YanwenFang,PengtaoJiang,andGuodongLi.2024.DGCformer:
+
+[20] [19] JacobGoldberger,SamT.Roweis,GeoffreyE.Hinton,andRuslanSalakhutdinov. DeepGraphClusteringTransformerforMultivariateTimeSeriesForecasting.
+2004.NeighbourhoodComponentsAnalysis.InNeurIPS.513–520. arXivpreprintarXiv:2405.08440(2024).
+
+[21] [20] ChenjuanGuo,BinYang,OveAndersen,ChristianSJensen,andKristianTorp. [45] QinghuaLiuandJohnPaparrizos.2024.TheElephantintheRoom:TowardsA
+2015. Ecomark2.0:empoweringeco-routingwithvehicularenvironmental ReliableTime-SeriesAnomalyDetectionBenchmark.InNeurIPS.
+modelsandactualvehiclefuelconsumptiondata. GeoInformatica19(2015), [46] YongLiu,TenggeHu,HaoranZhang,HaixuWu,ShiyuWang,LintaoMa,and
+567–599. MingshengLong.2024.iTransformer:InvertedTransformersAreEffectivefor
+
+[22] [21] LuHan,Han-JiaYe,andDe-ChuanZhan.2024.TheCapacityandRobustness TimeSeriesForecasting.InICLR.
+Trade-Off:RevisitingtheChannelIndependentStrategyforMultivariateTime [47] YongLiu,HaixuWu,JianminWang,andMingshengLong.2022.Non-stationary
+SeriesForecasting.IEEETrans.Knowl.DataEng.36,11(2024),7129–7142. Transformers:ExploringtheStationarityinTimeSeriesForecasting.InNeurIPS.
+
+[23] [22] JiaxiHu,YuehongHu,WeiChen,MingJin,ShiruiPan,QingsongWen,and [48] WangLu,JindongWang,XinweiSun,YiqiangChen,XiangyangJi,QiangYang,
+YuxuanLiang.2024.Attractormemoryforlong-termtimeseriesforecasting:A andXingXie.2024. Diversify:AGeneralFrameworkforTimeSeriesOut-of-
+chaosperspective.InNeurIPS. DistributionDetectionandGeneralization.IEEETrans.PatternAnal.Mach.Intell.
+
+[24] [23] JiaxiHu,DisenLan,ZiyuZhou,QingsongWen,andYuxuanLiang.2024.Time- 46,6(2024),4534–4550.
+SSM:SimplifyingandUnifyingStateSpaceModelsforTimeSeriesForecasting. [49] WangLu,JindongWang,XinweiSun,YiqiangChen,andXingXie.2023.Out-of-
+arXivpreprintarXiv:2405.16312(2024). distributionRepresentationLearningforTimeSeriesClassification.InICLR.
+
+[25] [24] JiaxiHu,BowenZhang,QingsongWen,FugeeTsung,andYuxuanLiang.2024. [50] MeinardMüller.2007.Dynamictimewarping.Informationretrievalformusic
+TowardPhysics-guidedTimeSeriesEmbedding.arXivpreprintarXiv:2410.06651 andmotion(2007),69–84.
+(2024). [51] GuyPNason.2006.Stationaryandnon-stationarytimeseries.(2006).
+
+[26] [25] ShiyanHu,KaiZhao,XiangfeiQiu,YangShu,JilinHu,BinYang,andChenjuan [52] YuqiNie,NamH.Nguyen,PhanwadeeSinthong,andJayantKalagnanam.2023.
+Guo.2024.MultiRC:JointLearningforTimeSeriesAnomalyPredictionandDe- ATimeSeriesisWorth64Words:Long-termForecastingwithTransformers.In
+tectionwithMulti-scaleReconstructiveContrast.arXivpreprintarXiv:2410.15997 ICLR.
+(2024). [53] ZhichengPan,YihangWang,YingyingZhang,SeanBinYang,YunyaoCheng,
+
+[27] [26] YifanHu,PeiyuanLiu,PengZhu,DaweiCheng,andTaoDai.2024. Adap- PengChen,ChenjuanGuo,QingsongWen,XiduoTian,YunliangDou,etal.2023.
+tiveMulti-ScaleDecompositionFrameworkforTimeSeriesForecasting.arXiv Magicscaler:Uncertainty-aware,predictiveautoscaling.Proc.VLDBEndow.16,
+preprintarXiv:2406.03751(2024). 12(2023),3808–3821.
+
+[28] [54] NikolaosPassalis,AnastasiosTefas,JuhoKanniainen,MoncefGabbouj,and
+AlexandrosIosifidis.2020.DeepAdaptiveInputNormalizationforTimeSeries
+1194
+
+[29] [72] HaixuWu,JiehuiXu,JianminWang,andMingshengLong.2021.Autoformer:
+
+[30] [55] AdamPaszke,SamGross,FranciscoMassa,AdamLerer,JamesBradbury,Gregory DecompositionTransformerswithAuto-CorrelationforLong-TermSeriesFore-
+Chanan,TrevorKilleen,ZemingLin,NataliaGimelshein,LucaAntiga,Alban casting.InNeurIPS.22419–22430.
+Desmaison,AndreasKöpf,EdwardZ.Yang,ZacharyDeVito,MartinRaison, [73] XingjianWu,XiangfeiQiu,ZhengyuLi,YihangWang,JilinHu,ChenjuanGuo,
+AlykhanTejani,SasankChilamkurthy,BenoitSteiner,LuFang,JunjieBai,and HuiXiong,andBinYang.2024.CATCH:Channel-AwaremultivariateTimeSeries
+SoumithChintala.2019.PyTorch:AnImperativeStyle,High-PerformanceDeep AnomalyDetectionviaFrequencyPatching. arXivpreprintarXiv:2410.12261
+LearningLibrary.InNeurIPS.8024–8035. (2024).
+
+[31] [56] XiangfeiQiu,JilinHu,LekuiZhou,XingjianWu,JunyangDu,BuangZhang, [74] XinleWu,XingjianWu,BinYang,LekuiZhou,ChenjuanGuo,XiangfeiQiu,
+ChenjuanGuo,AoyingZhou,ChristianS.Jensen,ZhenliSheng,andBinYang. JilinHu,ZhenliSheng,andChristianSJensen.2024. AutoCTS++:zero-shot
+2024. TFB:TowardsComprehensiveandFairBenchmarkingofTimeSeries jointneuralarchitectureandhyperparametersearchforcorrelatedtimeseries
+ForecastingMethods.Proc.VLDBEndow.17,9(2024),2363–2377. forecasting.TheVLDBJournal33,5(2024),1743–1770.
+
+[32] [57] OmerBeratSezer,MehmetUgurGudelek,andAhmetMuratÖzbayoglu.2020. [75] XinleWu,XingjianWu,DalinZhang,MiaoZhang,ChenjuanGuo,BinYang,and
+Financialtimeseriesforecastingwithdeeplearning:Asystematicliterature ChristianSJensen.2024.FullyAutomatedCorrelatedTimeSeriesForecastingin
+review:2005-2019.Appl.SoftComput.90(2020),106181. Minutes.arXivpreprintarXiv:2411.05833(2024).
+
+[33] [58] NoamShazeer,AzaliaMirhoseini,KrzysztofMaziarz,AndyDavis,QuocV.Le, [76] ZhijianXu,AilingZeng,andQiangXu.2024.FITS:ModelingTimeSerieswith
+GeoffreyE.Hinton,andJeffDean.2017.OutrageouslyLargeNeuralNetworks: 10kParameters.InICLR.
+TheSparsely-GatedMixture-of-ExpertsLayer.InICLR. [77] SeanBinYang,ChenjuanGuo,JilinHu,JianTang,andBinYang.2021. Unsu-
+
+[34] [59] YanruSun,ZongxiaXie,DongyueChen,EmadeldeenEldele,andQinghuaHu. pervisedPathRepresentationLearningwithCurriculumNegativeSampling.In
+2024.HierarchicalClassificationAuxiliaryNetworkforTimeSeriesForecasting. IJCAI.3286–3292.
+arXivpreprintarXiv:2405.18975(2024). [78] SeanBinYang,ChenjuanGuo,andBinYang.2022.Context-AwarePathRanking
+
+[35] [60] YanruSun,ZongxiaXie,HaochengWang,XinHuang,andQinghuaHu.2022. inRoadNetworks.IEEETrans.Knowl.DataEng.34,7(2022),3153–3168.
+Solarwindspeedpredictionviagraphattentionnetwork.SpaceWeather20,7 [79] YiyuanYang,ChaoliZhang,TianZhou,QingsongWen,andLiangSun.2023.
+(2022). DCdetector:DualAttentionContrastiveRepresentationLearningforTimeSeries
+
+[36] [61] AshishVaswani,NoamShazeer,NikiParmar,JakobUszkoreit,LlionJones, AnomalyDetection.InSIGKDD.3033–3045.
+AidanN.Gomez,LukaszKaiser,andIlliaPolosukhin.2017. AttentionisAll [80] YuanyuanYao,ShenjiaDai,YilinLi,LuChen,DimengLi,YunjunGao,andTianyi
+youNeed.InNeurIPS.5998–6008. Li.2024.ADemonstrationofTENDS:TimeSeriesManagementSystembased
+
+[37] [62] ChengsenWang,QiQi,JingyuWang,HaifengSun,ZiruiZhuang,JinmingWu, onModelSelection.Proc.VLDBEndow.17,12(2024),4357–4360.
+andJianxinLiao.2024.RethinkingthePowerofTimestampsforRobustTime [81] YuanyuanYao,HailiangJie,LuChen,TianyiLi,YunjunGao,andShitingWen.
+SeriesForecasting:AGlobal-LocalFusionPerspective.InNeurIPS. 2024.TSec:AnEfficientandEffectiveFrameworkforTimeSeriesClassification.
+
+[38] [63] ChengsenWang,ZiruiZhuang,QiQi,JingyuWang,XingyuWang,Haifeng InICDE.1394–1406.
+Sun,andJianxinLiao.2023. Driftdoesn’tMatter:DynamicDecomposition [82] YuanyuanYao,DimengLi,HailiangJie,LuChen,TianyiLi,JieChen,JiaqiWang,
+withDiffusionReconstructionforUnstableMultivariateTimeSeriesAnomaly FeifeiLi,andYunjunGao.2023. SimpleTS:AnEfficientandUniversalModel
+Detection.InNeurIPS.10758–10774. SelectionFrameworkforTimeSeriesForecasting. Proc.VLDBEndow.16,12
+
+[39] [64] HaoWang.2024.ImprovingNeuralNetworkGeneralizationonData-Limited (2023),3741–3753.
+RegressionwithDoubly-RobustBoosting.InAAAI.20821–20829. [83] PeterCYoung.1999.Nonstationarytimeseriesanalysisandforecasting.Progress
+
+[40] [65] HaoWang,ZhichaoChen,ZhaoranLiu,HaozheLi,DeguiYang,XinggaoLiu, inEnvironmentalScience1(1999),3–48.
+andHaoxuanLi.2024.EntireSpaceCounterfactualLearningforReliableContent [84] ChengqingYu,FeiWang,ZezhiShao,TangwenQian,ZhaoZhang,WeiWei,and
+Recommendations.IEEETrans.Autom.Sci.Eng.(2024),1–12. YongjunXu.2024. Ginar:Anend-to-endmultivariatetimeseriesforecasting
+
+[41] [66] HaoWang,ZhichaoChen,ZhaoranLiu,LichengPan,HuXu,YilinLiao,Haozhe modelsuitableforvariablemissing.InSIGKDD.3989–4000.
+Li,andXinggaoLiu.2024.SPOT-I:SimilarityPreservedOptimalTransportfor [85] ChengqingYu,FeiWang,ZezhiShao,TaoSun,LinWu,andYongjunXu.2023.
+IndustrialIoTDataImputation.IEEETransactionsonIndustrialInformatics(2024). DSformer:ADoubleSamplingTransformerforMultivariateTimeSeriesLong-
+
+[42] [67] HaoWang,XinggaoLiu,ZhaoranLiu,HaozheLi,YilinLiao,YuxinHuang,and termPrediction.InCIKM.3062–3072.
+ZhichaoChen.2024.LSPT-D:LocalSimilarityPreservedTransportforDirect [86] SergeyZagoruykoandNikosKomodakis.[n.d.].WideResidualNetworks.In
+IndustrialDataImputation.IEEETrans.Inf.ForensicsSecurity(2024). BMVC.87.1–87.12.
+
+[43] [68] HaoWang,ZhiyuWang,YunlongNiu,ZhaoranLiu,HaozheLi,YilinLiao,Yuxin [87] AilingZeng,MuxiChen,LeiZhang,andQiangXu.2023. Aretransformers
+Huang,andXinggaoLiu.2024.AnAccurateandInterpretableFrameworkfor effectivefortimeseriesforecasting?.InAAAI,Vol.37.11121–11128.
+TrustworthyProcessMonitoring.IEEETrans.Artif.Intell.5,5(2024),2241–2252. [88] YunhaoZhangandJunchiYan.2022.Crossformer:Transformerutilizingcross-
+
+[44] [69] ShiyuWang,HaixuWu,XiaomingShi,TenggeHu,HuakunLuo,LintaoMa, dimensiondependencyformultivariatetimeseriesforecasting.InICLR.
+JamesY.Zhang,andJunZhou.2024. TimeMixer:DecomposableMultiscale [89] WendongZheng,PutianZhao,GangChen,HuihuiZhou,andYonghongTian.
+MixingforTimeSeriesForecasting.InICLR. 2023. AHybridSpikingNeuronsEmbeddedLSTMNetworkforMultivariate
+
+[45] [70] YihangWang,YuyingQiu,PengChen,KaiZhao,YangShu,ZhongwenRao, TimeSeriesLearningUnderConcept-DriftEnvironment. IEEETrans.Knowl.
+LujiaPan,BinYang,andChenjuanGuo.2024.ROSE:RegisterAssistedGeneral DataEng.35,7(2023),6561–6574.
+TimeSeriesForecastingwithDecomposedFrequencyLearning.arXivpreprint [90] HaoyiZhou,ShanghangZhang,JieqiPeng,ShuaiZhang,JianxinLi,HuiXiong,
+arXiv:2405.17478(2024). andWancaiZhang.2021. Informer:Beyondefficienttransformerforlongse-
+
+[46] [71] HaixuWu,TenggeHu,YongLiu,HangZhou,JianminWang,andMingsheng quencetime-seriesforecasting.InAAAI,Vol.35.11106–11115.
+Long.2023.TimesNet:Temporal2D-VariationModelingforGeneralTimeSeries [91] XuanbingZhu,DunbinShen,HongyuWang,andYingguangHao.2024.FCNet:
+Analysis.InICLR. FullyComplexNetworkforTimeSeriesForecasting. IEEEInternetofThings
+Journal(2024).
+1195
+

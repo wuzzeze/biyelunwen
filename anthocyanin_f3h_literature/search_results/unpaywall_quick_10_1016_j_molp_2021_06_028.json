@@ -1,0 +1,152 @@
+{
+  "best_oa_location": {
+    "endpoint_id": null,
+    "evidence": "deprecated",
+    "host_type": "publisher",
+    "is_best": true,
+    "license": null,
+    "oa_date": "2021-07-01",
+    "pmh_id": null,
+    "repository_institution": null,
+    "updated": "deprecated",
+    "url": "http://www.cell.com/article/S167420522100263X/pdf",
+    "url_for_landing_page": "https://doi.org/10.1016/j.molp.2021.06.028",
+    "url_for_pdf": "http://www.cell.com/article/S167420522100263X/pdf",
+    "version": "publishedVersion"
+  },
+  "data_standard": 2,
+  "doi": "10.1016/j.molp.2021.06.028",
+  "doi_url": "https://doi.org/10.1016/j.molp.2021.06.028",
+  "first_oa_location": {
+    "endpoint_id": null,
+    "evidence": "deprecated",
+    "host_type": "publisher",
+    "is_best": true,
+    "license": null,
+    "oa_date": "2021-07-01",
+    "pmh_id": null,
+    "repository_institution": null,
+    "updated": "deprecated",
+    "url": "http://www.cell.com/article/S167420522100263X/pdf",
+    "url_for_landing_page": "https://doi.org/10.1016/j.molp.2021.06.028",
+    "url_for_pdf": "http://www.cell.com/article/S167420522100263X/pdf",
+    "version": "publishedVersion"
+  },
+  "genre": "journal-article",
+  "has_repository_copy": true,
+  "is_oa": true,
+  "is_paratext": false,
+  "journal_is_in_doaj": false,
+  "journal_is_oa": false,
+  "journal_issn_l": "1674-2052",
+  "journal_issns": "1674-2052,1752-9859,1752-9867",
+  "journal_name": "Molecular Plant",
+  "oa_locations": [
+    {
+      "endpoint_id": null,
+      "evidence": "deprecated",
+      "host_type": "publisher",
+      "is_best": true,
+      "license": null,
+      "oa_date": "2021-07-01",
+      "pmh_id": null,
+      "repository_institution": null,
+      "updated": "deprecated",
+      "url": "http://www.cell.com/article/S167420522100263X/pdf",
+      "url_for_landing_page": "https://doi.org/10.1016/j.molp.2021.06.028",
+      "url_for_pdf": "http://www.cell.com/article/S167420522100263X/pdf",
+      "version": "publishedVersion"
+    },
+    {
+      "endpoint_id": "c857046970ca96381cf",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "other-oa",
+      "oa_date": "2021-07-01",
+      "pmh_id": "oai:HAL:hal-03359133v1",
+      "repository_institution": "Centre National de la Recherche Scientifique",
+      "updated": "deprecated",
+      "url": "https://hal.science/hal-03359133",
+      "url_for_landing_page": "https://hal.science/hal-03359133",
+      "url_for_pdf": null,
+      "version": "submittedVersion"
+    },
+    {
+      "endpoint_id": "79eb578bc3d8954cc55",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "other-oa",
+      "oa_date": "2021-07-01",
+      "pmh_id": "oai:pure.atira.dk:openaire_cris_publications/26c702e9-1964-459b-83a9-e23eda0f98d5",
+      "repository_institution": "University of Copenhagen",
+      "updated": "deprecated",
+      "url": "https://researchprofiles.ku.dk/da/publications/26c702e9-1964-459b-83a9-e23eda0f98d5",
+      "url_for_landing_page": "https://researchprofiles.ku.dk/da/publications/26c702e9-1964-459b-83a9-e23eda0f98d5",
+      "url_for_pdf": null,
+      "version": "submittedVersion"
+    },
+    {
+      "endpoint_id": "tnbztsfgya9meny5xkrm",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "cc-by-nc-nd",
+      "oa_date": "2021-07-01",
+      "pmh_id": "oai:univoak.eu:islandora_120604",
+      "repository_institution": "Laboratoire des Sciences de l'Ingénieur, de l'Informatique et de l'Imagerie",
+      "updated": "deprecated",
+      "url": "https://univoak.eu/islandora/object/islandora%3A120604",
+      "url_for_landing_page": "https://univoak.eu/islandora/object/islandora%3A120604",
+      "url_for_pdf": null,
+      "version": "submittedVersion"
+    }
+  ],
+  "oa_locations_embargoed": [],
+  "oa_status": "bronze",
+  "published_date": "2021-07-01",
+  "publisher": "Elsevier BV",
+  "title": "Plant cytochrome P450 plasticity and evolution",
+  "updated": "2026-02-10T21:43:31Z",
+  "year": 2021,
+  "z_authors": [
+    {
+      "author_position": "first",
+      "is_corresponding": true,
+      "raw_affiliation_strings": [
+        "Plant Biochemistry Laboratory, Department of Plant and Environmental Science, University of Copenhagen, Copenhagen, Denmark; VILLUM Research Center for Plant Plasticity, University of Copenhagen, Copenhagen, Denmark. Electronic address: cich@plen.ku.dk",
+        "VILLUM Research Center for Plant Plasticity, University of Copenhagen, Copenhagen, Denmark",
+        "Plant Biochemistry Laboratory, Department of Plant and Environmental Science, University of Copenhagen, Copenhagen, Denmark"
+      ],
+      "raw_author_name": "Cecilie Cetti Hansen"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Department of Microbiology, Immunology and Biochemistry, University of Tennessee Health Science Center, Memphis, TN, USA"
+      ],
+      "raw_author_name": "David R. Nelson"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Plant Biochemistry Laboratory, Department of Plant and Environmental Science, University of Copenhagen, Copenhagen, Denmark; VILLUM Research Center for Plant Plasticity, University of Copenhagen, Copenhagen, Denmark",
+        "VILLUM Research Center for Plant Plasticity, University of Copenhagen, Copenhagen, Denmark",
+        "Plant Biochemistry Laboratory, Department of Plant and Environmental Science, University of Copenhagen, Copenhagen, Denmark"
+      ],
+      "raw_author_name": "Birger Lindberg Møller"
+    },
+    {
+      "author_position": "last",
+      "is_corresponding": true,
+      "raw_affiliation_strings": [
+        "Institute of Plant Molecular Biology, Centre National de la Recherche Scientifique (CNRS), University of Strasbourg, Strasbourg, France. Electronic address: werck@unistra.fr",
+        "Institute of Plant Molecular Biology, Centre National de la Recherche Scientifique (CNRS), University of Strasbourg, Strasbourg, France"
+      ],
+      "raw_author_name": "Daniele Werck-Reichhart"
+    }
+  ]
+}

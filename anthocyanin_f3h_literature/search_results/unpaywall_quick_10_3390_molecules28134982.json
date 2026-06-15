@@ -1,0 +1,155 @@
+{
+  "best_oa_location": {
+    "endpoint_id": null,
+    "evidence": "deprecated",
+    "host_type": "publisher",
+    "is_best": true,
+    "license": "cc-by",
+    "oa_date": "2023-06-25",
+    "pmh_id": null,
+    "repository_institution": null,
+    "updated": "deprecated",
+    "url": "https://www.mdpi.com/1420-3049/28/13/4982/pdf?version=1687684150",
+    "url_for_landing_page": "https://doi.org/10.3390/molecules28134982",
+    "url_for_pdf": "https://www.mdpi.com/1420-3049/28/13/4982/pdf?version=1687684150",
+    "version": "publishedVersion"
+  },
+  "data_standard": 2,
+  "doi": "10.3390/molecules28134982",
+  "doi_url": "https://doi.org/10.3390/molecules28134982",
+  "first_oa_location": {
+    "endpoint_id": null,
+    "evidence": "deprecated",
+    "host_type": "publisher",
+    "is_best": true,
+    "license": "cc-by",
+    "oa_date": "2023-06-25",
+    "pmh_id": null,
+    "repository_institution": null,
+    "updated": "deprecated",
+    "url": "https://www.mdpi.com/1420-3049/28/13/4982/pdf?version=1687684150",
+    "url_for_landing_page": "https://doi.org/10.3390/molecules28134982",
+    "url_for_pdf": "https://www.mdpi.com/1420-3049/28/13/4982/pdf?version=1687684150",
+    "version": "publishedVersion"
+  },
+  "genre": "journal-article",
+  "has_repository_copy": true,
+  "is_oa": true,
+  "is_paratext": false,
+  "journal_is_in_doaj": true,
+  "journal_is_oa": true,
+  "journal_issn_l": "1420-3049",
+  "journal_issns": "1420-3049,1433-1373",
+  "journal_name": "Molecules",
+  "oa_locations": [
+    {
+      "endpoint_id": null,
+      "evidence": "deprecated",
+      "host_type": "publisher",
+      "is_best": true,
+      "license": "cc-by",
+      "oa_date": "2023-06-25",
+      "pmh_id": null,
+      "repository_institution": null,
+      "updated": "deprecated",
+      "url": "https://www.mdpi.com/1420-3049/28/13/4982/pdf?version=1687684150",
+      "url_for_landing_page": "https://doi.org/10.3390/molecules28134982",
+      "url_for_pdf": "https://www.mdpi.com/1420-3049/28/13/4982/pdf?version=1687684150",
+      "version": "publishedVersion"
+    },
+    {
+      "endpoint_id": "ac9de7698155b820de7",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "cc-by",
+      "oa_date": "2023-06-25",
+      "pmh_id": "oai:pubmedcentral.nih.gov:10343696",
+      "repository_institution": "National Institutes of Health",
+      "updated": "deprecated",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10343696/pdf/molecules-28-04982.pdf",
+      "url_for_landing_page": "https://www.ncbi.nlm.nih.gov/pmc/articles/10343696",
+      "url_for_pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10343696/pdf/molecules-28-04982.pdf",
+      "version": "submittedVersion"
+    },
+    {
+      "endpoint_id": "8e556f4518885d9a235",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "cc-by-sa",
+      "oa_date": "2023-06-25",
+      "pmh_id": "oai:doaj.org/article:99b259874978490c9735983ec945ba7e",
+      "repository_institution": null,
+      "updated": "deprecated",
+      "url": "https://doaj.org/article/99b259874978490c9735983ec945ba7e",
+      "url_for_landing_page": "https://doaj.org/article/99b259874978490c9735983ec945ba7e",
+      "url_for_pdf": null,
+      "version": "submittedVersion"
+    },
+    {
+      "endpoint_id": "ee112f0a1ed552ed9a6",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "cc-by",
+      "oa_date": "2023-06-25",
+      "pmh_id": "oai:mdpi.com:/1420-3049/28/13/4982/",
+      "repository_institution": "Multidisciplinary Digital Publishing Institute (Switzerland)",
+      "updated": "deprecated",
+      "url": "https://dx.doi.org/10.3390/molecules28134982",
+      "url_for_landing_page": "https://dx.doi.org/10.3390/molecules28134982",
+      "url_for_pdf": null,
+      "version": "submittedVersion"
+    }
+  ],
+  "oa_locations_embargoed": [],
+  "oa_status": "gold",
+  "published_date": "2023-06-25",
+  "publisher": "MDPI AG",
+  "title": "A Review of Classification, Biosynthesis, Biological Activities and Potential Applications of Flavonoids",
+  "updated": "2026-05-06T13:23:02Z",
+  "year": 2023,
+  "z_authors": [
+    {
+      "author_position": "first",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "School of Horticulture and Landscape Architecture, Yangzhou University, Yangzhou 225009, China"
+      ],
+      "raw_author_name": "Shen Chen"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "Key Laboratory of Plant Resource Conservation and Germplasm Innovation in Mountainous Region (Ministry of Education), Institute of Agro-Bioengineering, Guizhou University, Guiyang 550025, China"
+      ],
+      "raw_author_name": "Xiaojing Wang"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "School of Horticulture and Landscape Architecture, Yangzhou University, Yangzhou 225009, China"
+      ],
+      "raw_author_name": "Yu Cheng"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "School of Horticulture and Landscape Architecture, Yangzhou University, Yangzhou 225009, China"
+      ],
+      "raw_author_name": "Hongsheng Gao"
+    },
+    {
+      "author_position": "last",
+      "is_corresponding": true,
+      "raw_affiliation_strings": [
+        "School of Horticulture and Landscape Architecture, Yangzhou University, Yangzhou 225009, China"
+      ],
+      "raw_author_name": "Xuehao Chen"
+    }
+  ]
+}

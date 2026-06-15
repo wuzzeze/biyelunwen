@@ -1,0 +1,1229 @@
+PDF Download
+3690624.3709325.pdf
+06 January 2026
+Total Citations: 20
+. Total Downloads: 1432
+.
+Latest updates: hps://dl.acm.org/doi/10.1145/3690624.3709325 .
+.
+Published: 20 July 2025
+.
+. .
+RESEARCH-ARTICLE .
+Citation in BibTeX format
+DUET: Dual Clustering Enhanced Multivariate Time Series Forecasting
+.
+.
+KDD '25: The 31st ACM SIGKDD
+Conference on Knowledge Discovery and
+XIANGFEI QIU, East China Normal University, Shanghai, China
+Data Mining
+. August 3 - 7, 2025
+XINGJIAN WU, East China Normal University, Shanghai, China
+Toronto ON, Canada
+. YAN LIN, Aalborg University, Aalborg, Nordjylland, Denmark . .
+Conference Sponsors:
+. SIGMOD
+CHENJUAN GUO, East China Normal University, Shanghai, China
+SIGKDD
+.
+JILIN HU, East China Normal University, Shanghai, China
+.
+BIN YANG, East China Normal University, Shanghai, China
+.
+.
+.
+Open Access Support provided by:
+.
+East China Normal University
+.
+Aalborg University
+.
+KDD '25: Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1 (July 2025)
+hps://doi.org/10.1145/3690624.3709325
+ISBN: 9798400712456
+.
+
+DUET: Dual Clustering Enhanced Multivariate Time
+Series Forecasting
+XiangfeiQiu XingjianWu YanLin
+EastChinaNormalUniversity1 EastChinaNormalUniversity1 AalborgUniversity
+Shanghai,China Shanghai,China Aalborg,Denmark
+xfqiu@stu.ecnu.edu.cn xjwu@stu.ecnu.edu.cn lyan@cs.aau.dk
+ChenjuanGuo JilinHu(cid:66) BinYang
+EastChinaNormalUniversity1 EastChinaNormalUniversity1,2 EastChinaNormalUniversity1
+Shanghai,China Shanghai,China Shanghai,China
+cjguo@dase.ecnu.edu.cn jlhu@dase.ecnu.edu.cn byang@dase.ecnu.edu.cn
+Abstract Keywords
+Multivariatetimeseriesforecastingiscrucialforvariousapplica- multivariatetimeseries;forecasting;dual-clustering
+tions,suchasfinancialinvestment,energymanagement,weather
+ACMReferenceFormat:
+forecasting,andtrafficoptimization.However,accurateforecasting XiangfeiQiu,XingjianWu,YanLin,ChenjuanGuo,JilinHu(cid:66),andBinYang.
+ischallengingduetotwomainfactors.First,real-worldtimeseries 2025. DUET:DualClusteringEnhancedMultivariateTimeSeriesFore-
+oftenshowheterogeneoustemporalpatternscausedbydistribution casting.InProceedingsofthe31stACMSIGKDDConferenceonKnowledgeDis-
+shiftsovertime.Second,correlationsamongchannelsarecomplex coveryandDataMiningV.1(KDD’25),August3–7,2025,Toronto,ON,Canada.
+andintertwined,makingithardtomodeltheinteractionsamong ACM,NewYork,NY,USA,12pages.https://doi.org/10.1145/3690624.3709325
+channelspreciselyandflexibly.
+Inthisstudy,weaddressthesechallengesbyproposingageneral 1 Introduction
+frameworkcalledDUET,whichintroducesDUalclusteringonthe
+temporalandchanneldimensionstoEnhancemultivariateTime
+1.4
+seriesforecasting.First,wedesignaTemporalClusteringModule
+1.2
+(TCM)thatclusterstimeseriesintofine-graineddistributionsto
+handleheterogeneoustemporalpatterns.Fordifferentdistribution 1.0
+clusters,wedesignvariouspatternextractorstocapturetheirin-
+0.8
+trinsictemporalpatterns,thusmodelingtheheterogeneity.Second,
+0.6
+weintroduceanovelChannel-Soft-Clusteringstrategyanddesign
+aChannelClusteringModule(CCM),whichcapturestherelation- 1992 09 27 1996 11 05 2000 12 14 2005 01 22 2009 03 02
+− − − − −t−ime − − − −
+shipsamongchannelsinthefrequencydomainthroughmetric
+learningandappliessparsificationtomitigatetheadverseeffects
+ofnoisychannels.Finally,DUETcombinesTCMandCCMtoin-
+corporateboththetemporalandchanneldimensions.Extensive
+experimentson25real-worlddatasetsfrom10applicationdomains,
+demonstratethestate-of-the-artperformanceofDUET.
+CCSConcepts
+•Computingmethodologies→Machinelearning.
+1SchoolofDataScience&Engineering.
+2EngineeringResearchCenterofBlockchainDataManagement,MinistryofEducation.
+Permissiontomakedigitalorhardcopiesofallorpartofthisworkforpersonalor
+classroomuseisgrantedwithoutfeeprovidedthatcopiesarenotmadeordistributed
+forprofitorcommercialadvantageandthatcopiesbearthisnoticeandthefullcitation
+onthefirstpage.Copyrightsforcomponentsofthisworkownedbyothersthanthe
+author(s)mustbehonored.Abstractingwithcreditispermitted.Tocopyotherwise,or
+republish,topostonserversortoredistributetolists,requirespriorspecificpermission
+and/orafee.Requestpermissionsfrompermissions@acm.org.
+KDD’25,Toronto,ON,Canada
+©2025Copyrightheldbytheowner/author(s).PublicationrightslicensedtoACM.
+ACMISBN979-8-4007-1245-6/25/08
+https://doi.org/10.1145/3690624.3709325
+eulav
+IntervalA IntervalB IntervalC
+0.4
+0.3
+0.2
+0.1
+0.0 0.6 0.8 1.0 1.2 1.4
+value
+ytilibaborp
+0.4
+0.3
+0.2
+0.1
+0.0 0.6 0.8 1.0 1.2 1.4
+value
+ytilibaborp
+0.4
+0.3
+0.2
+0.1
+0.0 0.6 0.8 1.0 1.2 1.4
+value
+ytilibaborp
+(a)Threeintervalsfromanon-stationarytimeseries
+(b)PA (c)PB (d)PC
+Figure1:ANon-stationarytimeserieswiththreeintervalsA,
+B,andC,exhibitingvaryingvaluedistributions(𝑃 𝐴 ≠𝑃 𝐵 ≠
+𝑃 𝐶)andtemporalpatterns.
+Multivariatetimeseriesisatypeoftimeseriesthatorganizes
+timestampschronologicallyandinvolvesmultiplechannels(a.k.a.,
+variables)ateachtimestamp[22,23,29,59,62,64].Inrecentyears,
+multivariate time series analysis has seen remarkable progress,
+withkeytaskssuchasanomalydetection[25,43,45,63,73,79],
+classification[6,81],andimputation[18,65–67],amongothers[24,
+28,80,82],gainingattention.Amongthese,multivariatetimeseries
+forecasting(MTSF)[9,27,70,84,85,89,91]standsoutasacritical
+andwidelystudiedtask.Ithasbeenextensivelyappliedindiverse
+domains,includingeconomics[30,57],traffic[11,17,32,74,75,77,
+78],energy[20,60,68],andAIOps[5,8,37,40,53],highlightingits
+importanceandimpact.
+1185
+
+KDD’25,August3–7,2025,Toronto,ON,Canada XiangfeiQiuetal.
+Channel-Independent (CI) Channel-Dependent (CD) ETTh1
+0.398
+ETTh2 Traffic
+0.334 0.393
+0.417
+0.350 0.409
+ETTm1 Solar
+Channel-Hard-Clustering (CHC) Channel-Soft-Clustering (CSC) (ours) 0.338 0.189
+0.436
+0.348 0.366 0.425 0.209
+0.358 0.229
+0.265 2.258
+0.256 0.3720.2400.181 1.937
+ETTm2 ILI
+0.247 0.326 0.169 1.616
+Figure2:Channelstrategies.Differentcolorsrepresentdif-
+0.229
+ferentchannels,withsquaresrepresentingfeaturesbefore
+0.280 0.157
+processingwithvariouschannelstrategies,andsquareswith Exchange Electricity
+roundedcornersrepresentingfeaturesafterprocessing. 0.218
+Weather
+DUET (ours) Pathformer (2024)
+BuildinganMTSFmethodtypicallyinvolvesmodelingcorrela- PDF (2024) FITS (2024)
+iTransformer (2024) TimeMixer (2024)
+tionsonthetemporalandchanneldimensions.However,real-world
+timeseriesoftenexhibitheterogeneoustemporalpatternscaused Figure3:PerformanceofDUET.Results(MSE)areaveraged
+by the shifting of distribution over time, a phenomenon called from all forecasting horizons. DUET outperforms strong
+TemporalDistributionShift(TDS)[4,15].Additionally,thecorre- baselinesin10commonlyuseddatasets.
+lationamongmultiplechannelsiscomplexandintertwined[56].
+Therefore,developingamethodthatcaneffectivelyextracthetero- Figure2illustratesthesethreestrategies.CIimposestheconstraint
+geneoustemporalpatternsandchanneldependenciesisessential ofusingthesamemodelacrossdifferentchannels.Whileitoffers
+yetchallenging.Specifically,achievingthesegoalsishinderedby robustness[52],itoverlookspotentialinteractionsamongchan-
+twomajorchallenges. nelsandcanbelimitedingeneralizabilityandcapacityforunseen
+First,heterogeneoustemporalpatternscausedbyTDSare channels[21,56].CD,ontheotherhand,considersallchannelssi-
+difficulttomodel.Inrealapplications,timeseriesthatdescribe multaneouslyandgeneratesjointrepresentationsfordecoding[88],
+unstablesystemsareeasilyinfluencedbyexternalfactors[51,83]. butmaybesusceptibletonoisefromirrelevantchannels,reducing
+Suchnon-stationarityoftimeseriesimpliesthedatadistribution themodel’srobustness.CHCpartitionsmultivariatetimeseriesinto
+changesovertime,aphenomenoncalledTDS[4,15,16].TDScauses disjointclustersthroughhardclustering,applyingCDmodeling
+timeseriestohavedifferenttemporalpatterns,formallyknown methodswithineachclusterandCImethodsamongclusters[44].
+asheterogeneityoftemporalpatterns[15,16,48,49].Forexample, However,thisapproachonlyconsidersrelationshipswithinthe
+Figure1(a)illustratesatimeseriesineconomics,whichshowsthe samecluster,limitingflexibilityandversatility.Inconclusion,there
+changeswiththeinternationalcircumstances.Wecanobservethat isyetanapproachtomodelthecomplexinteractionsamongchan-
+thethreeintervalsA,B,andCfollowdifferenttemporaldistribu- nelspreciselyandflexibly.
+tions,asevidencedbythevaluehistogramsshowninFigures1(b), Inthisstudy,weaddresstheabovetwochallengesbyproposing
+1(c),and1(d).Thisshiftindistributionalsocomeswithvarying ageneralframework,DUET,whichintroducesDUalclusteringon
+temporalpatterns.AsshowninFigure1(a),theblueintervalA thetemporalandchanneldimensionstoEnhancemultivariateTime
+showsadescendingtrend,thegreenintervalBshowsanincreasing seriesforecasting.First,tomodelheterogeneoustemporalpatterns
+trend,andtheyellowintervalCshowsasteeperdescendingtrend. causedbyTDS,wedesignaTemporalClusteringModule(TCM).
+Itiscrucialtoincorporatethesepatternsconsideringtheircommon Thismoduleclusterstimeseriesintofine-graineddistributions,al-
+presenceintimeseries.However,recentstudies[38,46,69,76] lowingustousevariouspatternextractorstocapturetheirintrinsic
+primarilyaddressheterogeneoustemporalpatternsinanimplicit temporalpatterns,therebymodelingtheheterogeneityoftemporal
+manner,whichultimatelyunderminespredictionaccuracy. patterns.Thismethodeffectivelyhandlesbothstationaryandnon-
+Second, complex channel interrelations are difficult to stationarydata,demonstratingstronggenerality.Second,toflexibly
+modelflexibly. ForanMTSFtask,itiscrucialtomodelthecorre- modelrelationshipsamongchannels,weproposeaChannelClus-
+lationsamongdifferentchannels,asthepredictiveaccuracyfora teringModule(CCM).Usingachannel-soft-clusteringstrategy,this
+particularchannelcanoftenbeenhancedbyleveraginginformation modulecapturesrelationshipsamongchannelsinthefrequency
+fromotherrelatedchannels.Forexample,inweatherforecasting, domainthroughmetriclearningandappliessparsification.This
+temperaturepredictionscanbeimprovedbyincorporatingdataon approach enables each channel to focus on those beneficial for
+humidity,windspeed,andpressure,asthesefactorsareinterrelated downstreampredictiontasks,whilemitigatingtheimpactofnoisy
+andprovideamorecomprehensiveviewofweatherconditions. orirrelevantchannels,therebyachievingeffectivechannelsoftclus-
+Researchershaveexploredvariousstrategiestomanagemultiple tering.Finally,theFusionModule(FM),basedonamaskedattention
+channels,including1)treatingeachchannelindependently[46, mechanism,efficientlycombinesthetemporalfeaturesextracted
+52](Channel-Independent,CI),2)assumingeachchannelcorrelates bytheTCMwiththechannelmaskmatrixgeneratedbytheCCM.
+withallotherchannels[88](Channel-Dependent,CD),and3)group- ExperimentalresultsshowthattheproposedDUETachievesSOTA
+ingchannelsintoclusters[44](Channel-Hard-Clustering,CHC). performanceonreal-worldforecastingdatasets—seeFigure3.
+1186
+
+DUET:DualClusteringEnhancedMultivariateTime
+SeriesForecasting KDD’25,August3–7,2025,Toronto,ON,Canada
+Ourcontributionsaresummarizedasfollows. tryingtomitigatethispolarizationeffectandimprovepredictive
+• ToaddressMTSF,weproposeageneralframeworkcalledDUET. capabilities.Specifically,DGCformerdesignsagraphclustering
+Itlearnsanaccurateandadaptiveforecastingmodelthrough module to assign channels with significant similarities into the
+dualclusteringonbothtemporalandchanneldimensions. samecluster,utilizingtheCDstrategyinsideeachclusterandthe
+• WedesigntheTCMthatclusterstimeseriesintofine-grained CIstrategyacrossthem.ThisapproachadoptstheCHCstrategy,
+distributions.Variouspatternextractorsarethendesignedfor focusingsolelyonchannelcorrelationswithinthesamecluster.As
+differentdistributionclusterstocapturetheiruniquetemporal aresult,thismethodsuffersfromthelimitationsofrigidlyadhering
+patterns,modelingtheheterogeneityoftemporalpatterns. tochannel-similarityrulesdefinedbyhumanexperience.
+• We design the CCM that flexibly captures the relationships Differentfromtheabovemethods,weadoptaChannel-Soft-
+amongchannelsinthefrequencydomainthroughmetriclearn- Clustering(CSC)strategyanddeviseafullyadaptivesparsitymod-
+ingandappliessparsification. uletodynamicallybuildgroupforeachchannel,whichisamore
+• Weconductextensiveexperimentson25datasets.Theresults comprehensivedesigncoveringtheCHCstrategy.
+showthatDUEToutperformsstate-of-the-artbaselines.Addi-
+3 Preliminaries
+tionally,alldatasetsandcodeareavaliableathttps://github.com/
+decisionintelligence/DUET. 3.1 Definitions
+Definition3.1(Timeseries). Atimeseries𝑋 ∈R𝑁×𝑇 isatime-
+2 RelatedWorks
+orientedsequenceofN-dimensionaltimepoints,where𝑇 isthe
+2.1 TemporalDistributionShiftinMTSF numberoftimestamps,and𝑁 isthenumberofchannels.If𝑁 =1,
+TimeseriesforecastingsuffersfromTemporalDistributionShift
+atimeseriesiscalledunivariate,andmultivariateif𝑁 >1.
+(TDS),asthedistributionofreal-worldserieschangesovertime[1,
+Forconvenience,weseparatedimensionswithcommas.Specifi-
+13,41].Inrecentyears,variousmethodshavebeenproposedto cally,wedenote𝑋
+𝑖,𝑗
+∈Rasthe𝑖-thchannelatthe𝑗-thtimestamp,
+a
+p
+d
+e
+d
+r
+r
+s
+e
+p
+s
+e
+s
+c
+t
+t
+h
+iv
+is
+e
+i
+.
+s
+D
+su
+A
+e
+I
+.
+N
+So
+[5
+m
+4
+e
+]a
+w
+d
+o
+a
+r
+p
+k
+t
+s
+iv
+t
+e
+a
+l
+c
+y
+k
+n
+le
+or
+T
+m
+D
+a
+S
+li
+f
+z
+r
+e
+o
+s
+m
+th
+a
+e
+n
+se
+o
+r
+r
+ie
+m
+s
+a
+w
+li
+it
+z
+h
+at
+n
+i
+o
+o
+n
+n
+-
+𝑋 𝑛,: ∈ R𝑇 asthetimeseriesof𝑛-thchannel,where𝑛 =1,···,𝑁.
+Wealsointroducesomedefinitionsusedinourmethodology:
+linearneuralnetworks.RevIN[33]utilizesinstancenormalization
+oninputandoutputsequencesbynormalizingtheinputsequences Definition3.2(TemporalDistributionShift[15]). Givenatime
+andthendenormalizingthemodeloutputsequences.Dish-TS[16] seriesX ∈R𝑁×𝐿 ,byslidingthewindow,wegetasetoftimeseries
+identifiesintra-andinter-spacedistributionshiftsintimeseriesand withthelengthof𝑇,denotedas D = {X𝑛,𝑖:𝑖+𝑇|𝑛 ∈ [1,𝑁]&𝑖 ∈
+mitigatestheseissuesbylearningdistributioncoefficients.Non- [1,𝐿−𝑇]},whereeachX𝑛,𝑖:𝑖+𝑇 equalstosuch𝑋 𝑛,:.Then,temporal
+stationaryTransformer[47]presentsde-stationaryattentionthat distributionshiftisreferredtothecasethatD canbeclustered
+incorporatesnon-stationaryfactorsinself-attention,significantly into 𝐾 sets, i.e., D = (cid:208) 𝑖 𝐾 =1 D𝑖, where each D𝑖 denotes the set
+improvingtransformer-basedmodels.SomeworksaddressTDS withdatadistribution𝑃 D𝑖 (𝑥),where𝑃 D𝑖 (𝑥)≠𝑃 D𝑗 (𝑥),∀𝑖 ≠ 𝑗and
+fromadistributionperspective.DDG-DA[35]predictsevolving 1≤𝑖,𝑗 ≤𝑘.
+datadistributioninadomainadaptationfashion.AdaRNN[15]
+proposesanadaptiveRNNtoalleviatetheimpactofnon-stationary 3.2 ProblemStatement
+factorsbycharacterizingandmatchingdistributions.Otherworks MultivariateTimeSeriesForecastingaimstopredictthenext𝐹
+addressTDSfromatime-varyingmodelparametersperspec- futuretimestamps,formulatedas𝑌 =⟨𝑋 :,𝑇+1 ,···,𝑋 :,𝑇+𝐹⟩ ∈R𝑁×𝐹
+v
+ti
+a
+v
+r
+e
+ia
+.
+b
+T
+le
+ri
+-
+f
+s
+o
+p
+r
+e
+m
+ci
+e
+fi
+r
+c
+[
+m
+10
+o
+]
+d
+p
+e
+r
+l
+o
+p
+p
+a
+o
+r
+s
+a
+e
+m
+s
+e
+a
+te
+l
+r
+ig
+s,
+h
+m
+t-w
+ak
+e
+i
+i
+n
+g
+g
+ht
+it
+a
+p
+p
+o
+p
+s
+r
+s
+o
+ib
+a
+l
+c
+e
+h
+to
+to
+c
+e
+a
+n
+p
+a
+tu
+b
+r
+le
+e
+basedonthehistoricaltimeseries𝑋 = ⟨𝑋 :,1 ,···,𝑋 :,𝑇⟩ ∈ R𝑁×𝑇
+with𝑁 channelsand𝑇 timestamps.
+distincttemporalpatternsfromdifferentvariables.ST-WA[11]use
+distinctsetsofmodelparametersfordifferenttimeperiod.
+4 Methodology
+Despitetheeffectivenessofexistingmethods,ourworkexplicitly
+modelsheterogeneoustemporalpatternsseparatelyunderdifferent 4.1 StructureOverview
+distributions,whichcanfurtherimprovetheperformance. Figure4showsthearchitectureofDUET,whichadoptsadualclus-
+teringonbothtemporalandchanneldimensions,simultaneously
+2.2 ChannelStrategiesinMTSF
+miningintrinsictemporalpatternsanddynamicchannelcorrela-
+ItisessentialtoconsiderthecorrelationsamongchannelsinMTSF. tions. Specifically, we first use the Instance Norm [33] to unify
+MostexistingmethodsadopteitheraChannel-Independent(CI)or thedistributionoftrainingandtestingdata.Then,theTemporal
+Channel-Dependent(CD)strategytoutilizethespectrumofinfor- ClusteringModule(TCM)utilizesaspeciallydesignedDistribution
+mationinchannels.CIstrategyapproaches[12,38,52,76]share Router(Figure5a)tocapturethepotentiallatentdistributionsof
+thesameweightsacrossallchannelsandmakeforecastsindepen- eachtimeseries𝑋 𝑛,: ∈R𝑇 inachannel-independentway,andthen
+dently.Conversely,CDstrategyapproaches[7,10,26,42,46,88] clusterstimeserieswithsimilarlatentdistributionsbyassigning
+considerallchannelssimultaneouslyandgeneratesjointrepresen- themtothesamegroupofLinear-basedPatternExtractors(Fig-
+tationsfordecoding.TheCIstrategyischaracterizedbylowmodel ure5b).Inthisway,wecanmitigatetheissuethatsinglestructure
+capacitybuthighrobustness,whereastheCDstrategyexhibits cannotfullyextracttemporalfeaturesduetoheterogeneityoftem-
+theoppositecharacteristics.DGCformer[44]proposesrelatively poralpatterns,evenwithmillionsofparameters.Meanwhile,the
+balancedchannelstrategiescalledChannel-Hard-Clustering(CHC), ChannelClusteringModule(CCM)capturesthecorrelationsamong
+1187
+
+KDD’25,August3–7,2025,Toronto,ON,Canada XiangfeiQiuetal.
+weight Aggregator Predictor Channel Mask Matrix
+Linear-based Pattern Extractor Cluster Reparameterization
+M Fusion Module
+3 Probabilistic Matrix
+1 2 ...
+Normalization
+Linear-based
+Pattern Extractor Temporal Channel Frequency Space
+Clustering Module Clustering Module Distance Matrix
+Learnable Distance Metric
+Latent Distribution Selection (TopK)
+... Instance Norm
+Distribution Router
+rFFT
+noitacfiisrapS
+gninraeL
+cirteM
+Figure4:ThearchitectureofDUET.TemporalClusteringModuleclusterstimeseriesintofine-graineddistribution.Fordifferent
+distributionclusters,variouspatternextractorsaredesignedtocapturetheirintrinsictemporalpatterns.ChannelClustering
+ModuleflexiblycapturestherelationshipsamongchannelsinthefrequencydomainspacethroughMetricLearningandapplies
+Sparsification.FusionModulecombinesthetemporalfeaturesandthechannelmaskmatrix.
+channelsinthefrequencyspaceinachannelsoftclusteringway. latentdistributionsofthecurrenttimeseriesanddeterminethe
+Byleveraginganadaptivemetriclearningtechniqueandapplying correspondingLinear-basedPatternExtractor.Boththerouting
+sparsification,theCCMoutputsalearnedchannel-maskmatrix, andextractingprocessesareconductedinachannel-independent
+soeachchannelcanfocusonthosebeneficialfordownstreampre- way,focusingonclusteringunivariatetimeseries𝑋 𝑛,: ∈R𝑇 based
+dictionandisolatetheadverseeffectsofirrelevantchannelsina ontheirdistributionsandfullyextractingtheirtemporalpatterns.
+sparseconnectionway.Finally,theFusionModule(FM),basedon DistributionRouter:InspiredbyVAE[34],wefirstdesigntwo
+amaskedattentionmechanism(Figure5d),effectivelycombines fullyconnectedlayer-basedencoderstoadaptivelycapture𝑀can-
+thetemporalfeaturesextractedbytheTCMandthechannel-mask didatelatentdistributionsforeachtimeseries𝑋 𝑛,: ∈R𝑇 (seeFig-
+matrixgeneratedbytheCCM.Alinearpredictoristhenusedto ure5a),where𝑀denotesthesizeoftheLinear-basedPatternEx-
+forecastthefuturevaluesattheendofourframework. tractorCluster.Empirically,weassumeeachtimeseriesfollows
+Accordingtotheabove-mentioneddescription,theprocessof alatentnormaldistributionandtheprocesscanbeformulatedas
+DUETcanbeformulatedasfollows: follows.
+𝜇 𝜇
+𝑋norm=𝐼𝑛𝑠𝑡𝑎𝑛𝑐𝑒𝑁𝑜𝑟𝑚(𝑋) (1) Encoder𝜇(𝑋 𝑛,: )=ReLU(𝑋 𝑛,: ·𝑊
+0
+)·𝑊
+1
+(5)
+𝑋temp=𝑇𝐶𝑀(𝑋norm) (2) Encoder𝜎(𝑋 𝑛,: )=ReLU(𝑋 𝑛,: ·𝑊 0 𝜎 )·𝑊 1 𝜎, (6)
+M =𝐶𝐶𝑀(𝑋norm) (3) where𝑊 𝜇 ,𝑊𝜎 ∈ R𝑇×𝑑 0,𝑊 𝜇 ,𝑊𝜎 ∈ R𝑑 0 ×𝑀 .Then,weutilizethe
+0 0 1 1
+𝑋mix=𝐹𝑀(𝑋temp, M), 𝑌ˆ =𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑜𝑟(𝑋mix), (4)
+NoisyGatingtechnique[58]tochoose𝑘mostpossibledistributions
+which𝑋 𝑛,:potentiallybelongstoandcalculatethecorresponding
+where𝑋temp,𝑋mix ∈R𝑁×𝑑,M ∈R𝑁×𝑁 .Steps2and3canbecom- weights.Wecanobservethatthereparameterizationtrickused
+putedsimultaneouslyforhigherefficiency.Below,wewillintroduce tomeasurenormaldistributionssharessimilaritieswiththenoise
+thedetailsofeachmoduleinourframework. additiontechniqueinNoisyGating,soweelegantlycombinethem
+inaunifiedform:
+4.2 TemporalClusteringModule(TCM) 𝑍 𝑛 =Encoder𝜇(𝑋 𝑛,: )+𝜖⊙Softplus(Encoder𝜎(𝑋 𝑛,: )) (7)
+To model heterogeneous temporal patterns caused by TDS, we 𝐻(𝑋 𝑛,: )=𝑊𝐻 ·𝑍 𝑛 , (8)
+designaLinear-basedPatternExtractorCluster,whereeachLinear-
+basedPatternExtractorextractstemporalfeaturesfortimeseries where𝐻(𝑋 𝑛,: ),𝜖 ∈R𝑀,𝜖 𝑖 ∼N(0,1),𝑊𝐻 ∈R𝑀×𝑀 .Theintroduc-
+thathasthesamelatentdistribution.Weadoptalinearmodelas tionof𝜖notonlyfacilitatesresamplingfromanormaldistribution
+thebasicstructurebecauseithasbeenproventoefficientlyextract butalsostabilizesthetrainingprocessofNoisyGating.Theactiva-
+temporalinformation[38,39,69,76,87],whichalsohelpstokeep tionfunctionSoftplushelpskeepthevariancetobepositive.𝐻(𝑋 𝑛,: )
+theclusterlightweight.Moreover,wedesignasimpleyeteffective denotestheprojectedweightsofdistributions.Wedemonstratethe
+DistributionRouter—seeFigure5a,whichcanextractthepotential computational equivalence to the original Noisy Gating [58] in
+1188
+
+DUET:DualClusteringEnhancedMultivariateTime
+SeriesForecasting KDD’25,August3–7,2025,Toronto,ON,Canada
+gnituoR
+Routing Weights Routing Distribution
+Generation Selection
+...
+... ...
+Linear Linear
+Relu Relu
+Linear Linear
+noitaziretcarahC
+noitubirtsiD
+Distance between and :
+Temporal Feature
+Linear Linear
+Seasonal Trend
+Comp Comp
+Series Decomp
+A point in the high-dimensional frequency space
+(a)DistributionRouter (b)LinearPatternExtractor
+noitazilausiV
+D2
+LayerNorm
+Feed-forward
+LayerNorm
+Masked
+Multivariate Attention
+Q K V
+Temporal Chanel Mask
+Feature Matrix
+(c)LearnableDistanceMetric (d)FusionModule
+Figure5:(a)ThestructureoftheDistributionRouter,whichconsistsofDistributionCharacterizationandRouting.(b)The
+structureoftheLinear-basedPatternExtractor,whichdecomposestheseriesintoseasonalandtrendparts,separatelyextracts
+temporalfeatureswithlinearmodelsandreadsthem.(c)TheLearnableDistanceMetricistocapturetherelationshipsamong
+channels.(d)TheFusionModuleistocombinethetemporalfeaturesandthechannelmaskmatrix.
+AppendixA.2.Subsequently,weselect𝑘 (𝑘 ≤ 𝑀)mostpossible Aggregator:Aftertheselected𝑘Linear-basedPatternExtractors
+latentdistributionsandcalculatetheweights: outputthecorrespondingfeatures,theAggregatorgathersthetem-
+poralfeaturesbasedonthepreviouslycalculatedweightedgates:
+KeepTopK(𝐻(𝑋
+𝐺
+𝑛,
+(
+: )
+𝑋
+,
+𝑛
+𝑘
+,
+)
+: )
+𝑖
+=
+=
+S (cid:40) o
+𝐻
+ft
+(
+m
+𝑋
+a
+𝑛
+x
+,:
+(
+)𝑖
+Kee
+i
+p
+f
+T
+𝑖
+o
+∈
+pK
+A
+(
+r
+𝐻
+gT
+(𝑋
+op
+𝑛
+k
+,:
+(
+)
+𝐻
+,𝑘
+(
+)
+𝑋
+)
+𝑛,: )) ,
+(9) 𝑋 𝑛 te ,: mp = ∑︁
+𝑖=
+𝑘
+1
+𝐺(𝑋 𝑛,: )𝑖 ·𝑋 𝑛 te ,: mp𝑖 , (14)
+−∞ otherwise where𝐺(𝑋 𝑛,: )𝑖 represents the weights of the𝑖-th Linear-based
+(10) PatternExtractor,and𝑋 𝑛 te ,: mp ∈R𝑑 representsthetemporalpatterns
+of𝑋 𝑛,:extractedbytheLinear-basedPatternExtractorCluster.After
+where𝐺(𝑋 𝑛,: ) ∈ R𝑘 denotestheprobabilitiesofeachcandidate obtainingtemporalfeaturesofeach𝑋 𝑛,:(𝑛=1,···,𝑁)inachannel-
+distributions.Fromtheperspectiveofclustering,univariatetime independentway,theyarefinallygatheredinto𝑋temp ∈R𝑁×𝑑 .
+series𝑋
+𝑛,:
+∈R𝑇,𝑛=1,···,𝑁 belongingtothesame𝑘mostpossi-
+4.3 ChannelClusteringModule(CCM)
+blelatentdistributionstendtobeprocessedbythesamegroupof
+𝑘Linear-basedPatternExtractors.
+Tomitigatetheadverseeffectscausedbyimproperconsiderationof
+Linear-basedPatternExtractor:Theabove-mentioneddistri- cross-channelrelationshipsduringprediction,wedeviseanefficient
+bution router determines the latent distributions. Then, 𝑋 𝑛,: is metriclearningmethodtosoftlyclusterchannelsinthefrequency
+passedtocorresponding𝑘selectedLinear-basedPatternExtractors
+space,andgenerateacorrespondinglearnedchannel-maskmatrix
+fortemporalfeatureextraction.Forthe𝑖-thLinear-basedPattern
+toachievesparseconnections.
+Extractor—seeFigure5b,wefirstusethemovingaveragetechnique Learnable Distance Metric. To fully utilize the cross-channel
+todecompose𝑋 𝑛,:intoseasonalandtrendparts[72,87],thensepa- enhancementinprediction,wemanagetoleveragemoreuseful
+ratelyextractfeaturesandfinallyfusethemtobettercapturethe informationbymodelingthecorrelationsamongchannelsinthe
+patternsoftimeseriesfromthesamedistribution: perspectiveoffrequencymetricspace.Theoretically,the“frequency
+space”describesfunctionsunderthefourierbasis,andtheircoordi-
+𝑋 𝑛 𝑡 ,: =AvgPool(padding(𝑋 𝑛,: )) (11) natescomefromFourierTransformbycomputingintegralsin𝐿2
+𝑋 𝑛 𝑠 ,: =𝑋 𝑛,: −𝑋 𝑛 𝑡 ,: (12) a sp t a th ce e ( 𝑛 s - e t e h A ch p a p n e n n e d l i , x 𝑋 A 𝑛, . : 3) ∈ .S R p 𝑇 e , c w ifi e ca fi l r ly st ,g u i s v e e r n ea a l d F i a s s c t re F t o e u t r i i m er e T se ra ri n e s s -
+𝑋 𝑛 te ,: mp𝑖 =𝑋 𝑛 𝑡 ,: ·𝑊 𝑡 𝑖 +𝑋 𝑛 𝑠 ,: ·𝑊 𝑠 𝑖, (13) form(rFFT[3])toprojectitintoafinite 𝑇 2 -dimensionfrequency
+𝑇
+spacewiththesame Fourierbasis(incomplexform).Then,we
+2
+where𝑋 𝑛 𝑡 ,: ,𝑋 𝑛 𝑠 ,: ∈R𝑇 arethedecomposedtrendandseasonalparts, n
+n
+e
+e
+e
+l
+d
+re
+t
+l
+o
+at
+fi
+io
+n
+n
+d
+s
+a
+in
+pr
+t
+o
+h
+p
+e
+e
+f
+r
+re
+d
+q
+is
+u
+t
+e
+a
+n
+n
+c
+c
+y
+em
+sp
+e
+a
+t
+c
+r
+e
+ic
+.
+thatpreciselyevaluateschan-
+𝑊 𝑡 𝑖,𝑊 𝑠 𝑖 ∈R𝑇×𝑑 arethelearnableparametersinlineartransforma- Weproposesuchadistancemetricthatpreciselyevaluateschan-
+tions.𝑋 𝑛 te ,: mp𝑖 ∈ R𝑑 isthetemporalfeaturegeneratedbythe𝑖-th nelrelationsinthefrequencyspaceandmakeeachchannelobtain
+extractor,where𝑑isthehiddendimension. maximumneighbourgaininthepredictiontask.Specifically,we
+1189
+
+KDD’25,August3–7,2025,Toronto,ON,Canada XiangfeiQiuetal.
+takethenorm(oramplitude)toobtain𝑋 𝑛 ch ,: an ∈ R𝑇 2 andadopta Feed-Forwardlayer[14]empowerstheFMtocapturecomplexfea-
+learnableMahalanobisdistancemetric[19]toadaptivelydiscover tures.Theirsynergisticoperationoptimizestherepresentational
+theinterrelationshipsamongchannels: capacityandtrainingefficiencyoftheFusionModule.
+𝑑(𝑋 𝑖,: ,𝑋 𝑗,: )=(𝑋 𝑖 c , h : an−𝑋 𝑗 c , h : an) 𝑇 ·𝑄·(𝑋 𝑖 c , h : an−𝑋 𝑗 c , h : an) (15) wh F ic in h a i l s ly f , o w rm e u ad la o t p e t d a as lin fo e l a l r ow pr s o . jectiontopredictthefuturevalues,
+𝑋 𝑖 c , h : an=norm(rFFT(𝑋 𝑖,: )), 𝑋 𝑗 c , h : an=norm(rFFT(𝑋 𝑗,: )), (16) 𝑌ˆ =𝑋mix·𝑊𝑂, (22)
+where𝑄 ∈ R𝑇 2 ×𝑇 2 isalearnablesemi-positivedefinitematrix.It
+canbepracticallyconstructedby𝑄 = 𝐴𝑇 ·𝐴,where𝐴isalsoa where𝑊𝑂 ∈R𝑑×𝐹 ,𝑌ˆ ∈R𝑁×𝐹 .
+learnablematrix.Thisprocessintroducesamoregeneralandlight-
+weightmethodfromtheperspectiveofmetricspaceandadaptively
+5 Experiments
+exploresadistancemetrictomeasurethechannelcorrelationsfor
+betterpredictionaccuracy. 5.1 ExperimentalSettings
+Normalization.Withthelearnablechanneldistancemetric,we 5.1.1 Datasets. Weuse25real-worlddatasetsfrom10different
+firstcomputetherelationshipmatrixofchannelsandnormalizeit domainsintimeseriesforecastingbenchmark(TFB)[56]tocom-
+totherangeof[0,1]: prehensivelyevaluatetheperformanceofDUET,moredetailsof
+𝐷 𝑖𝑗 =𝑑(𝑋 𝑖,: ,𝑋 𝑗,: ) (17) thebenchmarkdatasetsareincludedinTable1.Duetospacecon-
+straints,wereporttheresultson10well-acknowledgedforecasting
+𝐶 𝑖𝑗 = (cid:40) 𝐷 1 𝑖𝑗 if𝑖 ≠ 𝑗 , 𝑃 𝑖𝑗 = (cid:40) ma 𝐶 x 𝑖 𝑗 𝑗 ( · 𝐶 𝛾 𝑖𝑗) if𝑖 ≠ 𝑗 , (18) datasetswhichincludeETT(ETTh1,ETTh2,ETTm1,ETTm2),Ex-
+0 if𝑖 = 𝑗 1 if𝑖 = 𝑗 change,Weather,Electricity,ILI,Traffic,andSolarinthemaintext.
+Theresultsfortheremaining15datasetsareavailableinourcode
+where𝐷,𝐶,𝑃 ∈R𝑁×𝑁 aredistance,relationship,andprobability repositoryathttps://github.com/decisionintelligence/DUET.
+matrices,𝛾 ∈ (0,1)isadiscountfactortoavoidtheabsoluteconnec-
+tion.Aboveprocessesprobabilizetherelationshipsamongchannels, 5.1.2 Baselines. Wechoosethelateststate-of-the-artmodelsto
+where𝑃 𝑖𝑗 representstheprobabilitythatchannel 𝑗 isusefulfor serveasbaselines,includingCNN-basedmodels(TimesNet[71]),
+channel𝑖inthepredictiontask. MLP-basedmodels(FITS[76],TimeMixer[69],andDLinear[87]),
+Reparameterization.Sinceourgoalistofilterouttheadverse andTransformer-basedmodels(PDF[12],iTransformer[90],Path-
+effectsofirrelevantchannelsandretainthebeneficialeffectsof former[7],PatchTST[52],Crossformer[88],andNon-stationary
+relevant channels, we further perform Bernoulli resampling on Transformer(Stationary)[47]).
+the probability matrix to obtain a binary channel mask matrix
+M ∈R𝑁×𝑁 ,whereM𝑖𝑗 ≈Bernoulli(𝑃 𝑖𝑗).Higherprobability𝑃 𝑖𝑗 5.1.3 ImplementationDetails. Tokeepconsistentwithprevious
+resultsinM𝑖𝑗closerto1,indicatingarelationshipbetweenchannel works,weadoptMeanSquaredError(mse)andMeanAbsolute
+𝑖 andchannel 𝑗.Since𝑃 𝑖𝑗 containslearnableparameters,weuse Error(mae)asevaluationmetrics.Weconsiderfourforecasting
+theGumbelSoftmaxreparameterizationtrick[31]duringBernoulli
+horizon𝐹:24,36,48,and60forFredMd,NASDAQ,NYSE,NN5,
+resamplingtoensurethepropagationofgradients. ILI,Covid-19,andWike2000,andweuseanotherfourforecasting
+horizon,96,192,336,and720,forallotherdatasetswhichhave
+4.4 FusionModule(FM) longerlengths.Sincethesizeofthelook-backwindowcanaffectthe
+performanceofdifferentmodels,wechoosethelook-backwindow
+Throughthedualclusteringonbothtemporalandchanneldimen-
+sions,ourframeworkextractsthetemporalfeature𝑋temp ∈R𝑁×𝑑 sizein36and104forFredMd,NASDAQ,NYSE,NN5,ILI,Covid-19,
+and a channel mask matrix M ∈ R𝑁×𝑁 for each time series andWike2000,and96,336,and512forallotherdatasetsandreport
+𝑋 ∈R𝑁×𝑇 .Subsequently,weutilizeamaskedattentionmechanism eachmethod’sbestresultsforfaircomparisons.
+WeutilizetheTFBcoderepositoryforunifiedevaluation,with
+tofurtherfusethem.Thisprocesscanbeformalizedasfollows.
+allbaselineresultsalsoderivedfromTFB.Followingthesettings
+𝑄 =𝑋temp·𝑊𝑄, 𝐾 =𝑋temp·𝑊𝐾, 𝑉 =𝑋temp·𝑊𝑉 (19) inTFB[56]andFoundTS[36],wedonotapplythe“DropLast”
+𝑄·𝐾𝑇 tricktoensureafaircomparison.AllexperimentsofDUETare
+MaskedScores= √ ⊙M+(1−M)⊙(−∞) (20) conductedusingPyTorch[55]inPython3.8andexecutedonan
+𝑑
+NVIDIATesla-A800GPU.ThetrainingprocessisguidedbytheL1
+𝑋mix=Softmax(MaskedScores)·𝑉, (21) lossfunctionandemploystheADAMoptimizer.Theinitialbatch
+where𝑊𝑄,𝑊𝐾,𝑊𝑉 ∈R𝑑×𝑑
+areprojectionmatricesintheatten-
+sizeissetto64,withtheflexibilitytohalveit(downtoaminimum
+tionblock,MaskedScores ∈ R𝑁×𝑁 istheattentionscorematrix, of8)incaseofanOut-Of-Memory(OOM)issue.
+𝑋mix ∈ R𝑁×𝑑 is the fused feature. With the application of the
+5.2 MainResults
+maskedattentionmechanism[61],theFusionModuleeffectively
+fusesthetemporalfeaturesextractedbyTCMbasedonthesparse ComprehensiveforecastingresultsarelistedinTable3withthe
+correlationscapturedbyCCM.WealsoadoptLayerNorm,Feed- best inbold andthe second underlined. We have the following
+Forwardandskip-connectionintheFusionModule(FM)likea observations:
+classictransformerblock.Specifically,LayerNorm[2]andSkip- 1) Compared with forecasters of different structures, DUET
+Connection[86]ensureFM’sstabilityandrobustness,whilethe achievesanexcellentpredictiveperformance.Fromtheperspective
+1190
+
+DUET:DualClusteringEnhancedMultivariateTime
+SeriesForecasting KDD’25,August3–7,2025,Toronto,ON,Canada
+Table1:Statisticsofmultivariatedatasets.
+Dataset Domain Frequency Lengths Dim Split Description
+METR-LA Traffic 5mins 34,272 207 7:1:2 TrafficspeeddatasetcollectedfromloopdetectorsintheLACountyroadnetwork
+PEMS-BAY Traffic 5mins 52,116 325 7:1:2 TrafficspeeddatasetcollectedfromtheCalTransPeMS
+PEMS04 Traffic 5mins 16,992 307 6:2:2 TrafficflowtimeseriescollectedfromtheCalTransPeMS
+PEMS08 Traffic 5mins 17,856 170 6:2:2 TrafficflowtimeseriescollectedfromtheCalTransPeMS
+Traffic Traffic 1hour 17,544 862 7:1:2 Roadoccupancyratesmeasuredby862sensorsonSanFranciscoBayareafreeways
+ETTh1 Electricity 1hour 14,400 7 6:2:2 Powertransformer1,comprisingsevenindicatorssuchasoiltemperatureandusefulload
+ETTh2 Electricity 1hour 14,400 7 6:2:2 Powertransformer2,comprisingsevenindicatorssuchasoiltemperatureandusefulload
+ETTm1 Electricity 15mins 57,600 7 6:2:2 Powertransformer1,comprisingsevenindicatorssuchasoiltemperatureandusefulload
+ETTm2 Electricity 15mins 57,600 7 6:2:2 Powertransformer2,comprisingsevenindicatorssuchasoiltemperatureandusefulload
+Electricity Electricity 1hour 26,304 321 7:1:2 ElectricityrecordstheelectricityconsumptioninkWhevery1hourfrom2012to2014
+Solar Energy 10mins 52,560 137 6:2:2 Solarproductionrecordscollectedfrom137PVplantsinAlabama
+Wind Energy 15mins 48,673 7 7:1:2 Windpowerrecordsfrom2020-2021at15-minuteintervals
+Weather Environment 10mins 52,696 21 7:1:2 Recordedeveryforthewholeyear2020,whichcontains21meteorologicalindicators
+AQShunyi Environment 1hour 35,064 11 6:2:2 Airqualitydatasetsfromameasurementstation,overaperiodof4years
+AQWan Environment 1hour 35,064 11 6:2:2 Airqualitydatasetsfromameasurementstation,overaperiodof4years
+ZafNoo Nature 30mins 19,225 11 7:1:2 FromtheSapfluxdataprojectincludessapflowmeasurementsandnvironmentalvariables
+CzeLan Nature 30mins 19,934 11 7:1:2 FromtheSapfluxdataprojectincludessapflowmeasurementsandnvironmentalvariables
+FRED-MD Economic 1month 728 107 7:1:2 TimeseriesshowingasetofmacroeconomicindicatorsfromtheFederalReserveBank
+Exchange Economic 1day 7,588 8 7:1:2 ExchangeRatecollectsthedailyexchangeratesofeightcountries
+NASDAQ Stock 1day 1,244 5 7:1:2 Recordsopeningprice,closingprice,tradingvolume,lowestprice,andhighestprice
+NYSE Stock 1day 1,243 5 7:1:2 Recordsopeningprice,closingprice,tradingvolume,lowestprice,andhighestprice
+NN5 Banking 1day 791 111 7:1:2 NN5isfrombanking,recordsthedailycashwithdrawalsfromATMsinUK
+ILI Health 1week 966 7 7:1:2 RecordedindicatorsofpatientsdatafromCentersforDiseaseControlandPrevention
+Covid-19 Health 1day 1,392 948 7:1:2 ProvideopportunitiesforresearcherstoinvestigatethedynamicsofCOVID-19
+Wike2000 Web 1day 792 2,000 7:1:2 Wike2000isdailypageviewsof2000Wikipediapages
+Table2:Ablationstudy.Resultsareaveragedfromallfore- 5.3 ModelAnalyses
+castinghorizons.
+5.3.1 AblationStudies. Toascertaintheimpactofdifferentmod-
+uleswithinDUET,weperformablationstudiesfocusingonthe
+Model DUET w/oTCM w/oCCM FullAttention TemInfo followingcomponents.
+Metrics mse mae mse mae mse mae mse mae mse mae
+(1)w/oTCM:RemovetheTemporalClusterModule.
+ETTh2 0.334 0.383 0.344 0.391 0.343 0.391 0.344 0.389 0.345 0.390
+(2)w/oCCM:RemovetheChannelClusterModule.
+ETTm2 0.247 0.307 0.256 0.310 0.256 0.312 0.254 0.310 0.254 0.311
+(3)FullAttention:ReplacetheMaskAttentionwithFullAttention.
+Weather 0.218 0.252 0.225 0.255 0.232 0.262 0.223 0.255 0.222 0.254 (4) Tem-Info: Change the channel distance calculation from the
+Traffic 0.393 0.256 0.398 0.263 0.439 0.277 0.396 0.260 0.401 0.263 frequencydomaintothetemporaldomain.
+Table2illustratestheuniqueimpactofeachmodule.Wehave
+thefollowingobservations:1)Whenthetemporalclusteringmod-
+ofabsoluteperformance,DUETdemonstratesasignificantimprove- uleisremoved,theperformancedecreasesrelativelyslightlyfor
+mentagainstthesecond-bestbaselinePDF,withanimpressive7.1% datasets with fewer distribution changes such as Traffic. While
+reductioninMSEanda6.5%reductioninMAE. evaluatingdatasetswithsubstantialtemporaldistributionchanges,
+2)Consideringdifferentchannelstrategies,DUETalsoshows suchasETTh2,theperformancedropsmoresignificantly.This
+theadvantageofCSCstrategy.ComparedwithCImodelssuch indicatestheeffectivenessofthetemporalclusteringmodule.2)
+asFITSandPatchTST,DUEToutperformsthemcomprehensively, Whenthechannelclusteringmoduleisremovedandourmodel
+especiallyonlargedatasetswithabundantchannelcorrelations worksinCIstrategy,theperformanceonTraffic,whichhasstrong
+suchasSolarandTraffic.Besides,asthepreviousstate-of-the-art, inter-channelcorrelations,dropssignificantly.Thishighlightsthe
+iTransformerandCrossformerwiththeCDstrategyfailinmany necessityofsoftclusteringamongchannels.3)Whenafullatten-
+casesofETT(4subsets).Duetotheweakcorrelationsamongchan- tionmechanism(whereeachvariablecalculatesattentionscores
+nelsofETT,theymaybeaffectedbynoisechannels(uncorrelated withallothervariables)isusedamongchannelsinsteadofamasked
+channels),leadingtoadecreaseinperformance.Incontrast,DUET matrix,ourmodelworksinCDstrategyandtheperformanceonthe
+withCSCstrategyimplementsasoftclusteringamongchannels ETTh2dataset,whichhaslessnoticeableinter-channelcorrelations,
+(whereeachchannelonlyfocusesonthechannelsrelatedtoit),can alsodropssignificantly.Thisdemonstratestheeffectivenessofour
+betteraddressthissituation. proposedCSCstrategywiththemaskedmatrixapplyingtochan-
+3)DUETalsodemonstratesstrongperformanceintacklingtem- nels.4)Whenthedistancesamongchannelsarecalculatedinthe
+poralheterogeneitycausedbyTemporalDistributionShift.Com- temporaldomaininsteadofthefrequencydomain,thealgorithm’s
+paredtothestate-of-the-artNon-stationaryTransformermodelfor performancealsodecreases.Thissuggeststhatclusteringchannels
+non-stationarytimeseriesmodeling.DUETachievesasignificant inthefrequencydomainintroducesmoresemanticinformation
+reductionof32.4%inMSEand21.7%inMAE.Thisresultindicates andhelpslearnarobustdistancemetrictoevaluatethechannel
+thattheproposedTemporalClusteringModuleismoreeffectivein relations.
+modelingheterogeneoustemporalpatterns.
+1191
+
+KDD’25,August3–7,2025,Toronto,ON,Canada XiangfeiQiuetal.
+Table3:Multivariateforecastingresultswithforecastinghorizons𝐹 ∈{12,24,36,48}forILIand𝐹 ∈{96,192,336,720}forothers.
+DUET PDF iTransformer Pathformer FITS TimeMixer PatchTST Crossformer TimesNet DLinear Stationary
+Models
+(ours) (2024) (2024) (2024) (2024) (2024) (2023) (2023) (2023) (2023) (2022)
+Metrics mse mae mse mae mse mae mse mae mse mae mse mae mse mae mse mae mse mae mse mae mse mae
+1hTTE
+96 0.352 0.384 0.360 0.391 0.386 0.405 0.372 0.392 0.376 0.396 0.372 0.401 0.377 0.397 0.411 0.435 0.389 0.412 0.379 0.403 0.591 0.524
+192 0.398 0.409 0.392 0.414 0.424 0.440 0.408 0.415 0.400 0.418 0.413 0.430 0.409 0.425 0.409 0.438 0.440 0.443 0.408 0.419 0.615 0.540
+336 0.414 0.426 0.418 0.435 0.449 0.460 0.438 0.434 0.419 0.435 0.438 0.450 0.431 0.444 0.433 0.457 0.523 0.487 0.440 0.440 0.632 0.551
+720 0.429 0.455 0.456 0.462 0.495 0.487 0.450 0.463 0.435 0.458 0.486 0.484 0.457 0.477 0.501 0.514 0.521 0.495 0.471 0.493 0.828 0.658
+2hTTE
+96 0.270 0.336 0.276 0.341 0.297 0.348 0.279 0.336 0.277 0.345 0.281 0.351 0.274 0.337 0.728 0.603 0.334 0.370 0.300 0.364 0.347 0.387
+192 0.332 0.374 0.339 0.382 0.372 0.403 0.345 0.380 0.331 0.379 0.349 0.387 0.348 0.384 0.723 0.607 0.404 0.413 0.387 0.423 0.379 0.418
+336 0.353 0.397 0.374 0.406 0.388 0.417 0.378 0.408 0.350 0.396 0.366 0.413 0.377 0.416 0.740 0.628 0.389 0.435 0.490 0.487 0.358 0.413
+720 0.382 0.425 0.398 0.433 0.424 0.444 0.437 0.455 0.382 0.425 0.401 0.436 0.406 0.441 1.386 0.882 0.434 0.448 0.704 0.597 0.422 0.457
+1mTTE
+96 0.279 0.333 0.286 0.340 0.300 0.353 0.290 0.335 0.303 0.345 0.293 0.345 0.289 0.343 0.314 0.367 0.340 0.378 0.300 0.345 0.415 0.410
+192 0.320 0.358 0.321 0.364 0.341 0.380 0.337 0.363 0.337 0.365 0.335 0.372 0.329 0.368 0.374 0.410 0.392 0.404 0.336 0.366 0.494 0.451
+336 0.348 0.377 0.354 0.383 0.374 0.396 0.374 0.384 0.368 0.384 0.368 0.386 0.362 0.390 0.413 0.432 0.423 0.426 0.367 0.386 0.577 0.490
+720 0.405 0.408 0.408 0.415 0.429 0.430 0.428 0.416 0.420 0.413 0.426 0.417 0.416 0.423 0.753 0.613 0.475 0.453 0.419 0.416 0.636 0.535
+2mTTE
+96 0.161 0.248 0.163 0.251 0.175 0.266 0.164 0.250 0.165 0.254 0.165 0.256 0.165 0.255 0.296 0.391 0.189 0.265 0.164 0.255 0.210 0.294
+192 0.214 0.286 0.219 0.290 0.242 0.312 0.219 0.288 0.219 0.291 0.225 0.298 0.221 0.293 0.369 0.416 0.254 0.310 0.224 0.304 0.338 0.373
+336 0.267 0.321 0.269 0.330 0.282 0.337 0.267 0.319 0.272 0.326 0.277 0.332 0.276 0.327 0.588 0.600 0.313 0.345 0.277 0.337 0.432 0.416
+720 0.348 0.374 0.349 0.382 0.375 0.394 0.361 0.377 0.359 0.381 0.360 0.387 0.362 0.381 0.750 0.612 0.413 0.402 0.371 0.401 0.554 0.476
+egnahcxE 96 0.080 0.198 0.083 0.200 0.086 0.205 0.088 0.208 0.082 0.199 0.084 0.207 0.079 0.200 0.088 0.213 0.112 0.242 0.080 0.202 0.083 0.203
+192 0.162 0.288 0.172 0.294 0.177 0.299 0.183 0.304 0.173 0.295 0.178 0.300 0.159 0.289 0.157 0.288 0.209 0.334 0.182 0.321 0.159 0.293
+336 0.294 0.392 0.323 0.411 0.331 0.417 0.354 0.429 0.317 0.406 0.376 0.451 0.297 0.399 0.332 0.429 0.358 0.435 0.327 0.434 0.317 0.412
+720 0.583 0.580 0.820 0.682 0.846 0.693 0.909 0.716 0.825 0.684 0.884 0.707 0.751 0.650 0.980 0.762 0.944 0.736 0.578 0.605 0.725 0.656
+rehtaeW 96 0.146 0.191 0.147 0.196 0.157 0.207 0.148 0.195 0.172 0.225 0.147 0.198 0.149 0.196 0.143 0.210 0.168 0.214 0.170 0.230 0.188 0.242
+192 0.188 0.231 0.193 0.240 0.200 0.248 0.191 0.235 0.215 0.261 0.192 0.243 0.191 0.239 0.198 0.260 0.219 0.262 0.216 0.273 0.241 0.290
+336 0.234 0.268 0.245 0.280 0.252 0.287 0.243 0.274 0.261 0.295 0.247 0.284 0.242 0.279 0.258 0.314 0.278 0.302 0.258 0.307 0.341 0.341
+720 0.305 0.319 0.323 0.334 0.320 0.336 0.318 0.326 0.326 0.341 0.318 0.330 0.312 0.330 0.335 0.385 0.353 0.351 0.323 0.362 0.403 0.388
+yticirtcelE 96 0.128 0.219 0.128 0.222 0.134 0.230 0.135 0.222 0.139 0.237 0.153 0.256 0.143 0.247 0.134 0.231 0.169 0.271 0.140 0.237 0.171 0.274
+192 0.145 0.235 0.147 0.242 0.154 0.250 0.157 0.253 0.154 0.250 0.168 0.269 0.158 0.260 0.146 0.243 0.180 0.280 0.154 0.251 0.180 0.283
+336 0.163 0.255 0.165 0.260 0.169 0.265 0.170 0.267 0.170 0.268 0.189 0.291 0.168 0.267 0.165 0.264 0.204 0.304 0.169 0.268 0.204 0.305
+720 0.193 0.281 0.199 0.289 0.194 0.288 0.211 0.302 0.212 0.304 0.228 0.320 0.214 0.307 0.237 0.314 0.205 0.304 0.204 0.301 0.221 0.319
+ILI
+24 1.577 0.760 1.801 0.874 1.783 0.846 2.086 0.922 2.182 1.002 1.804 0.820 1.932 0.872 2.981 1.096 2.131 0.958 2.208 1.031 2.394 1.066
+36 1.596 0.794 1.743 0.867 1.746 0.860 1.912 0.882 2.241 1.029 1.891 0.926 1.869 0.866 3.549 1.196 2.612 0.974 2.032 0.981 2.227 1.031
+48 1.632 0.810 1.843 0.926 1.716 0.898 1.985 0.905 2.272 1.036 1.752 0.866 1.891 0.883 3.851 1.288 1.916 0.897 2.209 1.063 2.525 1.003
+60 1.660 0.815 1.845 0.925 2.183 0.963 1.999 0.929 2.642 1.142 1.831 0.930 1.914 0.896 4.692 1.450 1.995 0.905 2.292 1.086 2.410 1.010
+raloS
+96 0.169 0.195 0.181 0.247 0.190 0.244 0.218 0.235 0.208 0.255 0.179 0.232 0.170 0.234 0.183 0.208 0.198 0.270 0.199 0.265 0.381 0.398
+192 0.187 0.207 0.200 0.259 0.193 0.257 0.196 0.220 0.229 0.267 0.201 0.259 0.204 0.302 0.208 0.226 0.206 0.276 0.220 0.282 0.395 0.386
+336 0.199 0.213 0.208 0.269 0.203 0.266 0.195 0.220 0.241 0.273 0.190 0.256 0.212 0.293 0.212 0.239 0.208 0.284 0.234 0.295 0.410 0.394
+720 0.202 0.216 0.212 0.275 0.223 0.281 0.208 0.237 0.248 0.277 0.203 0.261 0.215 0.307 0.215 0.256 0.232 0.294 0.243 0.301 0.377 0.376
+cffiarT
+96 0.360 0.238 0.368 0.252 0.363 0.265 0.384 0.250 0.400 0.280 0.369 0.257 0.370 0.262 0.526 0.288 0.595 0.312 0.395 0.275 0.604 0.330
+192 0.383 0.249 0.382 0.261 0.384 0.273 0.405 0.257 0.412 0.288 0.400 0.272 0.386 0.269 0.503 0.263 0.613 0.322 0.407 0.280 0.610 0.338
+336 0.395 0.259 0.393 0.268 0.396 0.277 0.424 0.265 0.426 0.301 0.407 0.272 0.396 0.275 0.505 0.276 0.626 0.332 0.417 0.286 0.626 0.341
+720 0.435 0.278 0.438 0.297 0.445 0.308 0.452 0.283 0.478 0.339 0.461 0.316 0.435 0.295 0.552 0.301 0.635 0.340 0.454 0.308 0.643 0.347
+1𝑠𝑡Count 30 38 3 0 0 0 0 1 2 1 1 0 1 0 2 0 0 0 1 0 0 0
+Table4:Thecomparsionamongdifferentdistancemetrics. frequency domain actually introduces more useful information
+Resultsareaveragedfromallforecastinghorizons. forchannelclustering.Then,wedemonstratethatthelearnable
+Mahalanobisdistancemetricisbetterthanothersimilaritymea-
+Models DUET Euclid Cosine DTW RandomMask surementmethods.Wechoosetoreplacethelearnablemetricwith
+non-learnablesimilaritymeasurementmethods:Euclideandistance,
+Metrics mse mae mse mae mse mae mse mae mse mae
+Cosinesimilarity,andDTW[50].AsshowninTable4,usingthese
+ETTh2 0.334 0.383 0.343 0.390 0.343 0.391 0.344 0.391 0.341 0.389
+methodsresultsinadecreaseinmodelperformance,whichfully
+ETTm2 0.247 0.307 0.255 0.313 0.256 0.312 0.256 0.314 0.257 0.315
+demonstratestheeffectivenessofthelearnablemetric.Furthermore,
+Weather 0.218 0.252 0.224 0.257 0.225 0.257 0.228 0.262 0.227 0.259 wealsoreplacethelearnedmaskmatrixwitharandommaskmatrix
+Traffic 0.393 0.256 0.397 0.260 0.398 0.262 0.396 0.259 0.397 0.261 andproveitperformsfarworsethanthelearnedone.
+5.3.3 ParameterSensitivity:VaryingtheNumberofExtractors. DUET
+5.3.2 ComparsionAmongDifferentDistanceMetrics. Toobtainthe clusterstimeseriesinto𝑀classesbasedontheirtemporaldistri-
+maskmatrixinthechannelview,weadoptalearnableMahalanobis butions, where 𝑀 is the size of Linear-based Pattern Extractor
+distancemetrictoadaptivelyevaluatethecorrelationsamongchan- Cluster.Weanalyzetheinfluenceofdifferent𝑀valuesonpredic-
+nelsinthefrequencydomain.Wehavedemonstratedin5.3.1that tionaccuracyinTable5.Wehavethefollowingobservations:1)
+1192
+
+DUET:DualClusteringEnhancedMultivariateTime
+SeriesForecasting KDD’25,August3–7,2025,Toronto,ON,Canada
+Table5:Parametersensitivitystudy.Thepredictionaccuracy
+varieswithMwhichisthenumberofextractors.Resultsare
+averagedfromallforecastinghorizons.
+Extractors M=1 M=2 M=3 M=4 M=5
+Metrics mse mae mse mae mse mae mse mae mse mae
+ETTh1 0.402 0.421 0.408 0.426 0.403 0.424 0.398 0.418 0.411 0.430 rFFT
+ETTh2 0.346 0.389 0.343 0.388 0.342 0.387 0.334 0.383 0.341 0.387
+ILI 1.666 0.798 1.616 0.795 1.701 0.816 1.708 0.818 1.679 0.810
+Exchange 0.365 0.404 0.348 0.397 0.366 0.405 0.322 0.383 0.280 0.364
+Figure7:Theattentionscoresofdifferentchannelsfromthe
+Four samples from the ETTh1 Distribution weights of the ETTh1
+0.7 ETTh2.C1–C7denotedistinctchannels.
+S1 0.709 0.149 0.067 0.075
+0.6
+0.5
+S2 0.705 0.144 0.071 0.080 However,forsamples1,3,and4,theirdistributionsarevastlydiffer-
+0.4 ent.2)Sample3andSample4inWeatherhavesimilartrends,show
+S3 0.039 0.132 0.123 0.706 0.3 similardistributionweights.However,forsamples1,2,and3,their
+0.2 distributionsarevastlydifferent.Theseobservationsemphasize
+S4 0.067 0.607 0.119 0.207 0.1 theadaptabilityofDUETanditsabilitytodistinguishandcluster
+Sample 1 Sample 2 Sample 3 Sample 4 D1 D2 D3 D4 sampleswithdifferentdistributions.
+Four samples from the Weather Distribution weights of the Weather
+0.7 5.3.5 VisualizationofChannelWeights: Weshowthemutualat-
+S1 0.548 0.052 0.341 0.059 0.6 tention weights of the seven channels in ETTh2 to exhibit the
+effectivenessofourChannelClusteringModule(CCM).Forchan-
+0.5
+S2 0.103 0.539 0.156 0.202 nelsinthesametimeinterval,theCCMmeasurestheircorrelations
+0.4
+forthedownstreampredictiontaskinthefrequencyspaceandgen-
+S3 0.057 0.077 0.696 0.170 0.3
+eratescorrespondingmaskmatricestoobtainaclusteringeffect.
+0.2 Figure7showsanexampleofthisflexibleclusteringparadigmby
+S4 0.067 0.069 0.701 0.163
+0.1 visualizingthemaskedattentionweightsintheFusionModule.We
+Sample 1 Sample 2 Sample 3 Sample 4 D1 D2 D3 D4 canobservethatchannelswithsimilarfrequencycomponentcom-
+binationsmaybeclusteredintoasoftgroupwhilethecross-group
+Figure6:Thedistributionweightsofdifferenttimeseries
+correlationsarealsopartiallykept—(see0.127betweenC6andC3)
+samplesfromtheETTh1andWeather.S1-S4denotedistinct
+tomaximizetheneighborinformationgainforthepredictiontask.
+samples,whileD1-D4representdifferentdistributions.
+6 Conclusions
+Inthispaper,weproposeageneralframework,DUET,whichintro-
+TheperformanceofM=1isinferiortothatofMnotequalto1. ducesadualclusteringonthetemporalandchanneldimensionsto
+2)Datasetsfromthesamedomain,suchastheelectricitydomain enhancemultivariatetimeseriesforecasting.ItintegratesaTempo-
+datasetsETTh1andETTh2,theirbestvaluesof𝑀 arethesame, ralClusteringModule(TCM)whichclusterstimeseriesintofine-
+whichare4.3)Whilefordatasetsfromdifferentdomains,suchas graineddistributions.Variouspatternextractorsarethendesigned
+ILI(health)andExchange(economic),theirbestvaluesof𝑀are2 fordifferentdistributionclusterstocapturetheiruniquetemporal
+and5.4)Withthemostproper𝑀,theperformanceleadsothervari- patterns,modelingtheheterogeneityoftemporalpatterns.Further-
+antsremarkablelyinmostcases.Thishighlightstheeffectiveness more,weintorducetheChannelClusteringModule(CCM)using
+ofclusteringinthetemporalview,andimpliesdatasetsfromthe achannel-soft-clusteringstrategy.Thiscapturestherelationships
+samedomainoftenhavesimilartemporaldistributions,viceversa. amongchannelsinthefrequencydomainthroughmetriclearning
+andappliessparsification.Finally,theFusionModule(FM),based
+5.3.4 VisualizationofDistributionsWeights: Thedistributionrouter
+onamaskedattentionmechanism,efficientlycombinesthetempo-
+inTCMisdesignedtoclustersamplesbyextractingthemeanand
+ralfeaturesextractedbytheTCMwiththechannelmaskmatrix
+varianceoftheimplictdistributions.Duringclustering,wedonot
+generatedbytheCCM.Theseinnovativemechanismscollectively
+considerthetemporalalignmentofthesamples;instead,wefocus
+empowerDUETtoachieveoutstandingpredictionperformance.
+onthedistributionalcharacteristicsofeachsampletodetermineits
+distributioncategory.Weshowfourtimeseriessampleswiththe Acknowledgments
+samelengthof96fromtheETTh1andWeatherdatasetsrespec-
+ThisworkwaspartiallysupportedbyNationalNaturalScience
+tively,anddescribedtheiruniquedistributionweightsinFigure6.
+FoundationofChina(62472174,62372179).JilinHuisthecorre-
+Wehavethefollowingobservations:1)Samples1and2inETTh1
+spondingauthorofthework.
+exhibitsimilarseasonalpatterns,showsimilardistributionweights.
+1193
+
+KDD’25,August3–7,2025,Toronto,ON,Canada XiangfeiQiuetal.
+References
+[27] QiheHuang,LeiShen,RuixinZhang,JiahuanCheng,ShouhongDing,Zhengyang
+[1] DiyarAkayandMehmetAtak.2007.Greypredictionwithrollingmechanism Zhou,andYangWang.2024.HDMixer:HierarchicalDependencywithExtendable
+forelectricitydemandforecastingofTurkey.energy32,9(2007),1670–1675. PatchforMultivariateTimeSeriesForecasting.InAAAI.12608–12616.
+[2] JimmyLeiBa,JamieRyanKiros,andGeoffreyEHinton.2016.Layernormaliza- [28] QiheHuang,LeiShen,RuixinZhang,ShouhongDing,BinwuWang,Zhengyang
+tion.arXivpreprintarXiv:1607.06450(2016). Zhou,andYangWang.2023.CrossGNN:ConfrontingNoisyMultivariateTime
+[3] EOranBrighamandREMorrow.1967.ThefastFouriertransform.IEEEspectrum SeriesViaCrossInteractionRefinement.InNeurIPS.46885–46902.
+4,12(1967),63–70. [29] QiheHuang,ZhengyangZhou,KuoYang,GengyuLin,ZhongchaoYi,andYang
+[4] PeterJBrockwellandRichardADavis.1991.Timeseries:theoryandmethods. Wang.2024.LeRet:Language-EmpoweredRetentiveNetworkforTimeSeries
+Springerscience&businessmedia. Forecasting.InIJCAI.4165–4173.
+[5] DavidCampos,TungKieu,ChenjuanGuo,FeitengHuang,KaiZheng,BinYang, [30] XuanwenHuang,YangYang,YangWang,ChunpingWang,ZhishengZhang,
+andChristianS.Jensen.2022.UnsupervisedTimeSeriesOutlierDetectionwith JiarongXu,LeiChen,andMichalisVazirgiannis.2022.DGraph:ALarge-Scale
+Diversity-DrivenConvolutionalEnsembles. Proc.VLDBEndow.15,3(2022), FinancialDatasetforGraphAnomalyDetection.InNeurIPS.22765–22777.
+611–623. [31] EricJang,ShixiangGu,andBenPoole.2017. CategoricalReparameterization
+[6] DavidCampos,MiaoZhang,BinYang,TungKieu,ChenjuanGuo,andChristianS. withGumbel-Softmax.InICLR.
+Jensen.2023. LightTS:LightweightTimeSeriesClassificationwithAdaptive [32] DucKieu,TungKieu,PengHan,BinYang,ChristianS.Jensen,andBacLe.2024.
+EnsembleDistillation.Proc.ACMManag.Data1,2(2023),171:1–171:27. TEAM:TopologicalEvolution-awareFrameworkforTrafficForecasting.Proc.
+[7] PengChen,YingyingZhang,YunyaoCheng,YangShu,YihangWang,Qingsong VLDBEndow.18(2024).
+Wen,BinYang,andChenjuanGuo.2024.Pathformer:Multi-scaleTransformers [33] TaesungKim,JinheeKim,YunwonTae,CheonbokPark,Jang-HoChoi,and
+withAdaptivePathwaysforTimeSeriesForecasting.InICLR. JaegulChoo.2021.Reversibleinstancenormalizationforaccuratetime-series
+[8] ZhichaoChen,LeileiDing,ZhixuanChu,YuchengQi,JianminHuang,andHao forecastingagainstdistributionshift.InICLR.
+Wang.2023. MonotonicNeuralOrdinaryDifferentialEquation:Time-series [34] DiederikP.KingmaandMaxWelling.2014.Auto-EncodingVariationalBayes.In
+ForecastingforCumulativeData.InCIKM.4523–4529. ICLR.
+[9] YunyaoCheng,PengChen,ChenjuanGuo,KaiZhao,QingsongWen,BinYang, [35] WendiLi,XiaoYang,WeiqingLiu,YingceXia,andJiangBian.2022. Ddg-da:
+andChristianS.Jensen.2023.WeaklyGuidedAdaptationforRobustTimeSeries Datadistributiongenerationforpredictableconceptdriftadaptation.InAAAI,
+Forecasting.Proc.VLDBEndow.17,4(2023),766–779. Vol.36.4092–4100.
+[10] Razvan-GabrielCirstea,ChenjuanGuo,BinYang,TungKieu,XuanyiDong,and [36] ZheLi,XiangfeiQiu,PengChen,YihangWang,HanyinCheng,YangShu,Jilin
+ShiruiPan.2022.Triformer:Triangular,Variable-SpecificAttentionsforLong Hu,ChenjuanGuo,AoyingZhou,QingsongWen,etal.2024.FoundTS:Com-
+SequenceMultivariateTimeSeriesForecasting.InIJCAI.1994–2001. prehensiveandUnifiedBenchmarkingofFoundationModelsforTimeSeries
+[11] Razvan-GabrielCirstea,BinYang,ChenjuanGuo,TungKieu,andShiruiPan. Forecasting.arXivpreprintarXiv:2410.11802(2024).
+2022. Towardsspatio-temporalawaretraffictimeseriesforecasting.InICDE. [37] ShengshengLin,WeiweiLin,KeyiWu,SongboWang,MinxianXu,andJamesZ
+2900–2913. Wang.2024.Cocv:Acompressionalgorithmfortime-seriesdatawithcontinuous
+[12] TaoDai,BeiliangWu,PeiyuanLiu,NaiqiLi,JigangBao,YongJiang,andShu-Tao constantvaluesinIoT-basedmonitoringsystems.InternetofThings25(2024),
+Xia.2024.PeriodicityDecouplingFrameworkforLong-termSeriesForecasting. 101049.
+InICLR. [38] ShengshengLin,WeiweiLin,WentaiWu,HaojunChen,andJunjieYang.2024.
+[13] TaoDai,BeiliangWu,PeiyuanLiu,NaiqiLi,XueYuerong,Shu-TaoXia,andZex- SparseTSF:ModelingLong-termTimeSeriesForecastingwith1kParameters.In
+uanZhu.2024.DDN:Dual-domainDynamicNormalizationforNon-stationary ICML.30211–30226.
+TimeSeriesForecasting.InNeurIPS. [39] ShengshengLin,WeiweiLin,HUXinyi,WentaiWu,RuichaoMo,andHaocheng
+[14] AbhimanyuDas,WeihaoKong,AndrewLeach,ShaanMathur,RajatSen,and Zhong.2024.CycleNet:EnhancingTimeSeriesForecastingthroughModeling
+RoseYu.2023.Long-termForecastingwithTiDE:Time-seriesDenseEncoder. PeriodicPatterns.InNeurIPS.
+Trans.Mach.Learn.Res.2023(2023). [40] ShengshengLin,WeiweiLin,FeiyuZhao,andHaojunChen.2025.Benchmarking
+[15] YuntaoDu,JindongWang,WenjieFeng,SinnoJialinPan,TaoQin,RenjunXu, andrevisitingtimeseriesforecastingmethodsincloudworkloadprediction.
+andChongjunWang.2021.AdaRNN:AdaptiveLearningandForecastingofTime ClusterComputing28,1(2025),71.
+Series.InCIKM.402–411. [41] PeiyuanLiu,BeiliangWu,YifanHu,NaiqiLi,TaoDai,JigangBao,andShu-tao
+[16] WeiFan,PengyangWang,DongkunWang,DongjieWang,YuanchunZhou,and Xia.2024. TimeBridge:Non-StationarityMattersforLong-termTimeSeries
+YanjieFu.2023.Dish-TS:AGeneralParadigmforAlleviatingDistributionShift Forecasting.arXivpreprintarXiv:2410.04442(2024).
+inTimeSeriesForecasting.InAAAI.7522–7529. [42] PeiyuanLiu,BeiliangWu,NaiqiLi,TaoDai,FengmaoLei,JigangBao,Yong
+[17] ZiquanFang,LuPan,LuChen,YuntaoDu,andYunjunGao.2021.MDTP:AMulti- Jiang,andShu-TaoXia.2024.WFTNet:ExploitingGlobalandLocalPeriodicity
+sourceDeepTrafficPredictionFrameworkoverSpatio-TemporalTrajectoryData. inLong-TermTimeSeriesForecasting.InICASSP.5960–5964.
+Proc.VLDBEndow.14,8(2021),1289–1297. [43] QinghuaLiu,PaulBoniol,ThemisPalpanas,andJohnPaparrizos.2024.Time-
+[18] HongfanGao,WangmengShen,XiangfeiQiu,RonghuiXu,JilinHu,andBinYang. SeriesAnomalyDetection:OverviewandNewTrends.Proc.VLDBEndow.17,12
+2024.DiffImp:EfficientDiffusionModelforProbabilisticTimeSeriesImputation (2024),4229–4232.
+withBidirectionalMambaBackbone.arXivpreprintarXiv:2410.13338(2024). [44] QinshuoLiu,YanwenFang,PengtaoJiang,andGuodongLi.2024.DGCformer:
+[19] JacobGoldberger,SamT.Roweis,GeoffreyE.Hinton,andRuslanSalakhutdinov. DeepGraphClusteringTransformerforMultivariateTimeSeriesForecasting.
+2004.NeighbourhoodComponentsAnalysis.InNeurIPS.513–520. arXivpreprintarXiv:2405.08440(2024).
+[20] ChenjuanGuo,BinYang,OveAndersen,ChristianSJensen,andKristianTorp. [45] QinghuaLiuandJohnPaparrizos.2024.TheElephantintheRoom:TowardsA
+2015. Ecomark2.0:empoweringeco-routingwithvehicularenvironmental ReliableTime-SeriesAnomalyDetectionBenchmark.InNeurIPS.
+modelsandactualvehiclefuelconsumptiondata. GeoInformatica19(2015), [46] YongLiu,TenggeHu,HaoranZhang,HaixuWu,ShiyuWang,LintaoMa,and
+567–599. MingshengLong.2024.iTransformer:InvertedTransformersAreEffectivefor
+[21] LuHan,Han-JiaYe,andDe-ChuanZhan.2024.TheCapacityandRobustness TimeSeriesForecasting.InICLR.
+Trade-Off:RevisitingtheChannelIndependentStrategyforMultivariateTime [47] YongLiu,HaixuWu,JianminWang,andMingshengLong.2022.Non-stationary
+SeriesForecasting.IEEETrans.Knowl.DataEng.36,11(2024),7129–7142. Transformers:ExploringtheStationarityinTimeSeriesForecasting.InNeurIPS.
+[22] JiaxiHu,YuehongHu,WeiChen,MingJin,ShiruiPan,QingsongWen,and [48] WangLu,JindongWang,XinweiSun,YiqiangChen,XiangyangJi,QiangYang,
+YuxuanLiang.2024.Attractormemoryforlong-termtimeseriesforecasting:A andXingXie.2024. Diversify:AGeneralFrameworkforTimeSeriesOut-of-
+chaosperspective.InNeurIPS. DistributionDetectionandGeneralization.IEEETrans.PatternAnal.Mach.Intell.
+[23] JiaxiHu,DisenLan,ZiyuZhou,QingsongWen,andYuxuanLiang.2024.Time- 46,6(2024),4534–4550.
+SSM:SimplifyingandUnifyingStateSpaceModelsforTimeSeriesForecasting. [49] WangLu,JindongWang,XinweiSun,YiqiangChen,andXingXie.2023.Out-of-
+arXivpreprintarXiv:2405.16312(2024). distributionRepresentationLearningforTimeSeriesClassification.InICLR.
+[24] JiaxiHu,BowenZhang,QingsongWen,FugeeTsung,andYuxuanLiang.2024. [50] MeinardMüller.2007.Dynamictimewarping.Informationretrievalformusic
+TowardPhysics-guidedTimeSeriesEmbedding.arXivpreprintarXiv:2410.06651 andmotion(2007),69–84.
+(2024). [51] GuyPNason.2006.Stationaryandnon-stationarytimeseries.(2006).
+[25] ShiyanHu,KaiZhao,XiangfeiQiu,YangShu,JilinHu,BinYang,andChenjuan [52] YuqiNie,NamH.Nguyen,PhanwadeeSinthong,andJayantKalagnanam.2023.
+Guo.2024.MultiRC:JointLearningforTimeSeriesAnomalyPredictionandDe- ATimeSeriesisWorth64Words:Long-termForecastingwithTransformers.In
+tectionwithMulti-scaleReconstructiveContrast.arXivpreprintarXiv:2410.15997 ICLR.
+(2024). [53] ZhichengPan,YihangWang,YingyingZhang,SeanBinYang,YunyaoCheng,
+[26] YifanHu,PeiyuanLiu,PengZhu,DaweiCheng,andTaoDai.2024. Adap- PengChen,ChenjuanGuo,QingsongWen,XiduoTian,YunliangDou,etal.2023.
+tiveMulti-ScaleDecompositionFrameworkforTimeSeriesForecasting.arXiv Magicscaler:Uncertainty-aware,predictiveautoscaling.Proc.VLDBEndow.16,
+preprintarXiv:2406.03751(2024). 12(2023),3808–3821.
+[54] NikolaosPassalis,AnastasiosTefas,JuhoKanniainen,MoncefGabbouj,and
+AlexandrosIosifidis.2020.DeepAdaptiveInputNormalizationforTimeSeries
+1194
+
+DUET:DualClusteringEnhancedMultivariateTime
+SeriesForecasting KDD’25,August3–7,2025,Toronto,ON,Canada
+Forecasting.IEEETrans.NeuralNetworksLearn.Syst.31,9(2020),3760–3765. [72] HaixuWu,JiehuiXu,JianminWang,andMingshengLong.2021.Autoformer:
+[55] AdamPaszke,SamGross,FranciscoMassa,AdamLerer,JamesBradbury,Gregory DecompositionTransformerswithAuto-CorrelationforLong-TermSeriesFore-
+Chanan,TrevorKilleen,ZemingLin,NataliaGimelshein,LucaAntiga,Alban casting.InNeurIPS.22419–22430.
+Desmaison,AndreasKöpf,EdwardZ.Yang,ZacharyDeVito,MartinRaison, [73] XingjianWu,XiangfeiQiu,ZhengyuLi,YihangWang,JilinHu,ChenjuanGuo,
+AlykhanTejani,SasankChilamkurthy,BenoitSteiner,LuFang,JunjieBai,and HuiXiong,andBinYang.2024.CATCH:Channel-AwaremultivariateTimeSeries
+SoumithChintala.2019.PyTorch:AnImperativeStyle,High-PerformanceDeep AnomalyDetectionviaFrequencyPatching. arXivpreprintarXiv:2410.12261
+LearningLibrary.InNeurIPS.8024–8035. (2024).
+[56] XiangfeiQiu,JilinHu,LekuiZhou,XingjianWu,JunyangDu,BuangZhang, [74] XinleWu,XingjianWu,BinYang,LekuiZhou,ChenjuanGuo,XiangfeiQiu,
+ChenjuanGuo,AoyingZhou,ChristianS.Jensen,ZhenliSheng,andBinYang. JilinHu,ZhenliSheng,andChristianSJensen.2024. AutoCTS++:zero-shot
+2024. TFB:TowardsComprehensiveandFairBenchmarkingofTimeSeries jointneuralarchitectureandhyperparametersearchforcorrelatedtimeseries
+ForecastingMethods.Proc.VLDBEndow.17,9(2024),2363–2377. forecasting.TheVLDBJournal33,5(2024),1743–1770.
+[57] OmerBeratSezer,MehmetUgurGudelek,andAhmetMuratÖzbayoglu.2020. [75] XinleWu,XingjianWu,DalinZhang,MiaoZhang,ChenjuanGuo,BinYang,and
+Financialtimeseriesforecastingwithdeeplearning:Asystematicliterature ChristianSJensen.2024.FullyAutomatedCorrelatedTimeSeriesForecastingin
+review:2005-2019.Appl.SoftComput.90(2020),106181. Minutes.arXivpreprintarXiv:2411.05833(2024).
+[58] NoamShazeer,AzaliaMirhoseini,KrzysztofMaziarz,AndyDavis,QuocV.Le, [76] ZhijianXu,AilingZeng,andQiangXu.2024.FITS:ModelingTimeSerieswith
+GeoffreyE.Hinton,andJeffDean.2017.OutrageouslyLargeNeuralNetworks: 10kParameters.InICLR.
+TheSparsely-GatedMixture-of-ExpertsLayer.InICLR. [77] SeanBinYang,ChenjuanGuo,JilinHu,JianTang,andBinYang.2021. Unsu-
+[59] YanruSun,ZongxiaXie,DongyueChen,EmadeldeenEldele,andQinghuaHu. pervisedPathRepresentationLearningwithCurriculumNegativeSampling.In
+2024.HierarchicalClassificationAuxiliaryNetworkforTimeSeriesForecasting. IJCAI.3286–3292.
+arXivpreprintarXiv:2405.18975(2024). [78] SeanBinYang,ChenjuanGuo,andBinYang.2022.Context-AwarePathRanking
+[60] YanruSun,ZongxiaXie,HaochengWang,XinHuang,andQinghuaHu.2022. inRoadNetworks.IEEETrans.Knowl.DataEng.34,7(2022),3153–3168.
+Solarwindspeedpredictionviagraphattentionnetwork.SpaceWeather20,7 [79] YiyuanYang,ChaoliZhang,TianZhou,QingsongWen,andLiangSun.2023.
+(2022). DCdetector:DualAttentionContrastiveRepresentationLearningforTimeSeries
+[61] AshishVaswani,NoamShazeer,NikiParmar,JakobUszkoreit,LlionJones, AnomalyDetection.InSIGKDD.3033–3045.
+AidanN.Gomez,LukaszKaiser,andIlliaPolosukhin.2017. AttentionisAll [80] YuanyuanYao,ShenjiaDai,YilinLi,LuChen,DimengLi,YunjunGao,andTianyi
+youNeed.InNeurIPS.5998–6008. Li.2024.ADemonstrationofTENDS:TimeSeriesManagementSystembased
+[62] ChengsenWang,QiQi,JingyuWang,HaifengSun,ZiruiZhuang,JinmingWu, onModelSelection.Proc.VLDBEndow.17,12(2024),4357–4360.
+andJianxinLiao.2024.RethinkingthePowerofTimestampsforRobustTime [81] YuanyuanYao,HailiangJie,LuChen,TianyiLi,YunjunGao,andShitingWen.
+SeriesForecasting:AGlobal-LocalFusionPerspective.InNeurIPS. 2024.TSec:AnEfficientandEffectiveFrameworkforTimeSeriesClassification.
+[63] ChengsenWang,ZiruiZhuang,QiQi,JingyuWang,XingyuWang,Haifeng InICDE.1394–1406.
+Sun,andJianxinLiao.2023. Driftdoesn’tMatter:DynamicDecomposition [82] YuanyuanYao,DimengLi,HailiangJie,LuChen,TianyiLi,JieChen,JiaqiWang,
+withDiffusionReconstructionforUnstableMultivariateTimeSeriesAnomaly FeifeiLi,andYunjunGao.2023. SimpleTS:AnEfficientandUniversalModel
+Detection.InNeurIPS.10758–10774. SelectionFrameworkforTimeSeriesForecasting. Proc.VLDBEndow.16,12
+[64] HaoWang.2024.ImprovingNeuralNetworkGeneralizationonData-Limited (2023),3741–3753.
+RegressionwithDoubly-RobustBoosting.InAAAI.20821–20829. [83] PeterCYoung.1999.Nonstationarytimeseriesanalysisandforecasting.Progress
+[65] HaoWang,ZhichaoChen,ZhaoranLiu,HaozheLi,DeguiYang,XinggaoLiu, inEnvironmentalScience1(1999),3–48.
+andHaoxuanLi.2024.EntireSpaceCounterfactualLearningforReliableContent [84] ChengqingYu,FeiWang,ZezhiShao,TangwenQian,ZhaoZhang,WeiWei,and
+Recommendations.IEEETrans.Autom.Sci.Eng.(2024),1–12. YongjunXu.2024. Ginar:Anend-to-endmultivariatetimeseriesforecasting
+[66] HaoWang,ZhichaoChen,ZhaoranLiu,LichengPan,HuXu,YilinLiao,Haozhe modelsuitableforvariablemissing.InSIGKDD.3989–4000.
+Li,andXinggaoLiu.2024.SPOT-I:SimilarityPreservedOptimalTransportfor [85] ChengqingYu,FeiWang,ZezhiShao,TaoSun,LinWu,andYongjunXu.2023.
+IndustrialIoTDataImputation.IEEETransactionsonIndustrialInformatics(2024). DSformer:ADoubleSamplingTransformerforMultivariateTimeSeriesLong-
+[67] HaoWang,XinggaoLiu,ZhaoranLiu,HaozheLi,YilinLiao,YuxinHuang,and termPrediction.InCIKM.3062–3072.
+ZhichaoChen.2024.LSPT-D:LocalSimilarityPreservedTransportforDirect [86] SergeyZagoruykoandNikosKomodakis.[n.d.].WideResidualNetworks.In
+IndustrialDataImputation.IEEETrans.Inf.ForensicsSecurity(2024). BMVC.87.1–87.12.
+[68] HaoWang,ZhiyuWang,YunlongNiu,ZhaoranLiu,HaozheLi,YilinLiao,Yuxin [87] AilingZeng,MuxiChen,LeiZhang,andQiangXu.2023. Aretransformers
+Huang,andXinggaoLiu.2024.AnAccurateandInterpretableFrameworkfor effectivefortimeseriesforecasting?.InAAAI,Vol.37.11121–11128.
+TrustworthyProcessMonitoring.IEEETrans.Artif.Intell.5,5(2024),2241–2252. [88] YunhaoZhangandJunchiYan.2022.Crossformer:Transformerutilizingcross-
+[69] ShiyuWang,HaixuWu,XiaomingShi,TenggeHu,HuakunLuo,LintaoMa, dimensiondependencyformultivariatetimeseriesforecasting.InICLR.
+JamesY.Zhang,andJunZhou.2024. TimeMixer:DecomposableMultiscale [89] WendongZheng,PutianZhao,GangChen,HuihuiZhou,andYonghongTian.
+MixingforTimeSeriesForecasting.InICLR. 2023. AHybridSpikingNeuronsEmbeddedLSTMNetworkforMultivariate
+[70] YihangWang,YuyingQiu,PengChen,KaiZhao,YangShu,ZhongwenRao, TimeSeriesLearningUnderConcept-DriftEnvironment. IEEETrans.Knowl.
+LujiaPan,BinYang,andChenjuanGuo.2024.ROSE:RegisterAssistedGeneral DataEng.35,7(2023),6561–6574.
+TimeSeriesForecastingwithDecomposedFrequencyLearning.arXivpreprint [90] HaoyiZhou,ShanghangZhang,JieqiPeng,ShuaiZhang,JianxinLi,HuiXiong,
+arXiv:2405.17478(2024). andWancaiZhang.2021. Informer:Beyondefficienttransformerforlongse-
+[71] HaixuWu,TenggeHu,YongLiu,HangZhou,JianminWang,andMingsheng quencetime-seriesforecasting.InAAAI,Vol.35.11106–11115.
+Long.2023.TimesNet:Temporal2D-VariationModelingforGeneralTimeSeries [91] XuanbingZhu,DunbinShen,HongyuWang,andYingguangHao.2024.FCNet:
+Analysis.InICLR. FullyComplexNetworkforTimeSeriesForecasting. IEEEInternetofThings
+Journal(2024).
+1195
+
+KDD’25,August3–7,2025,Toronto,ON,Canada XiangfeiQiuetal.
+A TheoreticalAnalyses the𝐻′(𝑋 𝑛,: )𝑖 obeysnormaldistribution:
+A.1 ComputationalComplexityAnalysis 𝑀
+WecomparethetheoreticalcomplexityacrossdifferentTransformer- 𝐻′(𝑋 𝑛,: )𝑖 ∼N((𝑊𝐻 1 ·𝜇)𝑖 , ∑︁ (𝑊 𝑖 𝐻 𝑗 1 ·𝜎 𝑗)2+(𝑉 𝑖 ′)2)
+𝑗=1
+basedmodelsinTable6becausethemainComputationalcomplex-
+ityofDUETcomesfromtheTransformer-basedFusionModule.
+forlearnablecomponents𝑉′and𝑊𝐻
+1,theycanbeadaptivelytuned
+Subsequentworksmainlyutilizeattentionmechanismtocapture andapproximatelyequivalentto:
+temporaldependenciesandchannelcorrelations.Benefitingfrom 𝑀
+ourdualclusteringdesign,DUETefficientlyextractstemporalpat- 𝐻′(𝑋 𝑛,: )𝑖 ∼N((𝑊ˆ𝐻 1 ·𝜇)𝑖 , ∑︁ (𝑊ˆ 𝑖 𝐻 𝑗 1 ·𝜎 𝑗)2)
+ternssothatweonlyneedtocapturethecorrelationsamongchan- 𝑗=1
+nelswithattentionmechanism,whichcanbeparalleledonthe (𝑉′)2
+look-backwindowsize.Thisensureslowcomputationalcostseven
+𝑒.𝑔.(𝑊ˆ
+𝑖
+𝐻
+𝑗
+1)2=(𝑊
+𝑖
+𝐻
+𝑗
+1)2+
+(𝑀·
+𝑖
+𝜎 𝑗)2
+whenthelook-backwindowsizeisextremelylarge.
+while𝐻(𝑋 𝑛,: )𝑖 alsoobeysthesameformofdistribution:
+Table6:Theoreticalcomputationalcomplexityperlayerin 𝑀
+Transformer-basedmodels.𝐻denotesthelook-backwindow 𝐻(𝑋 𝑛,: )𝑖 ∼N((𝑊𝐻 ·𝜇)𝑖 , ∑︁ (𝑊 𝑖 𝐻 𝑗 ·𝜎 𝑗)2)
+size,𝑁 denotesthenumberofchannels,𝑝denotesthepatch
+𝑗=1
+sizeinpatch-basedmethods,and𝑚𝑎𝑥(𝑝 𝑖)denotesthemaxi-
+Q.E.D.
+mumdecoupledperiodiclengthofPDF.
+A.3 FourierTransformin𝐿2 Space
+Method Timecomplexity WeintroducetheFouriertransformfromtheperspectiveoffunc-
+Autoformer 𝑂(𝐻log𝐻) tionalanalysis:Taking𝐿2(−𝜋,𝜋)asanexample,wheretheinner
+PatchTST 𝑂((𝐻 𝑝 )2) productisdefinedas(𝑓,𝑔)= ∫ 𝐸 𝑓𝑔𝑑𝜇for𝑓,𝑔∈𝐿2(−𝜋,𝜋),induced
+Crossformer 𝑂((𝐻 𝑝 )2+𝑁2) 𝐿2-norm( ∫ 𝐸 |𝑓|2𝑑𝜇)2 1 (conformingtotheinnerproductdefinition
+Pathformer 𝑂(𝐻log𝐻) norm),thisspaceconstitutesaHilbertspace.Sincefunctionsel-
+igibleforFourierexpansionmustsatisfyconditionsofRiemann
+iTransformer 𝑂(𝑁2)
+integrability,consideringonlysuchfunctionsreducestheinner
+PDF 𝑂(( 𝑚𝑎𝑥 𝑝 (𝑝𝑖))2) producttotheRiemannintegral(𝑓,𝑔) = ∫ − 𝜋 𝜋 𝑓(𝑥)𝑔(𝑥)𝑑𝑥.Direct
+DUET(Ours) 𝑂(𝑁2) computationconfirmsthatthetrigonometricfunctionseries:
+(cid:20) (cid:21)
+1 1 1 1
+[𝑒 𝑛] = √ ,√ cos(𝑛𝑥),√ sin(𝑛𝑥),...,√ cos(𝑛𝑥),...
+2𝜋 𝜋 𝜋 𝜋
+A.2 NoisyGating
+formsastandardorthonormalsystem,andspan[𝑒 𝑛] isdensein
+WecombinethereparameterizationtrickandoriginalNoisyGating
+𝐿2(−𝜋,𝜋), hence serving as a standard orthonormal basis. It is
+techniqueinfollowingformulasofourpaper:
+evidentthatFouriercoefficientscanbeexpressedas:
+𝐻(𝑋 𝑛 𝑍 ,: 𝑛 )= = 𝑊 En 𝐻 cod ·𝑍 er 𝑛 𝜇(𝑋 𝑛,: )+𝜖⊙Softplus(Encoder𝜎(𝑋 𝑛,: )) 𝑎 𝑎 2 𝑛 0 = = 𝜋 2 1 1 𝜋 ∫ ∫ − 𝜋 − 𝜋 𝜋 𝜋 co 𝑓 s ( ( 𝑥 𝑛 ) 𝑥 𝑑 ) 𝑥 𝑓( = 𝑥) √ 𝑑 1 2 𝑥 𝜋 ( = 𝑓, √ √ 1 𝜋 1 2 ( 𝜋 𝑓 ) ,√1 𝜋 cos(𝑛𝑥))
+equ W iv e al p e r n o t v t i o d t e he ev o i r d i e g n in c a e l t N h o a i t sy th G e a c ti o n m g. b F in ir a s t t i , o w n e i s s im co p m lif p y u t t h a e ti s o y n m al -  𝑏 𝑛 = 𝜋 1 ∫ − 𝜋 𝜋 sin(𝑛𝑥)𝑓(𝑥)𝑑𝑥 = √1 𝜋 (𝑓,√1 𝜋 sin(𝑛𝑥))
+
+bolicrepresentationforlegibility.Forourformulas,wesimplify (𝑛=1,2,3,...)
+themasfollows:
+thusyielding:
+𝐻(𝑋
+𝑛,:
+)=𝑊𝐻 ·(𝜇+𝜖⊙𝜎),
+1 1
+𝑓(𝑥)=(𝑓,√ )√ +
+where 𝜇,𝜎,𝜖 ∈ R𝑀 and𝜖 𝑖 ∼ N(0,1). Then we formualize the 2𝜋 2𝜋
+originalNoisyGatingtechniqueinourcontext: ∑︁ ∞ (cid:20) 1 1 1 1 (cid:21)
+(𝑓,√ cos(𝑛𝑥))√ cos(𝑛𝑥)+(𝑓,√ sin(𝑛𝑥))√ sin(𝑛𝑥)
+𝐻′(𝑋 𝑛,: )=𝑊𝐻 1 ·(𝜇+𝜖⊙𝜎)+𝜖′⊙Softplus(𝑊𝐻 2 ·(𝜇+𝜖⊙𝜎)), 𝑛=1 𝜋 𝜋 𝜋 𝜋
+where𝜖 𝑖 ,𝜖 𝑖 ′ ∼N(0,1)arealli.i.dandindependentofeachother. Fromthispoint,FourierTransformactuallyplaysasanorthogonal
+Next,weshowtheequivalencybetweenthetwoformulas.Wefirst transformationin𝐿2space,thus𝑎 𝑛and𝑏 𝑛arecoordinatesunder
+simplifythepart𝜖′⊙Softplus(𝑊𝐻 2·(𝜇+𝜖⊙𝜎))as𝜖′⊙𝑉′,where thetrigonometricfunctionbasisandcanbeseenasapointinthe
+𝑉′ ∈R𝑀 isalearnablevector.Thenweconsidertheeveryvector space.
+componentinthisformula:
+𝐻′(𝑋
+𝑛,:
+)=𝑊𝐻
+1
+·(𝜇+𝜖⊙𝜎)+𝜖′⊙𝑉′
+𝐻′(𝑋 𝑛,: )𝑖 =(𝑊𝐻 1 ·𝜇)𝑖 +(𝑊𝐻 1 ·(𝜖⊙𝜎))𝑖 +𝑉 𝑖 ′·𝜖 𝑖 ′
+𝑀
+𝐻′(𝑋 𝑛,: )𝑖 =(𝑊𝐻 1 ·𝜇)𝑖 + ∑︁ 𝑊 𝑖 𝐻 𝑗 1 ·𝜎 𝑗 ·𝜖 𝑗 +𝜖 𝑖 ′·𝑉 𝑖 ′
+𝑗=1
+1196
+

@@ -1,0 +1,252 @@
+{
+  "best_oa_location": {
+    "endpoint_id": null,
+    "evidence": "deprecated",
+    "host_type": "publisher",
+    "is_best": true,
+    "license": "cc-by",
+    "oa_date": "2020-05-26",
+    "pmh_id": null,
+    "repository_institution": null,
+    "updated": "deprecated",
+    "url": "https://www.nature.com/articles/s41467-020-16403-5.pdf",
+    "url_for_landing_page": "https://doi.org/10.1038/s41467-020-16403-5",
+    "url_for_pdf": "https://www.nature.com/articles/s41467-020-16403-5.pdf",
+    "version": "publishedVersion"
+  },
+  "data_standard": 2,
+  "doi": "10.1038/s41467-020-16403-5",
+  "doi_url": "https://doi.org/10.1038/s41467-020-16403-5",
+  "first_oa_location": {
+    "endpoint_id": null,
+    "evidence": "deprecated",
+    "host_type": "publisher",
+    "is_best": true,
+    "license": "cc-by",
+    "oa_date": "2020-05-26",
+    "pmh_id": null,
+    "repository_institution": null,
+    "updated": "deprecated",
+    "url": "https://www.nature.com/articles/s41467-020-16403-5.pdf",
+    "url_for_landing_page": "https://doi.org/10.1038/s41467-020-16403-5",
+    "url_for_pdf": "https://www.nature.com/articles/s41467-020-16403-5.pdf",
+    "version": "publishedVersion"
+  },
+  "genre": "journal-article",
+  "has_repository_copy": true,
+  "is_oa": true,
+  "is_paratext": false,
+  "journal_is_in_doaj": true,
+  "journal_is_oa": true,
+  "journal_issn_l": "2041-1723",
+  "journal_issns": "2041-1723",
+  "journal_name": "Nature Communications",
+  "oa_locations": [
+    {
+      "endpoint_id": null,
+      "evidence": "deprecated",
+      "host_type": "publisher",
+      "is_best": true,
+      "license": "cc-by",
+      "oa_date": "2020-05-26",
+      "pmh_id": null,
+      "repository_institution": null,
+      "updated": "deprecated",
+      "url": "https://www.nature.com/articles/s41467-020-16403-5.pdf",
+      "url_for_landing_page": "https://doi.org/10.1038/s41467-020-16403-5",
+      "url_for_pdf": "https://www.nature.com/articles/s41467-020-16403-5.pdf",
+      "version": "publishedVersion"
+    },
+    {
+      "endpoint_id": "8e556f4518885d9a235",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "cc-by-sa",
+      "oa_date": "2020-05-26",
+      "pmh_id": "oai:doaj.org/article:f2f4797c113f45d4a224763483709d18",
+      "repository_institution": null,
+      "updated": "deprecated",
+      "url": "https://doaj.org/article/f2f4797c113f45d4a224763483709d18",
+      "url_for_landing_page": "https://doaj.org/article/f2f4797c113f45d4a224763483709d18",
+      "url_for_pdf": null,
+      "version": "submittedVersion"
+    },
+    {
+      "endpoint_id": "ac9de7698155b820de7",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "cc-by",
+      "oa_date": "2020-05-26",
+      "pmh_id": "oai:pubmedcentral.nih.gov:7250897",
+      "repository_institution": "National Institutes of Health",
+      "updated": "deprecated",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/7250897",
+      "url_for_landing_page": "https://www.ncbi.nlm.nih.gov/pmc/articles/7250897",
+      "url_for_pdf": null,
+      "version": "submittedVersion"
+    }
+  ],
+  "oa_locations_embargoed": [],
+  "oa_status": "gold",
+  "published_date": "2020-05-26",
+  "publisher": "Springer Science and Business Media LLC",
+  "title": "UDP-glucosyltransferase regulates grain size and abiotic stress tolerance associated with metabolic flux redirection in rice",
+  "updated": "2026-03-20T23:48:44Z",
+  "year": 2020,
+  "z_authors": [
+    {
+      "author_position": "first",
+      "is_corresponding": true,
+      "raw_affiliation_strings": [
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics & Development, Shanghai Institute of Plant Physiology & Ecology, Chinese Academic of Sciences, Shanghai, 200032, China"
+      ],
+      "raw_author_name": "Nai-Qian Dong"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "CAS-Key Laboratory of Synthetic Biology, CAS Center for Excellence in Molecular Plant Sciences, Shanghai Institute of Plant Physiology & Ecology, Chinese Academy of Sciences, Shanghai, 200032, China"
+      ],
+      "raw_author_name": "Yuwei Sun"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics & Development, Shanghai Institute of Plant Physiology & Ecology, Chinese Academic of Sciences, Shanghai, 200032, China"
+      ],
+      "raw_author_name": "Tao Guo"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics & Development, Shanghai Institute of Plant Physiology & Ecology, Chinese Academic of Sciences, Shanghai, 200032, China",
+        "University of the Chinese Academy of Sciences, 100049, Beijing, China"
+      ],
+      "raw_author_name": "Chuan-Lin Shi"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics & Development, Shanghai Institute of Plant Physiology & Ecology, Chinese Academic of Sciences, Shanghai, 200032, China",
+        "University of the Chinese Academy of Sciences, 100049, Beijing, China"
+      ],
+      "raw_author_name": "Yi-Min Zhang"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics & Development, Shanghai Institute of Plant Physiology & Ecology, Chinese Academic of Sciences, Shanghai, 200032, China",
+        "University of the Chinese Academy of Sciences, 100049, Beijing, China"
+      ],
+      "raw_author_name": "Yi Kan"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics & Development, Shanghai Institute of Plant Physiology & Ecology, Chinese Academic of Sciences, Shanghai, 200032, China",
+        "University of the Chinese Academy of Sciences, 100049, Beijing, China"
+      ],
+      "raw_author_name": "You-Huang Xiang"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics & Development, Shanghai Institute of Plant Physiology & Ecology, Chinese Academic of Sciences, Shanghai, 200032, China",
+        "School of Life Science and Technology, ShanghaiTech University, Shanghai, 201210, China"
+      ],
+      "raw_author_name": "Hai Zhang"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics & Development, Shanghai Institute of Plant Physiology & Ecology, Chinese Academic of Sciences, Shanghai, 200032, China",
+        "University of the Chinese Academy of Sciences, 100049, Beijing, China"
+      ],
+      "raw_author_name": "Yi-Bing Yang"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics & Development, Shanghai Institute of Plant Physiology & Ecology, Chinese Academic of Sciences, Shanghai, 200032, China",
+        "School of Life Science and Technology, ShanghaiTech University, Shanghai, 201210, China"
+      ],
+      "raw_author_name": "Ya-Chao Li"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics & Development, Shanghai Institute of Plant Physiology & Ecology, Chinese Academic of Sciences, Shanghai, 200032, China",
+        "University of the Chinese Academy of Sciences, 100049, Beijing, China"
+      ],
+      "raw_author_name": "Huai-Yu Zhao"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics & Development, Shanghai Institute of Plant Physiology & Ecology, Chinese Academic of Sciences, Shanghai, 200032, China",
+        "University of the Chinese Academy of Sciences, 100049, Beijing, China"
+      ],
+      "raw_author_name": "Hong-Xiao Yu"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics & Development, Shanghai Institute of Plant Physiology & Ecology, Chinese Academic of Sciences, Shanghai, 200032, China",
+        "School of Life Science and Technology, ShanghaiTech University, Shanghai, 201210, China"
+      ],
+      "raw_author_name": "Zi-Qi Lu"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "CAS-Key Laboratory of Synthetic Biology, CAS Center for Excellence in Molecular Plant Sciences, Shanghai Institute of Plant Physiology & Ecology, Chinese Academy of Sciences, Shanghai, 200032, China",
+        "University of the Chinese Academy of Sciences, 100049, Beijing, China"
+      ],
+      "raw_author_name": "Yong Wang"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics & Development, Shanghai Institute of Plant Physiology & Ecology, Chinese Academic of Sciences, Shanghai, 200032, China. wwye@sibs.ac.cn",
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics & Development, Shanghai Institute of Plant Physiology & Ecology, Chinese Academic of Sciences, Shanghai, 200032, China"
+      ],
+      "raw_author_name": "Wang-Wei Ye"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics & Development, Shanghai Institute of Plant Physiology & Ecology, Chinese Academic of Sciences, Shanghai, 200032, China. jxshan@cemps.ac.cn",
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics & Development, Shanghai Institute of Plant Physiology & Ecology, Chinese Academic of Sciences, Shanghai, 200032, China"
+      ],
+      "raw_author_name": "Jun-Xiang Shan"
+    },
+    {
+      "author_position": "last",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "National Key Laboratory of Plant Molecular Genetics, CAS Centre for Excellence in Molecular Plant Sciences and Collaborative Innovation Center of Genetics & Development, Shanghai Institute of Plant Physiology & Ecology, Chinese Academic of Sciences, Shanghai, 200032, China. hxlin@sibs.ac.cn",
+        "School of Life Science and Technology, ShanghaiTech University, Shanghai, 201210, China. hxlin@sibs.ac.cn",
+        "University of the Chinese Academy of Sciences, 100049, Beijing, China. hxlin@sibs.ac.cn",
+        "University of the Chinese Academy of Sciences, 100049, Beijing, China"
+      ],
+      "raw_author_name": "Hong-Xuan Lin"
+    }
+  ]
+}

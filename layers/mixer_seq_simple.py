@@ -9,20 +9,85 @@ from collections import namedtuple
 
 import torch
 import torch.nn as nn
-import mamba_ssm
-from mamba_ssm.models.config_mamba import MambaConfig
-# from mamba_ssm.modules.mamba_simple import Mamba, Block
-# from layers.mamba_simple import Mamba, Block
+import copy
+
+# 本地模块导入
 from layers.samba_simple import Samba
 from layers.Block import Block
-from mamba_ssm.utils.generation import GenerationMixin
-from mamba_ssm.modules.mlp import GatedMLP
-from mamba_ssm.utils.hf import load_config_hf, load_state_dict_hf
-import copy
+
+# ========== mamba_ssm 模块的可选导入 ==========
+# 这些模块在 SAMBA 时间序列预测中实际上不被使用，设为可选
+try:
+    import mamba_ssm
+except ImportError:
+    mamba_ssm = None
+
+try:
+    from mamba_ssm.models.config_mamba import MambaConfig
+except ImportError:
+    MambaConfig = None
+
+try:
+    from mamba_ssm.utils.generation import GenerationMixin
+except ImportError:
+    GenerationMixin = None
+
+try:
+    from mamba_ssm.modules.mlp import GatedMLP
+except ImportError:
+    # GatedMLP fallback 实现
+    class GatedMLP(nn.Module):
+        """GatedMLP 的纯 PyTorch fallback 实现"""
+        def __init__(self, in_features, hidden_features=None, out_features=None, 
+                     activation=nn.GELU, bias=True, multiple_of=1, device=None, dtype=None):
+            super().__init__()
+            factory_kwargs = {"device": device, "dtype": dtype}
+            out_features = out_features or in_features
+            hidden_features = hidden_features or in_features * 4
+            # 确保 hidden_features 是 multiple_of 的倍数
+            hidden_features = int(2 * hidden_features / 3)
+            hidden_features = multiple_of * ((hidden_features + multiple_of - 1) // multiple_of)
+            
+            self.fc1 = nn.Linear(in_features, hidden_features * 2, bias=bias, **factory_kwargs)
+            self.fc2 = nn.Linear(hidden_features, out_features, bias=bias, **factory_kwargs)
+            self.activation = activation()
+        
+        def forward(self, x):
+            y = self.fc1(x)
+            y, gate = y.chunk(2, dim=-1)
+            y = y * self.activation(gate)
+            y = self.fc2(y)
+            return y
+
+try:
+    from mamba_ssm.utils.hf import load_config_hf, load_state_dict_hf
+except ImportError:
+    load_config_hf, load_state_dict_hf = None, None
+
 try:
     from mamba_ssm.ops.triton.layernorm import RMSNorm, layer_norm_fn, rms_norm_fn
-except ImportError:
+except (ImportError, ModuleNotFoundError):
     RMSNorm, layer_norm_fn, rms_norm_fn = None, None, None
+# ========== 可选导入结束 ==========
+
+# ========== RMSNorm 的纯 PyTorch fallback 实现 ==========
+if RMSNorm is None:
+    class RMSNorm(nn.Module):
+        """RMSNorm 的纯 PyTorch fallback 实现"""
+        def __init__(self, hidden_size, eps=1e-6, device=None, dtype=None):
+            super().__init__()
+            factory_kwargs = {"device": device, "dtype": dtype}
+            self.weight = nn.Parameter(torch.ones(hidden_size, **factory_kwargs))
+            self.eps = eps
+
+        def forward(self, x):
+            input_dtype = x.dtype
+            x = x.to(torch.float32)
+            variance = x.pow(2).mean(-1, keepdim=True)
+            x = x * torch.rsqrt(variance + self.eps)
+            return (self.weight * x).to(input_dtype)
+# ========== fallback 实现结束 ==========
+
 from einops import rearrange, reduce
 
 

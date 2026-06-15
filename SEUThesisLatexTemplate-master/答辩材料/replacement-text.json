@@ -1,0 +1,1417 @@
+{
+ "slide-0": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "硕士学位论文答辩"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "面向多变量时间序列的预测与预测驱动异常检测方法研究"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "Forecasting and Anomaly Detection for MTS",
+     "font_size": 18
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "答辩人：【答辩人姓名】"
+    }
+   ]
+  },
+  "shape-4": {
+   "paragraphs": [
+    {
+     "text": "指导老师：【导师姓名】"
+    }
+   ]
+  },
+  "shape-5": {
+   "paragraphs": [
+    {
+     "text": "答辩日期：【答辩日期】"
+    }
+   ]
+  },
+  "shape-6": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-1": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "研究背景与意义"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "TSSM 时频状态空间预测模型"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "01",
+     "font_name": "微软雅黑",
+     "font_size": 40.0,
+     "bold": false,
+     "italic": false,
+     "underline": false,
+     "line_spacing": 40.0
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "01",
+     "font_name": "微软雅黑",
+     "font_size": 40.0,
+     "bold": true,
+     "italic": false,
+     "underline": false,
+     "color": "FFCC00",
+     "line_spacing": 40.0
+    }
+   ]
+  },
+  "shape-4": {
+   "paragraphs": [
+    {
+     "text": "FSSM-AD 频域感知异常检测"
+    }
+   ]
+  },
+  "shape-5": {
+   "paragraphs": [
+    {
+     "text": "系统设计与实现"
+    }
+   ]
+  },
+  "shape-6": {
+   "paragraphs": [
+    {
+     "text": "02",
+     "font_name": "微软雅黑",
+     "font_size": 40.0,
+     "bold": false,
+     "italic": false,
+     "underline": false,
+     "line_spacing": 40.0
+    }
+   ]
+  },
+  "shape-7": {
+   "paragraphs": [
+    {
+     "text": "02",
+     "font_name": "微软雅黑",
+     "font_size": 40.0,
+     "bold": true,
+     "italic": false,
+     "underline": false,
+     "color": "FFCC00",
+     "line_spacing": 40.0
+    }
+   ]
+  },
+  "shape-8": {
+   "paragraphs": [
+    {
+     "text": "总结与展望"
+    }
+   ]
+  },
+  "shape-9": {
+   "paragraphs": [
+    {
+     "text": "致谢"
+    }
+   ]
+  },
+  "shape-10": {
+   "paragraphs": [
+    {
+     "text": "03",
+     "font_name": "微软雅黑",
+     "font_size": 40.0,
+     "bold": false,
+     "italic": false,
+     "underline": false,
+     "line_spacing": 40.0
+    }
+   ]
+  },
+  "shape-11": {
+   "paragraphs": [
+    {
+     "text": "03",
+     "font_name": "微软雅黑",
+     "font_size": 40.0,
+     "bold": true,
+     "italic": false,
+     "underline": false,
+     "color": "FFCC00",
+     "line_spacing": 40.0
+    }
+   ]
+  },
+  "shape-12": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "微软雅黑",
+     "font_size": 14.0,
+     "bold": false,
+     "italic": true,
+     "underline": false,
+     "color": "445437",
+     "line_spacing": 14.0
+    }
+   ]
+  },
+  "shape-13": {
+   "paragraphs": [
+    {
+     "text": "04",
+     "font_name": "微软雅黑",
+     "font_size": 40.0,
+     "bold": false,
+     "italic": false,
+     "underline": false,
+     "line_spacing": 40.0
+    }
+   ]
+  },
+  "shape-14": {
+   "paragraphs": [
+    {
+     "text": "04",
+     "font_name": "微软雅黑",
+     "font_size": 40.0,
+     "bold": true,
+     "italic": false,
+     "underline": false,
+     "color": "FFCC00",
+     "line_spacing": 40.0
+    }
+   ]
+  },
+  "shape-15": {
+   "paragraphs": [
+    {
+     "text": "05",
+     "font_name": "微软雅黑",
+     "font_size": 40.0,
+     "bold": false,
+     "italic": false,
+     "underline": false,
+     "line_spacing": 40.0
+    }
+   ]
+  },
+  "shape-16": {
+   "paragraphs": [
+    {
+     "text": "05",
+     "font_name": "微软雅黑",
+     "font_size": 40.0,
+     "bold": true,
+     "italic": false,
+     "underline": false,
+     "color": "FFCC00",
+     "line_spacing": 40.0
+    }
+   ]
+  },
+  "shape-17": {
+   "paragraphs": [
+    {
+     "text": "06",
+     "font_name": "微软雅黑",
+     "font_size": 40.0,
+     "bold": false,
+     "italic": false,
+     "underline": false,
+     "line_spacing": 40.0
+    }
+   ]
+  },
+  "shape-18": {
+   "paragraphs": [
+    {
+     "text": "06",
+     "font_name": "微软雅黑",
+     "font_size": 40.0,
+     "bold": true,
+     "italic": false,
+     "underline": false,
+     "color": "FFCC00",
+     "line_spacing": 40.0
+    }
+   ]
+  }
+ },
+ "slide-2": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "研究背景与意义"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "Background and Significance"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-6": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "TSSM：多变量时间序列预测方法"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "Time-Frequency State Space Model"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "微软雅黑",
+     "font_size": 14.0,
+     "bold": false,
+     "italic": true,
+     "underline": false,
+     "color": "445437",
+     "line_spacing": 14.0
+    }
+   ]
+  }
+ },
+ "slide-13": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "FSSM-AD：预测驱动的异常检测方法"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "FSSM-AD: Anomaly Detection"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-19": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "系统设计与实现"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "System Design and Implementation"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "微软雅黑",
+     "font_size": 14.0,
+     "bold": false,
+     "italic": true,
+     "underline": false,
+     "color": "445437",
+     "line_spacing": 14.0
+    }
+   ]
+  }
+ },
+ "slide-23": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "感谢各位评委老师的"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "批评指正！"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "Thanks For Your Guidance"
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "答辩人：【答辩人姓名】"
+    }
+   ]
+  },
+  "shape-4": {
+   "paragraphs": [
+    {
+     "text": "指导老师：【导师姓名】"
+    }
+   ]
+  },
+  "shape-5": {
+   "paragraphs": [
+    {
+     "text": "答辩日期：【答辩日期】"
+    }
+   ]
+  },
+  "shape-6": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-3": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "研究背景：多变量时间序列无处不在"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "应用价值"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "能源、交通、气象、工业监测等领域产生海量多变量时间序列，精准的预测与异常检测对调度优化、风险预警具有重要价值"
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "两大核心任务"
+    }
+   ]
+  },
+  "shape-4": {
+   "paragraphs": [
+    {
+     "text": "预测：刻画正常演化规律；异常检测：识别偏离正常模式的事件。二者紧密关联——预测建模质量直接决定预测驱动异常检测的效果"
+    }
+   ]
+  },
+  "shape-5": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-4": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "研究现状与核心挑战"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "挑战二·非平稳"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "趋势与季节成分耦合，单一结构模型难以同时准确捕获两种模式"
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "挑战一·维度纠缠"
+    }
+   ]
+  },
+  "shape-4": {
+   "paragraphs": [
+    {
+     "text": "时间依赖与变量依赖串行编码，相互渗透纠缠，削弱各自建模质量"
+    }
+   ]
+  },
+  "shape-6": {
+   "paragraphs": [
+    {
+     "text": "挑战三·跨变量粗粒度"
+    }
+   ]
+  },
+  "shape-5": {
+   "paragraphs": [
+    {
+     "text": "缺乏自适应发现有益变量关系的机制，难以过滤噪声变量干扰"
+    }
+   ]
+  },
+  "shape-7": {
+   "paragraphs": [
+    {
+     "text": "RNN → Transformer → Mamba"
+    }
+   ]
+  },
+  "shape-8": {
+   "paragraphs": [
+    {
+     "text": "挑战四：异常检测仅用时域误差，忽略频域信息"
+    }
+   ]
+  },
+  "shape-9": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-5": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "研究内容与主要贡献"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "贡献一：TSSM 预测模型"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "贡献二：FSSM-AD 检测方法"
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "贡献三：原型系统"
+    }
+   ]
+  },
+  "shape-4": {
+   "paragraphs": [
+    {
+     "text": "时频状态空间模型，双分支并行解耦时间/变量依赖，TDE 显式分解趋势季节，SSE 频谱相似度自适应聚合，解决挑战一二三"
+    }
+   ]
+  },
+  "shape-5": {
+   "paragraphs": [
+    {
+     "text": "预测驱动的频域感知异常检测，频域分片 + 跨频带融合 + 时频双域评分，解决挑战四"
+    }
+   ]
+  },
+  "shape-6": {
+   "paragraphs": [
+    {
+     "text": "集成预测与异常检测的可视化原型系统，支持训练监控、在线预测与异常告警"
+    }
+   ]
+  },
+  "shape-7": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-7": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "TSSM 研究动机：三大建模难题"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "维度纠缠"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "非平稳耦合"
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "跨变量粗粒度"
+    }
+   ]
+  },
+  "shape-4": {
+   "paragraphs": [
+    {
+     "text": "时间依赖与变量依赖串行编码，先编码维度渗透到后者，需并行架构在独立通路分别建模"
+    }
+   ]
+  },
+  "shape-5": {
+   "paragraphs": [
+    {
+     "text": "趋势与季节成分相互耦合，单一结构难以兼顾，需显式分解两种时间成分"
+    }
+   ]
+  },
+  "shape-6": {
+   "paragraphs": [
+    {
+     "text": "并非所有变量都有益，需自适应发现有益变量关系，过滤噪声干扰"
+    }
+   ]
+  },
+  "shape-7": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-8": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "TSSM 整体架构：双分支并行解耦"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "基于状态空间模型(Mamba)的双分支并行架构：时间分支 TDE 与变量分支 SSE 在独立通路建模，门控融合后由 MLP 预测头输出，线性复杂度 O(L)"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "TDE 时间分支"
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "SSE 变量分支"
+    }
+   ]
+  },
+  "shape-4": {
+   "paragraphs": [
+    {
+     "text": "Mamba 沿时间轴扫描，建模长程顺序依赖"
+    }
+   ]
+  },
+  "shape-5": {
+   "paragraphs": [
+    {
+     "text": "Mamba 沿变量轴扫描，建模跨变量依赖"
+    }
+   ]
+  },
+  "shape-6": {
+   "paragraphs": [
+    {
+     "text": "门控融合"
+    }
+   ]
+  },
+  "shape-7": {
+   "paragraphs": [
+    {
+     "text": "RevIN"
+    }
+   ]
+  },
+  "shape-8": {
+   "paragraphs": [
+    {
+     "text": "可学习门控向量动态调节两分支权重"
+    }
+   ]
+  },
+  "shape-9": {
+   "paragraphs": [
+    {
+     "text": "可逆实例归一化缓解分布偏移"
+    }
+   ]
+  },
+  "shape-10": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-9": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "TDE：时间分解编码器"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "显式分解 + 门控融合"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "滑动平均将序列显式分解为趋势成分与季节成分，分别经独立分片嵌入映射到高维空间，再通过可学习门控自适应融合"
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "Mamba 长程时间建模"
+    }
+   ]
+  },
+  "shape-4": {
+   "paragraphs": [
+    {
+     "text": "融合特征沿时间维度送入多层 Mamba，利用选择性扫描机制对趋势转折点与周期峰值分配更多建模资源，应对时间模式异质性"
+    }
+   ]
+  },
+  "shape-5": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-10": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "SSE：频谱相似度编码器"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "频域相似度度量"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "将变量经 FFT 投影到频域，基于可学习马氏距离计算变量间频谱相似度矩阵，发现变量内在相似性"
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "可微分稀疏聚合"
+    }
+   ]
+  },
+  "shape-4": {
+   "paragraphs": [
+    {
+     "text": "Gumbel-Softmax 采样实现可微分稀疏软聚合，每个变量选择性融合最相似少数变量信息，过滤噪声；再沿变量维度送入 Mamba"
+    }
+   ]
+  },
+  "shape-5": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-11": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "TSSM 主实验结果"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "7 数据集对比 18 个 SOTA 基线"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "Weather/ECL/Traffic/ETTm2 达 SOTA"
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-12": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "TSSM 消融、效率与回看窗口分析"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "轻量高效"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "仅 3.87M 参数，线性复杂度"
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "消融实验证明 TDE 显式分解、SSE 频谱聚合、门控融合三个组件缺一不可；回看窗口越长性能越稳定提升，体现 SSM 长程建模优势"
+    }
+   ]
+  },
+  "shape-4": {
+   "paragraphs": [
+    {
+     "text": "关键结论"
+    }
+   ]
+  },
+  "shape-5": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-14": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "FSSM-AD 研究动机：预测驱动 + 频域感知"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "迁移预测能力到异常检测"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "异常检测本质是预测问题：正常数据训练高精度预测模型，异常因偏离正常模式产生大误差作为检测信号，TSSM 的建模能力可直接迁移"
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "频域信息的独特价值"
+    }
+   ]
+  },
+  "shape-4": {
+   "paragraphs": [
+    {
+     "text": "正常数据频域能量分布稳定，异常导致频域结构偏移；这种偏移在时域难察觉但在频域可区分，擅长检测渐变型异常"
+    }
+   ]
+  },
+  "shape-5": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-15": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "FSSM-AD 整体架构：单通路频域设计"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "单通路频域预测架构：RevIN → 频域分片+Fourier-KAN → 能量感知通道融合 CFM → 频带级 Mamba+门控锐化 GST → 预测输出 + 双域异常评分，仅 2.83M 参数"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "频域分片"
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "CFM 通道融合"
+    }
+   ]
+  },
+  "shape-4": {
+   "paragraphs": [
+    {
+     "text": "FFT 投影频域，滑窗划分频带 Patch，KAN 捕获周期结构"
+    }
+   ]
+  },
+  "shape-5": {
+   "paragraphs": [
+    {
+     "text": "能量特征生成通道交互掩码，动态调整跨变量融合强度"
+    }
+   ]
+  },
+  "shape-6": {
+   "paragraphs": [
+    {
+     "text": "频带级 Mamba+GST"
+    }
+   ]
+  },
+  "shape-7": {
+   "paragraphs": [
+    {
+     "text": "双域评分"
+    }
+   ]
+  },
+  "shape-8": {
+   "paragraphs": [
+    {
+     "text": "频带序列选择性扫描，温度参数锐化门控增强异常区分度"
+    }
+   ]
+  },
+  "shape-9": {
+   "paragraphs": [
+    {
+     "text": "融合时域预测误差与频域能量偏差两个互补信号"
+    }
+   ]
+  },
+  "shape-10": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-16": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "核心机制：CFM、GST 与双域评分"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "CFM + GST"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "能量感知通道融合 CFM 用频域能量生成交互掩码，连续能量调制替代离散掩码；门控锐化温度 GST 用可学习温度锐化门控信号，增强异常敏感性"
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "双域异常评分"
+    }
+   ]
+  },
+  "shape-4": {
+   "paragraphs": [
+    {
+     "text": "S(t)=时域预测误差 + λ·频域能量偏差（λ=0.2）。时域捕获突变型异常，频域捕获渐变型异常，采用同行通用 Point-Adjust 协议评估"
+    }
+   ]
+  },
+  "shape-5": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-17": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "FSSM-AD 主实验结果"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "5 数据集 × 4 指标，20 点中 16 项 SOTA"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "Aff-F1 与 VUS-PR 全部 5 数据集排名第一"
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-18": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "FSSM-AD 消融、效率与异常可视化"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "轻量高效 + 全场景稳健"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "仅 2.83M 参数"
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "消融验证频域分片、CFM、GST、双域评分各组件有效；在异常比例 4.2%~27.8% 的多样数据集上均稳健领先，周期性强、频域特征显著场景优势最突出"
+    }
+   ]
+  },
+  "shape-4": {
+   "paragraphs": [
+    {
+     "text": "关键结论"
+    }
+   ]
+  },
+  "shape-5": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-20": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "系统设计：前后端分离架构"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "前端 Vue 3 + Element Plus 构建交互界面，后端 FastAPI 提供 RESTful API，模型引擎层通过工厂模式统一管理九种深度学习模型，支持便捷接入新模型"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "八大功能模块"
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "三层架构"
+    }
+   ]
+  },
+  "shape-4": {
+   "paragraphs": [
+    {
+     "text": "仪表盘、数据管理、模型管理、模型训练、时序预测、异常检测、结果可视化、实验对比"
+    }
+   ]
+  },
+  "shape-5": {
+   "paragraphs": [
+    {
+     "text": "前端展示层、后端服务层、模型引擎层，异步执行避免阻塞"
+    }
+   ]
+  },
+  "shape-6": {
+   "paragraphs": [
+    {
+     "text": "无需编码"
+    }
+   ]
+  },
+  "shape-7": {
+   "paragraphs": [
+    {
+     "text": "低门槛"
+    }
+   ]
+  },
+  "shape-8": {
+   "paragraphs": [
+    {
+     "text": "图形化界面，覆盖从数据导入到结果分析的完整工作流"
+    }
+   ]
+  },
+  "shape-9": {
+   "paragraphs": [
+    {
+     "text": "降低模型使用的技术门槛"
+    }
+   ]
+  },
+  "shape-10": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-21": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "系统功能展示"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "训练监控"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "时序预测"
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "异常检测"
+    }
+   ]
+  },
+  "shape-4": {
+   "paragraphs": [
+    {
+     "text": "实时展示训练损失与学习率曲线，自动保存最优权重"
+    }
+   ]
+  },
+  "shape-5": {
+   "paragraphs": [
+    {
+     "text": "可视化预测曲线与真实值对比，输出 MSE/MAE 指标"
+    }
+   ]
+  },
+  "shape-6": {
+   "paragraphs": [
+    {
+     "text": "异常区间可视化标注，输出 Precision/Recall/F1 指标"
+    }
+   ]
+  },
+  "shape-7": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ },
+ "slide-22": {
+  "shape-0": {
+   "paragraphs": [
+    {
+     "text": "总结与展望"
+    }
+   ]
+  },
+  "shape-2": {
+   "paragraphs": [
+    {
+     "text": "贡献二：FSSM-AD"
+    }
+   ]
+  },
+  "shape-1": {
+   "paragraphs": [
+    {
+     "text": "预测驱动频域感知异常检测，20 点 16 项 SOTA，Aff-F1 全数据集第一"
+    }
+   ]
+  },
+  "shape-3": {
+   "paragraphs": [
+    {
+     "text": "贡献一：TSSM"
+    }
+   ]
+  },
+  "shape-4": {
+   "paragraphs": [
+    {
+     "text": "时频双分支预测模型，Weather/ECL/Traffic/ETTm2 达到 SOTA"
+    }
+   ]
+  },
+  "shape-6": {
+   "paragraphs": [
+    {
+     "text": "贡献三：原型系统"
+    }
+   ]
+  },
+  "shape-5": {
+   "paragraphs": [
+    {
+     "text": "集成预测与异常检测的可视化系统，八大模块降低使用门槛"
+    }
+   ]
+  },
+  "shape-7": {
+   "paragraphs": [
+    {
+     "text": "未来：统一多任务框架 · 在线增量学习 · 工业场景部署"
+    }
+   ]
+  },
+  "shape-8": {
+   "paragraphs": [
+    {
+     "text": "从预测到预测驱动异常检测的递进式研究体系"
+    }
+   ]
+  },
+  "shape-9": {
+   "paragraphs": [
+    {
+     "text": "止于至善",
+     "font_name": "+mn-ea",
+     "italic": true,
+     "theme_color": "ACCENT_1"
+    }
+   ]
+  }
+ }
+}

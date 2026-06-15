@@ -49,6 +49,24 @@ def adjust_learning_rate(optimizer, scheduler, epoch, args, printout=False):
         
         print(f'Updating learning rate to {lr:.7f}')
         return
+    elif args.lradj == 'cosine':
+        """Cosine annealing learning rate schedule"""
+        min_lr = 1e-7
+        warmup_epochs = getattr(args, 'warmup_epochs', 0)
+        if epoch < warmup_epochs:
+            lr = args.learning_rate * epoch / warmup_epochs
+        else:
+            lr = min_lr + (args.learning_rate - min_lr) * 0.5 * \
+                (1. + math.cos(math.pi * (epoch - warmup_epochs) / (args.train_epochs - warmup_epochs)))
+        
+        for param_group in optimizer.param_groups:
+            param_group["lr"] = lr
+        
+        print(f'Updating learning rate to {lr:.7f}')
+        return
+    else:
+        # Default: use constant learning rate for unknown lradj types
+        lr_adjust = {epoch: args.learning_rate}
 
     if epoch in lr_adjust.keys():
         lr = lr_adjust[epoch]
@@ -79,7 +97,7 @@ class EarlyStopping:
         self.counter = 0
         self.best_score = None
         self.early_stop = False
-        self.val_loss_min = np.Inf
+        self.val_loss_min = np.inf
         self.delta = delta
 
     def __call__(self, val_loss, model, path):

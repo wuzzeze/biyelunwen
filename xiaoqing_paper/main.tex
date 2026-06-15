@@ -1,0 +1,228 @@
+% ============================================================
+% 东南大学校庆研究生学术报告会论文模板
+% 基于 ctexart 文档类，适配中文排版
+% ============================================================
+
+\documentclass[10pt,a4paper,UTF8]{ctexart}
+
+% ============================================================
+% 宏包加载
+% ============================================================
+\usepackage[top=3cm,bottom=3cm,left=2cm,right=2cm,headsep=1.5cm,footskip=1.75cm,headheight=34.15pt]{geometry}  % 页边距，页眉距边界1.5cm，页脚距边畔1.75cm
+\usepackage{fontspec}                  % 英文字体
+\setmainfont{Times New Roman}         % 设置英文主字体为 Times New Roman
+\usepackage{amsmath,amssymb,amsfonts} % 数学公式
+\usepackage{bm}                       % 粗体数学符号
+\usepackage{graphicx}                 % 图片
+\usepackage{booktabs}                 % 三线表
+% 设置三线表线条粗细为1.5磅（约1.5pt）
+\setlength{\heavyrulewidth}{1.5pt}
+\setlength{\lightrulewidth}{1.5pt}
+\setlength{\cmidrulewidth}{1.5pt}
+\usepackage{multirow}                 % 表格合并行
+\usepackage{multicol}                 % 双栏排版
+\usepackage{caption}                  % 图表标题
+\usepackage[super]{cite}                       % 参考文献（上标角标形式）
+\usepackage{hyperref}                 % 超链接
+\usepackage{enumitem}                 % 列表
+\usepackage{float}                    % 浮动体控制
+\usepackage{indentfirst}              % 首行缩进
+\usepackage{xcolor}                   % 颜色支持
+\usepackage{tikz}                     % 绘图（页眉装饰线）
+\usepackage{subfig}                   % 子图支持
+\usepackage{capt-of}                  % 非浮动体标题支持
+\usepackage{etoolbox}                 % 环境钩子（用于参考文献间距控制）
+
+% ============================================================
+% 格式设置
+% ============================================================
+
+% 页眉页脚设置
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+% 页眉：左侧校徽图片，右侧报告会名称（黑体小四）
+% TODO: 请将校徽图片放到 figures/seu_logo.png，然后取消下一行注释
+\fancyhead[L]{\raisebox{-0.3\height}{\includegraphics[height=1.2cm]{figures/content/seu_logo}}}
+\fancyhead[R]{\fontsize{12pt}{14pt}\selectfont\heiti 2026 东南大学校庆研究生学术报告会}
+\renewcommand{\headrulewidth}{0.4pt}
+% 页脚：右侧报告会名称（宋体小五）
+\fancyfoot[R]{\fontsize{9pt}{11pt}\selectfont 2026 东南大学校庆研究生学术报告会}
+
+% 让第一页（maketitle 页）也使用 fancy 页眉页脚
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[L]{\raisebox{-0.3\height}{\includegraphics[height=1.2cm]{figures/content/seu_logo}}}%
+  \fancyhead[R]{\fontsize{12pt}{14pt}\selectfont\heiti 2026 东南大学校庆研究生学术报告会}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \fancyfoot[R]{\fontsize{9pt}{11pt}\selectfont 2026 东南大学校庆研究生学术报告会}%
+}
+
+% 正文字号：五号（10.5pt），单倍行距（行距=字号×1.2≈12.6pt）
+\renewcommand{\normalsize}{\fontsize{10.5pt}{12.6pt}\selectfont}
+\normalsize
+
+% 单倍行距（规范要求所有标题、正文皆为单倍行距）
+\linespread{1.0}\selectfont
+% 段间距设为0，避免额外间距
+\setlength{\parskip}{0pt}
+
+% 首行缩进2字符
+\setlength{\parindent}{2em}
+
+% 双栏排版时禁止拉伸段间距对齐底部（避免段间出现异常大行距）
+\raggedbottom
+
+% 标题格式
+\usepackage{titlesec}
+% 一级标题：四号宋体加粗，段前后0.5行，单倍行距（14pt×1.2=16.8pt）
+\titleformat{\section}{\fontsize{14pt}{16.8pt}\bfseries\heiti}{\thesection}{1em}{}
+\titlespacing{\section}{0pt}{0.5\baselineskip}{0.5\baselineskip}
+% 二级标题：五号宋体加粗，段前后0.5行，单倍行距（10.5pt×1.2=12.6pt）
+\titleformat{\subsection}{\fontsize{10.5pt}{12.6pt}\bfseries\heiti}{\thesubsection}{1em}{}
+\titlespacing{\subsection}{0pt}{0.5\baselineskip}{0.5\baselineskip}
+% 三级标题：五号宋体（不加粗），段前后0.5行，单倍行距（10.5pt×1.2=12.6pt）
+\titleformat{\subsubsection}{\fontsize{10.5pt}{12.6pt}\selectfont}{\thesubsubsection}{1em}{}
+\titlespacing{\subsubsection}{0pt}{0.5\baselineskip}{0.5\baselineskip}
+
+% 图表标题格式：小五号（9pt）宋体，图序图题间1空格，段前0.5行
+\captionsetup{font={footnotesize},labelsep=space,skip=5pt}
+\captionsetup[table]{position=top,aboveskip=0.5\baselineskip,belowskip=0pt,font={footnotesize}}
+\captionsetup[figure]{position=bottom,aboveskip=0pt,belowskip=5pt,font={footnotesize}}
+
+% ============================================================
+% 文档信息
+% ============================================================
+% 标题：小二宋体（18pt），加粗
+\title{\fontsize{18pt}{21.6pt}\selectfont\songti\bfseries 基于时频状态空间模型的多变量时间序列预测方法}
+\author{%
+  \fontsize{12pt}{14pt}\selectfont 吴子澳$^{1}$，张宇$^{1,2}$\\[3pt]
+  \fontsize{9pt}{11pt}\selectfont (1. 东南大学软件学院，南京，211189；2. 东南大学计算机科学与工程学院，南京，211189)%
+}
+\date{}
+
+% 首页脚注：作者简介（模板格式）
+\usepackage{footmisc}
+\renewcommand{\thefootnote}{}
+\newcommand{\authorfootnote}{%
+  \let\oldthefootnote\thefootnote%
+  \renewcommand{\thefootnote}{}%
+  \footnotetext{\rule{5cm}{0.4pt}\\[3pt]%
+  {\fontsize{9pt}{11pt}\selectfont\songti%
+  作者简介：吴子澳，（2001-），男，硕士研究生，E-mail: ziao\_wu@seu.edu.cn；张宇，（1982-），男，副教授，E-mail: zhang.y@seu.edu.cn.}}%
+  \let\thefootnote\oldthefootnote%
+}
+
+
+
+% ============================================================
+% 正文开始
+% ============================================================
+\begin{document}
+
+% 标题部分（单栏）
+\maketitle
+\authorfootnote
+
+% 摘要部分（单栏）
+\noindent{\fontsize{9pt}{11pt}\selectfont\heiti\textbf{摘~~要：}}%
+\fontsize{9pt}{11pt}\selectfont
+针对多变量时间序列预测中时间依赖关系建模和跨变量依赖关系捕捉的挑战，本文提出一种时频状态空间模型（Temporal-Spectral State Space Model, TSSM）。该模型采用双分支并行架构：时间分解编码器（TDE）通过序列分解和门控融合机制捕获时间维度的趋势和季节性模式；频谱相似度编码器（SSE）基于快速傅里叶变换和马氏距离度量计算变量间的频谱相似度，利用 Gumbel-Softmax 采样实现可微分的稀疏软聚合。两分支特征通过门控融合机制动态整合，并引入 Mamba 选择性状态空间模型建模长程依赖。在 Weather、ETT、ECL 和 Traffic 等 7 个基准数据集上的实验表明，TSSM 在多数场景下取得了最优性能，验证了其有效性。\\[3pt]
+\noindent{\fontsize{9pt}{11pt}\selectfont\heiti\textbf{关键词：}}{\fontsize{9pt}{11pt}\selectfont 多变量时间序列预测；状态空间模型；频谱分析；Mamba；跨变量依赖}
+
+% 英文摘要（单栏）
+\begin{center}
+{\fontsize{18pt}{21.6pt}\selectfont\bfseries Temporal-Spectral State Space Model for Multivariate Time Series Forecasting}\\[6pt]
+{\fontsize{12pt}{14pt}\selectfont Wu Ziao$^{1}$, Zhang Yu$^{1,2}$}\\[3pt]
+{\fontsize{9pt}{11pt}\selectfont (1. College of Software Engineering, Southeast University, Nanjing, 211189;\\2. School of Computer Science and Engineering, Southeast University, Nanjing, 211189)}
+\end{center}
+\vspace{3pt}
+\noindent{\fontsize{9pt}{11pt}\selectfont\bfseries Abstract:}%
+\fontsize{9pt}{11pt}\selectfont
+To address the challenges of modeling temporal dependencies and capturing cross-variable relationships in multivariate time series forecasting, this paper proposes a Temporal-Spectral State Space Model (TSSM). The model adopts a dual-branch parallel architecture: the Temporal Decomposition Encoder (TDE) captures trend and seasonal patterns in the temporal dimension through sequence decomposition and gated fusion; the Spectral Similarity Encoder (SSE) computes spectral similarity between variables based on Fast Fourier Transform and Mahalanobis distance, achieving differentiable sparse soft aggregation via Gumbel-Softmax sampling. Features from both branches are dynamically integrated through a gated fusion mechanism, incorporating Mamba selective state space model for long-range dependency modeling. Experiments on 7 benchmark datasets including Weather, ETT, ECL, and Traffic demonstrate that TSSM achieves optimal performance in most scenarios, validating its effectiveness.\\[3pt]
+\noindent{\fontsize{9pt}{11pt}\selectfont\bfseries Key words:} {\fontsize{9pt}{11pt}\selectfont Multivariate time series forecasting; State space model; Spectral analysis; Mamba; Cross-variable dependency}
+
+\vspace{1em}
+
+% 正文部分（双栏）
+\begin{multicols}{2}
+
+% 导入正文内容
+\input{content/sections}
+
+% 参考文献（标题与一级标题同格式：四号宋体加粗，段前后0.5行）
+\titleformat{\section}{\fontsize{14pt}{16.8pt}\bfseries\heiti}{}{0em}{}
+\section*{参考文献：}
+\titleformat{\section}{\fontsize{14pt}{16pt}\bfseries\heiti}{\thesection}{1em}{}
+
+% 手动格式化参考文献（符合中文规范）
+\vspace{-1em}
+{\fontsize{9pt}{10.8pt}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\hangindent}{0.6cm}
+
+[1] Box G E P, Jenkins G M, Reinsel G C, et al. Time series analysis: forecasting and control[M]. 5th ed. Hoboken: John Wiley \& Sons, 2015.
+
+[2] Hochreiter S, Schmidhuber J. Long short-term memory[J]. Neural Computation, 1997, 9(8): 1735-1780.
+
+[3] Lai G, Chang W C, Yang Y, et al. Modeling long- and short-term temporal patterns with deep neural networks[A]//International ACM SIGIR Conference on Research and Development in Information Retrieval[C]. New York: ACM, 2018: 95-104.
+
+[4] Salinas D, Flunkert V, Gasthaus J, et al. DeepAR: Probabilistic forecasting with autoregressive recurrent networks[J]. International Journal of Forecasting, 2020, 36(3): 1181-1191.
+
+[5] Vaswani A, Shazeer N, Parmar N, et al. Attention is all you need[A]//Advances in Neural Information Processing Systems[C]. Red Hook: Curran Associates, 2017, 30: 5998-6008.
+
+[6] Li S, Jin X, Xuan Y, et al. Enhancing the locality and breaking the memory bottleneck of transformer on time series forecasting[A]//Advances in Neural Information Processing Systems[C]. Red Hook: Curran Associates, 2019, 32: 5243-5253.
+
+[7] Kitaev N, Kaiser L, Levskaya A. Reformer: The efficient transformer[A]//International Conference on Learning Representations[C]. 2020.
+
+[8] Zhou H, Zhang S, Peng J, et al. Informer: Beyond efficient transformer for long sequence time-series forecasting[A]//Proceedings of the AAAI Conference on Artificial Intelligence[C]. 2021, 35(12): 11106-11115.
+
+[9] Wu H, Xu J, Wang J, et al. Autoformer: Decomposition transformers with auto-correlation for long-term series forecasting[A]//Advances in Neural Information Processing Systems[C]. Red Hook: Curran Associates, 2021, 34: 22416-22430.
+
+[10] Zhou T, Ma Z, Wen Q, et al. FEDformer: Frequency enhanced decomposed transformer for long-term series forecasting[A]//International Conference on Machine Learning[C]. 2022: 27268-27286.
+
+[11] Liu Y, Wu H, Wang J, et al. Non-stationary transformers: Exploring the stationarity in time series forecasting[A]//Advances in Neural Information Processing Systems[C]. Red Hook: Curran Associates, 2022, 35: 9881-9893.
+
+[12] Liu M, Zeng A, Chen M, et al. SCINet: Time series modeling and forecasting with sample convolution and interaction[A]//Advances in Neural Information Processing Systems[C]. Red Hook: Curran Associates, 2022, 35: 5816-5828.
+
+[13] Kim T, Kim J, Tae Y, et al. Reversible instance normalization for accurate time-series forecasting against distribution shift[A]//International Conference on Learning Representations[C]. 2022.
+
+[14] Zeng A, Chen M, Zhang L, et al. Are transformers effective for time series forecasting?[A]//Proceedings of the AAAI Conference on Artificial Intelligence[C]. 2023, 37: 11121-11128.
+
+[15] Zhang Y, Yan J. Crossformer: Transformer utilizing cross-dimension dependency for multivariate time series forecasting[A]//International Conference on Learning Representations[C]. 2023.
+
+[16] Wu H, Hu T, Liu Y, et al. TimesNet: Temporal 2D-variation modeling for general time series analysis[A]//International Conference on Learning Representations[C]. 2023.
+
+[17] Chen S A, Li C L, Yoder N, et al. TSMixer: An all-MLP architecture for time series forecasting[J]. Transactions on Machine Learning Research, 2023: 1-23.
+
+[18] Dong J, Wu H, Zhang H, et al. SimMTM: A simple pre-training framework for masked time-series modeling[A]//Advances in Neural Information Processing Systems[C]. Red Hook: Curran Associates, 2023, 36: 56030-56042.
+
+[19] Nie Y, Nguyen N H, Sinthong P, et al. A time series is worth 64 words: Long-term forecasting with transformers[EB/OL]. https://arxiv.org/abs/2211.14730, 2023.
+
+[20] Gu A, Goel K, R\'{e} C. Efficiently modeling long sequences with structured state spaces[A]//Advances in Neural Information Processing Systems[C]. Red Hook: Curran Associates, 2021, 34: 11877-11890.
+
+[21] Gu A, Dao T. Mamba: Linear-time sequence modeling with selective state spaces[EB/OL]. https://arxiv.org/abs/2312.00752, 2023.
+
+[22] Rangapuram S S, Seeger M W, Gasthaus J, et al. Deep state space models for time series forecasting[A]//Advances in Neural Information Processing Systems[C]. Red Hook: Curran Associates, 2018, 31: 7785-7794.
+
+[23] Das A, Kong W, Leber A, et al. Long-term forecasting with TiDE: Time-series dense encoder[A]//International Conference on Machine Learning[C]. 2023: 7076-7086.
+
+[24] Wang S, Wu H, Shi X, et al. TimeMixer: Decomposable multiscale mixing for time series forecasting[A]//International Conference on Learning Representations[C]. 2024.
+
+[25] Liu Y, Hu T, Zhang H, et al. iTransformer: Inverted transformers are effective for time series forecasting[A]//International Conference on Learning Representations[C]. 2024.
+
+[26] Xu Z, Zeng A, Xu Q. FITS: Modeling time series with 10k parameters[A]//International Conference on Learning Representations[C]. 2024.
+
+[27] Yi K, Zhang Q, Fan W, et al. Frequency-domain MLPs are more effective learners in time series forecasting[A]//Advances in Neural Information Processing Systems[C]. Red Hook: Curran Associates, 2023, 36: 76656-76679.
+
+[28] Jang E, Gu S, Poole B. Categorical reparameterization with Gumbel-Softmax[A]//International Conference on Learning Representations[C]. 2017.
+
+[29] Weng Z, Han J, Jiang W, et al. SDE: A simplified and disentangled dependency encoding framework for state space models in time series forecasting[A]//Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining[C]. New York: ACM, 2025.
+
+[30] Qiu X, Wu X, Lin Y, et al. DUET: Dual clustering enhanced multivariate time series forecasting[A]//Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining[C]. New York: ACM, 2025.
+
+}
+
+\end{multicols}
+
+\end{document}

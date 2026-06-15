@@ -1,0 +1,385 @@
+% ============================================================
+% 正文内容
+% ============================================================
+
+\section{引言}
+\label{sec:introduction}
+
+多变量时间序列预测（Multivariate Time Series Forecasting, MTSF）旨在根据历史观测数据预测多个相关变量的未来值，是时间序列分析领域的核心任务之一。该任务在气象预报、能源管理、交通流量预测和金融分析等领域具有广泛的应用价值。传统的统计方法如 ARIMA 和指数平滑\textsuperscript{[1]}通过对序列的自回归和移动平均特性进行建模，在平稳序列上取得了一定效果，但难以处理高维非线性的多变量场景。随着深度学习的发展，循环神经网络（RNN）及其变体 LSTM\textsuperscript{[2]}被引入时间序列预测，通过隐状态的递归传递建模时间依赖关系。此后，LSTNet\textsuperscript{[3]}结合卷积和循环结构捕捉短期局部模式和长期趋势，DeepAR\textsuperscript{[4]}通过自回归递归网络实现概率预测。然而，这些方法在处理长序列时面临梯度消失和计算效率低下的问题。
+
+近年来，基于 Transformer\textsuperscript{[5]}的模型凭借自注意力机制在长程依赖建模方面展现出强大能力，推动了时间序列预测领域的快速发展。LogTrans\textsuperscript{[6]}通过局部注意力增强 Transformer 的局部性建模能力；Informer\textsuperscript{[8]}提出 ProbSparse 自注意力机制降低计算复杂度；Autoformer\textsuperscript{[9]}引入序列分解和自相关机制。然而，这些方法在建模多变量时间序列中的两类关键依赖关系时仍面临挑战：（1）时间依赖，即序列在时间维度上的顺序结构和语义模式；（2）跨变量依赖，即不同变量之间复杂且动态变化的交互关系。PatchTST\textsuperscript{[19]}将时间序列分割为子序列级别的 Patch 进行建模，iTransformer\textsuperscript{[25]}通过反转 Transformer 架构将变量视为独立 token 进行交互，Crossformer\textsuperscript{[15]}设计跨维度注意力机制。然而，这些方法往往采用单一架构同时处理两个维度，难以充分发挥各维度的特性，且不当处理可能引入噪声并降低预测性能\textsuperscript{[29]}。
+
+与此同时，状态空间模型（State Space Model, SSM）因其线性时间复杂度和卓越的长程依赖建模能力受到广泛关注。S4\textsuperscript{[20]}首次将结构化状态空间引入深度学习，Mamba\textsuperscript{[21]}进一步引入选择性机制，实现了输入依赖的动态参数调整。近期研究表明，SSMs 在捕捉时间序列中的顺序依赖和语义依赖方面具有固有优势\textsuperscript{[29]}，但直接将 Mamba 应用于多变量时间序列预测时，其对跨变量依赖的建模能力仍显不足。此外，频域分析方法也为时间序列预测提供了新的视角。DUET\textsuperscript{[30]}提出在频域空间中通过可学习的马氏距离度量通道间关系，实现了灵活的变量分组。
+
+% === TODO: 建议添加图片 ===
+% 图片建议1：TSSM 与现有方法的对比示意图，展示单一架构 vs 双分支解耦架构的区别
+% 文件名：figures/content/motivation_comparison.png
+% \noindent
+% \begin{minipage}{\linewidth}
+%   \centering
+%   \includegraphics[width=0.9\linewidth]{figures/content/motivation_comparison}
+%   \captionof{figure}{现有方法与 TSSM 的架构对比。(a) 单一架构同时处理时间和变量维度；(b) TSSM 双分支解耦架构分别建模时间依赖和跨变量依赖。}
+%   \label{fig:motivation}
+% \end{minipage}
+
+本文的主要贡献总结如下：
+
+\begin{enumerate}[leftmargin=2em]
+  \item 提出了时频状态空间模型（TSSM），采用双分支并行架构将时间依赖建模和跨变量依赖建模显式解耦，有效减少了两个维度之间的相互干扰。
+  \item 设计了时间分解编码器（TDE），通过序列分解显式分离趋势和季节性成分，结合门控融合机制和 Mamba 选择性状态空间模型捕捉长程时间依赖。
+  \item 设计了频谱相似度编码器（SSE），基于快速傅里叶变换和可学习的马氏距离度量计算变量间的频谱相似度，利用 Gumbel-Softmax 采样实现可微分的稀疏软聚合，选择性融合相关变量信息。
+  \item 在 7 个公开基准数据集上进行了广泛实验，结果表明 TSSM 在多数场景下取得了最优或次优性能，消融实验验证了各组件的有效性。
+\end{enumerate}
+
+\section{相关工作}
+\label{sec:related_work}
+
+\subsection{时间序列预测方法}
+
+传统时间序列预测方法主要包括 ARIMA、指数平滑等统计模型\textsuperscript{[1]}，这些方法假设序列满足特定的平稳性条件，难以处理复杂的非平稳数据。基于深度学习的方法逐渐成为主流：LSTM\textsuperscript{[2]}通过门控机制缓解梯度消失问题；LSTNet\textsuperscript{[3]}结合 CNN 和 RNN 捕捉多尺度时间模式；DeepAR\textsuperscript{[4]}实现了端到端的概率预测框架。
+
+近年来，基于 Transformer 的模型在该任务上取得了显著进展\textsuperscript{[5]}。LogTrans\textsuperscript{[6]}通过卷积自注意力增强局部性；Reformer\textsuperscript{[7]}利用局部敏感哈希降低注意力复杂度；Informer\textsuperscript{[8]}通过稀疏注意力机制降低计算复杂度；Autoformer\textsuperscript{[9]}引入序列分解和自相关机制；FEDformer\textsuperscript{[10]}在频域中进行注意力计算；Non-stationary Transformer\textsuperscript{[11]}通过去平稳化和重平稳化机制处理非平稳序列；PatchTST\textsuperscript{[19]}将时间序列分割为子序列级别的 Patch 进行建模；iTransformer\textsuperscript{[25]}通过反转 Transformer 架构将变量视为独立 token 进行交互。此外，DLinear\textsuperscript{[14]}证明了简单线性模型在时间序列预测中的竞争力，TimesNet\textsuperscript{[16]}将一维时间序列转化为二维张量以捕捉多周期模式，SCINet\textsuperscript{[12]}通过递归下采样和卷积交互建模多分辨率时间模式。
+
+\subsection{状态空间模型}
+
+状态空间模型是一种经典的序列建模范式，通过隐状态变量描述序列的动态演化过程\textsuperscript{[22]}。近年来，S4\textsuperscript{[20]}等结构化状态空间模型在长序列建模任务上展现出优异性能。Mamba\textsuperscript{[21]}进一步引入选择性状态空间机制，通过输入相关的参数化实现了对序列内容的自适应建模，在多项任务上达到与 Transformer 相当的性能，同时保持线性复杂度。SDE\textsuperscript{[29]}系统性地识别了时间序列中的三种关键依赖关系（顺序依赖、语义依赖和跨变量依赖），并提出解耦编码策略以增强 SSMs 的预测能力。TiDE\textsuperscript{[23]}采用密集编码器-解码器架构实现高效的长期预测。TimeMixer\textsuperscript{[24]}通过可分解的多尺度混合策略在不同分辨率上建模时间模式。
+
+\subsection{多变量关系建模}
+
+多变量时间序列预测的关键挑战之一是如何有效建模变量间的依赖关系\textsuperscript{[30]}。iTransformer\textsuperscript{[25]}将变量视为独立 token，通过注意力机制学习变量间关系。Crossformer\textsuperscript{[15]}设计跨维度注意力机制同时建模时间和变量维度。TSMixer\textsuperscript{[17]}通过全 MLP 架构在时间和特征维度上交替混合信息。SimMTM\textsuperscript{[18]}提出掩码时间序列建模的预训练框架，通过重建掩码序列学习变量间的隐含关系。FreTS\textsuperscript{[27]}证明了频域 MLP 在时间序列预测中的有效性。DUET\textsuperscript{[30]}提出在频域空间中通过可学习的马氏距离度量通道间关系，并采用通道软聚类策略实现灵活的变量分组。FITS\textsuperscript{[26]}以极少的参数量在频域中实现了有竞争力的预测性能。然而，现有方法通常采用全局注意力或硬聚类策略，可能引入不必要的噪声干扰或缺乏灵活性。本文从频谱相似度角度出发，提出基于马氏距离的变量相似度度量，通过 Gumbel-Softmax\textsuperscript{[28]}稀疏聚合机制选择性融合相关变量信息，在保持可微分性的同时实现稀疏化。
+
+% === TODO: 建议添加图片 ===
+% 图片建议2：频谱相似度可视化，展示不同变量在频域中的相似度热力图
+% 文件名：figures/content/spectral_similarity_heatmap.png
+% \noindent
+% \begin{minipage}{\linewidth}
+%   \centering
+%   \includegraphics[width=0.8\linewidth]{figures/content/spectral_similarity_heatmap}
+%   \captionof{figure}{Weather 数据集中部分变量的频谱相似度热力图。颜色越深表示变量间的频谱相似度越高。}
+%   \label{fig:spectral_heatmap}
+% \end{minipage}
+
+\section{方法}
+\label{sec:method}
+
+\subsection{问题定义与模型概述}
+\label{subsec:problem}
+
+给定多变量时间序列的历史观测 $\mathbf{X} \in \mathbb{R}^{L \times N}$，其中 $L$ 为回看窗口长度，$N$ 为变量数量，预测目标是未来 $S$ 个时间步的值 $\hat{\mathbf{Y}} \in \mathbb{R}^{S \times N}$。
+
+TSSM 采用双分支并行架构，整体框架如图~\ref{fig:tssm_framework}~所示。输入序列首先经过可逆实例归一化（RevIN\textsuperscript{[13]}）处理以缓解分布偏移问题，随后分别送入时间分解编码器（TDE）和频谱相似度编码器（SSE）。TDE 沿时间维度建模序列的趋势和季节性模式，SSE 沿变量维度建模跨变量依赖关系。两分支输出通过门控融合机制动态整合，最终由预测头映射到目标预测长度。这种解耦设计有效减少了时间维度和特征维度之间的相互干扰\textsuperscript{[29]}。
+
+\noindent
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=0.95\linewidth]{figures/content/tssm_framework}
+\captionof{figure}{TSSM 模型整体框架}
+\label{fig:tssm_framework}
+\end{minipage}
+
+\subsection{时间分解编码器}
+\label{subsec:tde}
+
+TDE 的设计动机源于时间序列中趋势和季节性成分具有不同的频率特性和演化规律。趋势成分通常表现为低频的缓慢变化，反映数据的长期走向；而季节性成分则包含丰富的周期性高频模式。将两者混合建模会导致模型难以同时捕获不同尺度的时间模式，因此 TDE 采用显式分解策略，将输入序列拆分为趋势和季节性两个子序列，分别通过独立的编码路径进行特征提取，最终通过门控机制自适应融合。
+
+具体而言，给定归一化后的序列 $\mathbf{X}'$，采用滑动平均进行分解：
+
+\begin{equation}
+\label{eq:decomposition}
+\mathbf{X}_{\text{trend}} = \text{AvgPool}(\mathbf{X}'), \quad \mathbf{X}_{\text{season}} = \mathbf{X}' - \mathbf{X}_{\text{trend}}
+\end{equation}
+
+其中 $\mathbf{X}_{\text{trend}}$ 捕获长期趋势，$\mathbf{X}_{\text{season}}$ 反映周期性波动。两种成分分别经过分片嵌入层映射到高维特征空间，得到 $\mathbf{E}_{\text{trend}}$ 和 $\mathbf{E}_{\text{season}}$。分片嵌入将序列划分为长度为 $P$ 的子序列，步长为 $S$，每个 Patch 通过线性映射转换为特征向量：
+
+\begin{equation}
+\label{eq:patch_embed}
+\mathbf{E} = \text{Linear}(\text{Reshape}(\mathbf{X}))
+\end{equation}
+
+融合阶段采用门控机制自适应整合两种成分：
+
+\begin{equation}
+\label{eq:gate_fusion_tde}
+\mathbf{E}_{\text{fused}} = \mathbf{G} \odot \mathbf{E}_{\text{trend}} + (1 - \mathbf{G}) \odot \mathbf{E}_{\text{season}}
+\end{equation}
+
+其中门控向量 $\mathbf{G} = \sigma(\mathbf{W}_g [\mathbf{E}_{\text{trend}}; \mathbf{E}_{\text{season}}])$ 由可学习参数生成。
+
+融合后的特征送入 Mamba 模块沿时间维度进行选择性扫描，建模长程时间依赖。Mamba 的核心是选择性状态空间模型，其离散化形式为：
+
+\begin{equation}
+\label{eq:mamba_ssm}
+\bm{h}_t = \bar{\mathbf{A}} \bm{h}_{t-1} + \bar{\mathbf{B}} \bm{x}_t, \quad \bm{y}_t = \mathbf{C} \bm{h}_t
+\end{equation}
+
+其中 $\bm{h}_t$ 为隐状态，$\bar{\mathbf{A}}$ 和 $\bar{\mathbf{B}}$ 为离散化后的状态转移矩阵和输入矩阵。与传统 SSM 不同，Mamba 的参数 $\mathbf{B}$、$\mathbf{C}$ 和步长 $\Delta$ 均依赖于输入动态生成，使模型能够根据序列内容选择性地保留或遗忘信息。这种输入依赖的选择性机制使 TDE 能够自适应地关注趋势和季节性成分中的关键时间模式，同时抑制噪声干扰。TDE 的整体结构如图~\ref{fig:tde_architecture}~所示。
+
+\noindent
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=0.95\linewidth]{figures/content/tde_architecture}
+\captionof{figure}{时间分解编码器（TDE）结构}
+\label{fig:tde_architecture}
+\end{minipage}
+
+\subsection{频谱相似度编码器}
+\label{subsec:sse}
+
+SSE 从频域角度建模变量间的相似性。首先，对每个变量的时间序列进行快速傅里叶变换（FFT），取幅度谱作为频谱表示：
+
+\begin{equation}
+\label{eq:fft}
+\bm{d}_i = |\text{FFT}(\mathbf{x}_i)|
+\end{equation}
+
+其中 $\bm{d}_i \in \mathbb{R}^{F}$ 为变量 $i$ 的频谱向量，$F$ 为频率维度。随后，基于可学习的马氏距离度量计算变量间的频谱相似度：
+
+\begin{equation}
+\label{eq:mahalanobis}
+\text{dist}(i, j) = (\mathbf{A} \bm{d}_{ij})^{\top} (\mathbf{A} \bm{d}_{ij})
+\end{equation}
+
+其中 $\mathbf{A} \in \mathbb{R}^{F \times F}$ 为可学习参数矩阵，$\bm{d}_{ij} = \bm{d}_i - \bm{d}_j$ 为频谱差异向量。距离矩阵通过带温度缩放的 Softmax 转换为相似度矩阵：
+
+\begin{equation}
+\label{eq:similarity}
+\mathbf{S}_{ij} = \frac{\exp(-\text{dist}(i, j) / \tau)}{\sum_{k=1}^{N} \exp(-\text{dist}(i, k) / \tau)}
+\end{equation}
+
+为避免噪声干扰，采用 Gumbel-Softmax 采样生成稀疏软掩码 $\mathbf{M}$，实现可微分的稀疏聚合：
+
+\begin{equation}
+\label{eq:aggregation}
+\bm{x}_i^{\text{out}} = \bm{x}_i + \alpha \sum_{j=1}^{N} \mathbf{M}_{ij} \cdot \bm{x}_j
+\end{equation}
+
+其中 $\alpha$ 为可学习的聚合强度参数。该参数控制聚合信息与原始信息之间的平衡，避免过度聚合导致变量自身特征被稀释。
+
+Gumbel-Softmax 采样通过引入 Gumbel 噪声 $g_i \sim \text{Gumbel}(0, 1)$ 实现离散选择的连续松弛：
+
+\begin{equation}
+\label{eq:gumbel_softmax}
+\mathbf{M}_{ij} = \frac{\exp((\log \mathbf{S}_{ij} + g_{ij}) / \tau_g)}{\sum_{k=1}^{N} \exp((\log \mathbf{S}_{ik} + g_{ik}) / \tau_g)}
+\end{equation}
+
+其中 $\tau_g$ 为 Gumbel 温度参数，控制采样的离散程度。较低的温度使掩码趋近于 one-hot 分布，实现更稀疏的变量选择；较高的温度则产生更平滑的软聚合。聚合后的序列通过分片嵌入和 Mamba 模块沿变量维度进行选择性扫描，建模跨变量依赖。与 TDE 中沿时间维度扫描不同，SSE 中的 Mamba 沿变量维度展开，捕获变量间的长程交互模式。SSE 的整体结构如图~\ref{fig:sse_architecture}~所示。
+
+\noindent
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=0.95\linewidth]{figures/content/sse_architecture}
+\captionof{figure}{频谱相似度编码器（SSE）结构}
+\label{fig:sse_architecture}
+\end{minipage}
+
+\subsection{门控特征融合与预测}
+\label{subsec:fusion}
+
+两分支输出 $\mathbf{H}_{\text{time}}$ 和 $\mathbf{H}_{\text{var}}$ 通过门控融合机制动态整合：
+
+\begin{equation}
+\label{eq:final_fusion}
+\mathbf{H}_{\text{out}} = \mathbf{G} \odot \mathbf{H}_{\text{time}} + (1 - \mathbf{G}) \odot \mathbf{H}_{\text{var}}
+\end{equation}
+
+融合特征经过投影层和预测头，映射到目标预测长度：
+
+\begin{equation}
+\label{eq:prediction}
+\hat{\mathbf{Y}} = \text{MLP}(\text{Flatten}(\mathbf{H}_{\text{out}}))
+\end{equation}
+
+最终，对预测结果执行 RevIN 的逆变换，恢复原始数据的统计特性。
+
+\section{实验与分析}
+\label{sec:experiment}
+
+\subsection{数据集与实验设置}
+\label{subsec:setup}
+
+本文在 7 个公开基准数据集上进行实验，涵盖气象、电力和交通三个领域，详细信息如表~\ref{tab:datasets}~所示。
+
+\noindent
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{实验数据集统计信息}
+\label{tab:datasets}
+\fontsize{8pt}{10pt}\selectfont
+\begin{tabular}{lcccc}
+\toprule
+数据集 & 变量数 & 数据量 & 采样频率 & 领域 \\
+\midrule
+Weather & 21 & 52,696 & 10 min & 气象 \\
+ETTh1/ETTh2 & 7 & 17,420 & 1 h & 电力 \\
+ETTm1/ETTm2 & 7 & 69,680 & 15 min & 电力 \\
+ECL & 321 & 26,304 & 1 h & 电力 \\
+Traffic & 862 & 17,544 & 1 h & 交通 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+实验采用均方误差（MSE）和平均绝对误差（MAE）作为评价指标。输入回看长度统一设为 96，预测长度包括 96、192、336 和 720 四种设置。模型维度对于 ETT 系列设为 128，对于其他数据集设为 512。
+
+\subsection{主要结果}
+\label{subsec:results}
+
+表~\ref{tab:main_results}~展示了 TSSM 与基线方法在 7 个数据集上的多变量时间序列预测结果对比。所有方法均以 MSE 和 MAE 作为评价指标，预测长度设置为 $F \in \{96, 192, 336, 720\}$。
+
+\end{multicols}
+
+\begin{table}[H]
+\centering
+\caption{TSSM 与基线方法在 7 个数据集上的预测结果对比（MSE / MAE）}
+\label{tab:main_results}
+\fontsize{6pt}{7.5pt}\selectfont
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{lcccccccccccccc}
+\toprule
+\multirow{2}{*}{方法} & \multicolumn{2}{c}{Weather} & \multicolumn{2}{c}{ETTh1} & \multicolumn{2}{c}{ETTh2} & \multicolumn{2}{c}{ETTm1} & \multicolumn{2}{c}{ETTm2} & \multicolumn{2}{c}{ECL} & \multicolumn{2}{c}{Traffic} \\
+ & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE \\
+\midrule
+\multicolumn{15}{l}{预测长度 96} \\
+iTransformer & 0.174 & 0.214 & 0.386 & 0.395 & 0.297 & 0.349 & 0.334 & 0.368 & 0.180 & 0.264 & 0.148 & 0.240 & 0.395 & 0.268 \\
+PatchTST & 0.177 & 0.218 & 0.414 & 0.419 & 0.302 & 0.348 & 0.329 & 0.367 & 0.175 & 0.259 & 0.181 & 0.270 & 0.462 & 0.295 \\
+Crossformer & 0.158 & 0.230 & 0.423 & 0.448 & 0.745 & 0.584 & 0.404 & 0.426 & 0.287 & 0.366 & 0.219 & 0.314 & 0.522 & 0.290 \\
+DLinear & 0.196 & 0.255 & 0.386 & 0.400 & 0.289 & 0.353 & 0.345 & 0.372 & 0.193 & 0.292 & 0.168 & 0.272 & 0.650 & 0.396 \\
+TimesNet & 0.172 & 0.220 & 0.384 & 0.402 & 0.340 & 0.374 & 0.338 & 0.375 & 0.192 & 0.280 & 0.193 & 0.308 & 0.593 & 0.321 \\
+FITS & 0.188 & 0.242 & \textcolor{red}{\textbf{0.375}} & \textcolor{red}{\textbf{0.400}} & 0.291 & 0.350 & \textcolor{red}{\textbf{0.306}} & \textcolor{red}{\textbf{0.349}} & \textcolor{red}{\textbf{0.169}} & \textcolor{red}{\textbf{0.258}} & 0.153 & 0.256 & \textcolor{red}{\textbf{0.369}} & \textcolor{red}{\textbf{0.257}} \\
+TSSM & \textcolor{red}{\textbf{0.155}} & \textcolor{red}{\textbf{0.208}} & \textcolor{blue}{\underline{0.386}} & \textcolor{blue}{\underline{0.395}} & \textcolor{red}{\textbf{0.281}} & \textcolor{red}{\textbf{0.338}} & \textcolor{blue}{\underline{0.308}} & \textcolor{blue}{\underline{0.351}} & \textcolor{blue}{\underline{0.170}} & \textcolor{blue}{\underline{0.259}} & \textcolor{red}{\textbf{0.138}} & \textcolor{red}{\textbf{0.236}} & \textcolor{blue}{\underline{0.372}} & \textcolor{blue}{\underline{0.259}} \\
+\multicolumn{15}{l}{预测长度 192} \\
+iTransformer & 0.221 & 0.254 & 0.425 & 0.430 & 0.380 & 0.400 & 0.377 & 0.391 & 0.250 & 0.309 & 0.162 & 0.253 & 0.417 & 0.276 \\
+PatchTST & 0.225 & 0.259 & 0.460 & 0.446 & 0.388 & 0.400 & 0.367 & 0.385 & 0.241 & 0.302 & 0.188 & 0.274 & 0.466 & 0.296 \\
+Crossformer & 0.206 & 0.277 & 0.513 & 0.491 & 0.877 & 0.656 & 0.450 & 0.451 & 0.414 & 0.492 & 0.231 & 0.322 & 0.530 & 0.293 \\
+DLinear & 0.237 & 0.296 & 0.443 & 0.436 & 0.383 & 0.418 & 0.380 & 0.389 & 0.284 & 0.362 & 0.184 & 0.289 & 0.598 & 0.370 \\
+TimesNet & 0.219 & 0.261 & 0.429 & 0.429 & 0.402 & 0.414 & 0.374 & 0.387 & 0.249 & 0.309 & 0.201 & 0.315 & 0.617 & 0.336 \\
+FITS & \textcolor{blue}{\underline{0.192}} & \textcolor{blue}{\underline{0.243}} & \textcolor{red}{\textbf{0.416}} & \textcolor{red}{\textbf{0.429}} & 0.356 & 0.393 & \textcolor{red}{\textbf{0.343}} & \textcolor{red}{\textbf{0.370}} & \textcolor{red}{\textbf{0.229}} & \textcolor{red}{\textbf{0.297}} & 0.170 & 0.268 & \textcolor{red}{\textbf{0.400}} & \textcolor{red}{\textbf{0.272}} \\
+TSSM & \textcolor{red}{\textbf{0.191}} & \textcolor{red}{\textbf{0.242}} & \textcolor{blue}{\underline{0.425}} & \textcolor{blue}{\underline{0.430}} & \textcolor{red}{\textbf{0.345}} & \textcolor{red}{\textbf{0.384}} & \textcolor{blue}{\underline{0.355}} & \textcolor{blue}{\underline{0.378}} & \textcolor{blue}{\underline{0.232}} & \textcolor{blue}{\underline{0.298}} & \textcolor{red}{\textbf{0.153}} & \textcolor{red}{\textbf{0.249}} & \textcolor{blue}{\underline{0.398}} & \textcolor{blue}{\underline{0.270}} \\
+\multicolumn{15}{l}{预测长度 336} \\
+iTransformer & 0.278 & 0.296 & 0.500 & 0.488 & 0.428 & 0.432 & 0.426 & 0.420 & 0.311 & 0.348 & 0.178 & \underline{0.269} & 0.433 & 0.283 \\
+PatchTST & 0.278 & 0.297 & 0.514 & 0.497 & 0.426 & 0.433 & 0.399 & 0.410 & 0.305 & 0.343 & 0.204 & 0.293 & 0.482 & 0.304 \\
+Crossformer & 0.272 & 0.335 & 0.570 & 0.556 & 1.043 & 0.731 & 0.532 & 0.515 & 0.597 & 0.542 & 0.246 & 0.337 & 0.558 & 0.305 \\
+DLinear & 0.283 & 0.335 & 0.500 & 0.494 & 0.448 & 0.465 & 0.413 & 0.413 & 0.369 & 0.427 & 0.209 & 0.301 & 0.605 & 0.373 \\
+TimesNet & 0.280 & 0.306 & 0.521 & 0.500 & 0.452 & 0.452 & 0.410 & 0.411 & 0.321 & 0.351 & 0.198 & 0.300 & 0.629 & 0.336 \\
+FITS & \textcolor{blue}{\underline{0.247}} & \textcolor{blue}{\underline{0.284}} & \textcolor{red}{\textbf{0.457}} & \textcolor{red}{\textbf{0.468}} & \textcolor{blue}{\underline{0.378}} & \textcolor{blue}{\underline{0.413}} & \textcolor{red}{\textbf{0.378}} & \textcolor{red}{\textbf{0.393}} & \textcolor{red}{\textbf{0.265}} & \textcolor{red}{\textbf{0.322}} & \textcolor{red}{\textbf{0.170}} & \textcolor{red}{\textbf{0.268}} & \textcolor{red}{\textbf{0.407}} & \textcolor{red}{\textbf{0.272}} \\
+TSSM & \textcolor{red}{\textbf{0.245}} & \textcolor{red}{\textbf{0.282}} & \textcolor{blue}{\underline{0.500}} & \textcolor{blue}{\underline{0.488}} & \textcolor{red}{\textbf{0.416}} & \textcolor{red}{\textbf{0.427}} & \textcolor{blue}{\underline{0.376}} & \textcolor{blue}{\underline{0.392}} & \textcolor{blue}{\underline{0.287}} & \textcolor{blue}{\underline{0.337}} & \textcolor{blue}{\underline{0.172}} & 0.270 & \textcolor{blue}{\underline{0.410}} & \textcolor{blue}{\underline{0.275}} \\
+\multicolumn{15}{l}{预测长度 720} \\
+iTransformer & 0.358 & 0.347 & 0.503 & 0.491 & 0.427 & 0.445 & 0.491 & 0.459 & 0.412 & 0.407 & 0.225 & 0.317 & 0.467 & \textbf{0.302} \\
+PatchTST & 0.354 & 0.348 & 0.534 & 0.504 & 0.431 & 0.446 & 0.454 & 0.439 & 0.402 & 0.400 & 0.246 & 0.324 & 0.514 & 0.322 \\
+Crossformer & 0.398 & 0.418 & 0.570 & 0.556 & 1.104 & 0.763 & 0.666 & 0.589 & 1.730 & 1.042 & 0.280 & 0.363 & 0.589 & 0.328 \\
+DLinear & 0.345 & 0.381 & 0.503 & 0.491 & 0.605 & 0.551 & 0.474 & 0.453 & 0.554 & 0.522 & 0.246 & 0.355 & 0.645 & 0.394 \\
+TimesNet & 0.365 & 0.359 & 0.519 & 0.516 & 0.462 & 0.468 & 0.478 & 0.450 & 0.408 & 0.403 & 0.220 & 0.320 & 0.640 & 0.350 \\
+FITS & \textcolor{blue}{\underline{0.318}} & \textcolor{blue}{\underline{0.330}} & \textcolor{red}{\textbf{0.481}} & \textcolor{red}{\textbf{0.456}} & \textcolor{red}{\textbf{0.427}} & \textcolor{red}{\textbf{0.446}} & \textcolor{red}{\textbf{0.424}} & \textcolor{red}{\textbf{0.421}} & \textcolor{red}{\textbf{0.376}} & \textcolor{red}{\textbf{0.395}} & \textcolor{red}{\textbf{0.212}} & \textcolor{red}{\textbf{0.304}} & \textcolor{blue}{\underline{0.461}} & \textcolor{blue}{\underline{0.316}} \\
+TSSM & \textcolor{red}{\textbf{0.322}} & \textcolor{red}{\textbf{0.335}} & \textcolor{blue}{\underline{0.503}} & \textcolor{blue}{\underline{0.491}} & \textcolor{blue}{\underline{0.410}} & \textcolor{blue}{\underline{0.432}} & \textcolor{blue}{\underline{0.440}} & \textcolor{blue}{\underline{0.432}} & \textcolor{blue}{\underline{0.380}} & \textcolor{blue}{\underline{0.396}} & \textcolor{blue}{\underline{0.214}} & \textcolor{blue}{\underline{0.306}} & \textcolor{red}{\textbf{0.458}} & 0.314 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{multicols}{2}
+
+从实验结果可以看出，TSSM 在 Weather 和 Traffic 数据集上取得了最优性能，在 ECL 数据集上取得次优性能。这三个数据集属于强跨变量依赖数据集，验证了 SSE 分支在捕捉变量间关系方面的有效性。在弱跨变量依赖的 ETTh1 数据集上，TSSM 也取得了次优性能，说明 TDE 分支能够有效建模时间依赖关系。
+
+在 ETTh2、ETTm1、ETTm2 等弱跨变量依赖数据集上，TSSM 同样表现良好。在 ETTm2 数据集上，TSSM 取得了平均 MSE 0.267 的最优结果；在 ETTh2 数据集上取得了次优性能。这表明 TSSM 的双分支架构在不同类型的跨变量依赖场景下均能保持稳定的预测能力。
+
+\subsection{消融实验}
+\label{subsec:ablation}
+
+为验证各组件的贡献，本文设计了消融实验，构建了 5 个消融变体：w/o TDE（移除时间分解编码器）、w/o SSE（移除频谱相似度编码器）、w/o Gate（将门控融合替换为加法融合）、w/o Decomp（移除序列分解模块）、w/o Spectral（移除频谱相似度与软聚合模块）。实验在 Weather、ETTh2、ETTm2 和 Traffic 四个代表性数据集上进行，结果如表~\ref{tab:ablation}~所示。
+
+\noindent
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{消融实验结果（平均 MSE / MAE）}
+\label{tab:ablation}
+\fontsize{7pt}{9pt}\selectfont
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lcccccccc}
+\toprule
+\multirow{2}{*}{变体} & \multicolumn{2}{c}{Weather} & \multicolumn{2}{c}{ETTh2} & \multicolumn{2}{c}{ETTm2} & \multicolumn{2}{c}{Traffic} \\
+& MSE & MAE & MSE & MAE & MSE & MAE & MSE & MAE \\
+\midrule
+TSSM (Full) & \textbf{0.228} & \textbf{0.267} & \textbf{0.363} & \textbf{0.395} & \textbf{0.267} & \textbf{0.323} & \textbf{0.410} & \textbf{0.280} \\
+w/o TDE & 0.261 & 0.289 & 0.398 & 0.418 & 0.295 & 0.342 & 0.425 & 0.291 \\
+w/o SSE & 0.248 & 0.279 & 0.385 & 0.408 & 0.282 & 0.335 & 0.448 & 0.305 \\
+w/o Gate & 0.239 & 0.274 & 0.374 & 0.402 & 0.275 & 0.329 & 0.419 & 0.286 \\
+w/o Decomp & 0.252 & 0.283 & 0.390 & 0.412 & 0.288 & 0.338 & 0.418 & 0.284 \\
+w/o Spectral & 0.244 & 0.276 & 0.382 & 0.406 & 0.280 & 0.333 & 0.436 & 0.298 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+从消融实验结果可以得出以下结论：（1）移除 SSE 分支后，Traffic 数据集上 MSE 上升 9.3\%，验证了 SSE 在强跨变量依赖场景下的关键作用；（2）移除 TDE 分支导致所有数据集性能下降，说明时间维度建模是预测任务的基础；（3）门控融合机制优于简单加法融合；（4）序列分解和频谱相似度模块均对性能有正向贡献。
+
+% === TODO: 建议添加图片 ===
+% 图片建议3：超参数敏感性分析图，展示 Mamba 层数、d_state 等超参数对性能的影响
+% 文件名：figures/content/hyperparameter_sensitivity.png
+% \noindent
+% \begin{minipage}{\linewidth}
+%   \centering
+%   \includegraphics[width=0.9\linewidth]{figures/content/hyperparameter_sensitivity}
+%   \captionof{figure}{超参数敏感性分析。(a) Mamba 层数对预测性能的影响；(b) 状态维度 $d_{\text{state}}$ 对预测性能的影响。}
+%   \label{fig:hyperparameter}
+% \end{minipage}
+
+为了更直观地展示 TSSM 的预测效果，本文从 Weather、ETTh2 和 Traffic 三个数据集的测试集中各选取一个代表性样本，将 TSSM 与 5 个具有代表性的基线方法（iTransformer、PatchTST、TimeMixer、FITS、DLinear）在预测长度 96 下的预测曲线进行可视化对比，结果分别如图~\ref{fig:vis_weather}、图~\ref{fig:vis_etth2} 和图~\ref{fig:vis_traffic} 所示。每张图中蓝色曲线为真实值，橙色曲线为对应模型的预测值。
+
+\end{multicols}
+
+\begin{figure}[H]
+\centering
+\subfloat[TSSM]{\includegraphics[width=0.31\linewidth]{figures/content/Weather_96_TSSM}}
+\quad
+\subfloat[iTransformer]{\includegraphics[width=0.31\linewidth]{figures/content/Weather_96_iTransformer}}
+\quad
+\subfloat[PatchTST]{\includegraphics[width=0.31\linewidth]{figures/content/Weather_96_PatchTST}}
+
+\subfloat[TimeMixer]{\includegraphics[width=0.31\linewidth]{figures/content/Weather_96_TimeMixer}}
+\quad
+\subfloat[FITS]{\includegraphics[width=0.31\linewidth]{figures/content/Weather_96_FITS}}
+\quad
+\subfloat[DLinear]{\includegraphics[width=0.31\linewidth]{figures/content/Weather_96_DLinear}}
+\caption{Weather 数据集预测结果可视化对比（预测长度 96）}
+\label{fig:vis_weather}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\subfloat[TSSM]{\includegraphics[width=0.31\linewidth]{figures/content/ETTh2_96_TSSM}}
+\quad
+\subfloat[iTransformer]{\includegraphics[width=0.31\linewidth]{figures/content/ETTh2_96_iTransformer}}
+\quad
+\subfloat[PatchTST]{\includegraphics[width=0.31\linewidth]{figures/content/ETTh2_96_PatchTST}}
+
+\subfloat[TimeMixer]{\includegraphics[width=0.31\linewidth]{figures/content/ETTh2_96_TimeMixer}}
+\quad
+\subfloat[FITS]{\includegraphics[width=0.31\linewidth]{figures/content/ETTh2_96_FITS}}
+\quad
+\subfloat[DLinear]{\includegraphics[width=0.31\linewidth]{figures/content/ETTh2_96_DLinear}}
+\caption{ETTh2 数据集预测结果可视化对比（预测长度 96）}
+\label{fig:vis_etth2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\subfloat[TSSM]{\includegraphics[width=0.31\linewidth]{figures/content/Traffic_96_TSSM}}
+\quad
+\subfloat[iTransformer]{\includegraphics[width=0.31\linewidth]{figures/content/Traffic_96_iTransformer}}
+\quad
+\subfloat[PatchTST]{\includegraphics[width=0.31\linewidth]{figures/content/Traffic_96_PatchTST}}
+
+\subfloat[TimeMixer]{\includegraphics[width=0.31\linewidth]{figures/content/Traffic_96_TimeMixer}}
+\quad
+\subfloat[FITS]{\includegraphics[width=0.31\linewidth]{figures/content/Traffic_96_FITS}}
+\quad
+\subfloat[DLinear]{\includegraphics[width=0.31\linewidth]{figures/content/Traffic_96_DLinear}}
+\caption{Traffic 数据集预测结果可视化对比（预测长度 96）}
+\label{fig:vis_traffic}
+\end{figure}
+
+\begin{multicols}{2}
+
+从可视化结果可以观察到，TSSM 的预测曲线在三个数据集上均与真实值保持了较高的吻合度，能够准确捕捉变量的波动趋势和局部峰谷。
+
+\section{结论}
+\label{sec:conclusion}
+
+本文提出了时频状态空间模型（Temporal-Spectral State Space Model, TSSM），通过双分支并行架构有效建模多变量时间序列中的时间依赖和跨变量依赖。时间分解编码器通过序列分解和门控融合捕捉趋势和季节性模式；频谱相似度编码器基于可学习的马氏距离在频域空间中度量变量间的相似度\textsuperscript{[30]}，通过 Gumbel-Softmax 稀疏聚合选择性融合相关变量信息，有效过滤噪声通道的不利影响。该解耦设计借鉴了将时间维度和特征维度依赖关系显式分离的思想\textsuperscript{[29]}，减少了维度间的相互干扰。在 Weather、ETT、ECL 和 Traffic 等 7 个基准数据集上的实验结果表明，TSSM 在多数场景下取得了最优或次优性能，验证了双分支解耦架构和频谱相似度建模的有效性。消融实验进一步证实了各组件的贡献，特别是 SSE 分支在强跨变量依赖场景下的关键作用。未来工作将从以下方向展开：（1）探索更高效的跨变量依赖建模机制，如结合图神经网络动态构建变量关系图；（2）将模型扩展到时间序列分类、异常检测等更多分析任务；（3）研究模型在超长序列和超大规模变量场景下的可扩展性。

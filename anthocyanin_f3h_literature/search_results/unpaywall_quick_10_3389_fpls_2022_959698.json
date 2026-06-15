@@ -1,0 +1,156 @@
+{
+  "best_oa_location": {
+    "endpoint_id": null,
+    "evidence": "deprecated",
+    "host_type": "publisher",
+    "is_best": true,
+    "license": "cc-by",
+    "oa_date": "2022-08-25",
+    "pmh_id": null,
+    "repository_institution": null,
+    "updated": "deprecated",
+    "url": "https://www.frontiersin.org/articles/10.3389/fpls.2022.959698/pdf",
+    "url_for_landing_page": "https://doi.org/10.3389/fpls.2022.959698",
+    "url_for_pdf": "https://www.frontiersin.org/articles/10.3389/fpls.2022.959698/pdf",
+    "version": "publishedVersion"
+  },
+  "data_standard": 2,
+  "doi": "10.3389/fpls.2022.959698",
+  "doi_url": "https://doi.org/10.3389/fpls.2022.959698",
+  "first_oa_location": {
+    "endpoint_id": null,
+    "evidence": "deprecated",
+    "host_type": "publisher",
+    "is_best": true,
+    "license": "cc-by",
+    "oa_date": "2022-08-25",
+    "pmh_id": null,
+    "repository_institution": null,
+    "updated": "deprecated",
+    "url": "https://www.frontiersin.org/articles/10.3389/fpls.2022.959698/pdf",
+    "url_for_landing_page": "https://doi.org/10.3389/fpls.2022.959698",
+    "url_for_pdf": "https://www.frontiersin.org/articles/10.3389/fpls.2022.959698/pdf",
+    "version": "publishedVersion"
+  },
+  "genre": "journal-article",
+  "has_repository_copy": true,
+  "is_oa": true,
+  "is_paratext": false,
+  "journal_is_in_doaj": true,
+  "journal_is_oa": true,
+  "journal_issn_l": "1664-462X",
+  "journal_issns": "1664-462X",
+  "journal_name": "Frontiers in Plant Science",
+  "oa_locations": [
+    {
+      "endpoint_id": null,
+      "evidence": "deprecated",
+      "host_type": "publisher",
+      "is_best": true,
+      "license": "cc-by",
+      "oa_date": "2022-08-25",
+      "pmh_id": null,
+      "repository_institution": null,
+      "updated": "deprecated",
+      "url": "https://www.frontiersin.org/articles/10.3389/fpls.2022.959698/pdf",
+      "url_for_landing_page": "https://doi.org/10.3389/fpls.2022.959698",
+      "url_for_pdf": "https://www.frontiersin.org/articles/10.3389/fpls.2022.959698/pdf",
+      "version": "publishedVersion"
+    },
+    {
+      "endpoint_id": "8e556f4518885d9a235",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "cc-by-sa",
+      "oa_date": "2022-08-25",
+      "pmh_id": "oai:doaj.org/article:c27357d7323f41718afa71010c247c5e",
+      "repository_institution": null,
+      "updated": "deprecated",
+      "url": "https://doaj.org/article/c27357d7323f41718afa71010c247c5e",
+      "url_for_landing_page": "https://doaj.org/article/c27357d7323f41718afa71010c247c5e",
+      "url_for_pdf": null,
+      "version": "submittedVersion"
+    },
+    {
+      "endpoint_id": "ac9de7698155b820de7",
+      "evidence": "deprecated",
+      "host_type": "repository",
+      "is_best": false,
+      "license": "cc-by",
+      "oa_date": "2022-08-25",
+      "pmh_id": "oai:pubmedcentral.nih.gov:9452690",
+      "repository_institution": "National Institutes of Health",
+      "updated": "deprecated",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/9452690",
+      "url_for_landing_page": "https://www.ncbi.nlm.nih.gov/pmc/articles/9452690",
+      "url_for_pdf": null,
+      "version": "submittedVersion"
+    }
+  ],
+  "oa_locations_embargoed": [],
+  "oa_status": "gold",
+  "published_date": "2022-08-25",
+  "publisher": "Frontiers Media SA",
+  "title": "Tartary buckwheat FtF3′H1 as a metabolic branch switch to increase anthocyanin content in transgenic plant",
+  "updated": "2026-05-06T13:23:02Z",
+  "year": 2022,
+  "z_authors": [
+    {
+      "author_position": "first",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "College of Life Science, Sichuan Agricultural University, Ya'an, Sichuan, China"
+      ],
+      "raw_author_name": "Chenglei Li"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "College of Life Science, Sichuan Agricultural University, Ya'an, Sichuan, China"
+      ],
+      "raw_author_name": "Jingjing Yang"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "College of Life Science, Sichuan Agricultural University, Ya'an, Sichuan, China"
+      ],
+      "raw_author_name": "Kai Yang"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "College of Life Science, Sichuan Agricultural University, Ya'an, Sichuan, China"
+      ],
+      "raw_author_name": "Huala Wu"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "College of Life Science, Sichuan Agricultural University, Ya'an, Sichuan, China"
+      ],
+      "raw_author_name": "Hui Chen"
+    },
+    {
+      "author_position": "middle",
+      "is_corresponding": false,
+      "raw_affiliation_strings": [
+        "College of Life Science, Sichuan Agricultural University, Ya'an, Sichuan, China"
+      ],
+      "raw_author_name": "Qi Wu"
+    },
+    {
+      "author_position": "last",
+      "is_corresponding": true,
+      "raw_affiliation_strings": [
+        "College of Life Science, Sichuan Agricultural University, Ya'an, Sichuan, China"
+      ],
+      "raw_author_name": "Haixia Zhao"
+    }
+  ]
+}

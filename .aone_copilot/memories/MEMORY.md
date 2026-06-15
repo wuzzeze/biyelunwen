@@ -1,0 +1,1 @@
+- [计算机背景帮改生物简历](user_cs_background_resume_editing.md) — 用户非生物专业，改生物实验岗简历时需要用外行也能判断的标准说明。

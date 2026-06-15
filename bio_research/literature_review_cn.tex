@@ -1,0 +1,354 @@
+\documentclass[12pt,a4paper]{article}
+
+% 中文支持
+\usepackage{ctex}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{caption}
+
+% 页眉页脚
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 文献调研：F3'H基因烟草体内验证酶活}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% 超链接设置
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=green!50!black,
+    urlcolor=blue!60!black
+}
+
+% 标题格式
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+\onehalfspacing
+
+\begin{document}
+
+% 封面
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries 文献调研报告\\[0.8cm]}
+{\LARGE 烟草体内注射花青素合成关键酶基因F3'H\\进行体内验证酶活的实验参考文献综述\\[1cm]}
+\vspace{1.5cm}
+{\Large\itshape 实验方案设计参考文献汇编\\[0.5cm]}
+\vspace{2cm}
+{\large 编制日期：\today\\[0.5cm]}
+\vspace{1cm}
+{\normalsize 关键词：黄酮3'-羟化酶（F3'H）、花青素生物合成、本氏烟草（\textit{Nicotiana benthamiana}）、\\
+瞬时表达、农杆菌注射（Agroinfiltration）、酶活验证、体内功能鉴定}
+\vfill
+{\small 本文档为花青素合成关键酶基因F3'H体内功能验证实验设计的文献调研资料。}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{引言}
+% ============================================================
+
+花青素（Anthocyanins）是植物中广泛存在的一类类黄酮色素，负责植物组织中红色、紫色和蓝色的呈色。花青素在植物防御、传粉者吸引和紫外线防护中发挥关键作用，同时作为膳食抗氧化剂具有重要的健康价值\cite{belwal2020anthocyanins, liu2021flavonoid}。花青素的生物合成涉及一条已被充分表征的酶促途径，其中\textbf{黄酮3'-羟化酶}（Flavonoid 3'-hydroxylase，F3'H，EC 1.14.13.21）是该途径中的关键分支点酶。
+
+F3'H属于细胞色素P450超家族（CYP75B亚族），催化类黄酮B环3'位的羟化反应，将二氢山奈酚（DHK）转化为二氢槲皮素（DHQ），将柚皮素转化为圣草酚，将山奈酚转化为槲皮素。这一羟化步骤决定了所产生花青素的类型——具体来说，将代谢流导向矢车菊素型（红色/品红色）花青素，而非天竺葵素型（橙红色）花青素\cite{liu2021flavonoid, park2022brf3h}。
+
+F3'H基因酶活的\textbf{体内功能验证}是理解花青素合成调控的关键步骤。在众多可用的实验体系中，通过农杆菌介导的叶片注射（Agroinfiltration）在烟草（\textit{Nicotiana benthamiana}或\textit{Nicotiana tabacum}）中进行瞬时表达，已成为最广泛采用且高效的方法之一\cite{wydro2006optimization, grutzner2024toolbox}。该体系具有以下优势：快速周转（3--7天）、无需稳定转化、可同时共表达多个基因。
+
+本文献调研报告系统综述了利用烟草瞬时表达体系进行F3'H基因功能鉴定的研究现状，重点关注体内酶活验证的实验方法学。
+
+% ============================================================
+\section{花青素合成途径与F3'H的作用}
+% ============================================================
+
+\subsection{类黄酮生物合成途径概述}
+
+类黄酮生物合成途径是植物中研究最为深入的次生代谢途径之一。该途径起始于苯丙烷代谢途径，并分支为多条子途径，产生多种类黄酮化合物\cite{liu2021flavonoid}。核心途径涉及以下关键酶：
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{CHS}（查尔酮合酶）：催化第一个限速步骤
+    \item \textbf{CHI}（查尔酮异构酶）：将查尔酮转化为黄烷酮
+    \item \textbf{F3H}（黄烷酮3-羟化酶）：将黄烷酮转化为二氢黄酮醇
+    \item \textbf{F3'H}（黄酮3'-羟化酶）：在B环3'位进行羟化
+    \item \textbf{F3'5'H}（黄酮3',5'-羟化酶）：在B环3'和5'位同时进行羟化
+    \item \textbf{DFR}（二氢黄酮醇4-还原酶）：将二氢黄酮醇还原为无色花青素
+    \item \textbf{ANS/LDOX}（花青素合酶）：将无色花青素转化为花青素苷元
+    \item \textbf{UFGT}（UDP-葡萄糖：类黄酮3-O-葡萄糖基转移酶）：糖基化以稳定花青素
+\end{itemize}
+
+\subsection{F3'H：关键的代谢分支点酶}
+
+F3'H在类黄酮生物合成网络中占据枢纽位置。作为细胞色素P450单加氧酶（CYP75B），它决定了类黄酮B环的羟化模式，直接影响所产生花青素的类型和颜色\cite{belwal2020anthocyanins}：
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{无F3'H活性}：产生天竺葵素型花青素（橙红色）
+    \item \textbf{有F3'H活性}：产生矢车菊素型花青素（红色/品红色）
+    \item \textbf{有F3'5'H活性}：产生飞燕草素型花青素（蓝紫色）
+\end{itemize}
+
+F3'H的底物特异性已在多个植物物种中得到表征。Zhou等（2016）证明茶树CsF3'H可催化柚皮素（Km = 17.08 $\mu$M）、二氢山奈酚（Km = 143.64 $\mu$M）和山奈酚（Km = 68.06 $\mu$M）的3'-羟化反应\cite{zhou2016csf3h}。类似地，Baba和Ashraf（2019）表征了藏红花\textit{Crocus sativus}的CsF3'H，揭示了其广泛的底物特异性及在非生物胁迫耐受中的作用\cite{baba2019csf3h}。
+
+% ============================================================
+\section{烟草作为F3'H功能验证的模式系统}
+% ============================================================
+
+\subsection{烟草瞬时表达体系的优势}
+
+本氏烟草（\textit{Nicotiana benthamiana}）已成为植物瞬时基因表达研究的"金标准"。其主要优势包括\cite{wydro2006optimization, grutzner2024toolbox}：
+
+\begin{enumerate}[leftmargin=2cm]
+    \item \textbf{高转化效率}：农杆菌注射可实现注射叶片区域接近100\%的转化率
+    \item \textbf{快速出结果}：蛋白表达在注射后3--5天达到峰值
+    \item \textbf{可扩展性}：可注射大面积叶片以获取足够的实验材料
+    \item \textbf{共表达能力}：可同时共注射多个农杆菌菌株
+    \item \textbf{内源途径}：本氏烟草具有部分类黄酮途径，可被外源基因互补
+    \item \textbf{可视化读数}：花青素积累产生可见的颜色变化
+\end{enumerate}
+
+Wydro等（2006）系统优化了本氏烟草叶片中农杆菌介导的瞬时基因表达体系，确立了关键参数，包括菌液浓度（OD$_{600}$ = 0.5--1.0）、乙酰丁香酮补充（150--200 $\mu$M）以及与p19沉默抑制子的共表达\cite{wydro2006optimization}。
+
+\subsection{花青素合成瞬时表达工具箱}
+
+Gr\"{u}tzner等（2024）发表了一项里程碑式的研究，提出了一套专门用于在本氏烟草叶片中重建花青素合成途径的瞬时表达工具箱\cite{grutzner2024toolbox}。该工具箱包括：
+
+\begin{itemize}[leftmargin=2cm]
+    \item 花青素途径所有主要酶的表达载体（CHS、CHI、F3H、F3'H、F3'5'H、DFR、ANS、3GT）
+    \item 调控转录因子（MYB、bHLH、WD40）
+    \item 模块化克隆系统，便于快速组装
+    \item 标准化的农杆菌注射和花青素定量方案
+\end{itemize}
+
+该工具箱使研究者能够系统地测试单个途径基因（包括F3'H）的功能，通过在烟草叶片中重建完整或部分花青素途径来实现。
+
+\subsection{稳定转化方法}
+
+除瞬时表达外，烟草的稳定遗传转化也被广泛用于F3'H功能研究。多项研究已证明F3'H基因在转基因烟草中的成功异源表达：
+
+\begin{itemize}[leftmargin=2cm]
+    \item Nguyen等（2021）在转基因烟草中过表达乌头（\textit{Aconitum carmichaelii}）F3'5'H基因，类黄酮含量提高了69--122\%\cite{nguyen2021acf35h}
+    \item Ma等（2023）在烟草中表达桔梗（\textit{Platycodon grandiflorus}）F3'5'H基因，产生了新型花青素色素，花色从浅粉色变为品红色\cite{ma2023pgf35h}
+    \item Jiang等（2021）证明金花茶（\textit{Camellia nitidissima}）F3'H过表达显著提高了转基因烟草花中的多酚含量\cite{jiang2021cnf3h}
+\end{itemize}
+
+% ============================================================
+\section{F3'H基因功能鉴定的关键研究}
+% ============================================================
+
+\subsection{茶树F3'H（\textit{Camellia sinensis}）}
+
+Zhou等（2016）利用同源克隆技术从茶树中分离了CsF3'H基因。该基因编码的蛋白含有四个保守的细胞色素P450特征基序和三个F3'H特异性保守基序。在酵母中异源表达的酶学分析表明，CsF3'H可催化柚皮素、二氢山奈酚和山奈酚的3'-羟化反应，并测定了各底物的动力学参数。CsF3'H的表达水平与茶叶中3',4'-儿茶素含量呈正相关\cite{zhou2016csf3h}。
+
+\subsection{藏红花F3'H（\textit{Crocus sativus}）}
+
+Baba和Ashraf（2019）对藏红花CsF3'H进行了功能表征，揭示了其底物特异性及在非生物胁迫耐受中的作用。F3'H基因在烟草中的瞬时表达增强了植株对UV-B辐射和脱水胁迫的耐受性，证明了F3'H在类黄酮合成和胁迫响应中的双重功能\cite{baba2019csf3h}。
+
+\subsection{银杏F3'H（\textit{Ginkgo biloba}）}
+
+Wu等（2020）表征了银杏GbF3'H1基因，编码520个氨基酸的蛋白。亚细胞定位显示GbF3'H1主要位于细胞质中。过表达GbF3'H1的转基因杨树叶片呈现更多红色色素沉着，表没食子儿茶素、没食子儿茶素和儿茶素的含量显著高于野生型植株。这些结果表明F3'H过表达可增强转基因植物中的类黄酮产量\cite{wu2020gbf3h1}。
+
+\subsection{桑树F3H（\textit{Morus atropurpurea}）}
+
+Dai等（2022）从桑树中克隆并表征了MazsF3H基因。该蛋白定位于细胞核和细胞质中。值得注意的是，MazsF3H在烟草中的过表达出现了意想不到的结果——花青素含量反而降低，提示存在复杂的调控机制。F3H表达下调导致花青素合成相关基因的共表达变化和花青素含量的显著降低\cite{dai2022f3h}。
+
+\subsection{金花茶F3'H（\textit{Camellia nitidissima}）}
+
+Jiang等（2021）从金花茶花瓣中克隆了CnF3'H基因。全长1859 bp，开放阅读框1577 bp，编码518个氨基酸。亚细胞定位显示CnF3'H定位于核膜和细胞膜。在转基因烟草花中，高表达CnF3'H显著增加了总多酚含量和各种多酚组分，而总黄酮含量仅略有增加，表明CnF3'H促进多酚合成的效果优于黄酮合成\cite{jiang2021cnf3h}。
+
+\subsection{苦荞F3'H（\textit{Fagopyrum tataricum}）}
+
+Li等（2022）鉴定了苦荞FtF3'H1的基本生化活性，并研究了其在花青素和黄酮醇代谢中的参与。FtF3'H1在拟南芥、烟草和苦荞毛状根中的过表达均导致花青素含量显著增加，证明FtF3'H1作为代谢分支开关，将代谢流导向花青素合成\cite{li2022ftf3h1}。
+
+\subsection{紫色大白菜F3'H（\textit{Brassica rapa}）}
+
+Park等（2022）首次对大白菜BrF3'H进行了功能表征。研究表明BrF3'H通过催化类黄酮B环的羟化反应，决定了紫色大白菜的典型类黄酮谱，为紫色着色的分子机制提供了新见解\cite{park2022brf3h}。
+
+\subsection{桔梗F3'5'H（\textit{Platycodon grandiflorus}）}
+
+Ma等（2023）通过农杆菌介导将PgF3'5'H在烟草中过表达，研究其催化功能。UPLC-MS/MS分析表明PgF3'5'H产生了二氢杨梅素和新型花青素色素（包括飞燕草素、矮牵牛素、芍药素和锦葵素衍生物），导致花色从浅粉色剧烈变为品红色\cite{ma2023pgf35h}。
+
+\subsection{乌头F3'5'H（\textit{Aconitum carmichaelii}）}
+
+Nguyen等（2021）证明乌头AcF3'5'H基因在转基因烟草中的过表达可增加类黄酮含量。与未转化植株相比，F3'5'H含量增加了20--32\%，类黄酮含量增加了69--122\%\cite{nguyen2021acf35h}。
+
+\subsection{大豆F3'H（\textit{Glycine max}）}
+
+Wu等（2025）揭示了大豆GmF3'H基因通过促进抗坏血酸生物合成、调节氧化还原稳态来增强植物耐盐性。该研究为F3'H在花青素合成之外的多功能角色提供了新见解\cite{wu2025gmf3h}。
+
+% ============================================================
+\section{体内酶活验证的实验方法学}
+% ============================================================
+
+\subsection{农杆菌注射方案}
+
+烟草中F3'H功能验证的标准农杆菌注射方案包括以下步骤：
+
+\begin{enumerate}[leftmargin=2cm]
+    \item \textbf{载体构建}：将F3'H基因克隆到双元载体（如pCAMBIA系列）中，置于CaMV 35S启动子控制下
+    \item \textbf{农杆菌制备}：将构建好的载体转化到根癌农杆菌（\textit{Agrobacterium tumefaciens}）中（菌株GV3101或EHA105）
+    \item \textbf{培养与诱导}：在含适当抗生素的LB培养基中培养至OD$_{600}$ = 0.5--1.0，然后重悬于注射缓冲液中（10 mM MES pH 5.6、10 mM MgCl$_2$、150 $\mu$M乙酰丁香酮）
+    \item \textbf{叶片注射}：使用无针注射器从4--6周龄本氏烟草叶片的背面进行注射
+    \item \textbf{共注射}：加入p19沉默抑制子菌株以增强表达
+    \item \textbf{取样}：在注射后3--7天收集注射区域的叶片组织
+\end{enumerate}
+
+\subsection{花青素检测与定量方法}
+
+用于检测F3'H酶活的多种分析方法包括：
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{目视观察}：花青素积累在注射叶片区域产生可见的红色/紫色着色
+    \item \textbf{分光光度法}：在530 nm处测定总花青素含量（酸化甲醇提取）
+    \item \textbf{HPLC/UPLC分析}：分离和鉴定各种花青素化合物
+    \item \textbf{LC-MS/MS}：精确鉴定花青素类型及其衍生物
+    \item \textbf{RT-qPCR}：定量检测F3'H及下游基因的表达水平
+\end{itemize}
+
+\subsection{途径重建策略}
+
+Gr\"{u}tzner等（2024）提出的途径重建策略，通过在本氏烟草中共表达多个途径基因来重建完整的花青素合成途径\cite{grutzner2024toolbox}。该策略可实现：
+
+\begin{itemize}[leftmargin=2cm]
+    \item 测试单个酶（包括F3'H）对整体途径的贡献
+    \item 比较来自不同物种的酶变体
+    \item 通过组合不同途径组分来工程化新型花青素谱
+    \item 通过代谢物谱分析定量评估酶活性
+\end{itemize}
+
+% ============================================================
+\section{关键参考文献汇总}
+% ============================================================
+
+\begin{longtable}{>{\centering}p{0.6cm} >{\raggedright}p{2.8cm} >{\raggedright}p{2.5cm} >{\raggedright}p{1.8cm} >{\raggedright\arraybackslash}p{5.5cm}}
+\caption{F3'H/F3'5'H烟草体内功能验证关键参考文献汇总} \\
+\toprule
+\textbf{序号} & \textbf{作者（年份）} & \textbf{基因/物种} & \textbf{宿主} & \textbf{主要发现} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{序号} & \textbf{作者（年份）} & \textbf{基因/物种} & \textbf{宿主} & \textbf{主要发现} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+1 & Dai等 (2022) & MazsF3H / 桑树 & 烟草（稳定） & F3H过表达意外降低花青素含量；揭示复杂调控机制 \\
+\midrule
+2 & Baba等 (2019) & CsF3'H / 藏红花 & 烟草（瞬时） & 广泛底物特异性；增强UV-B和脱水耐受性 \\
+\midrule
+3 & Zhou等 (2016) & CsF3'H / 茶树 & 酵母+植物 & 测定柚皮素、DHK、山奈酚的Km值；与儿茶素含量相关 \\
+\midrule
+4 & Nguyen等 (2021) & AcF3'5'H / 乌头 & 烟草（稳定） & 转基因烟草类黄酮含量增加69--122\% \\
+\midrule
+5 & Jiang等 (2021) & CnF3'H / 金花茶 & 烟草（稳定） & 促进多酚合成优于黄酮合成 \\
+\midrule
+6 & Ma等 (2023) & PgF3'5'H / 桔梗 & 烟草（稳定） & 产生新型花青素色素；花色从粉色变为品红色 \\
+\midrule
+7 & Wu等 (2020) & GbF3'H1 / 银杏 & 杨树（稳定） & 增强表没食子儿茶素、没食子儿茶素、儿茶素含量 \\
+\midrule
+8 & Li等 (2022) & FtF3'H1 / 苦荞 & 拟南芥、烟草 & 代谢分支开关；花青素含量显著增加 \\
+\midrule
+9 & Park等 (2022) & BrF3'H / 大白菜 & 体外+植物 & 决定紫色大白菜的典型类黄酮谱 \\
+\midrule
+10 & Gr\"{u}tzner等 (2024) & 工具箱/多物种 & 本氏烟草（瞬时） & 完整花青素途径重建工具箱 \\
+\midrule
+11 & Wu等 (2025) & GmF3'H / 大豆 & 转基因大豆 & 通过抗坏血酸合成增强耐盐性 \\
+\midrule
+12 & Liu等 (2021) & 综述 & -- & 植物类黄酮合成网络全面综述 \\
+\midrule
+13 & Belwal等 (2020) & 综述 & -- & 花青素作为多功能天然产物的综述 \\
+\midrule
+14 & Wydro等 (2006) & -- & 本氏烟草 & 瞬时表达体系优化 \\
+
+\end{longtable}
+
+% ============================================================
+\section{结论与实验设计建议}
+% ============================================================
+
+基于本次全面的文献调研，针对烟草体内F3'H基因酶活验证实验的设计，提出以下结论和建议：
+
+\begin{enumerate}[leftmargin=2cm]
+    \item \textbf{表达体系选择}：本氏烟草（\textit{N. benthamiana}）通过农杆菌注射进行瞬时表达是快速验证F3'H酶活的最高效方法。对于长期研究，普通烟草（\textit{N. tabacum}）的稳定遗传转化可提供更一致的结果。
+
+    \item \textbf{载体与启动子}：pCAMBIA系列双元载体中的CaMV 35S启动子是标准选择。与p19沉默抑制子的共表达对于最大化表达水平至关重要。
+
+    \item \textbf{途径重建}：利用Gr\"{u}tzner等（2024）开发的工具箱方法，将F3'H与上游（CHS、CHI、F3H）和下游（DFR、ANS、3GT）途径基因以及调控转录因子（MYB/bHLH/WD40）共表达，可实现完整途径重建和F3'H贡献的定量评估。
+
+    \item \textbf{检测方法}：结合目视观察、分光光度定量（530 nm）和HPLC/LC-MS/MS分析，可为F3'H酶活提供全面的证据。应使用RT-qPCR确认基因表达水平。
+
+    \item \textbf{对照设置}：应包括空载体对照、不含F3'H的途径（显示天竺葵素积累）和含F3'H的途径（显示矢车菊素积累），以清晰展示酶的功能。
+
+    \item \textbf{动力学表征}：对于详细的酶学表征，可在酵母微粒体中进行异源表达，随后进行体外酶活测定，作为烟草体内研究的补充。
+\end{enumerate}
+
+% ============================================================
+% 参考文献
+% ============================================================
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{dai2022f3h}
+Dai M, Kang X, Wang Y, et al. Functional Characterization of Flavanone 3-Hydroxylase (F3H) and Its Role in Anthocyanin and Flavonoid Biosynthesis in Mulberry[J]. \textit{Molecules}, 2022, 27(3): 983.
+
+\bibitem{baba2019csf3h}
+Baba SA, Ashraf N. Functional characterization of flavonoid 3'-hydroxylase, CsF3'H, from \textit{Crocus sativus} L: Insights into substrate specificity and role in abiotic stress[J]. \textit{Archives of Biochemistry and Biophysics}, 2019, 667: 70--78.
+
+\bibitem{zhou2016csf3h}
+Zhou T, Zhou R, Yu Y, et al. Cloning and Characterization of a Flavonoid 3'-Hydroxylase Gene from Tea Plant (\textit{Camellia sinensis})[J]. \textit{International Journal of Molecular Sciences}, 2016, 17(2): 261.
+
+\bibitem{nguyen2021acf35h}
+Nguyen YTH, Hoang H, Mai A, et al. The \textit{Aconitum carmichaelii} F3'5'H Gene Overexpression Increases Flavonoid Accumulation in Transgenic Tobacco Plants[J]. \textit{Horticulturae}, 2021, 7(10): 384.
+
+\bibitem{jiang2021cnf3h}
+Jiang L, Fan Z, Tong R, et al. Flavonoid 3'-hydroxylase of \textit{Camellia nitidissima} Chi. Can Promote the Synthesis of Polyphenols Better Than Flavonoids[J]. \textit{Genes}, 2021, 12(11): 1704.
+
+\bibitem{ma2023pgf35h}
+Ma L, Jia W, Duan Q, et al. Heterologous Expression of \textit{Platycodon grandiflorus} PgF3'5'H Modifies Flower Color Pigmentation in Tobacco[J]. \textit{International Journal of Molecular Sciences}, 2023, 24(19): 14643.
+
+\bibitem{wu2020gbf3h1}
+Wu Y, Wang T, Xin Y, et al. Overexpression of the GbF3'H1 gene enhanced the epigallocatechin, gallocatechin and catechin contents in transgenic \textit{Populus}[J]. \textit{Journal of Agricultural and Food Chemistry}, 2020, 68(3): 799--807.
+
+\bibitem{li2022ftf3h1}
+Li C, Yang J, Yang K, et al. Tartary buckwheat FtF3'H1 as a metabolic branch switch to increase anthocyanin content in transgenic plant[J]. \textit{Frontiers in Plant Science}, 2022, 13: 959698.
+
+\bibitem{park2022brf3h}
+Park S, Lee H, Min M, et al. Functional Characterization of BrF3'H, Which Determines the Typical Flavonoid Profile of Purple Chinese Cabbage[J]. \textit{Frontiers in Plant Science}, 2022, 12: 793589.
+
+\bibitem{grutzner2024toolbox}
+Gr\"{u}tzner R, K\"{o}nig K, Horn C, et al. A transient expression tool box for anthocyanin biosynthesis in \textit{Nicotiana benthamiana}[J]. \textit{Plant Biotechnology Journal}, 2024, 22(5): 1238--1250.
+
+\bibitem{wu2025gmf3h}
+Wu J, Wang X, et al. Overexpression of soybean flavonoid 3'-hydroxylase enhances plant salt tolerance by promoting ascorbic acid biosynthesis[J]. \textit{Journal of Advanced Research}, 2025, in press. DOI: 10.1016/j.jare.2025.05.009.
+
+\bibitem{liu2021flavonoid}
+Liu W, Feng Y, Yu S, et al. The Flavonoid Biosynthesis Network in Plants[J]. \textit{International Journal of Molecular Sciences}, 2021, 22(23): 12824.
+
+\bibitem{belwal2020anthocyanins}
+Belwal T, Singh G, Jeandet P, et al. Anthocyanins, multi-functional natural products of industrial relevance: Recent biotechnological advances[J]. \textit{Biotechnology Advances}, 2020, 43: 107600.
+
+\bibitem{wydro2006optimization}
+Wydro M, Kozubek E, Lehmann P. Optimization of transient Agrobacterium-mediated gene expression system in leaves of \textit{Nicotiana benthamiana}[J]. \textit{Acta Biochimica Polonica}, 2006, 53(2): 289--298.
+
+\bibitem{huang2013chrysanthemum}
+He H, Ke H, Keting H, et al. Flower Colour Modification of Chrysanthemum by Suppression of F3'H and Overexpression of the Exogenous \textit{Senecio cruentus} F3'5'H Gene[J]. \textit{PLoS ONE}, 2013, 8(11): e74080.
+
+\bibitem{reed2024engineering}
+Reed J, Sherden NH. Engineering \textit{Nicotiana benthamiana} as a platform for natural product biosynthesis[J]. \textit{Current Opinion in Plant Biology}, 2024, 81: 102611.
+
+\end{thebibliography}
+
+\end{document}

@@ -4,7 +4,29 @@ from typing import Optional
 import torch
 from torch import nn, Tensor
 
-from mamba_ssm.ops.triton.layer_norm import RMSNorm, layer_norm_fn
+try:
+    from mamba_ssm.ops.triton.layer_norm import RMSNorm, layer_norm_fn
+except (ImportError, ModuleNotFoundError):
+    layer_norm_fn = None
+    RMSNorm = None
+
+# ========== RMSNorm 的纯 PyTorch fallback 实现 ==========
+if RMSNorm is None:
+    class RMSNorm(nn.Module):
+        """RMSNorm 的纯 PyTorch fallback 实现"""
+        def __init__(self, hidden_size, eps=1e-6, device=None, dtype=None):
+            super().__init__()
+            factory_kwargs = {"device": device, "dtype": dtype}
+            self.weight = nn.Parameter(torch.ones(hidden_size, **factory_kwargs))
+            self.eps = eps
+
+        def forward(self, x):
+            input_dtype = x.dtype
+            x = x.to(torch.float32)
+            variance = x.pow(2).mean(-1, keepdim=True)
+            x = x * torch.rsqrt(variance + self.eps)
+            return (self.weight * x).to(input_dtype)
+# ========== fallback 实现结束 ==========
 
 
 class Block(nn.Module):

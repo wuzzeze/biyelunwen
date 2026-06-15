@@ -1,0 +1,389 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage[numbers]{natbib}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{caption}
+
+% Page style
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Literature Review: F3'H Gene in Tobacco}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Hyperref settings
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=green!50!black,
+    urlcolor=blue!60!black
+}
+
+% Title spacing
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+\onehalfspacing
+
+\begin{document}
+
+% Title page
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries Literature Review\\[0.5cm]}
+{\LARGE Functional Verification of Anthocyanin Biosynthesis Key Enzyme Gene F3'H via \textit{in vivo} Transient Expression in Tobacco (\textit{Nicotiana} spp.)\\[1cm]}
+\vspace{1cm}
+{\Large\itshape A Comprehensive Survey of Experimental References\\[0.5cm]}
+\vspace{2cm}
+{\large Compiled on: \today\\[0.5cm]}
+\vspace{1cm}
+{\normalsize Keywords: Flavonoid 3'-hydroxylase (F3'H), Anthocyanin biosynthesis, \textit{Nicotiana benthamiana},\\
+Transient expression, Agroinfiltration, Enzyme activity, \textit{in vivo} verification}
+\vfill
+{\small This document was generated as part of a literature survey for experimental design reference.}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Introduction}
+% ============================================================
+
+Anthocyanins are a major class of flavonoid pigments responsible for the red, purple, and blue coloration in plant tissues. They play critical roles in plant defense, pollinator attraction, and UV protection, while also offering significant health benefits as dietary antioxidants \cite{belwal2020anthocyanins, liu2021flavonoid}. The biosynthesis of anthocyanins involves a well-characterized enzymatic pathway, in which flavonoid 3'-hydroxylase (F3'H, EC 1.14.13.21) serves as a key branch-point enzyme.
+
+F3'H belongs to the cytochrome P450 superfamily (CYP75B subfamily) and catalyzes the 3'-hydroxylation of the B-ring of flavonoids, converting dihydrokaempferol (DHK) to dihydroquercetin (DHQ), naringenin to eriodictyol, and kaempferol to quercetin. This hydroxylation step is essential for determining the type of anthocyanin produced---specifically directing the pathway toward cyanidin-based (red/magenta) anthocyanins rather than pelargonidin-based (orange/red) ones \cite{liu2021flavonoid, park2022brf3h}.
+
+The functional verification of F3'H gene activity \textit{in vivo} is a critical step in understanding anthocyanin biosynthesis regulation. Among the various experimental systems available, transient expression in tobacco (\textit{Nicotiana benthamiana} or \textit{Nicotiana tabacum}) via Agrobacterium-mediated infiltration (agroinfiltration) has emerged as one of the most widely adopted and efficient approaches \cite{wydro2006optimization, grutzner2024toolbox}. This system offers several advantages: rapid turnaround (3--7 days), no need for stable transformation, and the ability to co-express multiple genes simultaneously.
+
+This literature review systematically surveys the current research on F3'H gene functional characterization using tobacco transient expression systems, with a focus on experimental methodologies for \textit{in vivo} enzyme activity verification.
+
+% ============================================================
+\section{Anthocyanin Biosynthesis Pathway and the Role of F3'H}
+% ============================================================
+
+\subsection{Overview of the Flavonoid Biosynthesis Pathway}
+
+The flavonoid biosynthesis pathway is one of the most extensively studied secondary metabolic pathways in plants. It begins with the general phenylpropanoid pathway and branches into multiple sub-pathways producing diverse flavonoid compounds \cite{liu2021flavonoid}. The core pathway involves the following key enzymes:
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{CHS} (Chalcone synthase): Catalyzes the first committed step
+    \item \textbf{CHI} (Chalcone isomerase): Converts chalcone to flavanone
+    \item \textbf{F3H} (Flavanone 3-hydroxylase): Converts flavanones to dihydroflavonols
+    \item \textbf{F3'H} (Flavonoid 3'-hydroxylase): Hydroxylates the B-ring at the 3' position
+    \item \textbf{F3'5'H} (Flavonoid 3',5'-hydroxylase): Hydroxylates at both 3' and 5' positions
+    \item \textbf{DFR} (Dihydroflavonol 4-reductase): Reduces dihydroflavonols to leucoanthocyanidins
+    \item \textbf{ANS/LDOX} (Anthocyanidin synthase): Converts leucoanthocyanidins to anthocyanidins
+    \item \textbf{UFGT} (UDP-glucose:flavonoid 3-O-glucosyltransferase): Glycosylation for stability
+\end{itemize}
+
+\subsection{F3'H: A Critical Branch-Point Enzyme}
+
+F3'H occupies a pivotal position in the flavonoid biosynthesis network. As a cytochrome P450 monooxygenase (CYP75B), it determines the hydroxylation pattern of the flavonoid B-ring, which directly influences the type and color of anthocyanins produced \cite{belwal2020anthocyanins}:
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{Without F3'H activity}: Pelargonidin-type anthocyanins (orange-red)
+    \item \textbf{With F3'H activity}: Cyanidin-type anthocyanins (red-magenta)
+    \item \textbf{With F3'5'H activity}: Delphinidin-type anthocyanins (blue-purple)
+\end{itemize}
+
+The substrate specificity of F3'H has been characterized in multiple plant species. Zhou et al. (2016) demonstrated that tea plant CsF3'H catalyzes the 3'-hydroxylation of naringenin (Km = 17.08 $\mu$M), dihydrokaempferol (Km = 143.64 $\mu$M), and kaempferol (Km = 68.06 $\mu$M) \cite{zhou2016csf3h}. Similarly, Baba and Ashraf (2019) characterized CsF3'H from \textit{Crocus sativus} and revealed its broad substrate specificity and role in abiotic stress tolerance \cite{baba2019csf3h}.
+
+% ============================================================
+\section{Tobacco as a Model System for F3'H Functional Verification}
+% ============================================================
+
+\subsection{Advantages of the Tobacco Transient Expression System}
+
+\textit{Nicotiana benthamiana} has become the ``gold standard'' for transient gene expression studies in plants. Key advantages include \cite{wydro2006optimization, grutzner2024toolbox}:
+
+\begin{enumerate}[leftmargin=2cm]
+    \item \textbf{High transformation efficiency}: Agroinfiltration achieves near-100\% transformation of infiltrated leaf areas
+    \item \textbf{Rapid results}: Protein expression peaks at 3--5 days post-infiltration
+    \item \textbf{Scalability}: Large leaf areas can be infiltrated for sufficient material
+    \item \textbf{Co-expression capability}: Multiple Agrobacterium strains can be co-infiltrated
+    \item \textbf{Endogenous pathway}: \textit{N. benthamiana} possesses a partial flavonoid pathway that can be complemented
+    \item \textbf{Visual readout}: Anthocyanin accumulation produces visible color changes
+\end{enumerate}
+
+Wydro et al. (2006) systematically optimized the transient Agrobacterium-mediated gene expression system in \textit{N. benthamiana} leaves, establishing key parameters including bacterial concentration (OD$_{600}$ = 0.5--1.0), acetosyringone supplementation (150--200 $\mu$M), and co-expression with the p19 silencing suppressor \cite{wydro2006optimization}.
+
+\subsection{Transient Expression Toolbox for Anthocyanin Biosynthesis}
+
+A landmark study by Gr\"{u}tzner et al. (2024) presented a comprehensive transient expression toolbox specifically designed for reconstituting anthocyanin biosynthetic pathways in \textit{N. benthamiana} leaves \cite{grutzner2024toolbox}. This toolbox includes:
+
+\begin{itemize}[leftmargin=2cm]
+    \item Constructs for all major anthocyanin pathway enzymes (CHS, CHI, F3H, F3'H, F3'5'H, DFR, ANS, 3GT)
+    \item Regulatory transcription factors (MYB, bHLH, WD40)
+    \item Modular cloning system for rapid assembly
+    \item Standardized protocols for agroinfiltration and anthocyanin quantification
+\end{itemize}
+
+This toolbox enables researchers to systematically test the function of individual pathway genes, including F3'H, by reconstituting the complete or partial anthocyanin pathway in tobacco leaves.
+
+\subsection{Stable Transformation Approaches}
+
+In addition to transient expression, stable transformation of tobacco has also been widely used for F3'H functional studies. Several studies have demonstrated successful heterologous expression of F3'H genes in transgenic tobacco plants:
+
+\begin{itemize}[leftmargin=2cm]
+    \item Nguyen et al. (2021) overexpressed \textit{Aconitum carmichaelii} F3'5'H in transgenic tobacco, achieving 69--122\% increase in flavonoid content \cite{nguyen2021acf35h}
+    \item Ma et al. (2023) expressed \textit{Platycodon grandiflorus} F3'5'H in tobacco, producing novel anthocyanin pigments and dramatic flower color changes \cite{ma2023pgf35h}
+    \item Jiang et al. (2021) demonstrated that \textit{Camellia nitidissima} F3'H overexpression in transgenic tobacco significantly increased polyphenol content \cite{jiang2021cnf3h}
+\end{itemize}
+
+% ============================================================
+\section{Key Studies on F3'H Gene Functional Characterization}
+% ============================================================
+
+\subsection{F3'H from Tea Plant (\textit{Camellia sinensis})}
+
+Zhou et al. (2016) isolated CsF3'H from \textit{Camellia sinensis} using homology-based cloning. The gene encodes a protein with four conserved cytochrome P450-featured motifs and three F3'H-specific conserved motifs. Enzymatic analysis using heterologous expression in yeast demonstrated that CsF3'H catalyzes the 3'-hydroxylation of naringenin, dihydrokaempferol, and kaempferol with distinct kinetic parameters. The expression level of CsF3'H correlated positively with 3',4'-catechin content in tea leaves \cite{zhou2016csf3h}.
+
+\subsection{F3'H from Saffron (\textit{Crocus sativus})}
+
+Baba and Ashraf (2019) functionally characterized CsF3'H from \textit{Crocus sativus}, providing insights into its substrate specificity and role in abiotic stress tolerance. Transient expression of the F3'H gene in tobacco plants resulted in increased stress tolerance to UV-B and dehydration, demonstrating the dual role of F3'H in both flavonoid biosynthesis and stress response \cite{baba2019csf3h}.
+
+\subsection{F3'H from Ginkgo (\textit{Ginkgo biloba})}
+
+Wu et al. (2020) characterized GbF3'H1 from \textit{Ginkgo biloba}, which encodes a 520-amino acid protein. Subcellular localization showed that GbF3'H1 occurs predominantly in the cytoplasm. Transgenic poplars overexpressing GbF3'H1 exhibited more red-colored pigmentation in leaves, with significantly higher concentrations of epigallocatechin, gallocatechin, and catechin compared to wild-type plants. These results demonstrate that F3'H overexpression enhances flavonoid production in transgenic plants \cite{wu2020gbf3h1}.
+
+\subsection{F3'H from Mulberry (\textit{Morus atropurpurea})}
+
+Dai et al. (2022) cloned and characterized MazsF3H from \textit{Morus atropurpurea}. The protein was localized in both nucleus and cytosol. Interestingly, overexpression of MazsF3H in tobacco showed unexpected results, including decreased anthocyanin content, suggesting complex regulatory mechanisms. Down-regulation of F3H expression resulted in co-expression changes of genes involved in anthocyanin biosynthesis and a significant decrease in anthocyanin content \cite{dai2022f3h}.
+
+\subsection{F3'H from Golden Camellia (\textit{Camellia nitidissima})}
+
+Jiang et al. (2021) cloned CnF3'H from \textit{C. nitidissima} petals. The full-length gene was 1859 bp with an ORF of 1577 bp encoding 518 amino acids. Subcellular localization revealed that CnF3'H was localized in the nuclear envelope and cytomembrane. In transgenic tobacco flowers, total polyphenol content and various polyphenol constituents were significantly increased with high CnF3'H expression, while total flavonoid contents increased only slightly, suggesting that CnF3'H promotes polyphenol synthesis more effectively than flavonoid synthesis \cite{jiang2021cnf3h}.
+
+\subsection{F3'H from Tartary Buckwheat (\textit{Fagopyrum tataricum})}
+
+Li et al. (2022) identified the basic biochemical activity of FtF3'H1 \textit{in vivo} and investigated its involvement in anthocyanin and flavonol metabolism. Overexpression of FtF3'H1 in \textit{Arabidopsis thaliana}, \textit{Nicotiana tabacum}, and Tartary buckwheat hairy roots resulted in a significant increase in anthocyanin content, demonstrating that FtF3'H1 acts as a metabolic branch switch directing flux toward anthocyanin biosynthesis \cite{li2022ftf3h1}.
+
+\subsection{F3'H from Chinese Cabbage (\textit{Brassica rapa})}
+
+Park et al. (2022) performed the first functional characterization of BrF3'H from \textit{Brassica rapa}. Their study demonstrated that BrF3'H determines the typical flavonoid profile of purple Chinese cabbage by catalyzing the hydroxylation of the B-ring of flavonoids, providing insight into the molecular mechanism underlying purple coloration \cite{park2022brf3h}.
+
+\subsection{F3'5'H from Balloon Flower (\textit{Platycodon grandiflorus})}
+
+Ma et al. (2023) investigated the catalytic function of PgF3'5'H by overexpressing it in tobacco via \textit{Agrobacterium tumefaciens}. UPLC-MS/MS analysis revealed that PgF3'5'H produced dihydromyricetin and novel anthocyanin pigments (including delphinidin, petunidin, peonidin, and malvidin derivatives), resulting in dramatic flower color alteration from light pink to magenta \cite{ma2023pgf35h}.
+
+\subsection{F3'5'H from Monkshood (\textit{Aconitum carmichaelii})}
+
+Nguyen et al. (2021) demonstrated that overexpression of the AcF3'5'H gene from \textit{A. carmichaelii} increases flavonoid content in transgenic tobacco plants. The F3'5'H content increased by 20--32\% and flavonoid content increased by 69--122\% compared to non-transformed plants \cite{nguyen2021acf35h}.
+
+\subsection{F3'H from Soybean (\textit{Glycine max})}
+
+Wu et al. (2025) revealed that the soybean GmF3'H gene plays a key role in enhancing salt tolerance by regulating redox homeostasis through promoting ascorbic acid biosynthesis. This study provides new insights into the multifunctional roles of F3'H beyond anthocyanin biosynthesis \cite{wu2025gmf3h}.
+
+% ============================================================
+\section{Experimental Methodologies for \textit{in vivo} Enzyme Activity Verification}
+% ============================================================
+
+\subsection{Agroinfiltration Protocol}
+
+The standard agroinfiltration protocol for F3'H functional verification in tobacco involves the following steps:
+
+\begin{enumerate}[leftmargin=2cm]
+    \item \textbf{Vector construction}: Clone the F3'H gene into a binary vector (e.g., pCAMBIA series) under the control of the CaMV 35S promoter
+    \item \textbf{Agrobacterium preparation}: Transform the construct into \textit{Agrobacterium tumefaciens} (strain GV3101 or EHA105)
+    \item \textbf{Culture and induction}: Grow bacteria to OD$_{600}$ = 0.5--1.0 in LB medium with appropriate antibiotics, then resuspend in infiltration buffer (10 mM MES pH 5.6, 10 mM MgCl$_2$, 150 $\mu$M acetosyringone)
+    \item \textbf{Infiltration}: Use a needleless syringe to infiltrate the abaxial surface of 4--6 week old \textit{N. benthamiana} leaves
+    \item \textbf{Co-infiltration}: Include p19 silencing suppressor strain to enhance expression
+    \item \textbf{Harvest}: Collect infiltrated leaf tissue at 3--7 days post-infiltration
+\end{enumerate}
+
+\subsection{Anthocyanin Detection and Quantification}
+
+Multiple analytical methods are employed for detecting F3'H enzyme activity:
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{Visual observation}: Anthocyanin accumulation produces visible red/purple coloration in infiltrated leaf areas
+    \item \textbf{Spectrophotometric analysis}: Total anthocyanin content measured at 530 nm (acidified methanol extraction)
+    \item \textbf{HPLC/UPLC analysis}: Separation and identification of individual anthocyanin compounds
+    \item \textbf{LC-MS/MS}: Precise identification of anthocyanin types and their derivatives
+    \item \textbf{RT-qPCR}: Quantification of F3'H and downstream gene expression levels
+\end{itemize}
+
+\subsection{Pathway Reconstitution Approach}
+
+The pathway reconstitution approach, as demonstrated by Gr\"{u}tzner et al. (2024), involves co-expressing multiple pathway genes to reconstruct the complete anthocyanin biosynthetic pathway in \textit{N. benthamiana} \cite{grutzner2024toolbox}. This approach allows:
+
+\begin{itemize}[leftmargin=2cm]
+    \item Testing the contribution of individual enzymes (including F3'H) to the overall pathway
+    \item Comparing enzyme variants from different species
+    \item Engineering novel anthocyanin profiles by combining different pathway components
+    \item Quantitative assessment of enzyme activity through metabolite profiling
+\end{itemize}
+
+% ============================================================
+\section{Summary of Key References}
+% ============================================================
+
+\begin{longtable}{>{\raggedright}p{0.8cm} >{\raggedright}p{3.5cm} >{\raggedright}p{2.5cm} >{\raggedright}p{2cm} >{\raggedright\arraybackslash}p{5cm}}
+\caption{Summary of key references on F3'H/F3'5'H functional verification in tobacco} \\
+\toprule
+\textbf{No.} & \textbf{Authors (Year)} & \textbf{Gene/Species} & \textbf{Host} & \textbf{Key Findings} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{No.} & \textbf{Authors (Year)} & \textbf{Gene/Species} & \textbf{Host} & \textbf{Key Findings} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+1 & Dai et al. (2022) & MazsF3H / \textit{Morus atropurpurea} & \textit{N. tabacum} (stable) & F3H overexpression showed unexpected decrease in anthocyanin; complex regulation revealed \\
+\midrule
+2 & Baba \& Ashraf (2019) & CsF3'H / \textit{Crocus sativus} & \textit{N. tabacum} (transient) & Broad substrate specificity; enhanced UV-B and dehydration tolerance \\
+\midrule
+3 & Zhou et al. (2016) & CsF3'H / \textit{Camellia sinensis} & Yeast + plant & Km values determined for naringenin, DHK, kaempferol; correlated with catechin content \\
+\midrule
+4 & Nguyen et al. (2021) & AcF3'5'H / \textit{Aconitum carmichaelii} & \textit{N. tabacum} (stable) & 69--122\% increase in flavonoid content in transgenic tobacco \\
+\midrule
+5 & Jiang et al. (2021) & CnF3'H / \textit{Camellia nitidissima} & \textit{N. tabacum} (stable) & Promotes polyphenol synthesis better than flavonoids \\
+\midrule
+6 & Ma et al. (2023) & PgF3'5'H / \textit{Platycodon grandiflorus} & \textit{N. tabacum} (stable) & Novel anthocyanin pigments; flower color change from pink to magenta \\
+\midrule
+7 & Wu et al. (2020) & GbF3'H1 / \textit{Ginkgo biloba} & \textit{Populus} (stable) & Enhanced epigallocatechin, gallocatechin, catechin; red pigmentation \\
+\midrule
+8 & Li et al. (2022) & FtF3'H1 / \textit{Fagopyrum tataricum} & \textit{A. thaliana}, \textit{N. tabacum} & Metabolic branch switch; significant anthocyanin increase \\
+\midrule
+9 & Park et al. (2022) & BrF3'H / \textit{Brassica rapa} & \textit{In vitro} + plant & Determines purple coloration in Chinese cabbage \\
+\midrule
+10 & Gr\"{u}tzner et al. (2024) & Toolbox / Multiple & \textit{N. benthamiana} (transient) & Complete anthocyanin pathway reconstitution toolbox \\
+\midrule
+11 & Wu et al. (2025) & GmF3'H / \textit{Glycine max} & Transgenic soybean & Salt tolerance via ascorbic acid biosynthesis \\
+\midrule
+12 & Liu et al. (2021) & Review & -- & Comprehensive flavonoid biosynthesis network review \\
+\midrule
+13 & Belwal et al. (2020) & Review & -- & Anthocyanins as multi-functional natural products \\
+\midrule
+14 & Wydro et al. (2006) & -- & \textit{N. benthamiana} & Optimization of transient expression system \\
+
+\end{longtable}
+
+% ============================================================
+\section{Conclusions and Experimental Design Recommendations}
+% ============================================================
+
+Based on this comprehensive literature survey, the following conclusions and recommendations can be drawn for designing F3'H gene \textit{in vivo} verification experiments in tobacco:
+
+\begin{enumerate}[leftmargin=2cm]
+    \item \textbf{Expression system selection}: The \textit{N. benthamiana} transient expression system via agroinfiltration is the most efficient approach for rapid functional verification of F3'H enzyme activity. For long-term studies, stable transformation of \textit{N. tabacum} provides more consistent results.
+
+    \item \textbf{Vector and promoter}: The CaMV 35S promoter in pCAMBIA-series binary vectors is the standard choice. Co-expression with the p19 silencing suppressor is essential for maximizing expression levels.
+
+    \item \textbf{Pathway reconstitution}: Using the toolbox approach developed by Gr\"{u}tzner et al. (2024), co-expressing F3'H with upstream (CHS, CHI, F3H) and downstream (DFR, ANS, 3GT) pathway genes, along with regulatory transcription factors (MYB/bHLH/WD40), enables complete pathway reconstitution and quantitative assessment of F3'H contribution.
+
+    \item \textbf{Detection methods}: A combination of visual observation, spectrophotometric quantification (530 nm), and HPLC/LC-MS/MS analysis provides comprehensive evidence for F3'H enzyme activity. RT-qPCR should be used to confirm gene expression levels.
+
+    \item \textbf{Controls}: Include empty vector control, pathway without F3'H (to show pelargonidin accumulation), and pathway with F3'H (to show cyanidin accumulation) for clear demonstration of enzyme function.
+
+    \item \textbf{Kinetic characterization}: For detailed enzyme characterization, heterologous expression in yeast microsomes followed by \textit{in vitro} enzyme assays can complement the \textit{in vivo} tobacco studies.
+\end{enumerate}
+
+% ============================================================
+% References
+% ============================================================
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{dai2022f3h}
+Dai, M., Kang, X., Wang, Y., Huang, S., Guo, Y., Wang, R.F., Chao, N., and Liu, L. (2022).
+Functional Characterization of Flavanone 3-Hydroxylase (F3H) and Its Role in Anthocyanin and Flavonoid Biosynthesis in Mulberry.
+\textit{Molecules}, 27(3), 983.
+
+\bibitem{baba2019csf3h}
+Baba, S.A. and Ashraf, N. (2019).
+Functional characterization of flavonoid 3'-hydroxylase, CsF3'H, from \textit{Crocus sativus} L: Insights into substrate specificity and role in abiotic stress.
+\textit{Archives of Biochemistry and Biophysics}, 667, 70--78.
+
+\bibitem{zhou2016csf3h}
+Zhou, T., Zhou, R., Yu, Y., Xiao, Y., Li, D., Xiao, B., Yu, O., and Yang, Y. (2016).
+Cloning and Characterization of a Flavonoid 3'-Hydroxylase Gene from Tea Plant (\textit{Camellia sinensis}).
+\textit{International Journal of Molecular Sciences}, 17(2), 261.
+
+\bibitem{nguyen2021acf35h}
+Nguyen, Y.T.H., Hoang, H., Mai, A., Nguyen, L.T.N., Nguyen, Q., Pham, N., Sy, T.D., and Chu, M.H. (2021).
+The \textit{Aconitum carmichaelii} F3'5'H Gene Overexpression Increases Flavonoid Accumulation in Transgenic Tobacco Plants.
+\textit{Horticulturae}, 7(10), 384.
+
+\bibitem{jiang2021cnf3h}
+Jiang, L., Fan, Z., Tong, R., Yin, H., Li, J., and Zhou, X. (2021).
+Flavonoid 3'-hydroxylase of \textit{Camellia nitidissima} Chi. Can Promote the Synthesis of Polyphenols Better Than Flavonoids.
+\textit{Genes}, 12(11), 1704.
+
+\bibitem{ma2023pgf35h}
+Ma, L., Jia, W., Duan, Q., Du, W., Li, X., Cui, G., Wang, X., and Wang, J. (2023).
+Heterologous Expression of \textit{Platycodon grandiflorus} PgF3'5'H Modifies Flower Color Pigmentation in Tobacco.
+\textit{International Journal of Molecular Sciences}, 24(19), 14643.
+
+\bibitem{wu2020gbf3h1}
+Wu, Y., Wang, T., Xin, Y., Wang, G., and Xu, L. (2020).
+Overexpression of the GbF3'H1 gene enhanced the epigallocatechin, gallocatechin and catechin contents in transgenic \textit{Populus}.
+\textit{Journal of Agricultural and Food Chemistry}, 68(3), 799--807.
+
+\bibitem{li2022ftf3h1}
+Li, C., Yang, J., Yang, K., Wu, H., Chen, H., Wu, Q., and Zhao, H. (2022).
+Tartary buckwheat FtF3'H1 as a metabolic branch switch to increase anthocyanin content in transgenic plant.
+\textit{Frontiers in Plant Science}, 13, 959698.
+
+\bibitem{park2022brf3h}
+Park, S., Lee, H., Min, M., Ha, J., Song, J., Lim, C.J., Oh, J., Lee, S., Lee, J.Y., and Kim, B.G. (2022).
+Functional Characterization of BrF3'H, Which Determines the Typical Flavonoid Profile of Purple Chinese Cabbage.
+\textit{Frontiers in Plant Science}, 12, 793589.
+
+\bibitem{grutzner2024toolbox}
+Gr\"{u}tzner, R., K\"{o}nig, K., Horn, C., Engler, C., Laub, A., Vogt, T., and Marillonnet, S. (2024).
+A transient expression tool box for anthocyanin biosynthesis in \textit{Nicotiana benthamiana}.
+\textit{Plant Biotechnology Journal}, 22(5), 1238--1250.
+
+\bibitem{wu2025gmf3h}
+Wu, J., Wang, X., et al. (2025).
+Overexpression of soybean flavonoid 3'-hydroxylase enhances plant salt tolerance by promoting ascorbic acid biosynthesis.
+\textit{Journal of Advanced Research}, in press. DOI: 10.1016/j.jare.2025.05.009.
+
+\bibitem{liu2021flavonoid}
+Liu, W., Feng, Y., Yu, S., Fan, Z., Li, X., Li, J., and Yin, H. (2021).
+The Flavonoid Biosynthesis Network in Plants.
+\textit{International Journal of Molecular Sciences}, 22(23), 12824.
+
+\bibitem{belwal2020anthocyanins}
+Belwal, T., Singh, G., Jeandet, P., Pandey, A., Giri, L., Ramola, S., Bhatt, I., Venskutonis, P., Georgiev, M.I., Cl\'{e}ment, C., and Luo, Z. (2020).
+Anthocyanins, multi-functional natural products of industrial relevance: Recent biotechnological advances.
+\textit{Biotechnology Advances}, 43, 107600.
+
+\bibitem{wydro2006optimization}
+Wydro, M., Kozubek, E., and Lehmann, P. (2006).
+Optimization of transient Agrobacterium-mediated gene expression system in leaves of \textit{Nicotiana benthamiana}.
+\textit{Acta Biochimica Polonica}, 53(2), 289--298.
+
+\bibitem{huang2013chrysanthemum}
+He, H., Ke, H., Keting, H., Qiaoyan, X., and Silan, D. (2013).
+Flower Colour Modification of Chrysanthemum by Suppression of F3'H and Overexpression of the Exogenous \textit{Senecio cruentus} F3'5'H Gene.
+\textit{PLoS ONE}, 8(11), e74080.
+
+\bibitem{reed2024engineering}
+Reed, J. and Sherden, N.H. (2024).
+Engineering \textit{Nicotiana benthamiana} as a platform for natural product biosynthesis.
+\textit{Current Opinion in Plant Biology}, 81, 102611.
+
+\end{thebibliography}
+
+\end{document}

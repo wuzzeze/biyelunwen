@@ -1,0 +1,1 @@
+{"name":"drawio-skill","version":"0.1.0","description":"根据用户需求生成专业的 draw.io 架构图、流程图和结构图，输出可编辑的 .drawio 文件。支持系统架构图、云架构图、微服务架构图、业务流程图、组织架构图、技术结构图、泳道图等。当用户要求绘制架构图、流程图、结构图，或提到 draw.io、.drawio 文件时触发。","publishConfig":{"registry":"https://contextlab.alibaba-inc.com/skill"}}

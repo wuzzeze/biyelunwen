@@ -1,0 +1,29 @@
+%% ----------------------------------------------------------------------------
+%%                              Chinese Abstract
+%% ----------------------------------------------------------------------------
+\begin{abstract}{多变量时间序列，状态空间模型，时间序列预测，异常检测，频域建模}
+
+多变量时间序列数据广泛存在于金融市场分析、气象预报、工业设备监控和医疗健康管理等领域。时间序列预测旨在根据历史观测数据推断未来的变化趋势，而异常检测则致力于从持续运行的系统中识别偏离正常模式的异常事件，两者是多变量时间序列分析中最为核心的两个任务。近年来，基于 Transformer 的方法凭借自注意力机制在序列建模中取得了显著成果，但其二次计算复杂度限制了对长序列的高效处理。状态空间模型以线性复杂度和选择性信息过滤的优势成为一种有竞争力的替代方案，然而现有方法仍面临以下挑战：时间维度与变量维度的依赖关系串行编码导致信息纠缠，非平稳序列中趋势与季节性成分耦合难以有效分离，跨变量建模无法自适应地发现有益的变量关系，以及异常检测中频域结构信息利用不足。针对上述问题，本文基于状态空间模型开展了系统性的研究工作，主要贡献如下：
+
+（1）提出了时频状态空间模型 TSSM 用于多变量时间序列预测。该方法采用双分支并行架构，将时间维度和变量维度的依赖建模解耦到独立的编码通路中。时间分解编码器通过序列分解将输入显式分离为趋势和季节性成分，经可学习的门控机制融合后送入 Mamba 建模长程时间依赖；频谱相似度编码器将变量投影到频域空间，通过可学习的马氏距离度量变量间的内在相似性，并利用 Gumbel-Softmax 采样实现可微分的稀疏跨变量信息聚合。在七个基准数据集上的实验表明，TSSM 取得了具有竞争力的预测性能，其中在 Weather、ETTm2、ECL、Traffic 四个数据集上达到最优结果。
+
+（2）提出了频域感知状态空间模型 FSSM-AD 用于预测驱动的异常检测。该方法包含三个核心机制：频域分片通过快速傅里叶变换将序列投影到频域，结合 Fourier-KAN 投影实现频带级建模，捕获异常引起的频域结构变化；能量感知通道融合模块利用频域能量特征自适应调整跨变量信息融合强度；双域异常评分融合时域重构误差和频域能量偏差，使模型能够同时检测突变型和渐变型异常。在五个基准数据集上，FSSM-AD 均取得了最优的 F1 分数。
+
+（3）设计并实现了多变量时间序列分析系统。系统采用前后端分离架构，前端基于 Vue 3 构建交互界面，后端基于 FastAPI 提供 RESTful API 服务，模型引擎层通过工厂模式统一管理九种深度学习模型，集成了数据管理、模型训练、预测、异常检测、可视化和实验对比等功能，提供了从数据导入到结果分析的完整工作流程。
+
+\end{abstract}
+
+%% ----------------------------------------------------------------------------
+%%                              English Abstract
+%% ----------------------------------------------------------------------------
+\begin{englishabstract}{multivariate time series, state space model, time series forecasting, anomaly detection, frequency-domain modeling}
+
+Multivariate time series data are prevalent in domains such as financial market analysis, weather forecasting, industrial equipment monitoring, and healthcare management. Time series forecasting aims to infer future trends from historical observations, while anomaly detection seeks to identify events that deviate from normal patterns in continuously operating systems. These two tasks constitute the most fundamental analytical problems in multivariate time series analysis. In recent years, Transformer-based methods have achieved remarkable success through self-attention mechanisms, but their quadratic computational complexity limits efficient processing of long sequences. State space models have emerged as a competitive alternative owing to their linear complexity and selective information filtering capabilities. However, existing methods still face several challenges, including the entanglement of temporal and variate dependencies due to serial encoding, the difficulty of separating coupled trend and seasonal components in non-stationary series, the inability to adaptively discover beneficial cross-variate relationships, and the insufficient utilization of frequency-domain structural information in anomaly detection. To address these issues, this thesis conducts systematic research based on state space models.
+
+First, we propose TSSM, a Temporal-Spectral State Space Model for multivariate time series forecasting. TSSM adopts a dual-branch parallel architecture that decouples temporal and variate dependency modeling into independent encoding pathways. The Temporal Decomposition Encoder separates the input into trend and seasonal components via series decomposition, fuses them through a gated mechanism, and feeds the result into Mamba to capture long-range temporal dependencies. The Spectral Similarity Encoder measures inter-variate similarity using a learnable Mahalanobis distance in the frequency domain and achieves sparse cross-variate information aggregation via Gumbel-Softmax sampling. Experiments on seven benchmark datasets demonstrate that TSSM achieves competitive forecasting performance, with state-of-the-art results on four datasets including Weather, ETTm2, ECL, and Traffic.
+
+Second, we propose FSSM-AD, a Frequency-aware State Space Model for prediction-driven anomaly detection. FSSM-AD incorporates three core mechanisms: frequency patching combined with Fourier-KAN projection for frequency-band-level modeling to capture anomaly-induced spectral changes, an energy-aware channel fusion module that adaptively adjusts cross-variate fusion intensity, and a dual-domain anomaly scoring mechanism that integrates time-domain reconstruction errors with frequency-domain energy deviations to detect both abrupt and gradual anomalies. Experiments on five benchmark datasets show that FSSM-AD achieves the best F1 scores on all datasets.
+
+Third, we design and implement a multivariate time series analysis system with a separated front-end and back-end architecture. The front end is built on Vue 3, and the back end is powered by FastAPI. The model engine layer manages nine deep learning models through the factory pattern, integrating data management, model training, forecasting, anomaly detection, visualization, and experimental comparison into a complete workflow.
+
+\end{englishabstract}

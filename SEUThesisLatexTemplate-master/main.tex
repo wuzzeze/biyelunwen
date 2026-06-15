@@ -1,0 +1,108 @@
+\documentclass[figurelist,tablelist,nomlist,engineer]{template/seumasterthesis}
+
+\usepackage{multirow} % 处理跨行表格数据
+\usepackage{array}    % 提供 m{} 列类型与 >{} 列声明
+\usepackage{tabularx} % 提供可自动伸缩的 X 列（答辩委员会名单表格）
+\usepackage{float}
+\usepackage{rotating} % 支持 sidewaystable 横向表格
+\usepackage{adjustbox} % 支持表格缩放和旋转
+\usepackage{placeins} % 提供 \FloatBarrier 命令，阻止浮动体跨越节边界
+\begin{document}
+
+%% ----------------------------------------------------------------------------
+%%                                 Meta Data
+%% ----------------------------------------------------------------------------
+\categorynumber{TP183} %《中国图书资料分类法》分类法
+\UDC{004.8}              %《国际十进分类法UDC》的类号
+\secretlevel{公开}        % 学位论文密级分为"公开"、"内部"、"秘密"和"机密"四种
+\studentid{236131}      % 学号要完整，前面的零不能省略
+
+%% ----------------------------------------------------------------------------
+%%                           Thesis Title and Spine
+%% ----------------------------------------------------------------------------
+\title
+    {面向多变量时间序列的预测与预测驱动异常检测方法研究}        % 论文中文标题
+    {}         % 论文中文副标题，没有可以空着
+    {Research on Forecasting and Prediction-Driven Anomaly Detection Methods for Multivariate Time Series}  % 论文英文标题
+    {}            % 论文英文副标题，没有可以空着
+
+\spine
+	% 书脊标题与副标题
+    {面向多变量时间序列的预测与预测驱动异常检测方法研究} 
+    {}                                                               
+
+%% ----------------------------------------------------------------------------
+%%                             Author and Advidor
+%% ----------------------------------------------------------------------------
+\author
+    {吴子澳}                        % 作者中文姓名
+    {Wu Zi-Ao}                  % 作者英文姓名，首字母大写，姓名分开，双字用「-」连接
+
+\advisor
+    {}                % 导师中文姓名
+    {}        % 导师英文姓名
+    {}                     % 导师职称（英文，用于英文封面 Supervised by）
+    
+%\coadvisor                 % 联合培养导师姓名，没有可以不写
+%    {}                  % 导师中文姓名
+%    {}             % 导师英文姓名
+%    {}                 % 导师职称 (English), 如教授（Prof.）、副教授（A.P.）
+%% ----------------------------------------------------------------------------
+%%                              Thesis Defence
+%% ----------------------------------------------------------------------------
+\engthesistype{应用研究}            % 工程硕士论文类型
+\degreetype                        % 学位类型
+    {电子信息硕士}
+    {Master of Engineering}
+\major{软件工程}                 % 专业名称（engineer模式下显示为"专业名称"）
+\submajor{计算机应用技术}             % 研究方向（engineer模式下显示为"研究方向"）
+\defenddate{2026年6月3日}          % 答辩日期 \today
+\authorizedate{}                  % 授予学位日期，这个档案袋不需要填
+\committeechair{周德宇}               % 答辩委员会主席姓名
+\reviewer{盲审}{}            % 两位论文评阅人姓名
+\department                        % 学院名称
+    {软件学院}
+    {College of Software Engineering}
+%\seuthesisthanks                % 资助信息，没有可以不写
+%    {}
+
+%% ----------------------------------------------------------------------------
+%%                                  Cover
+%% ----------------------------------------------------------------------------
+% ⚠️ 可以在编写论文的时候注释掉封面，加快编译速度
+\makebigcover  % 生成A3大封面
+\makecover     % 生成小封面
+	 
+%% ----------------------------------------------------------------------------
+%%                          Abstract and Contents
+%% ----------------------------------------------------------------------------
+\input{chapters/abstract} 
+\tableofcontents          % 生成目录
+\listofothers             % 生成图、表等目录，没有可以不写
+ 
+%% ----------------------------------------------------------------------------
+%%                                Main Body
+%% ----------------------------------------------------------------------------
+\mainmatter                    % 开始正文
+\input{chapters/chapter1}      % 第一章：
+\input{chapters/chapter2}      % 第二章：
+\input{chapters/chapter3}      % 第三章：
+\input{chapters/chapter4}      % 第四章：
+\input{chapters/chapter5}      % 第五章：
+\input{chapters/chapter6}      % 第六章：
+
+%% ----------------------------------------------------------------------------
+%%            Acknowledgement, Appendix, Bibliography and Resume
+%% ----------------------------------------------------------------------------
+\input{chapters/acknowledgement}    % 致谢
+\thesisbib{reference}               % 生成参考文献
+
+%% 下面一句只是用于提示 TexPad 参考文献位置，正式生成时一定要删除
+% \bibliography{reference.bib} % 告诉编译器参考文献所在文件
+
+%\input{chapters/appendix}           % 附录（论文无附录内容，已注释）
+\input{chapters/resume}             % 作者简介
+
+\input{chapters/committee}          % 毕业/学位论文答辩委员会名单
+
+\end{document}

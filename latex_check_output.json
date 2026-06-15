@@ -1,0 +1,1081 @@
+{
+  "summary": {
+    "total_issues": 153,
+    "by_severity": {
+      "Minor": 146,
+      "Major": 7
+    }
+  },
+  "checks": [
+    {
+      "check": "figure_paths",
+      "title": "图片路径检查",
+      "valid_count": 45,
+      "invalid_count": 0,
+      "invalid_paths": [],
+      "issues": []
+    },
+    {
+      "check": "cross_references",
+      "title": "交叉引用检查",
+      "label_count": 191,
+      "ref_count": 58,
+      "issues": [
+        {
+          "severity": "Minor",
+          "file": "chapters/appendix.tex",
+          "line": 5,
+          "message": "未被引用的label: appendix:apps"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter1.tex",
+          "line": 5,
+          "message": "未被引用的label: sec:research_background"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter1.tex",
+          "line": 26,
+          "message": "未被引用的label: sec:related_work_overview"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter1.tex",
+          "line": 29,
+          "message": "未被引用的label: sec:forecasting_review"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter1.tex",
+          "line": 46,
+          "message": "未被引用的label: sec:anomaly_detection_review"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter1.tex",
+          "line": 61,
+          "message": "未被引用的label: sec:existing_problems"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter1.tex",
+          "line": 76,
+          "message": "未被引用的label: sec:research_content"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter1.tex",
+          "line": 89,
+          "message": "未被引用的label: sec:thesis_organization"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 7,
+          "message": "未被引用的label: sec:ssm"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 12,
+          "message": "未被引用的label: sec:classical_ssm"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 31,
+          "message": "未被引用的label: eq:zoh_A"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 36,
+          "message": "未被引用的label: eq:zoh_B"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 55,
+          "message": "未被引用的label: eq:ssm_conv_kernel"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 62,
+          "message": "未被引用的label: sec:s4"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 69,
+          "message": "未被引用的label: eq:hippo"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 85,
+          "message": "未被引用的label: sec:mamba"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 92,
+          "message": "未被引用的label: eq:mamba_B"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 97,
+          "message": "未被引用的label: eq:mamba_C"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 102,
+          "message": "未被引用的label: eq:mamba_delta"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 113,
+          "message": "未被引用的label: sec:decomposition"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 118,
+          "message": "未被引用的label: eq:additive_decomposition"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 129,
+          "message": "未被引用的label: eq:moving_avg_trend"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 134,
+          "message": "未被引用的label: eq:moving_avg_seasonal"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 145,
+          "message": "未被引用的label: sec:frequency_analysis"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 150,
+          "message": "未被引用的label: sec:fourier_basics"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 155,
+          "message": "未被引用的label: eq:dft"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 162,
+          "message": "未被引用的label: eq:amplitude_spectrum"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 167,
+          "message": "未被引用的label: eq:phase_spectrum"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 178,
+          "message": "未被引用的label: sec:freq_in_ts"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 193,
+          "message": "未被引用的label: sec:other_techniques"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 198,
+          "message": "未被引用的label: sec:kan"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 205,
+          "message": "未被引用的label: eq:ka_theorem"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 212,
+          "message": "未被引用的label: eq:kan_layer"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 221,
+          "message": "未被引用的label: sec:gumbel_softmax"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 230,
+          "message": "未被引用的label: eq:gumbel_softmax"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 241,
+          "message": "未被引用的label: sec:revin"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 250,
+          "message": "未被引用的label: eq:revin_normalize"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 257,
+          "message": "未被引用的label: eq:revin_denormalize"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 264,
+          "message": "未被引用的label: sec:evaluation_metrics"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 269,
+          "message": "未被引用的label: sec:forecasting_metrics"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 276,
+          "message": "未被引用的label: eq:ch2_mse"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 285,
+          "message": "未被引用的label: eq:ch2_mae"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 292,
+          "message": "未被引用的label: sec:anomaly_metrics"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 299,
+          "message": "未被引用的label: eq:precision"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 308,
+          "message": "未被引用的label: eq:recall"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 317,
+          "message": "未被引用的label: eq:f1"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter2.tex",
+          "line": 324,
+          "message": "未被引用的label: sec:ch2_summary"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 23,
+          "message": "未被引用的label: sec:tssm_method"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 31,
+          "message": "未被引用的label: sec:tssm_overall_framework"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 48,
+          "message": "未被引用的label: eq:revin_norm"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 61,
+          "message": "未被引用的label: eq:gate_fusion"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 66,
+          "message": "未被引用的label: eq:fusion_output"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 73,
+          "message": "未被引用的label: eq:fusion_proj"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 82,
+          "message": "未被引用的label: eq:prediction_head"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 99,
+          "message": "未被引用的label: fig:tde_architecture"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 105,
+          "message": "未被引用的label: eq:trend_extraction"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 112,
+          "message": "未被引用的label: eq:seasonal_extraction"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 121,
+          "message": "未被引用的label: eq:patch_embedding"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 130,
+          "message": "未被引用的label: eq:tde_gate"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 135,
+          "message": "未被引用的label: eq:tde_fusion"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 146,
+          "message": "未被引用的label: eq:ssm_recurrence"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 173,
+          "message": "未被引用的label: eq:fft"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 182,
+          "message": "未被引用的label: eq:mahalanobis"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 191,
+          "message": "未被引用的label: eq:spectral_similarity"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 202,
+          "message": "未被引用的label: eq:soft_aggregation"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 209,
+          "message": "未被引用的label: eq:residual_aggregation"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 224,
+          "message": "未被引用的label: sec:tssm_experiment"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 229,
+          "message": "未被引用的label: sec:tssm_exp_setup"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 257,
+          "message": "未被引用的label: eq:mse"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 262,
+          "message": "未被引用的label: eq:mae"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 269,
+          "message": "未被引用的label: sec:tssm_impl_detail"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 297,
+          "message": "未被引用的label: sec:tssm_baselines"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 323,
+          "message": "未被引用的label: sec:tssm_main_results"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 449,
+          "message": "未被引用的label: sec:tssm_ablation"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 515,
+          "message": "未被引用的label: sec:tssm_hyperparameter"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 539,
+          "message": "未被引用的label: sec:tssm_efficiency"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 574,
+          "message": "未被引用的label: sec:tssm_lookback"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter3.tex",
+          "line": 596,
+          "message": "未被引用的label: sec:tssm_summary"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 22,
+          "message": "未被引用的label: sec:fssm_ad_method"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 27,
+          "message": "未被引用的label: sec:fssm_ad_framework"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 43,
+          "message": "未被引用的label: eq:fssm_revin"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 67,
+          "message": "未被引用的label: eq:fft_transform"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 76,
+          "message": "未被引用的label: eq:freq_patch"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 85,
+          "message": "未被引用的label: eq:fourier_kan"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 110,
+          "message": "未被引用的label: eq:energy_proj"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 119,
+          "message": "未被引用的label: eq:mask_gen"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 126,
+          "message": "未被引用的label: eq:energy_mask"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 131,
+          "message": "未被引用的label: eq:final_mask"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 140,
+          "message": "未被引用的label: eq:masked_attn"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 163,
+          "message": "未被引用的label: eq:temp_sharp"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 172,
+          "message": "未被引用的label: eq:gate_conv"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 179,
+          "message": "未被引用的label: eq:amplitude_mod"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 193,
+          "message": "未被引用的label: eq:temp_score"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 200,
+          "message": "未被引用的label: eq:energy_interp"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 207,
+          "message": "未被引用的label: eq:dual_score"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 216,
+          "message": "未被引用的label: sec:fssm_ad_experiment"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 221,
+          "message": "未被引用的label: sec:fssm_ad_exp_setup"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 305,
+          "message": "未被引用的label: sec:fssm_ad_main_results"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 354,
+          "message": "未被引用的label: sec:fssm_ad_ablation"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 411,
+          "message": "未被引用的label: sec:fssm_ad_hyperparam"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 435,
+          "message": "未被引用的label: sec:fssm_ad_efficiency"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 471,
+          "message": "未被引用的label: sec:fssm_ad_visualization"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter4.tex",
+          "line": 499,
+          "message": "未被引用的label: sec:fssm_ad_summary"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 7,
+          "message": "未被引用的label: sec:system_requirements"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 10,
+          "message": "未被引用的label: sec:functional_requirements"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 31,
+          "message": "未被引用的label: sec:nonfunctional_requirements"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 44,
+          "message": "未被引用的label: sec:system_overall_design"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 47,
+          "message": "未被引用的label: sec:module_design"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 61,
+          "message": "未被引用的label: sec:architecture_design"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 104,
+          "message": "未被引用的label: sec:system_detailed_design"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 107,
+          "message": "未被引用的label: sec:database_design"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 216,
+          "message": "未被引用的label: sec:data_module"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 240,
+          "message": "未被引用的label: sec:model_module"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 251,
+          "message": "未被引用的label: sec:train_predict_module"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 260,
+          "message": "未被引用的label: sec:compare_module"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 269,
+          "message": "未被引用的label: sec:system_testing"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 272,
+          "message": "未被引用的label: sec:runtime_environment"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 299,
+          "message": "未被引用的label: sec:system_demo"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 309,
+          "message": "未被引用的label: fig:dashboard_screenshot"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 318,
+          "message": "未被引用的label: fig:dataset_screenshot"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 327,
+          "message": "未被引用的label: fig:model_screenshot"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 336,
+          "message": "未被引用的label: fig:train_screenshot"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 345,
+          "message": "未被引用的label: fig:train_monitor_screenshot"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 354,
+          "message": "未被引用的label: fig:predict_screenshot"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 363,
+          "message": "未被引用的label: fig:anomaly_screenshot"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 372,
+          "message": "未被引用的label: fig:vis_predict_screenshot"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 381,
+          "message": "未被引用的label: fig:vis_anomaly_screenshot"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 390,
+          "message": "未被引用的label: fig:compare_predict_screenshot"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 399,
+          "message": "未被引用的label: fig:compare_anomaly_screenshot"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 403,
+          "message": "未被引用的label: sec:performance_analysis"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter5.tex",
+          "line": 408,
+          "message": "未被引用的label: sec:system_summary"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter6.tex",
+          "line": 5,
+          "message": "未被引用的label: sec:conclusion"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/chapter6.tex",
+          "line": 16,
+          "message": "未被引用的label: sec:future_work"
+        },
+        {
+          "severity": "Minor",
+          "file": "chapters/appendix.tex",
+          "line": 5,
+          "message": "label命名不规范（缺少前缀 chp:/sec:/fig:/tab:/eq:/alg:）: appendix:apps"
+        }
+      ]
+    },
+    {
+      "check": "citations",
+      "title": "参考文献检查",
+      "cited_count": 107,
+      "bib_count": 119,
+      "issues": [
+        {
+          "severity": "Minor",
+          "file": "reference.bib",
+          "line": 0,
+          "message": "bib条目未被引用: muzi2020ctex"
+        },
+        {
+          "severity": "Minor",
+          "file": "reference.bib",
+          "line": 0,
+          "message": "bib条目未被引用: seugs2015rule"
+        },
+        {
+          "severity": "Minor",
+          "file": "reference.bib",
+          "line": 0,
+          "message": "bib条目未被引用: seugs2018license"
+        },
+        {
+          "severity": "Minor",
+          "file": "reference.bib",
+          "line": 0,
+          "message": "bib条目未被引用: blum2013learning"
+        },
+        {
+          "severity": "Minor",
+          "file": "reference.bib",
+          "line": 0,
+          "message": "bib条目未被引用: forrest2008evolution"
+        },
+        {
+          "severity": "Minor",
+          "file": "reference.bib",
+          "line": 0,
+          "message": "bib条目未被引用: srivastava2011operating"
+        },
+        {
+          "severity": "Minor",
+          "file": "reference.bib",
+          "line": 0,
+          "message": "bib条目未被引用: feng2019androidsecurity"
+        },
+        {
+          "severity": "Minor",
+          "file": "reference.bib",
+          "line": 0,
+          "message": "bib条目未被引用: williams2006gaussian"
+        },
+        {
+          "severity": "Minor",
+          "file": "reference.bib",
+          "line": 0,
+          "message": "bib条目未被引用: gibbs1998bayesian"
+        },
+        {
+          "severity": "Minor",
+          "file": "reference.bib",
+          "line": 0,
+          "message": "bib条目未被引用: sen2019think"
+        },
+        {
+          "severity": "Minor",
+          "file": "reference.bib",
+          "line": 0,
+          "message": "bib条目未被引用: sellam2025maat"
+        },
+        {
+          "severity": "Minor",
+          "file": "reference.bib",
+          "line": 0,
+          "message": "bib条目未被引用: luo2025hybrid"
+        }
+      ]
+    },
+    {
+      "check": "unicode_math",
+      "title": "Unicode数学符号检查",
+      "issues": [
+        {
+          "severity": "Major",
+          "file": "chapters/chapter4.tex",
+          "line": 347,
+          "message": "Unicode数学符号 '×' 应替换为 \\times"
+        }
+      ]
+    },
+    {
+      "check": "subscript_superscript",
+      "title": "下标/上标语法检查",
+      "issues": [
+        {
+          "severity": "Major",
+          "file": "chapters/chapter2.tex",
+          "line": 28,
+          "message": "可能缺少下标符号 '_': \\nomenclature{ZOH}{Zero-Order Hold} → 是否应为 \\nomenclature{ZOH}_{Zero-Order Hold}?"
+        },
+        {
+          "severity": "Major",
+          "file": "chapters/chapter2.tex",
+          "line": 152,
+          "message": "可能缺少下标符号 '_': \\nomenclature{DFT}{Discrete Fourier Transform} → 是否应为 \\nomenclature{DFT}_{Discrete Fourier Transform}?"
+        },
+        {
+          "severity": "Major",
+          "file": "chapters/chapter2.tex",
+          "line": 173,
+          "message": "可能缺少下标符号 '_': \\nomenclature{FFT}{Fast Fourier Transform} → 是否应为 \\nomenclature{FFT}_{Fast Fourier Transform}?"
+        },
+        {
+          "severity": "Major",
+          "file": "chapters/chapter2.tex",
+          "line": 254,
+          "message": "可能缺少下标符号 '_': \\sqrt{\\frac{1}{L} → 是否应为 \\sqrt{\\frac{1}_{L}?"
+        },
+        {
+          "severity": "Major",
+          "file": "chapters/chapter3.tex",
+          "line": 325,
+          "message": "可能缺少下标符号 '_': \\textcolor{red}{\\textbf{红色加粗} → 是否应为 \\textcolor{red}_{\\textbf{红色加粗}?"
+        },
+        {
+          "severity": "Major",
+          "file": "chapters/chapter3.tex",
+          "line": 325,
+          "message": "可能缺少下标符号 '_': \\textcolor{blue}{\\underline{蓝色下划线} → 是否应为 \\textcolor{blue}_{\\underline{蓝色下划线}?"
+        }
+      ]
+    },
+    {
+      "check": "table_format",
+      "title": "表格规范检查",
+      "issues": []
+    },
+    {
+      "check": "reference_format",
+      "title": "交叉引用格式检查",
+      "issues": []
+    },
+    {
+      "check": "statistics",
+      "title": "论文统计信息",
+      "stats": {
+        "chapter_count": 8,
+        "total_lines": 2177,
+        "total_chars": 117852,
+        "equation_count": 63,
+        "figure_count": 30,
+        "table_count": 21,
+        "citation_count": 107,
+        "bib_entry_count": 119,
+        "chapter_details": [
+          {
+            "file": "chapters/abstract.tex",
+            "lines": 29,
+            "chars": 4503,
+            "equations": 0,
+            "figures": 0,
+            "tables": 0
+          },
+          {
+            "file": "chapters/acknowledgement.tex",
+            "lines": 2,
+            "chars": 99,
+            "equations": 0,
+            "figures": 0,
+            "tables": 0
+          },
+          {
+            "file": "chapters/appendix.tex",
+            "lines": 42,
+            "chars": 755,
+            "equations": 2,
+            "figures": 0,
+            "tables": 0
+          },
+          {
+            "file": "chapters/chapter1.tex",
+            "lines": 103,
+            "chars": 11342,
+            "equations": 0,
+            "figures": 0,
+            "tables": 0
+          },
+          {
+            "file": "chapters/chapter2.tex",
+            "lines": 326,
+            "chars": 17053,
+            "equations": 27,
+            "figures": 0,
+            "tables": 0
+          },
+          {
+            "file": "chapters/chapter3.tex",
+            "lines": 598,
+            "chars": 38968,
+            "equations": 18,
+            "figures": 10,
+            "tables": 7
+          },
+          {
+            "file": "chapters/chapter4.tex",
+            "lines": 509,
+            "chars": 26980,
+            "equations": 16,
+            "figures": 6,
+            "tables": 7
+          },
+          {
+            "file": "chapters/chapter5.tex",
+            "lines": 410,
+            "chars": 13538,
+            "equations": 0,
+            "figures": 14,
+            "tables": 7
+          },
+          {
+            "file": "chapters/chapter6.tex",
+            "lines": 24,
+            "chars": 1501,
+            "equations": 0,
+            "figures": 0,
+            "tables": 0
+          },
+          {
+            "file": "chapters/resume.tex",
+            "lines": 30,
+            "chars": 861,
+            "equations": 0,
+            "figures": 0,
+            "tables": 0
+          },
+          {
+            "file": "main.tex",
+            "lines": 104,
+            "chars": 2252,
+            "equations": 0,
+            "figures": 0,
+            "tables": 0
+          }
+        ],
+        "estimated_pages": 38
+      },
+      "issues": []
+    }
+  ]
+}

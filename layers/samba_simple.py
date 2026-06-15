@@ -28,6 +28,77 @@ except ImportError:
     RMSNorm, layer_norm_fn, rms_norm_fn = None, None, None
 
 
+# ========== causal_conv1d 的纯 PyTorch fallback 实现 ==========
+def _causal_conv1d_fn_fallback(x, weight, bias=None, activation=None):
+    """
+    causal_conv1d 的纯 PyTorch fallback 实现
+    
+    Args:
+        x: (batch, dim, seqlen)
+        weight: (dim, width)
+        bias: (dim,) or None
+        activation: "silu" or "swish" or None
+    
+    Returns:
+        out: (batch, dim, seqlen)
+    """
+    batch, dim, seqlen = x.shape
+    width = weight.shape[1]
+    
+    # 左侧填充以实现因果卷积
+    x_padded = F.pad(x, (width - 1, 0))
+    
+    # 使用分组卷积（每个通道独立）
+    weight_reshaped = weight.unsqueeze(1)  # (dim, 1, width)
+    out = F.conv1d(x_padded, weight_reshaped, bias=bias, groups=dim)
+    
+    # 应用激活函数
+    if activation in ["silu", "swish"]:
+        out = F.silu(out)
+    
+    return out
+
+
+def _causal_conv1d_update_fallback(x, conv_state, weight, bias=None, activation=None):
+    """
+    causal_conv1d_update 的纯 PyTorch fallback 实现
+    用于自回归生成时的单步更新
+    
+    Args:
+        x: (batch, dim)
+        conv_state: (batch, dim, width)
+        weight: (dim, width)
+        bias: (dim,) or None
+        activation: "silu" or "swish" or None
+    
+    Returns:
+        out: (batch, dim)
+    """
+    dtype = x.dtype
+    # 更新状态：左移并添加新输入
+    conv_state.copy_(torch.roll(conv_state, shifts=-1, dims=-1))
+    conv_state[:, :, -1] = x
+    
+    # 计算卷积输出
+    out = torch.sum(conv_state * weight, dim=-1)
+    if bias is not None:
+        out = out + bias
+    
+    # 应用激活函数
+    if activation in ["silu", "swish"]:
+        out = F.silu(out)
+    
+    return out.to(dtype=dtype)
+
+
+# 如果原生 causal_conv1d 不可用，使用 fallback
+if causal_conv1d_fn is None:
+    causal_conv1d_fn = _causal_conv1d_fn_fallback
+if causal_conv1d_update is None:
+    causal_conv1d_update = _causal_conv1d_update_fallback
+# ========== fallback 实现结束 ==========
+
+
 class Samba(nn.Module):
     def __init__(
         self,

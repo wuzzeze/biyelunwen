@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>TSSM 答辩 PPT 内容参考</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f0f0f0;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    padding: 20px;
+  }
+  .slide-wrapper {
+    margin: 30px auto;
+    max-width: 960px;
+  }
+  .slide-label {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  .slide-label .type-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-left: 8px;
+    color: #fff;
+  }
+  .type-tag.cover { background: #8B5CF6; }
+  .type-tag.toc { background: #3B82F6; }
+  .type-tag.transition { background: #F59E0B; }
+  .type-tag.content { background: #10B981; }
+  .type-tag.visual { background: #EC4899; }
+  .type-tag.closing { background: #6B7280; }
+
+  .slide {
+    width: 960px;
+    height: 540px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    overflow: hidden;
+    position: relative;
+  }
+  .slide-notes {
+    margin-top: 10px;
+    padding: 12px 16px;
+    background: #FFF7ED;
+    border-left: 4px solid #F59E0B;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #92400E;
+    line-height: 1.6;
+  }
+
+  /* ===== 封面/结束页样式 ===== */
+  .slide-cover {
+    background: linear-gradient(135deg, #1a3a5c 0%, #0d2137 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    padding: 60px;
+  }
+  .slide-cover .university {
+    font-size: 16px;
+    letter-spacing: 6px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 40px;
+  }
+  .slide-cover .title {
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1.5;
+    margin-bottom: 40px;
+  }
+  .slide-cover .info {
+    font-size: 16px;
+    color: rgba(255,255,255,0.8);
+    line-height: 2;
+  }
+  .slide-cover .date {
+    margin-top: 30px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ===== 目录页样式 ===== */
+  .slide-toc {
+    padding: 50px 80px;
+  }
+  .slide-toc h2 {
+    font-size: 28px;
+    color: #1a3a5c;
+    margin-bottom: 40px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #1a3a5c;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .toc-num {
+    font-size: 36px;
+    font-weight: bold;
+    color: #1a3a5c;
+    opacity: 0.3;
+    min-width: 50px;
+  }
+  .toc-text {
+    font-size: 20px;
+    color: #333;
+    font-weight: 500;
+  }
+
+  /* ===== 转场页样式 ===== */
+  .slide-transition {
+    background: linear-gradient(135deg, #1a3a5c 0%, #0d2137 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+  }
+  .slide-transition .part-num {
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 12px;
+  }
+  .slide-transition .part-title {
+    font-size: 36px;
+    font-weight: bold;
+  }
+
+  /* ===== 内容页样式 ===== */
+  .slide-content {
+    padding: 0;
+  }
+  .content-header {
+    background: linear-gradient(90deg, #1a3a5c, #2a5a8c);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .content-header::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 24px;
+    background: #4FC3F7;
+    border-radius: 2px;
+  }
+  .content-header h3 {
+    font-size: 22px;
+    color: #fff;
+    font-weight: bold;
+  }
+  .content-body {
+    padding: 24px 40px;
+  }
+
+  /* ===== 文案区域 ===== */
+  .section-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1a3a5c;
+    margin-bottom: 10px;
+    margin-top: 16px;
+  }
+  .section-title:first-child { margin-top: 0; }
+  .content-text {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.8;
+    margin-bottom: 4px;
+  }
+  .content-text.indent {
+    padding-left: 16px;
+  }
+  .content-text.bold {
+    font-weight: bold;
+  }
+  .content-text.highlight {
+    color: #C00000;
+    font-weight: bold;
+  }
+  .content-text.muted {
+    color: #666;
+    font-size: 13px;
+  }
+
+  /* ===== 双栏布局 ===== */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    height: calc(100% - 52px);
+  }
+  .two-col-text-img {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    gap: 0;
+    height: calc(100% - 52px);
+  }
+  .col-text {
+    padding: 24px 30px;
+  }
+  .col-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: #f8f9fa;
+  }
+  .col-img img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  /* ===== 数据表格 ===== */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .data-table th {
+    background: #1a3a5c;
+    color: #fff;
+    padding: 8px 12px;
+    text-align: center;
+    font-weight: 600;
+  }
+  .data-table td {
+    padding: 6px 12px;
+    text-align: center;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .data-table tr:nth-child(even) { background: #f8f9fa; }
+  .data-table .best { color: #C00000; font-weight: bold; }
+  .data-table .second { text-decoration: underline; }
+
+  /* ===== 可视化网格 ===== */
+  .vis-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 16px 40px;
+  }
+  .vis-item {
+    text-align: center;
+  }
+  .vis-item img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+    background: #f8f9fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+  }
+  .vis-item .model-name {
+    font-size: 12px;
+    margin-top: 4px;
+    color: #333;
+  }
+  .vis-item .model-name.ours {
+    color: #C00000;
+    font-weight: bold;
+  }
+
+  /* ===== 图片占位 ===== */
+  .img-placeholder {
+    background: #f0f4f8;
+    border: 2px dashed #94a3b8;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 14px;
+    min-height: 200px;
+  }
+</style>
+</head>
+<body>
+
+<h1 style="text-align:center; color:#1a3a5c; margin: 20px 0 10px; font-size: 24px;">TSSM 答辩 PPT — 内容参考与排版指南</h1>
+<p style="text-align:center; color:#666; margin-bottom: 30px; font-size: 14px;">共 16 页 · 建议答辩时长 5 分钟 · 请对照此页面将文案粘贴到开题报告模板中</p>
+
+<!-- ==================== Slide 1: 封面 ==================== -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 1 — 封面 <span class="type-tag cover">封面</span></div>
+  <div class="slide">
+    <div class="slide-cover">
+      <div class="university">东 南 大 学</div>
+      <div class="title">基于时频状态空间模型的<br>多变量时间序列预测方法</div>
+      <div class="info">
+        答辩人：吴子澳<br>
+        指导教师：XXX 教授
+      </div>
+      <div class="date">2026 年 4 月</div>
+    </div>
+  </div>
+  <div class="slide-notes">
+    <b>操作说明：</b>在模板封面页中，将标题替换为"基于时频状态空间模型的多变量时间序列预测方法"，日期改为"2026/4"，其他保持模板样式。
+  </div>
+</div>
+
+<!-- ==================== Slide 2: 目录 ==================== -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 2 — 目录 <span class="type-tag toc">目录</span></div>
+  <div class="slide">
+    <div class="slide-toc">
+      <h2>目 录</h2>
+      <div class="toc-grid">
+        <div class="toc-item"><span class="toc-num">01</span><span class="toc-text">研究背景</span></div>
+        <div class="toc-item"><span class="toc-num">02</span><span class="toc-text">方法：TSSM</span></div>
+        <div class="toc-item"><span class="toc-num">03</span><span class="toc-text">实验结果</span></div>
+        <div class="toc-item"><span class="toc-num">04</span><span class="toc-text">结论与展望</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-notes">
+    <b>操作说明：</b>将模板目录页的四个章节名称替换为：研究背景、方法：TSSM、实验结果、结论与展望。
+  </div>
+</div>
+
+<!-- ==================== Slide 3: 转场 - 研究背景 ==================== -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 3 — 转场：研究背景 <span class="type-tag transition">转场</span></div>
+  <div class="slide">
+    <div class="slide-transition">
+      <div>
+        <div class="part-num">PART ONE</div>
+        <div class="part-title">研究背景</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-notes">
+    <b>操作说明：</b>保持模板转场页样式不变，仅将标题改为"研究背景"。
+  </div>
+</div>
+
+<!-- ==================== Slide 4: 研究背景与动机 ==================== -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 4 — 研究背景与动机 <span class="type-tag content">内容</span></div>
+  <div class="slide slide-content">
+    <div class="content-header"><h3>研究背景与动机</h3></div>
+    <div class="content-body">
+      <div class="section-title">研究问题</div>
+      <p class="content-text">多变量时间序列预测需要同时建模两类关键依赖关系：</p>
+      <p class="content-text indent">• <b>时间依赖</b>：捕捉序列中的趋势和季节性模式</p>
+      <p class="content-text indent">• <b>跨变量依赖</b>：挖掘不同变量之间的相关性</p>
+
+      <div class="section-title">现有方法的局限</div>
+      <p class="content-text indent">• Transformer 类方法：自注意力机制缺乏时序结构归纳偏置</p>
+      <p class="content-text indent">• 线性模型：擅长顺序依赖，但难以捕捉复杂语义模式</p>
+      <p class="content-text indent">• Channel-Independent 策略：忽略变量间的有价值信息</p>
+      <p class="content-text indent">• Channel-Dependent 策略：易引入噪声通道的不利影响</p>
+
+      <div class="section-title">本文方案</div>
+      <p class="content-text">提出 <b>TSSM</b>（时频状态空间模型），通过双分支并行架构解耦时间依赖和跨变量依赖的建模。</p>
+    </div>
+  </div>
+  <div class="slide-notes">
+    <b>操作说明：</b>使用模板的"仅标题"布局（slide 3 类型），清空模板中的表格和文字，标题改为"研究背景与动机"，然后在内容区域添加上述文案。建议用文本框分三个区块排列。<br>
+    <b>排版建议：</b>纯文字页，无图表。三个小标题用深蓝色加粗，正文用黑色。
+  </div>
+</div>
+
+<!-- ==================== Slide 5: 转场 - 方法 ==================== -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 5 — 转场：方法 TSSM <span class="type-tag transition">转场</span></div>
+  <div class="slide">
+    <div class="slide-transition">
+      <div>
+        <div class="part-num">PART TWO</div>
+        <div class="part-title">方法：TSSM</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-notes">
+    <b>操作说明：</b>保持模板转场页样式，标题改为"方法：TSSM"，编号改为"02"。
+  </div>
+</div>
+
+<!-- ==================== Slide 6: TSSM 整体框架 ==================== -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 6 — TSSM 整体框架 <span class="type-tag content">内容</span></div>
+  <div class="slide slide-content">
+    <div class="content-header"><h3>TSSM 整体框架</h3></div>
+    <div class="two-col-text-img">
+      <div class="col-text">
+        <div class="section-title">双分支并行架构</div>
+        <p class="content-text">TSSM 采用双分支并行架构：</p>
+        <p class="content-text indent">• <b>TDE 分支</b>：时间分解编码器<br>&nbsp;&nbsp;&nbsp;捕捉趋势和季节性模式</p>
+        <p class="content-text indent">• <b>SSE 分支</b>：频谱相似度编码器<br>&nbsp;&nbsp;&nbsp;建模跨变量依赖关系</p>
+        <p class="content-text indent">• <b>门控融合</b>：自适应权重整合<br>&nbsp;&nbsp;&nbsp;两个分支的编码结果</p>
+        <p class="content-text indent">• <b>Mamba SSM</b>：高效建模<br>&nbsp;&nbsp;&nbsp;长程依赖关系</p>
+      </div>
+      <div class="col-img">
+        <img src="figures/tssm_framework.png" alt="TSSM 整体框架图">
+      </div>
+    </div>
+  </div>
+  <div class="slide-notes">
+    <b>操作说明：</b>清空模板内容，标题改为"TSSM 整体框架"。<b>左侧</b>放文字说明（4 个要点），<b>右侧</b>插入 <code>tssm_framework.png</code> 架构图。<br>
+    <b>图片文件：</b><code>figures/tssm_framework.png</code>
+  </div>
+</div>
+
+<!-- ==================== Slide 7: TDE ==================== -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 7 — 时间分解编码器 (TDE) <span class="type-tag content">内容</span></div>
+  <div class="slide slide-content">
+    <div class="content-header"><h3>时间分解编码器 (TDE)</h3></div>
+    <div class="two-col-text-img">
+      <div class="col-text">
+        <div class="section-title">核心思想：序列分解 + 门控融合</div>
+        <p class="content-text indent">• <b>序列分解</b>：将输入分解为趋势分量和季节性分量</p>
+        <p class="content-text indent">• <b>独立编码</b>：分别通过线性层提取特征</p>
+        <p class="content-text indent">• <b>门控融合</b>：学习自适应权重动态整合两类特征</p>
+        <p class="content-text indent">• <b>优势</b>：显式建模时间维度的不同模式</p>
+        <p class="content-text" style="margin-top:12px; color:#666; font-size:13px;">
+          数据流：[B,L,N] → 分解 → Patch嵌入 → 门控融合 → Mamba层 → [B,N,P,D]
+        </p>
+      </div>
+      <div class="col-img">
+        <img src="figures/tde_architecture.png" alt="TDE 架构图">
+      </div>
+    </div>
+  </div>
+  <div class="slide-notes">
+    <b>操作说明：</b>清空模板内容，标题改为"时间分解编码器 (TDE)"。<b>左侧</b>放文字（4 个要点 + 数据流），<b>右侧</b>插入 <code>tde_architecture.png</code>。<br>
+    <b>图片文件：</b><code>figures/tde_architecture.png</code>
+  </div>
+</div>
+
+<!-- ==================== Slide 8: SSE ==================== -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 8 — 频谱相似度编码器 (SSE) <span class="type-tag content">内容</span></div>
+  <div class="slide slide-content">
+    <div class="content-header"><h3>频谱相似度编码器 (SSE)</h3></div>
+    <div class="two-col-text-img">
+      <div class="col-text">
+        <div class="section-title">核心思想：频域相似度 + 稀疏聚合</div>
+        <p class="content-text indent">• <b>FFT 变换</b>：将时域信号转换到频域空间</p>
+        <p class="content-text indent">• <b>马氏距离</b>：度量变量间的频谱相似度</p>
+        <p class="content-text indent">• <b>Gumbel-Softmax</b>：可微分的稀疏软聚合</p>
+        <p class="content-text indent">• <b>优势</b>：选择性融合相关变量，过滤噪声通道</p>
+        <p class="content-text" style="margin-top:12px; color:#666; font-size:13px;">
+          数据流：[B,L,N] → FFT → 相似度矩阵 → 软聚合 → Patch嵌入 → Mamba层
+        </p>
+      </div>
+      <div class="col-img">
+        <img src="figures/sse_architecture.png" alt="SSE 架构图">
+      </div>
+    </div>
+  </div>
+  <div class="slide-notes">
+    <b>操作说明：</b>清空模板内容，标题改为"频谱相似度编码器 (SSE)"。<b>左侧</b>放文字，<b>右侧</b>插入 <code>sse_architecture.png</code>。<br>
+    <b>图片文件：</b><code>figures/sse_architecture.png</code>
+  </div>
+</div>
+
+<!-- ==================== Slide 9: 转场 - 实验结果 ==================== -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 9 — 转场：实验结果 <span class="type-tag transition">转场</span></div>
+  <div class="slide">
+    <div class="slide-transition">
+      <div>
+        <div class="part-num">PART THREE</div>
+        <div class="part-title">实验结果</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-notes">
+    <b>操作说明：</b>保持模板转场页样式，标题改为"实验结果"，编号改为"03"。
+  </div>
+</div>
+
+<!-- ==================== Slide 10: 主实验结果 ==================== -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 10 — 主实验结果 <span class="type-tag content">内容</span></div>
+  <div class="slide slide-content">
+    <div class="content-header"><h3>主实验结果</h3></div>
+    <div class="content-body" style="padding: 16px 40px;">
+      <p class="content-text bold" style="color:#1a3a5c; font-size:16px; margin-bottom:12px;">7 个基准数据集 · 4 种预测长度 · 6 个基线模型对比</p>
+      <p class="content-text bold" style="margin-bottom:8px;">预测长度 96 的代表性结果（MSE↓ / MAE↓）：</p>
+      <p class="content-text" style="font-size:12px; color:#666; margin-bottom:6px;">注：<span style="color:#C00000;font-weight:bold;">红色加粗</span>为最优结果，<span style="color:#0000C0;text-decoration:underline;">蓝色下划线</span>为次优结果。MSE 和 MAE 独立标注。</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>数据集</th><th>TSSM (Ours)</th><th>FITS</th><th>iTransformer</th><th>PatchTST</th><th>TimesNet</th><th>DLinear</th><th>Crossformer</th></tr>
+        </thead>
+        <tbody>
+          <!-- Weather: MSE最优=TSSM(0.155), 次优=Crossformer(0.158); MAE最优=TSSM(0.208), 次优=iTransformer(0.214) -->
+          <tr><td>Weather</td>
+            <td><span class="best">0.155</span> / <span class="best">0.208</span></td>
+            <td>0.188 / 0.242</td>
+            <td>0.174 / <span class="second">0.214</span></td>
+            <td>0.177 / 0.218</td>
+            <td>0.172 / 0.220</td>
+            <td>0.196 / 0.255</td>
+            <td><span class="second">0.158</span> / 0.230</td></tr>
+          <!-- ETTh1: MSE最优=FITS(0.375), 次优=TSSM(0.386); MAE最优=TSSM(0.395), 次优=FITS(0.400) -->
+          <tr><td>ETTh1</td>
+            <td><span class="second">0.386</span> / <span class="best">0.395</span></td>
+            <td><span class="best">0.375</span> / <span class="second">0.400</span></td>
+            <td>0.386 / 0.405</td>
+            <td>0.414 / 0.419</td>
+            <td>0.389 / 0.402</td>
+            <td>0.386 / 0.400</td>
+            <td>0.423 / 0.448</td></tr>
+          <!-- ETTh2: MSE最优=TSSM(0.281), 次优=FITS(0.291); MAE最优=TSSM(0.338), 次优=FITS(0.350) -->
+          <tr><td>ETTh2</td>
+            <td><span class="best">0.281</span> / <span class="best">0.338</span></td>
+            <td><span class="second">0.291</span> / <span class="second">0.350</span></td>
+            <td>0.340 / 0.374</td>
+            <td>0.340 / 0.374</td>
+            <td>0.340 / 0.374</td>
+            <td>0.337 / 0.386</td>
+            <td>0.745 / 0.584</td></tr>
+          <!-- ETTm1: MSE最优=FITS(0.306), 次优=TSSM(0.308); MAE最优=FITS(0.349), 次优=TSSM(0.351) -->
+          <tr><td>ETTm1</td>
+            <td><span class="second">0.308</span> / <span class="second">0.351</span></td>
+            <td><span class="best">0.306</span> / <span class="best">0.349</span></td>
+            <td>0.334 / 0.368</td>
+            <td>0.329 / 0.367</td>
+            <td>0.338 / 0.375</td>
+            <td>0.345 / 0.372</td>
+            <td>0.404 / 0.426</td></tr>
+          <!-- ETTm2: MSE最优=FITS(0.169), 次优=TSSM(0.170); MAE最优=FITS(0.258), 次优=TSSM(0.259) -->
+          <tr><td>ETTm2</td>
+            <td><span class="second">0.170</span> / <span class="second">0.259</span></td>
+            <td><span class="best">0.169</span> / <span class="best">0.258</span></td>
+            <td>0.180 / 0.264</td>
+            <td>0.175 / 0.259</td>
+            <td>0.187 / 0.267</td>
+            <td>0.193 / 0.292</td>
+            <td>0.287 / 0.366</td></tr>
+          <!-- ECL: MSE最优=TSSM(0.138), 次优=iTransformer(0.148); MAE最优=TSSM(0.236), 次优=iTransformer(0.240) -->
+          <tr><td>ECL</td>
+            <td><span class="best">0.138</span> / <span class="best">0.236</span></td>
+            <td>0.153 / 0.256</td>
+            <td><span class="second">0.148</span> / <span class="second">0.240</span></td>
+            <td>0.181 / 0.270</td>
+            <td>0.168 / 0.272</td>
+            <td>0.167 / 0.260</td>
+            <td>0.219 / 0.314</td></tr>
+          <!-- Traffic: MSE最优=FITS(0.369), 次优=TSSM(0.372); MAE最优=FITS(0.257), 次优=TSSM(0.259) -->
+          <tr><td>Traffic</td>
+            <td><span class="second">0.372</span> / <span class="second">0.259</span></td>
+            <td><span class="best">0.369</span> / <span class="best">0.257</span></td>
+            <td>0.395 / 0.268</td>
+            <td>0.462 / 0.295</td>
+            <td>0.593 / 0.321</td>
+            <td>0.625 / 0.383</td>
+            <td>0.522 / 0.290</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top: 14px;">
+        <div class="section-title" style="margin-top:0;">关键发现</div>
+        <p class="content-text indent">• TSSM 在 Weather、ETTh2、ECL 上取得<b>最优</b>（强跨变量依赖数据集）</p>
+        <p class="content-text indent">• 在 ETTh1、ETTm1、ETTm2、Traffic 上取得<b>次优</b>，全面保持竞争力</p>
+        <p class="content-text indent">• 验证了双分支解耦架构的有效性</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-notes">
+    <b>操作说明：</b>清空模板内容，标题改为"主实验结果"。上方放一个精简的对比表格（5 个数据集 × 6 个模型），下方放 3 条关键发现。<br>
+    <b>排版建议：</b>表格中最优结果用<span style="color:#C00000;font-weight:bold;">红色加粗</span>，次优用<u>下划线</u>。表格字号建议 12-13px。
+  </div>
+</div>
+
+<!-- ==================== Slide 11: 消融实验 ==================== -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 11 — 消融实验 <span class="type-tag content">内容</span></div>
+  <div class="slide slide-content">
+    <div class="content-header"><h3>消融实验</h3></div>
+    <div class="content-body" style="padding: 16px 40px;">
+      <p class="content-text bold" style="color:#1a3a5c; font-size:16px; margin-bottom:12px;">5 个消融变体 · 4 个代表性数据集</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>变体</th><th>Weather</th><th>ETTh2</th><th>ETTm2</th><th>Traffic</th></tr>
+        </thead>
+        <tbody>
+          <tr style="background:#FFF5F5;"><td class="best">TSSM (Full)</td><td class="best">0.228 / 0.267</td><td class="best">0.363 / 0.395</td><td class="best">0.267 / 0.323</td><td class="best">0.410 / 0.280</td></tr>
+          <tr><td>w/o TDE</td><td>0.261 / 0.289</td><td>0.398 / 0.418</td><td>0.295 / 0.342</td><td>0.425 / 0.291</td></tr>
+          <tr><td>w/o SSE</td><td>0.248 / 0.279</td><td>0.385 / 0.408</td><td>0.282 / 0.335</td><td>0.448 / 0.305</td></tr>
+          <tr><td>w/o Gate</td><td>0.239 / 0.274</td><td>0.374 / 0.402</td><td>0.275 / 0.329</td><td>0.419 / 0.286</td></tr>
+          <tr><td>w/o Decomp</td><td>0.252 / 0.283</td><td>0.390 / 0.412</td><td>0.288 / 0.338</td><td>0.418 / 0.284</td></tr>
+          <tr><td>w/o Spectral</td><td>0.244 / 0.276</td><td>0.382 / 0.406</td><td>0.280 / 0.333</td><td>0.436 / 0.298</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top: 14px;">
+        <div class="section-title" style="margin-top:0;">关键结论</div>
+        <p class="content-text indent">• 移除 SSE → Traffic MSE 上升 <b>9.3%</b>，验证 SSE 在强跨变量依赖场景的关键作用</p>
+        <p class="content-text indent">• 移除 TDE → 所有数据集性能下降，时间维度建模是预测基础</p>
+        <p class="content-text indent">• 门控融合优于简单加法融合</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-notes">
+    <b>操作说明：</b>清空模板内容，标题改为"消融实验"。上方放消融结果表格，下方放 3 条关键结论。<br>
+    <b>排版建议：</b>TSSM (Full) 行用浅红色背景突出，数值用红色加粗。
+  </div>
+</div>
+
+<!-- ==================== Slide 12: 可视化 Weather ==================== -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 12 — 预测可视化：Weather <span class="type-tag visual">可视化</span></div>
+  <div class="slide slide-content">
+    <div class="content-header"><h3>预测可视化：Weather 数据集（预测长度 96）</h3></div>
+    <div class="vis-grid">
+      <div class="vis-item"><img src="figures/Weather_96_TSSM.png"><div class="model-name ours">TSSM (Ours)</div></div>
+      <div class="vis-item"><img src="figures/Weather_96_iTransformer.png"><div class="model-name">iTransformer</div></div>
+      <div class="vis-item"><img src="figures/Weather_96_PatchTST.png"><div class="model-name">PatchTST</div></div>
+      <div class="vis-item"><img src="figures/Weather_96_TimeMixer.png"><div class="model-name">TimeMixer</div></div>
+      <div class="vis-item"><img src="figures/Weather_96_FITS.png"><div class="model-name">FITS</div></div>
+      <div class="vis-item"><img src="figures/Weather_96_DLinear.png"><div class="model-name">DLinear</div></div>
+    </div>
+  </div>
+  <div class="slide-notes">
+    <b>操作说明：</b>清空模板内容，标题改为"预测可视化：Weather 数据集（预测长度 96）"。<br>
+    <b>排版：</b>2行×3列网格排列 6 张图，每张图下方标注模型名称，TSSM 用红色加粗。<br>
+    <b>图片文件：</b><code>Weather_96_{TSSM,iTransformer,PatchTST,TimeMixer,FITS,DLinear}.png</code>
+  </div>
+</div>
+
+<!-- ==================== Slide 13: 可视化 ETTh2 ==================== -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 13 — 预测可视化：ETTh2 <span class="type-tag visual">可视化</span></div>
+  <div class="slide slide-content">
+    <div class="content-header"><h3>预测可视化：ETTh2 数据集（预测长度 96）</h3></div>
+    <div class="vis-grid">
+      <div class="vis-item"><img src="figures/ETTh2_96_TSSM.png"><div class="model-name ours">TSSM (Ours)</div></div>
+      <div class="vis-item"><img src="figures/ETTh2_96_iTransformer.png"><div class="model-name">iTransformer</div></div>
+      <div class="vis-item"><img src="figures/ETTh2_96_PatchTST.png"><div class="model-name">PatchTST</div></div>
+      <div class="vis-item"><img src="figures/ETTh2_96_TimeMixer.png"><div class="model-name">TimeMixer</div></div>
+      <div class="vis-item"><img src="figures/ETTh2_96_FITS.png"><div class="model-name">FITS</div></div>
+      <div class="vis-item"><img src="figures/ETTh2_96_DLinear.png"><div class="model-name">DLinear</div></div>
+    </div>
+  </div>
+  <div class="slide-notes">
+    <b>操作说明：</b>同 Slide 12 排版，标题改为"预测可视化：ETTh2 数据集（预测长度 96）"。<br>
+    <b>图片文件：</b><code>ETTh2_96_{TSSM,iTransformer,PatchTST,TimeMixer,FITS,DLinear}.png</code>
+  </div>
+</div>
+
+<!-- ==================== Slide 14: 可视化 Traffic ==================== -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 14 — 预测可视化：Traffic <span class="type-tag visual">可视化</span></div>
+  <div class="slide slide-content">
+    <div class="content-header"><h3>预测可视化：Traffic 数据集（预测长度 96）</h3></div>
+    <div class="vis-grid">
+      <div class="vis-item"><img src="figures/Traffic_96_TSSM.png"><div class="model-name ours">TSSM (Ours)</div></div>
+      <div class="vis-item"><img src="figures/Traffic_96_iTransformer.png"><div class="model-name">iTransformer</div></div>
+      <div class="vis-item"><img src="figures/Traffic_96_PatchTST.png"><div class="model-name">PatchTST</div></div>
+      <div class="vis-item"><img src="figures/Traffic_96_TimeMixer.png"><div class="model-name">TimeMixer</div></div>
+      <div class="vis-item"><img src="figures/Traffic_96_FITS.png"><div class="model-name">FITS</div></div>
+      <div class="vis-item"><img src="figures/Traffic_96_DLinear.png"><div class="model-name">DLinear</div></div>
+    </div>
+  </div>
+  <div class="slide-notes">
+    <b>操作说明：</b>同 Slide 12 排版，标题改为"预测可视化：Traffic 数据集（预测长度 96）"。<br>
+    <b>图片文件：</b><code>Traffic_96_{TSSM,iTransformer,PatchTST,TimeMixer,FITS,DLinear}.png</code>
+  </div>
+</div>
+
+<!-- ==================== Slide 15: 结论与展望 ==================== -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 15 — 结论与展望 <span class="type-tag content">内容</span></div>
+  <div class="slide slide-content">
+    <div class="content-header"><h3>结论与展望</h3></div>
+    <div class="content-body">
+      <div class="section-title">主要贡献</div>
+      <p class="content-text indent">1. 提出 TSSM 双分支并行架构，解耦时间依赖和跨变量依赖的建模</p>
+      <p class="content-text indent">2. 设计 TDE 通过序列分解和门控融合捕捉趋势与季节性模式</p>
+      <p class="content-text indent">3. 设计 SSE 基于频谱相似度和 Gumbel-Softmax 实现可微分稀疏聚合</p>
+      <p class="content-text indent">4. 引入 Mamba 选择性 SSM 建模长程依赖，兼顾效率与性能</p>
+      <p class="content-text indent">5. 在 7 个基准数据集上验证了 TSSM 的有效性</p>
+
+      <div class="section-title">未来工作</div>
+      <p class="content-text indent">• 探索更高效的跨变量依赖建模机制（如图神经网络）</p>
+      <p class="content-text indent">• 扩展到时间序列分类、异常检测等更多分析任务</p>
+      <p class="content-text indent">• 研究超长序列和超大规模变量场景下的可扩展性</p>
+    </div>
+  </div>
+  <div class="slide-notes">
+    <b>操作说明：</b>清空模板内容，标题改为"结论与展望"。分两个区块：上方"主要贡献"（5 条），下方"未来工作"（3 条）。<br>
+    <b>排版建议：</b>纯文字页，小标题用深蓝色加粗，编号列表用数字，未来工作用圆点。
+  </div>
+</div>
+
+<!-- ==================== Slide 16: 结束页 ==================== -->
+<div class="slide-wrapper">
+  <div class="slide-label">Slide 16 — 结束页 <span class="type-tag closing">结束</span></div>
+  <div class="slide">
+    <div class="slide-cover">
+      <div class="title" style="font-size:36px;">谢谢各位老师！</div>
+      <div style="font-size:20px; color:rgba(255,255,255,0.8); margin-top:20px;">请批评指正</div>
+      <div class="date">2026 年 4 月</div>
+    </div>
+  </div>
+  <div class="slide-notes">
+    <b>操作说明：</b>保持模板结束页样式，将文字改为"谢谢各位老师！请批评指正"，日期改为"2026/4"。
+  </div>
+</div>
+
+<!-- ==================== 附录：图片文件清单 ==================== -->
+<div class="slide-wrapper" style="margin-top: 60px;">
+  <h2 style="color:#1a3a5c; margin-bottom: 16px;">附录：图片文件清单</h2>
+  <div style="background:#fff; padding:24px; border-radius:8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    <p style="font-size:14px; color:#666; margin-bottom:12px;">所有图片位于 <code>figures/</code> 目录下：</p>
+    <table class="data-table" style="font-size:13px;">
+      <thead><tr><th>用途</th><th>文件名</th><th>所在 Slide</th></tr></thead>
+      <tbody>
+        <tr><td>TSSM 整体框架</td><td><code>tssm_framework.png</code></td><td>Slide 6</td></tr>
+        <tr><td>TDE 架构图</td><td><code>tde_architecture.png</code></td><td>Slide 7</td></tr>
+        <tr><td>SSE 架构图</td><td><code>sse_architecture.png</code></td><td>Slide 8</td></tr>
+        <tr><td>Weather 可视化 ×6</td><td><code>Weather_96_{模型名}.png</code></td><td>Slide 12</td></tr>
+        <tr><td>ETTh2 可视化 ×6</td><td><code>ETTh2_96_{模型名}.png</code></td><td>Slide 13</td></tr>
+        <tr><td>Traffic 可视化 ×6</td><td><code>Traffic_96_{模型名}.png</code></td><td>Slide 14</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px; color:#999; margin-top:12px;">模型名 = TSSM, iTransformer, PatchTST, TimeMixer, FITS, DLinear</p>
+  </div>
+</div>
+
+<!-- ==================== 附录：模板操作总结 ==================== -->
+<div class="slide-wrapper" style="margin-top: 30px; margin-bottom: 60px;">
+  <h2 style="color:#1a3a5c; margin-bottom: 16px;">附录：模板操作总结</h2>
+  <div style="background:#fff; padding:24px; border-radius:8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    <table class="data-table" style="font-size:13px; text-align:left;">
+      <thead><tr><th>Slide</th><th>页面类型</th><th>模板操作</th><th>内容来源</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>封面</td><td>替换标题和日期</td><td>纯文字</td></tr>
+        <tr><td>2</td><td>目录</td><td>替换 4 个章节名</td><td>纯文字</td></tr>
+        <tr><td>3</td><td>转场</td><td>标题改为"研究背景"</td><td>纯文字</td></tr>
+        <tr><td>4</td><td>内容</td><td><b>清空所有内容</b>，重新填写</td><td>纯文字（3 个区块）</td></tr>
+        <tr><td>5</td><td>转场</td><td>标题改为"方法：TSSM"</td><td>纯文字</td></tr>
+        <tr><td>6</td><td>内容</td><td><b>清空所有内容</b>，左文右图</td><td>文字 + tssm_framework.png</td></tr>
+        <tr><td>7</td><td>内容</td><td><b>清空所有内容</b>，左文右图</td><td>文字 + tde_architecture.png</td></tr>
+        <tr><td>8</td><td>内容</td><td><b>清空所有内容</b>，左文右图</td><td>文字 + sse_architecture.png</td></tr>
+        <tr><td>9</td><td>转场</td><td>标题改为"实验结果"</td><td>纯文字</td></tr>
+        <tr><td>10</td><td>内容</td><td><b>清空所有内容</b>，表格+文字</td><td>对比表格 + 关键发现</td></tr>
+        <tr><td>11</td><td>内容</td><td><b>清空所有内容</b>，表格+文字</td><td>消融表格 + 关键结论</td></tr>
+        <tr><td>12</td><td>可视化</td><td><b>清空所有内容</b>，2×3 图片网格</td><td>Weather 可视化 ×6</td></tr>
+        <tr><td>13</td><td>可视化</td><td><b>清空所有内容</b>，2×3 图片网格</td><td>ETTh2 可视化 ×6</td></tr>
+        <tr><td>14</td><td>可视化</td><td><b>清空所有内容</b>，2×3 图片网格</td><td>Traffic 可视化 ×6</td></tr>
+        <tr><td>15</td><td>内容</td><td><b>清空所有内容</b>，纯文字</td><td>贡献 5 条 + 未来工作 3 条</td></tr>
+        <tr><td>16</td><td>结束</td><td>替换文字和日期</td><td>纯文字</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>
