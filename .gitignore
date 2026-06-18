@@ -147,3 +147,6 @@ logs/
 
 # 大文件
 *.pdf
+# Large dataset files
+files/dataset/
+files/iTransformer_datasets.zip
